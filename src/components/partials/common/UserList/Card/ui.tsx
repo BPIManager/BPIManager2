@@ -1,7 +1,6 @@
 import { formatIIDXId } from "@/utils/common/formatIidxId";
 import dayjs from "@/lib/dayjs";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import CardFigure from "@/components/ui/complex/data/card-figure/card-figure";
 import UserCardFrame from "@/components/ui/complex/user/user-card-frame/user-card-frame";
 import UserCardHead from "./head";
@@ -43,7 +42,6 @@ const UserRecommendationCard = ({
     <UserCardFrame
       onClick={onClick}
       label={user.userName}
-      stripeColor={getBpiColorStyle(user.totalBpi).bg}
       role={user.role?.role}
       hue={isTotalBpi ? "growth" : "radar"}
     >
@@ -52,21 +50,22 @@ const UserRecommendationCard = ({
         sub={formatIIDXId(user.iidxId)}
         radar={user.radar}
         viewerRadar={viewerRadar}
-      />
-      <CardFigure
-        size="sm"
-        value={displayValue.toFixed(2)}
-        tone="primary"
-        label={isTotalBpi ? t("profile.sidebar.totalBpi") : `${key} BPI`}
-        sub={user.updatedAt ? dayjs(user.updatedAt).fromNow() : "-"}
-        aside={[
-          {
-            label: t("rivals.card.diffFromMe"),
-            value: `${diff > 0 ? "+" : ""}${diff.toFixed(2)}`,
-            tone: diff > 0 ? "warning" : "default",
-          },
-        ]}
-      />
+      >
+        <CardFigure
+          size="sm"
+          value={displayValue.toFixed(2)}
+          tone="primary"
+          label={isTotalBpi ? t("profile.sidebar.totalBpi") : `${key} BPI`}
+          sub={user.updatedAt ? dayjs(user.updatedAt).fromNow() : "-"}
+          aside={[
+            {
+              label: t("rivals.card.diffFromMe"),
+              value: `${diff > 0 ? "+" : ""}${diff.toFixed(2)}`,
+              tone: diff > 0 ? "warning" : "default",
+            },
+          ]}
+        />
+      </UserCardHead>
       {user.profileText && (
         <Text
           as="p"

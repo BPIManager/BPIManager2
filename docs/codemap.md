@@ -172,7 +172,7 @@
 - `/api/v2/users/[userId]/analytics/bpi-optimizer/song-contribution` (pages/api/v2/users/[userId]/analytics/bpi-optimizer/song-contribution.ts) → lib/subhandlers/bpiOptimizer{handleSongContribution} ← `services/swr/analytics/songContribution.ts`
 - `/api/v2/users/[userId]/batches` (pages/api/v2/users/[userId]/batches.ts) → lib/subhandlers/batches{handleBatchesList} ← `hooks/batches/useBatchesList.ts`
 - `/api/v2/users/[userId]/batches/[batchId]` (pages/api/v2/users/[userId]/batches/[batchId].ts) → lib/subhandlers/batches{handleBatchDetail,handleBatchDelete} ← `hooks/batches/useBatchDetail.ts`, `services/swr/batches/batchDelete.ts`
-- `/api/v2/users/[userId]/batches/[batchId]/radar-growth-songs` (pages/api/v2/users/[userId]/batches/[batchId]/radar-growth-songs.ts) → lib/subhandlers/batches{handleBatchRadarGrowthSongs} ← `hooks/batches/useBatchRadarGrowthSongs.ts`
+- `/api/v2/users/[userId]/batches/[batchId]/radar-growth-songs` (pages/api/v2/users/[userId]/batches/[batchId]/radar-growth-songs.ts) → lib/subhandlers/batches{handleBatchRadarGrowthSongs} ← —
 - `/api/v2/users/[userId]/batches/[batchId]/radar-growth` (pages/api/v2/users/[userId]/batches/[batchId]/radar-growth.ts) → lib/subhandlers/batches{handleBatchRadarGrowth} ← `hooks/batches/useBatchRadarGrowth.ts`
 - `/api/v2/users/[userId]/batches/[batchId]/scores` (pages/api/v2/users/[userId]/batches/[batchId]/scores.ts) → lib/subhandlers/batches{handleBatchScores} ← `hooks/batches/useBatchDetail.ts`
 - `/api/v2/users/[userId]/batches/version-summary` (pages/api/v2/users/[userId]/batches/version-summary.ts) → lib/subhandlers/batches{handleVersionSummary} ← `hooks/batches/useVersionSummary.ts`

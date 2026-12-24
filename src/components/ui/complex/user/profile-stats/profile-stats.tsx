@@ -39,7 +39,7 @@ export default function ProfileStats({
         <dl className="-mr-px -mb-px grid grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-3 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
           <div className="col-span-3 flex min-w-0 flex-col gap-2 border-r border-b border-bpim-border px-4 py-4 text-bpim-primary lg:col-span-1">
             <dt className="text-sm font-black text-bpim-text">{main.label}</dt>
-            <dd className="flex items-center gap-2 font-num text-5xl leading-none font-extrabold tracking-tight">
+            <dd className="flex items-center gap-2 font-num text-4xl leading-none font-bold tracking-tight">
               {main.value}
             </dd>
             {main.gauge && <dd>{main.gauge}</dd>}

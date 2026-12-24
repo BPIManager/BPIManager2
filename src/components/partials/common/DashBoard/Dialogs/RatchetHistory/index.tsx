@@ -1,27 +1,20 @@
-import LegendMark from "@/components/ui/complex/data/legend-mark/legend-mark";
 import { useMemo, useState } from "react";
-import { buildChartSeries, buildDateSteps, buildSongSteps } from "./derive";
-import { RatchetChart } from "./chart";
-import { ContributionList } from "./list";
-
-import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
-
-import { useChartColors } from "@/hooks/common/useChartColors";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { BpiHistoryItem } from "@/types/stats/bpiHistory";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
-import {
-  SKILL_COLOR,
-  GROUP_BY_VALUES,
-  ListGranularity,
-  ContributionSortOrder,
-} from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
+import CardFigure from "@/components/ui/complex/data/card-figure/card-figure";
+import LegendMark from "@/components/ui/complex/data/legend-mark/legend-mark";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Swatch from "@/components/ui/complex/data/swatch/swatch";
-import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import { GapAlert } from "./gapAlert";
+import { RatchetChart } from "./chart";
+import { buildChartSeries } from "./derive";
+import { ContributionList } from "./list";
+import { GROUP_BY_VALUES, METRIC_DIGITS, type RatchetMetric } from "./types";
+
+const K = "dashboard.currentBpi.ratchetHistory";
 
 export interface Props {
   /** 総合BPIの母数にした譜面の範囲（例: "☆11+☆12"） */
@@ -34,6 +27,7 @@ export interface Props {
   onGroupByChange: (g: StatsGroupBy) => void;
 }
 
+/** 今の推定値がベスト値にどこまで迫っているかと、更新ごとの動きを見る面 */
 export const RatchetHistoryDialog = ({
   scopeLabel,
   isOpen,
@@ -43,193 +37,114 @@ export const RatchetHistoryDialog = ({
   groupBy,
   onGroupByChange,
 }: Props) => {
-  const c = useChartColors();
   const { t, tFormat } = useTranslation();
-  const [granularity, setGranularity] = useState<ListGranularity>("song");
-  const [sortOrder, setSortOrder] = useState<ContributionSortOrder>("date");
-
-  const rawLabel = t("dashboard.currentBpi.ratchetHistory.raw");
-  const rawTotalLabel = t("dashboard.currentBpi.ratchetHistory.rawTotal");
-  const ratchetedLabel = t("dashboard.currentBpi.ratchetHistory.ratcheted");
-  const rawDeltaLabel = t("dashboard.currentBpi.ratchetHistory.rawDelta");
-  const skillLabel = t("dashboard.currentBpi.ratchetHistory.latentSkill");
-
-  const GROUP_BY_OPTIONS: { value: StatsGroupBy; label: string }[] =
-    GROUP_BY_VALUES.map((value) => ({
-      value,
-      label: t(`dashboard.bpiHistory.${value}`),
-    }));
-
-  const { chartData, ticks, startIndex, latestGap } = useMemo(
+  const [metric, setMetric] = useState<RatchetMetric>("bpi");
+  const { chartData, ticks, startIndex } = useMemo(
     () => buildChartSeries(data),
     [data],
   );
-
-  const songStepsResult = useMemo(() => buildSongSteps(data), [data]);
-
-  const dateStepsResult = useMemo(
-    () => buildDateSteps(data, tFormat),
-    [data, tFormat],
-  );
-
-  const {
-    steps: historySteps,
-    truncated: historyStepsTruncated,
-    maxAbsRawDelta,
-  } = granularity === "song" ? songStepsResult : dateStepsResult;
-
-  // 日付順(既定、historySteps自体が新しい→古い順)以外は総合BPIへの影響(rawDelta)で
-  // 並べ替える。影響なし(rawDelta === null、初回スコープ内プレイ等)は常に末尾に残す
-  const displaySteps = useMemo(() => {
-    if (sortOrder === "date") return historySteps;
-    const withDelta = historySteps.filter((s) => s.rawDelta !== null);
-    const withoutDelta = historySteps.filter((s) => s.rawDelta === null);
-    const sorted = [...withDelta].sort((a, b) =>
-      sortOrder === "impactDesc"
-        ? (b.rawDelta as number) - (a.rawDelta as number)
-        : (a.rawDelta as number) - (b.rawDelta as number),
-    );
-    return [...sorted, ...withoutDelta];
-  }, [historySteps, sortOrder]);
+  const latest = chartData[chartData.length - 1];
+  const gap = latest ? latest.ratcheted - latest.raw : 0;
 
   const formatDate = (value: string, index: number) => {
-    if (groupBy === "month") {
-      const [year, month] = value.split("-");
-      const prevYear = ticks[index - 1]?.split("-")[0];
-      return index === 0 || year !== prevYear
-        ? `${year}/${parseInt(month)}`
-        : `${parseInt(month)}月`;
-    }
-    const date = new Date(value);
-    return index === 0 ||
-      date.getFullYear() !== new Date(ticks[index - 1]).getFullYear()
-      ? `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}`
-      : `${date.getMonth() + 1}/${date.getDate()}`;
+    const [year, ...rest] = value.split("-").map(Number);
+    const isNewYear = Number(ticks[index - 1]?.split("-")[0]) !== year;
+    if (isNewYear) return [year, ...rest].join("/");
+    return groupBy === "month"
+      ? tFormat(`${K}.month`, { month: rest[0] })
+      : rest.join("/");
   };
 
   return (
     <ResponsiveSheet
       open={isOpen}
       onOpenChange={onOpenChange}
-      title={tFormat("dashboard.currentBpi.ratchetHistory.title", {
-        scope: scopeLabel,
-      })}
+      title={tFormat(`${K}.title`, { scope: scopeLabel })}
       size="xl"
       height="tall"
-      gap={0}
-      padded={false}
     >
-      <Flex
-        wrap="wrap"
-        align="center"
-        justify="between"
-        gap={2}
-        padX="lg"
-        padT="md"
-      >
+      <Flex wrap="wrap" align="center" justify="between" gap={2}>
         <SegmentedControl
           size="sm"
-          label={t("dashboard.bpiHistory.day")}
+          label={t(`${K}.trigger`)}
+          value={metric}
+          onChange={setMetric}
+          options={[
+            { value: "bpi", label: t("dashboard.bpiHistory.totalBpi") },
+            { value: "skill", label: t(`${K}.latentSkill`) },
+          ]}
+        />
+        <SegmentedControl
+          size="sm"
+          label={t(`${K}.sortDate`)}
           value={groupBy}
           onChange={onGroupByChange}
-          options={GROUP_BY_OPTIONS}
+          options={GROUP_BY_VALUES.map((value) => ({
+            value,
+            label: t(`dashboard.bpiHistory.${value}`),
+          }))}
         />
-
-        <Flex align="center" gap={4}>
-          <Flex align="center" gap={1.5}>
-            <LegendMark kind="dash" tone="warning" />
-            <Text textStyle="bodyStrong" tone="warning">
-              {rawLabel}
-            </Text>
-          </Flex>
-          <Flex align="center" gap={1.5}>
-            <Swatch paint="primary" shape="square" h={0.5} w={3} />
-            <Text textStyle="bodyStrong" tone="primary">
-              {ratchetedLabel}
-            </Text>
-          </Flex>
-          <Flex align="center" gap={1.5}>
-            <Flex h={2.5} w={3} align="end" gap={0.5}>
-              <Swatch paint="success" shape="bar" h="full" w={1} />
-              <Swatch paint="danger" shape="bar" h={1} w={1} />
-            </Flex>
-            <Text textStyle="bodyStrong" tone="muted">
-              {rawDeltaLabel}
-            </Text>
-          </Flex>
-          <Flex align="center" gap={1.5}>
-            <LegendMark kind="dotted" color={SKILL_COLOR} />
-            <Text textStyle="bodyStrong" style={{ color: SKILL_COLOR }}>
-              {skillLabel}
-            </Text>
-          </Flex>
-        </Flex>
       </Flex>
 
-      <Box padX="lg" padT="md">
-        {latestGap != null && latestGap < 0 ? (
-          <Surface
-            display="flex"
-            variant="danger"
-            padding="sm"
-            align="center"
-            justify="between"
-          >
-            <Text textStyle="label" tone="muted">
-              {t("dashboard.currentBpi.ratchetHistory.currentGap")}
-            </Text>
-            <Text textStyle="heading" numeric tone="danger">
-              {latestGap.toFixed(2)}
-            </Text>
-          </Surface>
+      {latest &&
+        (metric === "skill" ? (
+          <CardFigure
+            value={latest.skill?.toFixed(METRIC_DIGITS.skill) ?? "-"}
+            label={t(`${K}.nowSkill`)}
+          />
         ) : (
-          latestGap != null && (
-            <Surface
-              variant="dashed"
-              display="flex"
-              align="center"
-              justify="center"
-              padX="md"
-              padY="sm"
-            >
-              <Text textStyle="label" tone="muted">
-                {t("dashboard.currentBpi.ratchetHistory.noGap")}
-              </Text>
-            </Surface>
-          )
-        )}
-      </Box>
+          <CardFigure
+            value={latest.raw.toFixed(2)}
+            label={t(`${K}.now`)}
+            sub={
+              gap >= 0.005
+                ? tFormat(`${K}.toBest`, { gap: gap.toFixed(2) })
+                : t(`${K}.atBest`)
+            }
+            aside={[
+              {
+                label: t(`${K}.ratcheted`),
+                value: latest.ratcheted.toFixed(2),
+                tone: "primary",
+              },
+            ]}
+          />
+        ))}
 
-      <div>
+      {metric === "bpi" && gap >= 0.005 && (
+        <GapAlert causes={data?.[data.length - 1]?.gapCauses ?? []} />
+      )}
+
+      <Flex direction="col" gap={2}>
+        {metric === "bpi" && (
+          <Flex
+            align="center"
+            justify="end"
+            gap={4}
+            textStyle="body"
+            tone="muted"
+          >
+            <Flex align="center" gap={1.5}>
+              <LegendMark kind="line" tone="default" />
+              <Text>{t(`${K}.raw`)}</Text>
+            </Flex>
+            <Flex align="center" gap={1.5}>
+              <LegendMark kind="line" />
+              <Text>{t(`${K}.ratcheted`)}</Text>
+            </Flex>
+          </Flex>
+        )}
         <RatchetChart
           isLoading={isLoading}
+          metric={metric}
           chartData={chartData}
           ticks={ticks}
           startIndex={startIndex}
           formatDate={formatDate}
-          rawLabel={rawLabel}
-          ratchetedLabel={ratchetedLabel}
-          rawDeltaLabel={rawDeltaLabel}
-          skillLabel={skillLabel}
-          c={c}
-          t={t}
         />
-        <ContributionList
-          displaySteps={displaySteps}
-          granularity={granularity}
-          sortOrder={sortOrder}
-          historyStepsTruncated={historyStepsTruncated}
-          maxAbsRawDelta={maxAbsRawDelta}
-          isLoading={isLoading}
-          ratchetedLabel={ratchetedLabel}
-          rawTotalLabel={rawTotalLabel}
-          skillLabel={skillLabel}
-          setGranularity={setGranularity}
-          setSortOrder={setSortOrder}
-          t={t}
-          tFormat={tFormat}
-        />
-      </div>
+      </Flex>
+
+      <ContributionList data={data} isLoading={isLoading} metric={metric} />
     </ResponsiveSheet>
   );
 };

@@ -524,6 +524,12 @@ export const commonTranslations = {
     "zh-TW": "分數率",
     ko: "점수율",
   },
+  "sort.nextTargetGap": {
+    ja: "次の目標まで",
+    en: "To next target",
+    "zh-TW": "距下一個目標",
+    ko: "다음 목표까지",
+  },
   "sort.goalScoreGap": {
     ja: "目標スコアまでの差",
     en: "Gap to target score",

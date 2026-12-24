@@ -9,10 +9,10 @@ import { useMemo } from "react";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { useRouter } from "next/router";
+import ScoreListSheet from "@/components/partials/common/DashBoard/ScoreListSheet";
+import { useScoreListSheet } from "@/hooks/dashboard/useScoreListSheet";
 import {
   radarCategoryListQuery,
-  scoreListTarget,
   type ScoreListLink,
 } from "@/utils/dashboard/scoreListLink";
 import { clickableProps } from "@/utils/common/clickableProps";
@@ -42,7 +42,7 @@ const RadarSection = ({
   showListAction = false,
   listLink,
 }: RadarSectionProps) => {
-  const router = useRouter();
+  const { openList, sheetProps } = useScoreListSheet();
   const { version, levels, diffs, compareVersion } = useStatsFilter();
 
   const isCompareMode = !rivalUserId && !!compareVersion;
@@ -70,14 +70,7 @@ const RadarSection = ({
   const isRivalMode = !!effectiveRivalUserId;
 
   const goToList = (category: RadarCategory) =>
-    router.push(
-      scoreListTarget(listLink, version, {
-        ...radarCategoryListQuery(category),
-        levels: levels.join(","),
-        difficulties: diffs.join(","),
-        page: "1",
-      }),
-    );
+    openList(category, radarCategoryListQuery(category));
 
   const sortedData = useMemo(() => {
     if (!radar) return [];
@@ -173,13 +166,20 @@ const RadarSection = ({
                   </Flex>
                 </Flex>
                 <Text display="block" tone="primary">
-                  <SegmentGauge size="sm" segments={20} value={bpi / 100} />
+                  <SegmentGauge size="sm" value={bpi / 100} />
                 </Text>
               </Surface>
             );
           })}
         </Grid>
       </Grid>
+      <ScoreListSheet
+        {...sheetProps}
+        userId={userId}
+        rivalUserId={rivalUserId}
+        rivalName={rivalName}
+        listLink={listLink}
+      />
     </DashCard>
   );
 };

@@ -10,7 +10,6 @@ import type { RadarCategory } from "@/types/stats/radar";
 import type { RadarGrowthSnapshot } from "@/types/logs/radarGrowth";
 import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import ReachBar from "@/components/ui/complex/data/reach-bar/reach-bar";
-import { segmentUnit } from "@/utils/chart/segmentUnit";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -23,14 +22,11 @@ const formatDiff = (diff: number, digits: number) =>
 
 const LogRadarGrowthCard = ({
   data,
-  onOpenSongs,
   onOpenList,
 }: {
   data: RadarGrowthSnapshot;
-  /** 更新曲と総合BPIへの影響のモーダルを開く */
-  onOpenSongs: (category: RadarCategory) => void;
-  /** 指定時、行クリックで更新楽曲タブ（カテゴリで絞り込み）へ遷移する */
-  onOpenList?: (category: RadarCategory) => void;
+  /** カテゴリで絞り込んだ更新楽曲の一覧を開く */
+  onOpenList: (category: RadarCategory) => void;
 }) => {
   const { t } = useTranslation();
   // 相対評価（更新前=1.00）はレーダーの描画だけに適用し、右側の数値は常に絶対値（BPI）を出す
@@ -63,8 +59,6 @@ const LogRadarGrowthCard = ({
   const grown = data.categories.filter((c) => c.diff > 0);
   const most = data.categories.reduce((a, b) => (b.diff > a.diff ? b : a));
   const maxGain = Math.max(most.diff, 0.01);
-  // segmentUnit は整数用のため、0.01 刻みの伸びを 100 倍して選ぶ
-  const gainPerBlock = segmentUnit(Math.round(maxGain * 100)) / 100;
 
   return (
     <DashCard hue="radar" gap={3}>
@@ -134,10 +128,8 @@ const LogRadarGrowthCard = ({
           {sorted.map((c) => (
             <Surface
               key={c.category}
-              {...clickableProps(() => (onOpenList ?? onOpenSongs)(c.category))}
-              title={
-                onOpenList ? t("logs.detail.radarGrowth.openList") : undefined
-              }
+              {...clickableProps(() => onOpenList(c.category))}
+              title={t("logs.detail.radarGrowth.openList")}
               cursor="pointer"
               direction="col"
               gap={1}
@@ -147,9 +139,10 @@ const LogRadarGrowthCard = ({
               display="flex"
             >
               <Flex align="center" justify="between" gap={2}>
-                <Text textStyle="bodyStrong" tone="muted">
-                  {c.category}
-                </Text>
+                <Flex align="center" gap={1.5} tone="muted">
+                  <Text textStyle="bodyStrong">{c.category}</Text>
+                  <Box as={ListMusic} h={3.5} w={3.5} aria-hidden />
+                </Flex>
                 <Flex align="baseline" gap={3} numeric>
                   <Text textStyle="body" tone="muted">
                     {c.after.toFixed(2)}
@@ -168,33 +161,12 @@ const LogRadarGrowthCard = ({
                   >
                     {formatDiff(c.diff, 2)}
                   </Text>
-                  {onOpenList && (
-                    <Surface
-                      variant="ghost"
-                      padding="xs"
-                      interactive
-                      hoverTone="default"
-                      as="button"
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOpenSongs(c.category);
-                      }}
-                      onKeyDown={(e) => e.stopPropagation()}
-                      aria-label={t("logs.detail.radarGrowth.openSongs")}
-                      title={t("logs.detail.radarGrowth.openSongs")}
-                      tone="muted"
-                    >
-                      <Box as={ListMusic} h={3.5} w={3.5} />
-                    </Surface>
-                  )}
                 </Flex>
               </Flex>
-              <Swatch paint="track" shape="square" h={3} w="full">
+              <Swatch paint="track" shape="bar" h={3} w="full">
                 {c.diff > 0 && (
                   <ReachBar
                     percent={(c.diff / maxGain) * 100}
-                    segment={(gainPerBlock / maxGain) * 100}
                     color="hsl(var(--bpim-primary))"
                   />
                 )}

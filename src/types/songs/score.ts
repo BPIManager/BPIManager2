@@ -147,6 +147,7 @@ export interface FilterParamsFrontend {
     | "myRate"
     | "myUpdated"
     | "scoreRate"
+    | "nextTargetGap"
     | GoalSortKey
     | TendencySortKey;
   sortOrder?: "asc" | "desc";

@@ -36,6 +36,7 @@ const SongsTable = ({
   goalSteps,
   tendencies,
   onScoreSaved,
+  embedded,
 }: {
   userId: string | undefined;
   version?: string;
@@ -44,6 +45,8 @@ const SongsTable = ({
   /** 指定すると含まれる曲だけを出し、各曲に要素の強さと予想スコアを表示する（songId → 値） */
   tendencies?: Map<number, SongTendency>;
   onScoreSaved?: () => void;
+  /** モーダルの中に置く */
+  embedded?: boolean;
 }) => {
   const { fbUser } = useUser();
   const { profile } = useProfile(userId);
@@ -84,6 +87,7 @@ const SongsTable = ({
       error={list.error}
       currentVersion={played.currentVersion}
       filter={filter}
+      embedded={embedded}
       compare={compare}
       preset={goalSteps ? "goal" : tendencies ? "tendency" : "scoreList"}
       detail={{

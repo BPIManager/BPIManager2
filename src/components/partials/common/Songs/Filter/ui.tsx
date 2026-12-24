@@ -2,11 +2,12 @@
 
 import CountBadge from "@/components/ui/complex/feedback/count-badge/count-badge";
 import { useMemo } from "react";
-import { useRouter } from "next/router";
+import { useListQuery } from "@/contexts/songs/ListQueryContext";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   goalSortOptions,
+  nextTargetSortOption,
   PER_TARGET_SORT_KEYS,
   rivalSortOptions,
   scoreRateSortOption,
@@ -21,6 +22,7 @@ import { latestVersion } from "@/constants/iidx/iidxVersions";
 import {
   FilterBarContainer,
   FilterCheckboxGroup,
+  FilterDivider,
   FilterSearchInput,
   FilterSelect,
 } from "@/components/partials/common/ListControls/FilterControls";
@@ -69,8 +71,8 @@ const SongFilterBar = ({
 }: SongFilterBarProps) => {
   const features = songFilterFeaturesOf(preset);
   const { t } = useTranslation();
-  const router = useRouter();
-  const currentStoreVersion = router.query.version;
+  const { query, changeVersion } = useListQuery();
+  const currentStoreVersion = query.version;
 
   const translateOpts = (opts: { label: string; value: string }[]) =>
     opts.map((o) => ({ ...o, label: t(`sort.${o.value}` as TranslationKey) }));
@@ -126,6 +128,9 @@ const SongFilterBar = ({
           ...(features.scoreRateSort
             ? translateOpts([scoreRateSortOption])
             : []),
+          ...(features.nextTargetSort
+            ? translateOpts([nextTargetSortOption])
+            : []),
           ...translateOpts(sortOptions),
         ];
     return base.filter((o) => !features.excludeSortKeys?.includes(o.value));
@@ -147,16 +152,19 @@ const SongFilterBar = ({
       minH={8}
     >
       {features.levelItems.length > 1 && (
-        <FilterCheckboxGroup
-          inline
-          label={t("filter.label.level")}
-          items={features.levelItems}
-          selected={params.levels}
-          onToggle={(v) =>
-            onParamsChange({ levels: toggleArrayItem(params.levels, v) })
-          }
-          getLabel={(v) => `☆${v}`}
-        />
+        <>
+          <FilterCheckboxGroup
+            inline
+            label={t("filter.label.level")}
+            items={features.levelItems}
+            selected={params.levels}
+            onToggle={(v) =>
+              onParamsChange({ levels: toggleArrayItem(params.levels, v) })
+            }
+            getLabel={(v) => `☆${v}`}
+          />
+          <FilterDivider />
+        </>
       )}
       <FilterCheckboxGroup
         inline
@@ -187,12 +195,7 @@ const SongFilterBar = ({
           <Box asChild flex={1} minW={22}>
             <FilterSelect
               value={String(currentStoreVersion ?? latestVersion)}
-              onValueChange={(newVersion) => {
-                router.push({
-                  pathname: router.pathname,
-                  query: { ...router.query, version: newVersion },
-                });
-              }}
+              onValueChange={changeVersion}
               options={versionsNonDisabledCollection}
               placeholder={t("filter.label.version")}
             />
@@ -204,6 +207,10 @@ const SongFilterBar = ({
             onValueChange={(val) =>
               onParamsChange({
                 sortKey: val as FilterParamsFrontend["sortKey"],
+                // あと少しで届く曲を探すための並びなので、選んだら近い順にする
+                ...(val === nextTargetSortOption.value
+                  ? { sortOrder: "asc" }
+                  : {}),
               })
             }
             options={combinedSortOptions}

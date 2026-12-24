@@ -28,7 +28,8 @@ import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
-import StackedBar from "@/components/ui/complex/data/stacked-bar/stacked-bar";
+import RankBreakdown from "@/components/ui/complex/iidx/rank-breakdown/rank-breakdown";
+import { isGoalAchieved, rankBreakdown } from "@/utils/metrics/rankBreakdown";
 
 interface AAATableContentProps {
   userId: string | undefined;
@@ -116,11 +117,8 @@ const AAATableContent = ({
     const items = Object.values(groupedData).flat();
     return {
       total: items.length,
-      done: items.filter(
-        (i) =>
-          ((goal === "custom" ? i.targets.custom : i.targets[goal])?.diff ??
-            -1) >= 0,
-      ).length,
+      done: items.filter((i) => isGoalAchieved(i, goal)).length,
+      ranks: rankBreakdown(items, goal),
     };
   }, [groupedData, goal]);
 
@@ -203,14 +201,16 @@ const AAATableContent = ({
                   sub: tFormat("aaaTable.ofTotal", { total: achieved.total }),
                 }}
               />
-              <StackedBar
-                segments={[
-                  { count: achieved.done, tone: "primary" },
-                  {
-                    count: achieved.total - achieved.done,
-                    tone: "overlay",
-                  },
-                ]}
+              <RankBreakdown
+                items={achieved.ranks.map((r) => ({
+                  ...r,
+                  label:
+                    r.key === "lower"
+                      ? t("aaaTable.bOrLower")
+                      : r.key === "unplayed"
+                        ? t("aaaTable.unplayed")
+                        : r.key,
+                }))}
               />
             </DashCard>
           )}

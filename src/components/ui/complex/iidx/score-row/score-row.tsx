@@ -3,6 +3,7 @@ import { getDJRank } from "@/utils/songs/djRank";
 import { clickableProps } from "@/utils/common/clickableProps";
 import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import RankReach from "@/components/ui/complex/iidx/rank-reach/rank-reach";
+import type { NextTarget } from "@/utils/songs/nextTarget";
 import LampBar from "@/components/ui/complex/iidx/lamp-bar/lamp-bar";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -54,6 +55,8 @@ interface ScoreRowProps {
   exScore: number | null;
   /** ノーツ数。0 や不明のときは DJ RANK を出さない */
   notes: number;
+  /** 次の目標。未プレイの曲では null */
+  target: NextTarget | null;
   /** 右に並べる値（EX・BPI・Rate 等） */
   columns: ScoreRowColumn[];
   dim?: Dim;
@@ -62,7 +65,7 @@ interface ScoreRowProps {
   children?: ReactNode;
 }
 
-/** 楽曲一覧の 1 曲のカード。左端にランプの線、曲名の下に次のDJ RANKまでの進み具合、右に値の列 */
+/** 楽曲一覧の 1 曲のカード。左端にランプの線、曲名の下にDJ RANKと次の目標までの進み具合、右に値の列 */
 export default function ScoreRow({
   title,
   difficulty,
@@ -70,6 +73,7 @@ export default function ScoreRow({
   clearState,
   exScore,
   notes,
+  target,
   columns,
   dim,
   onClick,
@@ -86,27 +90,37 @@ export default function ScoreRow({
       dim={dim}
     >
       <LampBar clearState={clearState} />
-      <Grid cols="[1fr_auto]">
-        <Flex align="center" padL="lg" padR="md" padY="sm" minW={0}>
+      <Grid cols="[minmax(0,1fr)_auto]">
+        <Flex
+          align="center"
+          padL={{ base: "md", md: "lg" }}
+          padR={{ base: "none", md: "md" }}
+          padY="sm"
+          minW={0}
+        >
           <Flex direction="col" gap={1} w="full">
             <Text as="h3" textStyle="heading" tone="default" truncate>
               {title}
             </Text>
-            <Flex align="center" gap={1.5}>
+            <Flex align="center" gap={{ base: 1, sm: 1.5 }}>
               <DifficultyChip difficulty={difficulty} shape="level">
                 {difficultyLevel}
               </DifficultyChip>
               <Text shrink={0} w={3} textStyle="bodyStrong" tone="muted">
                 {difficulty.charAt(0)}
               </Text>
-              {exScore !== null && notes > 0 && (
-                <RankReach exScore={exScore} maxScore={notes * 2} />
+              {exScore !== null && notes > 0 && target && (
+                <RankReach
+                  exScore={exScore}
+                  maxScore={notes * 2}
+                  target={target}
+                />
               )}
             </Flex>
           </Flex>
         </Flex>
         <Flex align="center" pad={{ base: "sm", lg: "lg" }} shrink={0}>
-          <Flex align="end" gap={3} numeric>
+          <Flex align="end" gap={{ base: 2, sm: 3 }} numeric>
             {columns.map((c) => (
               <Flex
                 key={c.label}

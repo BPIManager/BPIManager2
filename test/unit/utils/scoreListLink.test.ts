@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   bpiListQuery,
+  rangeLabel,
   rankListQuery,
   scoreRateListQuery,
 } from "@/utils/dashboard/scoreListLink";
@@ -220,5 +221,14 @@ describe("scoreListTarget", () => {
       pathname: "/rivals/r1/scores/34",
       query: { radarCategories: "NOTES", scoreFilterScope: "either" },
     });
+  });
+});
+
+describe("rangeLabel", () => {
+  it("区間を範囲で表し、端の開いた区間はそのまま返す", () => {
+    expect(rangeLabel("20", 10)).toBe("20〜30");
+    expect(rangeLabel("98", 5)).toBe("98〜100");
+    expect(rangeLabel("<-10", 10)).toBe("<-10");
+    expect(rangeLabel("100+", 10)).toBe("100+");
   });
 });

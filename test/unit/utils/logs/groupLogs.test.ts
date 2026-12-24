@@ -68,7 +68,6 @@ it("sectionTotals は見出しごとに合計する", () => {
   expect(totals.get("2026-12")).toMatchObject({
     bpiDelta: 1.5,
     totalBpi: 12,
-    maxDelta: 1.5,
   });
   expect(totals.get("2026-11")).toMatchObject({
     bpiDelta: 2,

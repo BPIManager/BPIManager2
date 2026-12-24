@@ -1,4 +1,7 @@
-import { LucideIcon } from "lucide-react";
+import type { ComponentProps } from "react";
+import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { formatIIDXId } from "@/utils/common/formatIidxId";
@@ -10,7 +13,6 @@ import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/aren
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
 interface RivalHeaderProps {
@@ -19,9 +21,11 @@ interface RivalHeaderProps {
   onToggleFollow: () => void;
 }
 
-interface SectionTitleProps {
-  icon: LucideIcon;
-  label: string;
+type RadarValues = ComponentProps<typeof RadarSectionChart>["data"];
+
+interface RivalRadarCardProps {
+  data?: RadarValues;
+  rivalData?: RadarValues;
 }
 
 export const RivalHeader = ({
@@ -31,51 +35,39 @@ export const RivalHeader = ({
 }: RivalHeaderProps) => {
   const { t } = useTranslation();
   return (
-    <Flex w="full" direction="col" gap={4}>
+    <Flex w="full" direction="col" gap={3}>
       <Flex
         direction={{ base: "col", md: "row" }}
-        align="center"
-        gap={{ base: 4, md: 6 }}
-        textAlign={{ base: "center", md: "left" }}
+        align={{ md: "center" }}
+        gap={3}
       >
-        <UserAvatar
-          name={profile?.userName}
-          src={profile?.profileImage ?? undefined}
-          size={24}
-          frame="thick"
-        />
-
-        <Flex
-          minW={0}
-          flex={1}
-          direction="col"
-          align={{ base: "center", md: "start" }}
-          gap={1}
-        >
-          <Flex
-            wrap="wrap"
-            align="center"
-            justify={{ base: "center", md: "start" }}
-            gap={2}
-          >
-            <Text as="h2" textStyle="display" tone="default">
-              {profile?.userName}
-            </Text>
-            {profile?.role && <RoleBadge {...profile.role} />}
-            {profile?.relationship?.isMutual && (
-              <Badge variant="accent">{t("rivals.mutual")}</Badge>
-            )}
-          </Flex>
-          <Text as="p" textStyle="body" numeric tone="muted">
-            ID: {formatIIDXId(profile?.iidxId ?? "")}
-          </Text>
-          <Flex justify={{ base: "center", md: "start" }} gap={2}>
-            <ArenaClassBadge
-              arenaClass={profile?.stats[0]?.arenaClass || "N/A"}
-            />
-            <Badge variant="accent">
-              ☆12 BPI: {profile?.stats[0]?.totalBpi?.toFixed(2) || "N/A"}
-            </Badge>
+        <Flex flex={1} align="center" gap={3} minW={0}>
+          <UserAvatar
+            name={profile?.userName}
+            src={profile?.profileImage ?? undefined}
+            size={12}
+          />
+          <Flex flex={1} direction="col" gap={1} minW={0}>
+            <Flex wrap="wrap" align="center" gap={2}>
+              <Text as="h2" textStyle="title" tone="default">
+                {profile?.userName}
+              </Text>
+              {profile?.role && <RoleBadge {...profile.role} />}
+              {profile?.relationship?.isMutual && (
+                <Badge variant="accent">{t("rivals.mutual")}</Badge>
+              )}
+            </Flex>
+            <Flex wrap="wrap" align="center" gap={2}>
+              <ArenaClassBadge
+                arenaClass={profile?.stats[0]?.arenaClass || "N/A"}
+              />
+              <Text textStyle="bodyStrong" numeric tone="default">
+                ☆12 BPI {profile?.stats[0]?.totalBpi?.toFixed(2) || "N/A"}
+              </Text>
+              <Text textStyle="caption" numeric tone="muted">
+                {formatIIDXId(profile?.iidxId ?? "")}
+              </Text>
+            </Flex>
           </Flex>
         </Flex>
 
@@ -99,29 +91,31 @@ export const RivalHeader = ({
       </Flex>
 
       {profile?.profileText && (
-        <Surface variant="tint" padding="md" w="full">
-          <Text
-            as="p"
-            whitespace="pre-wrap"
-            textStyle="body"
-            prose
-            tone="default"
-          >
-            {profile.profileText}
-          </Text>
-        </Surface>
+        <Text
+          as="p"
+          whitespace="pre-wrap"
+          textStyle="caption"
+          prose
+          tone="muted"
+        >
+          {profile.profileText}
+        </Text>
       )}
     </Flex>
   );
 };
 
-export const SectionTitle = ({ icon: Icon, label }: SectionTitleProps) => (
-  <Flex align="center" gap={2}>
-    <Box asChild h={3} w={3} tone="muted">
-      <Icon />
-    </Box>
-    <Text textStyle="label" tone="muted">
-      {label}
-    </Text>
-  </Flex>
-);
+/** 自分とライバルのレーダーを重ねたカード。data が無いときはライバルだけを描く */
+export const RivalRadarCard = ({ data, rivalData }: RivalRadarCardProps) => {
+  const { t } = useTranslation();
+  return (
+    <DashCard hue="radar" gap={3}>
+      <CardHeader title={t("rivalComparison.radar")} />
+      <RadarSectionChart
+        data={data ?? {}}
+        rivalData={rivalData}
+        rivalOnly={!data}
+      />
+    </DashCard>
+  );
+};

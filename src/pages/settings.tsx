@@ -17,6 +17,7 @@ import { PageLoader } from "@/components/ui/loading-spinner";
 import ThemeSettingsUi from "@/components/partials/features/Settings/ThemeSettings";
 import DataExportUi from "@/components/partials/features/Settings/DataExport";
 import LayoutSettingsUi from "@/components/partials/features/Settings/LayoutSettings";
+import NextTargetSettingsUi from "@/components/partials/features/Settings/NextTargetSettings";
 import LanguageSettingsUi from "@/components/partials/features/Settings/LanguageSettings/ui";
 import RequireAuth from "@/components/partials/shell/RequireAuth";
 import VideoAnalysisStatsUi from "@/components/partials/features/Settings/VideoAnalysisStats";
@@ -48,10 +49,14 @@ export default function SettingsPage() {
               <LinkedAccountsUi />
               <ViewPermissionsSettingsUi />
             </SettingGroup>
-            <SettingGroup title={t("settings.group.display")}>
+            <SettingGroup
+              title={t("settings.group.display")}
+              note={t("dashLayout.savedOnDevice")}
+            >
               <LanguageSettingsUi />
               <ThemeSettingsUi />
               <LayoutSettingsUi />
+              <NextTargetSettingsUi />
             </SettingGroup>
             <SettingGroup title={t("settings.group.connect")}>
               <ApiKeyUi />

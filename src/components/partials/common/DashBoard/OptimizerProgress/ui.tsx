@@ -282,7 +282,7 @@ const OptimizerProgressCard = ({
       >
         <Text display="block" tone="primary">
           <SegmentGauge
-            segments={Math.max(steps.length, 1)}
+            segments={steps.length || undefined}
             value={steps.length > 0 ? achieved / steps.length : 0}
           />
         </Text>

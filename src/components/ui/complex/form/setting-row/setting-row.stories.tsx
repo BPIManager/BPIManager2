@@ -16,7 +16,7 @@ const meta = {
   parameters: { layout: "padded" },
   render: (args) => (
     <div className="max-w-3xl">
-      <SettingGroup title="表示">
+      <SettingGroup title="表示" note="設定はこの端末のみに保存されます">
         <SettingRow {...args}>
           <Button variant="outline" size="sm">
             <LayoutDashboard className="h-4 w-4" />

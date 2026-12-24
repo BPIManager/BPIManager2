@@ -1,259 +1,185 @@
-import ProgressBar from "@/components/ui/complex/data/progress-bar/progress-bar";
-import {
-  ListMusicIcon,
-  CalendarDaysIcon,
-  ArrowDownWideNarrowIcon,
-  TrendingUpIcon,
-  TrendingDownIcon,
-} from "lucide-react";
-import type { HistoryStep } from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
-
-import { Button } from "@/components/ui/button";
+import { Fragment, useMemo, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
-
 import { useTranslation } from "@/hooks/common/useTranslation";
-
-import {
-  SKILL_COLOR,
-  ListGranularity,
-  ContributionSortOrder,
-  MAX_HISTORY_STEPS,
-} from "@/components/partials/common/DashBoard/Dialogs/RatchetHistory/types";
+import type { BpiHistoryItem } from "@/types/stats/bpiHistory";
+import { FilterSelect } from "@/components/partials/common/ListControls/FilterControls/index";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import { buildDateSteps, buildSongSteps, changeOf, sortSteps } from "./derive";
+import {
+  changeTone,
+  displayDate,
+  formatChange,
+  MAX_HISTORY_STEPS,
+  METRIC_DIGITS,
+  type ContributionSortOrder,
+  type HistoryStep,
+  type ListGranularity,
+  type RatchetMetric,
+} from "./types";
 
-export interface ContributionListProps {
-  displaySteps: HistoryStep[];
-  granularity: ListGranularity;
-  sortOrder: ContributionSortOrder;
-  historyStepsTruncated: boolean;
-  maxAbsRawDelta: number;
+const K = "dashboard.currentBpi.ratchetHistory";
+
+const StepRow = ({
+  step,
+  metric,
+  showDate,
+}: {
+  step: HistoryStep;
+  metric: RatchetMetric;
+  /** 日付の見出しでまとめていないとき、行に日付を添える */
+  showDate: boolean;
+}) => {
+  const { t } = useTranslation();
+  const change = changeOf(step, metric);
+  const after = metric === "skill" ? step.skillAfter : step.rawAfter;
+  const newBest = metric === "bpi" && (step.bestDelta ?? 0) >= 0.005;
+
+  return (
+    <Flex align="center" gap={3} padY="sm" rule="top">
+      <Flex direction="col" gap={0.5} flex={1} minW={0}>
+        <Text textStyle="bodyStrong" tone="default" truncate>
+          {step.title}
+        </Text>
+        <Flex
+          align="center"
+          gapX={3}
+          wrap="wrap"
+          textStyle="caption"
+          numeric
+          tone="muted"
+        >
+          {showDate && <span>{displayDate(step.date)}</span>}
+          {step.newExScore !== undefined && step.newBpi !== undefined && (
+            <>
+              <span>EX {step.newExScore}</span>
+              <span>BPI {step.newBpi.toFixed(2)}</span>
+            </>
+          )}
+          {newBest && (
+            <Text textStyle="strong" tone="primary">
+              {t(`${K}.bestUpdated`)} {step.bestAfter.toFixed(2)}
+            </Text>
+          )}
+        </Flex>
+      </Flex>
+      <Flex direction="col" align="end" shrink={0} w={16} numeric>
+        <Text
+          textStyle="heading"
+          tone={change === null ? "subtle" : changeTone(change, metric)}
+        >
+          {change === null ? "-" : formatChange(change, metric)}
+        </Text>
+        <Text textStyle="caption" tone="muted">
+          {after?.toFixed(METRIC_DIGITS[metric]) ?? "-"}
+        </Text>
+      </Flex>
+    </Flex>
+  );
+};
+
+interface ContributionListProps {
+  data?: BpiHistoryItem[];
   isLoading: boolean;
-  ratchetedLabel: string;
-  rawTotalLabel: string;
-  skillLabel: string;
-  setGranularity: (value: ListGranularity) => void;
-  setSortOrder: (value: ContributionSortOrder) => void;
-  t: ReturnType<typeof useTranslation>["t"];
-  tFormat: ReturnType<typeof useTranslation>["tFormat"];
+  metric: RatchetMetric;
 }
 
-/** 変化の内訳（曲単位・日付単位の切り替え、並び替え付き）の一覧。 */
+/** 更新ごとの変化の一覧。右の列に、選んでいる値の増減と更新後の値を出す */
 export const ContributionList = ({
-  displaySteps,
-  granularity,
-  sortOrder,
-  historyStepsTruncated,
-  maxAbsRawDelta,
+  data,
   isLoading,
-  ratchetedLabel,
-  rawTotalLabel,
-  skillLabel,
-  setGranularity,
-  setSortOrder,
-  t,
-  tFormat,
+  metric,
 }: ContributionListProps) => {
+  const { t, tFormat } = useTranslation();
+  const [granularity, setGranularity] = useState<ListGranularity>("song");
+  const [order, setOrder] = useState<ContributionSortOrder>("date");
+
+  const { steps, truncated } = useMemo(
+    () =>
+      granularity === "song"
+        ? buildSongSteps(data)
+        : buildDateSteps(data, tFormat),
+    [data, granularity, tFormat],
+  );
+  const shown = useMemo(
+    () => sortSteps(steps, order, metric),
+    [steps, order, metric],
+  );
+  const grouped = granularity === "song" && order === "date";
+
   return (
-    <Flex direction="col" gap={2} padX="lg" padB="lg" padT="xs">
-      <Flex
-        wrap="wrap"
-        align="center"
-        justify="between"
-        gap={2}
-        rule="top"
-        padT="md"
-      >
-        <Text as="h4" textStyle="bodyStrong" tone="default">
-          {t("dashboard.currentBpi.ratchetHistory.contributionTitle")}
-        </Text>
-        <Flex align="center" gap={2}>
-          <Surface display="flex" variant="outline" overflow="hidden">
-            <Button
-              shape="square"
-              variant={sortOrder === "date" ? "default" : "ghost"}
-              size="icon-sm"
-              title={t("dashboard.currentBpi.ratchetHistory.sortDate")}
-              onClick={() => setSortOrder("date")}
-            >
-              <Box as={ArrowDownWideNarrowIcon} size={3.5} />
-            </Button>
-            <Button
-              shape="square"
-              variant={sortOrder === "impactDesc" ? "default" : "ghost"}
-              size="icon-sm"
-              title={t(
-                "dashboard.currentBpi.ratchetHistory.sortImpactPositive",
-              )}
-              onClick={() => setSortOrder("impactDesc")}
-            >
-              <Box as={TrendingUpIcon} size={3.5} />
-            </Button>
-            <Button
-              shape="square"
-              variant={sortOrder === "impactAsc" ? "default" : "ghost"}
-              size="icon-sm"
-              title={t(
-                "dashboard.currentBpi.ratchetHistory.sortImpactNegative",
-              )}
-              onClick={() => setSortOrder("impactAsc")}
-            >
-              <Box as={TrendingDownIcon} size={3.5} />
-            </Button>
-          </Surface>
-          <Surface display="flex" variant="outline" overflow="hidden">
-            <Button
-              shape="square"
-              variant={granularity === "song" ? "default" : "ghost"}
-              size="icon-sm"
-              title={t("dashboard.currentBpi.ratchetHistory.granularitySong")}
-              onClick={() => setGranularity("song")}
-            >
-              <Box as={ListMusicIcon} size={3.5} />
-            </Button>
-            <Button
-              shape="square"
-              variant={granularity === "date" ? "default" : "ghost"}
-              size="icon-sm"
-              title={t("dashboard.currentBpi.ratchetHistory.granularityDate")}
-              onClick={() => setGranularity("date")}
-            >
-              <Box as={CalendarDaysIcon} size={3.5} />
-            </Button>
-          </Surface>
-        </Flex>
+    <Flex direction="col" gap={2}>
+      <Text as="h3" textStyle="heading" tone="default">
+        {t(`${K}.contributionTitle`)}
+      </Text>
+      <Flex align="center" justify="between" gap={3}>
+        <SegmentedControl
+          size="sm"
+          label={t(`${K}.contributionTitle`)}
+          value={granularity}
+          onChange={setGranularity}
+          options={[
+            { value: "song", label: t(`${K}.granularitySong`) },
+            { value: "date", label: t(`${K}.granularityDate`) },
+          ]}
+        />
+        <Box w={44} minW={0}>
+          <FilterSelect
+            label={t(`${K}.contributionTitle`)}
+            value={order}
+            onValueChange={(v) => setOrder(v as ContributionSortOrder)}
+            options={[
+              { value: "date", label: t(`${K}.sortDate`) },
+              { value: "impactDesc", label: t(`${K}.sortImpactPositive`) },
+              { value: "impactAsc", label: t(`${K}.sortImpactNegative`) },
+            ]}
+          />
+        </Box>
       </Flex>
 
       {isLoading ? (
         <Box asChild h={24} w="full">
           <Skeleton />
         </Box>
-      ) : displaySteps.length === 0 ? (
+      ) : shown.length === 0 ? (
         <Text as="p" textStyle="body" tone="muted">
-          {t("dashboard.currentBpi.ratchetHistory.contributionEmpty")}
+          {t(`${K}.contributionEmpty`)}
         </Text>
       ) : (
-        <Flex direction="col" gap={1.5}>
-          {displaySteps.map((step, i) => {
-            const hasDelta = step.rawDelta !== null;
-            // 線形幅だと外れ値1件に他が埋もれるため平方根スケールで圧縮する
-            const barPct =
-              hasDelta && maxAbsRawDelta > 0
-                ? (Math.sqrt(Math.abs(step.rawDelta as number)) /
-                    Math.sqrt(maxAbsRawDelta)) *
-                  100
-                : 0;
-            const isPositive = hasDelta && (step.rawDelta as number) > 0;
-            return (
-              <Surface
-                display="flex"
-                padding="sm"
-                key={`${step.date}-${step.title}-${i}`}
-                align="center"
-                gap={3}
-              >
-                <Flex direction="col" gap={0.5} minW={0} flex={1}>
-                  <Text as="p" truncate textStyle="bodyStrong" tone="default">
-                    {step.title}
-                  </Text>
-                  <Text as="p" textStyle="body" tone="muted">
-                    {step.date}
-                  </Text>
-                  <Text as="p" textStyle="body" numeric tone="muted">
-                    {ratchetedLabel} {step.bestAfter.toFixed(2)}
-                    {step.bestDelta != null && step.bestDelta !== 0 && (
-                      <Text
-                        ml={1}
-                        textStyle="strong"
-                        tone={step.bestDelta > 0 ? "success" : "danger"}
-                      >
-                        ({step.bestDelta > 0 ? "+" : ""}
-                        {step.bestDelta.toFixed(2)})
-                      </Text>
-                    )}
-                  </Text>
-                  {step.skillAfter != null && (
-                    <Text
-                      as="p"
-                      textStyle="body"
-                      numeric
-                      style={{ color: SKILL_COLOR }}
-                    >
-                      {skillLabel} {step.skillAfter.toFixed(3)}
-                      {step.skillDelta != null && step.skillDelta !== 0 && (
-                        <Text
-                          ml={1}
-                          textStyle="strong"
-                          tone={step.skillDelta > 0 ? "success" : "danger"}
-                        >
-                          ({step.skillDelta > 0 ? "+" : ""}
-                          {step.skillDelta.toFixed(3)})
-                        </Text>
-                      )}
-                    </Text>
-                  )}
-                </Flex>
-                <Flex shrink={0} direction="col" align="end" gap={1}>
-                  {step.newExScore !== undefined &&
-                    step.newBpi !== undefined && (
-                      <Text textStyle="caption" numeric tone="muted">
-                        EX {step.newExScore} / BPI {step.newBpi.toFixed(2)}
-                      </Text>
-                    )}
-                  <Text
-                    textStyle="bodyStrong"
-                    numeric
-                    tone={
-                      !hasDelta ? "default" : isPositive ? "success" : "danger"
-                    }
-                  >
-                    {rawTotalLabel} {step.rawAfter.toFixed(2)}
-                  </Text>
-                  {hasDelta ? (
-                    <Flex align="center" gap={2}>
-                      <Box w={16}>
-                        <ProgressBar
-                          ratio={barPct / 100}
-                          tone={isPositive ? "success" : "danger"}
-                        />
-                      </Box>
-                      <Text
-                        w={14}
-                        textAlign="right"
-                        textStyle="bodyStrong"
-                        numeric
-                        tone={isPositive ? "success" : "danger"}
-                      >
-                        {isPositive ? "+" : ""}
-                        {(step.rawDelta as number).toFixed(2)}
-                      </Text>
-                    </Flex>
-                  ) : (
-                    <Text textStyle="label" tone="muted">
-                      {t("dashboard.currentBpi.ratchetHistory.initialEntry")}
-                    </Text>
-                  )}
-                </Flex>
-              </Surface>
-            );
-          })}
-          {historyStepsTruncated && (
+        <div>
+          {shown.map((step, i) => (
+            <Fragment key={`${step.date}-${step.title}-${i}`}>
+              {grouped && step.date !== shown[i - 1]?.date && (
+                <Text
+                  as="p"
+                  textStyle="bodyStrong"
+                  numeric
+                  tone="muted"
+                  padT={i === 0 ? "xs" : "md"}
+                  padB="xs"
+                >
+                  {displayDate(step.date)}
+                </Text>
+              )}
+              <StepRow step={step} metric={metric} showDate={!grouped} />
+            </Fragment>
+          ))}
+          {truncated && (
             <Text
               as="p"
-              padT="xs"
+              padT="md"
               textAlign="center"
               textStyle="caption"
               tone="muted"
             >
-              {tFormat(
-                "dashboard.currentBpi.ratchetHistory.contributionTruncated",
-                { count: MAX_HISTORY_STEPS },
-              )}
+              {tFormat(`${K}.contributionTruncated`, {
+                count: MAX_HISTORY_STEPS,
+              })}
             </Text>
           )}
-        </Flex>
+        </div>
       )}
     </Flex>
   );

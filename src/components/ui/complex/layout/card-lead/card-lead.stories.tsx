@@ -36,7 +36,7 @@ export const Hues: Story = {
         <DashCard key={hue} hue={hue} gap={4}>
           <CardLead {...args} title={hue} />
           <div className="text-bpim-primary">
-            <SegmentGauge segments={20} value={0.6} />
+            <SegmentGauge value={0.6} />
           </div>
         </DashCard>
       ))}

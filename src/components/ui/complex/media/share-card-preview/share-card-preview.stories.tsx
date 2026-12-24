@@ -21,4 +21,5 @@ type Story = StoryObj<typeof meta>;
 
 export const Wide: Story = {};
 export const Tall: Story = { args: { src: svg(1080, 1350), shape: "tall" } };
+export const Long: Story = { args: { src: svg(1080, 2441), shape: "long" } };
 export const Rendering: Story = { args: { src: null, busy: true } };

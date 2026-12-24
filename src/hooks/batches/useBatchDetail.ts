@@ -1,6 +1,4 @@
-﻿import { calcSessionBpi } from "@/lib/bpi/sessionBpi";
-import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
-import { BpiCalculator } from "@/lib/bpi";
+﻿import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import {
   LogsDetailResponse,
 } from "@/types/logs/batchDetail";
@@ -48,26 +46,6 @@ export const useLogsDetail = (
 
   const summary = data
     ? {
-        batchPerformance: (() => {
-          const lv12Played = data.songs.filter(
-            (s) => s.difficultyLevel === 12 && s.current?.exScore != null,
-          );
-          return calcSessionBpi(
-            lv12Played
-              .map((s) =>
-                BpiCalculator.calc(s.current!.exScore, {
-                  notes: s.notes,
-                  kaidenAvg: s.kaidenAvg ?? null,
-                  wrScore: s.wrScore ?? null,
-                  coef: s.coef,
-                  mu: s.mu,
-                  sigma: s.sigma,
-                  residualVar: s.residualVar,
-                }),
-              )
-              .filter((b): b is number => b !== null),
-          );
-        })(),
         newRecords: data.songs.filter((item) => !item.previous).length,
         updatedScores: data.songs.filter((item) => item.previous).length,
       }

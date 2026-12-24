@@ -1,5 +1,6 @@
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { useAuthedSWRV2 } from "@/hooks/common/useAuthedSWRV2";
+import { TOP_SCORES } from "@/utils/logs/groupLogs";
 import type { UpdateLog } from "@/types/logs/batches";
 
 /**
@@ -17,7 +18,7 @@ export const useBatchesList = (
 ) => {
   const { data, error, isLoading } = useAuthedSWRV2<UpdateLog[]>(
     userId
-      ? `${API_V2_PREFIX}/users/${userId}/batches?version=${version}&groupedBy=${groupedBy}`
+      ? `${API_V2_PREFIX}/users/${userId}/batches?version=${version}&groupedBy=${groupedBy}&topN=${TOP_SCORES}`
       : null,
   );
   return { logs: data || [], isLoading, isError: error };

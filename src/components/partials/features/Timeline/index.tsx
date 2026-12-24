@@ -5,6 +5,7 @@ import { SectionLoader } from "@/components/ui/loading-spinner";
 import TimelineList from "./TimelineList";
 import {
   FilterCheckboxGroup,
+  FilterDivider,
   FilterSearchInput,
   FilterSelect,
 } from "@/components/partials/common/ListControls/FilterControls";
@@ -127,6 +128,7 @@ const TimelineContainer = () => {
                 onToggle={(lv: number) => toggleLevel(lv)}
                 getLabel={(lv: number) => `☆${lv}`}
               />
+              <FilterDivider />
               <FilterCheckboxGroup
                 inline
                 label={t("filter.label.difficulty")}

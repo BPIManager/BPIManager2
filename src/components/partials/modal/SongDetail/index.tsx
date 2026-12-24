@@ -5,6 +5,8 @@ import { LineChart, LucideHistory, Music, Users } from "lucide-react";
 import type { SongDetailSubject } from "@/utils/songs/songDetailMode";
 import { hasBpiData } from "@/utils/songs/songDetailMode";
 import { BpiCalculator } from "@/lib/bpi";
+import { nextTargetOf } from "@/utils/songs/nextTarget";
+import { useNextTarget } from "@/hooks/songs/useNextTarget";
 import { SONG_TAB_LEVELS } from "@/constants/iidx/songElements";
 import { getRankDetail } from "@/constants/iidx/rankBorders";
 import { useUser } from "@/contexts/users/UserContext";
@@ -154,18 +156,24 @@ const SongDetailView = ({
     return fullSong;
   }, [fullSong, isEditing, draftExScore, draftBpi, savedOverride]);
 
-  const bpiInfo = useMemo(() => {
-    if (!fullSong) return { next: 0 as number | string, diff: 0 };
-    if (draftBpi == null) return { next: "-", diff: 0 };
-    const nextTargetBpi = Math.ceil((draftBpi + 0.01) / 10) * 10;
-    const targetScore = BpiCalculator.calcFromBPI(
-      nextTargetBpi,
-      fullSong,
-      true,
-    );
-    if (targetScore === null) return { next: "-", diff: 0 };
-    return { next: nextTargetBpi, diff: targetScore - displayEx };
-  }, [fullSong, draftBpi, displayEx]);
+  // BPI の欄と DJ RANK の欄は、設定で決めた目標がその欄のものなら使う。超えたあとは次の刻みを出す
+  const setting = useNextTarget(fullSong ? "bpi" : "all");
+  const targets = useMemo(() => {
+    if (!song) return { bpi: null, rank: null };
+    const at = (mode: typeof setting.mode) =>
+      nextTargetOf(displayEx, draftBpi, fullSong ?? song, { ...setting, mode });
+    const custom = at(setting.mode);
+    const isAhead = custom.shortage > 0;
+    return {
+      bpi:
+        fullSong && draftBpi != null
+          ? setting.mode === "customBpi" && isAhead
+            ? custom
+            : at("bpi")
+          : null,
+      rank: setting.mode === "customRate" && isAhead ? custom : at("rank"),
+    };
+  }, [song, fullSong, setting, displayEx, draftBpi]);
 
   const startEditing = () => {
     if (!canEdit) return;
@@ -269,7 +277,7 @@ const SongDetailView = ({
         onCancelEditing: cancelEditing,
         onSave: handleSave,
       }}
-      display={{ maxScore, displayEx, rankInfo, draftBpi, bpiInfo }}
+      display={{ maxScore, displayEx, rankInfo, draftBpi, targets }}
     />
   );
 };

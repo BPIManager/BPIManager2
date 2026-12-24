@@ -16,7 +16,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
-import StackedBar from "@/components/ui/complex/data/stacked-bar/stacked-bar";
+import VersusBar from "@/components/ui/complex/data/versus-bar/versus-bar";
 
 const LEVELS = [11, 12] as const;
 const DIFFICULTIES = IIDX_DIFFICULTIES;
@@ -135,16 +135,10 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
             ],
           }}
         >
-          <StackedBar
-            midline
-            segments={[
-              { count: winCount, tone: "primary" },
-              {
-                count: scatterPoints.length - winCount - lossCount,
-                tone: "neutral",
-              },
-              { count: lossCount, tone: "overlay" },
-            ]}
+          <VersusBar
+            win={winCount}
+            draw={scatterPoints.length - winCount - lossCount}
+            lose={lossCount}
           />
         </CardLead>
       </DashCard>

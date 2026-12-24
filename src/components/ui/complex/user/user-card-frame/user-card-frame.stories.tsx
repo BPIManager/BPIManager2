@@ -12,7 +12,6 @@ const meta = {
   component: UserCardFrame,
   args: {
     onClick: () => {},
-    stripeColor: "#3b82f6",
     children: (
       <div className="flex w-full justify-between text-xs">
         <span className="font-bold">player</span>
@@ -33,7 +32,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-/** ロールごとの枠・塗り・右下のアイコン */
+/** ロールごとの枠・塗り */
 export const Roles: Story = {
   render: (args) => (
     <Flex direction="col" gap={3}>

@@ -22,7 +22,6 @@ const ChartBarUnit = ({
   myCount,
   rivalCount,
   maxCount,
-  countPerSegment,
   color,
   outOfFocus = false,
   index,
@@ -53,8 +52,6 @@ const ChartBarUnit = ({
   myCount: number;
   rivalCount?: number;
   maxCount: number;
-  /** 棒の 1 目盛りが表す曲数 */
-  countPerSegment: number;
   color: string;
   /** カードの大きな数字に数えていない棒。薄く描く */
   outOfFocus?: boolean;
@@ -74,7 +71,6 @@ const ChartBarUnit = ({
   const hasRival = rivalCount !== undefined;
   const myHeight = `${(myCount / maxCount) * 100}%`;
   const rivalHeight = hasRival ? `${(rivalCount! / maxCount) * 100}%` : "0%";
-  const segment = (countPerSegment / maxCount) * 100;
   const animDelay = `${Math.min((index / totalCount) * 0.5, 0.5)}s`;
 
   return (
@@ -121,7 +117,7 @@ const ChartBarUnit = ({
                 {showCount && (
                   <Text
                     whitespace="nowrap"
-                    textStyle={outOfFocus ? "bodyStrong" : "heading"}
+                    textStyle="bodyStrong"
                     numeric
                     tone={outOfFocus ? "muted" : "default"}
                     visibility={myCount > 0 ? "visible" : undefined}
@@ -139,7 +135,6 @@ const ChartBarUnit = ({
                 )}
                 <GrowBar
                   height={myHeight}
-                  segment={segment}
                   color={color}
                   edgeColor={hasRival ? primaryColor : undefined}
                   faint={outOfFocus}
@@ -158,7 +153,6 @@ const ChartBarUnit = ({
                 >
                   <GrowBar
                     height={rivalHeight}
-                    segment={segment}
                     color={warningColor}
                     edgeColor={warningColor}
                     faint

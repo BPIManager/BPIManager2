@@ -10,15 +10,18 @@ export interface SegmentGaugeProps {
   from?: number;
   /** xs は一覧の行の中に置く細いもの */
   size?: "xs" | "sm" | "md";
-  /** 目盛りの数。1 目盛りがきりのよい量になる数にする（0〜100 を 50 なら 1 目盛り 2） */
-  segments: number;
+  /** 1 曲ずつ等、数えられるものの件数。渡すと 1 件ごとに区切る（多すぎるときは区切らない） */
+  segments?: number;
   /** 塗りの色。省くと親の文字色 */
   color?: string;
 }
 
-const SIZE = { xs: "h-1.5", sm: "h-2.5", md: "h-4" } as const;
+const SIZE = { xs: "h-1.5", sm: "h-2", md: "h-3" } as const;
 
-/** 目盛りの並んだ横のゲージ。点いていない目盛りも薄く見せて、全体のどこにいるかを伝える */
+/** これより多いと切れ目が細かくなり、数えられない */
+const MAX_SEGMENTS = 20;
+
+/** 横のゲージ。残りも薄く見せて、全体のどこにいるかを伝える */
 export default function SegmentGauge({
   value,
   from,
@@ -30,11 +33,21 @@ export default function SegmentGauge({
   const base = from === undefined ? to : Math.min(clamp(from) * 100, to);
   const layer =
     "absolute inset-0 bg-current transition-[clip-path] duration-650 ease-spring motion-reduce:transition-none";
+  const divided = segments !== undefined && segments <= MAX_SEGMENTS;
   return (
     <div
       aria-hidden
-      className={cn("relative w-full segments-x", SIZE[size])}
-      style={{ color, "--segment": `${100 / segments}%` } as CSSProperties}
+      className={cn(
+        "relative w-full overflow-hidden rounded-full",
+        divided && "segments-x",
+        SIZE[size],
+      )}
+      style={
+        {
+          color,
+          "--segment": divided ? `${100 / segments}%` : undefined,
+        } as CSSProperties
+      }
     >
       <div className="absolute inset-0 bg-current opacity-20" />
       <div

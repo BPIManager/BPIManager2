@@ -30,23 +30,20 @@ export interface StackedBarSegment {
 const INSIDE_MIN = 12;
 
 /**
- * 件数の内訳を 1 本の横棒に積む（勝ち/引き分け/負け等）。
+ * 件数の内訳を 1 本の横棒に積む（増えた曲/減った曲等）。
  * 狭くて中に書けない両端の数は、棒の端に重ねて書く
  */
 export default function StackedBar({
   segments,
-  midline = false,
 }: {
   segments: StackedBarSegment[];
-  /** 中央に線を引き、左の区間が半分を超えたかを見せる */
-  midline?: boolean;
 }) {
   const total = segments.reduce((s, x) => s + x.count, 0) || 1;
   const pct = segments.map((s) => (s.count / total) * 100);
   const first = segments[0];
   const last = segments[segments.length - 1];
   return (
-    <div className="relative h-6 w-full overflow-hidden">
+    <div className="relative h-6 w-full overflow-hidden rounded-sm">
       <div className="flex h-full w-full animate-[bpimReveal_0.65s_ease-out_backwards] motion-reduce:animate-none">
         {segments.map((s, i) => (
           <div
@@ -72,9 +69,6 @@ export default function StackedBar({
           </div>
         ))}
       </div>
-      {midline && (
-        <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-bpim-surface" />
-      )}
       {first && pct[0] <= INSIDE_MIN && first.count > 0 && (
         <span
           className={cn(

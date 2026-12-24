@@ -1,5 +1,4 @@
-import { ExternalLink, ListMusic } from "lucide-react";
-import HelpTooltip from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
+import { ListMusic } from "lucide-react";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SELF_BEST_COMPARE } from "@/constants/logic/compareTarget";
@@ -12,11 +11,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import SegmentGauge from "@/components/ui/complex/data/segment-gauge/segment-gauge";
-import { segmentUnit } from "@/utils/chart/segmentUnit";
 import Text from "@/components/ui/complex/layout/box/text";
-import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
-
-const BPICALC_NPM_URL = "https://www.npmjs.com/package/@bpim/bpicalc";
 
 export const BatchSummaryCards = ({
   summary,
@@ -26,10 +21,9 @@ export const BatchSummaryCards = ({
   isSharing,
 }: {
   version?: string;
-  /** 指定した比較対象を設定して「更新楽曲」タブを開く */
-  onOpenList?: (compareVersion: string) => void;
+  /** 指定した比較対象を上回った曲の一覧を開く */
+  onOpenList?: (title: string, compareVersion: string) => void;
   summary: {
-    batchPerformance: number | null;
     newRecords: number;
     updatedScores: number;
   };
@@ -43,7 +37,6 @@ export const BatchSummaryCards = ({
   const previousVersion =
     version !== "INF" && versionIdx > 0 ? IIDX_VERSIONS[versionIdx - 1] : null;
   const total = summary.updatedScores + summary.newRecords;
-  const perBlock = segmentUnit(total);
 
   const rows: {
     label: string;
@@ -73,40 +66,10 @@ export const BatchSummaryCards = ({
           value: String(total),
           unit: t("dashboard.songUnit"),
           label: t("logs.summary.total"),
-          aside: [
-            {
-              label: (
-                <Flex align="center" justify="end" gap={1}>
-                  {t("logs.summary.batchBpi")}
-                  {!isSharing && (
-                    <HelpTooltip>
-                      <p>{t("logs.summary.batchBpi.tooltip")}</p>
-                      <TextLink
-                        href={BPICALC_NPM_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        mt={1}
-                        align="center"
-                        gap={1}
-                        tone="primary"
-                      >
-                        {t("common.bpicalcLink")}
-                        <Box as={ExternalLink} h={3} w={3} />
-                      </TextLink>
-                    </HelpTooltip>
-                  )}
-                </Flex>
-              ),
-              value:
-                summary.batchPerformance !== null
-                  ? summary.batchPerformance.toFixed(2)
-                  : "—",
-            },
-          ],
         }}
       />
 
-      <Grid cols={{ base: 1, sm: 2 }} gapX={8} gapY={3}>
+      <Grid cols={2} gapX={{ base: 4, md: 8 }} gapY={3}>
         {rows.map((row) => {
           const target = row.compareTarget;
           const canOpen =
@@ -115,7 +78,7 @@ export const BatchSummaryCards = ({
             <Surface
               key={row.label}
               {...(canOpen
-                ? clickableProps(() => onOpenList(target))
+                ? clickableProps(() => onOpenList(row.label, target))
                 : undefined)}
               title={canOpen ? t("logs.summary.openList") : undefined}
               variant="ghost"
@@ -124,21 +87,32 @@ export const BatchSummaryCards = ({
               direction="col"
               gap={1}
             >
-              <Flex align="center" justify="between" gap={2}>
+              <Flex
+                direction={{ base: "col", md: "row" }}
+                align={{ md: "center" }}
+                justify="between"
+                gap={{ base: 0, md: 2 }}
+              >
                 <Flex align="center" gap={1.5} tone="muted">
                   <Text textStyle="bodyStrong">{row.label}</Text>
                   {canOpen && (
                     <Box as={ListMusic} h={3.5} w={3.5} aria-hidden />
                   )}
                 </Flex>
-                <Text textStyle="title" numeric tone="default">
-                  {row.count ?? "-"}
-                </Text>
+                <Flex align="baseline" gap={0.5}>
+                  <Text textStyle="title" numeric tone="default">
+                    {row.count ?? "-"}
+                  </Text>
+                  {row.count != null && (
+                    <Text textStyle="label" tone="muted">
+                      {t("dashboard.songUnit")}
+                    </Text>
+                  )}
+                </Flex>
               </Flex>
               <Text display="block" tone="primary">
                 <SegmentGauge
                   size="sm"
-                  segments={Math.max(total / perBlock, 1)}
                   value={total > 0 ? (row.count ?? 0) / total : 0}
                 />
               </Text>

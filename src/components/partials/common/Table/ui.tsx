@@ -2,6 +2,8 @@ import { SongWithScore } from "@/types/songs/score";
 import { RefObject } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SongGoalProgress } from "@/components/partials/common/OptimizerGoalCard/SongGoalProgress";
+import { nextTargetOf, type NextTargetSetting } from "@/utils/songs/nextTarget";
+import { useNextTarget } from "@/hooks/songs/useNextTarget";
 import SongTendencyBar from "@/components/ui/complex/iidx/song-tendency-bar/song-tendency-bar";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -101,11 +103,13 @@ const SongItem = ({
   song,
   compareVersion,
   metric,
+  target,
   onClick,
 }: {
   song: SongWithScore;
   compareVersion?: string;
   metric: SongListMetric;
+  target: NextTargetSetting;
   onClick: () => void;
 }) => {
   const showCompare =
@@ -122,6 +126,11 @@ const SongItem = ({
       clearState={song.clearState}
       exScore={song.exScore !== null ? Number(song.exScore) : null}
       notes={song.notes}
+      target={
+        song.exScore !== null
+          ? nextTargetOf(Number(song.exScore), song.bpi, song, target)
+          : null
+      }
       columns={songColumns(song, showCompare, metric)}
       dim={song.tendency && song.exScore === null ? "medium" : undefined}
       onClick={onClick}
@@ -147,6 +156,7 @@ const SongList = ({
   onSongSelect: (s: SongWithScore) => void;
   listRef?: RefObject<HTMLDivElement | null>;
 }) => {
+  const target = useNextTarget(metric === "rate" ? "all" : "bpi");
   return (
     <Flex container w="full" pad="sm" direction="col" gap={2} ref={listRef}>
       {songs.map((song) => (
@@ -155,6 +165,7 @@ const SongList = ({
           song={song}
           compareVersion={compareVersion}
           metric={metric}
+          target={target}
           onClick={() => onSongSelect(song)}
         />
       ))}

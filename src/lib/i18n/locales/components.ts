@@ -72,11 +72,17 @@ export const componentsTranslations = {
     "zh-TW": "比較對象",
     ko: "비교 대상",
   },
-  "songDetail.bpiToNext": {
-    ja: "BPI{next}まで +{diff}",
-    en: "+{diff} to BPI {next}",
-    "zh-TW": "距BPI {next} 還差 +{diff}",
-    ko: "BPI {next}까지 +{diff}",
+  "rankReach.toTarget": {
+    ja: "{label}まで{count}",
+    en: "{count} to {label}",
+    "zh-TW": "距{label} {count}",
+    ko: "{label}까지 {count}",
+  },
+  "songDetail.toNext": {
+    ja: "{next}まで +{diff}",
+    en: "+{diff} to {next}",
+    "zh-TW": "距{next} 還差 +{diff}",
+    ko: "{next}까지 +{diff}",
   },
   "songDetail.untilRank": {
     ja: "{label}まで",
@@ -167,6 +173,30 @@ export const componentsTranslations = {
     en: "View detailed profile",
     "zh-TW": "查看詳細個人檔案",
     ko: "상세 프로필 보기",
+  },
+  "rivalComparison.radar": {
+    ja: "レーダー",
+    en: "Radar",
+    "zh-TW": "雷達圖",
+    ko: "레이더",
+  },
+  "winLoss.win": {
+    ja: "勝",
+    en: "W",
+    "zh-TW": "勝",
+    ko: "승",
+  },
+  "winLoss.draw": {
+    ja: "分",
+    en: "D",
+    "zh-TW": "平",
+    ko: "무",
+  },
+  "winLoss.lose": {
+    ja: "敗",
+    en: "L",
+    "zh-TW": "敗",
+    ko: "패",
   },
   "winLoss.title": {
     ja: "☆{level} 勝敗",

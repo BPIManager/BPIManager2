@@ -24,6 +24,16 @@ export interface BpiHistoryUpdatedSong {
   latentSkillDelta?: number | null;
 }
 
+/** 推定値を下げていると想定される曲 */
+export interface BpiGapCause {
+  /** 楽曲タイトル（難易度サフィックス付き） */
+  title: string;
+  exScore: number;
+  bpi: number;
+  /** この曲が推定値を下げている幅（正の値） */
+  loss: number;
+}
+
 /** 合計 BPI 履歴の1日分 */
 export interface BpiHistoryItem {
   /** 日付（ISO 8601 形式） */
@@ -38,4 +48,6 @@ export interface BpiHistoryItem {
   count: number;
   /** 更新された楽曲の新旧スコア比較一覧 */
   updatedSongs: BpiHistoryUpdatedSong[];
+  /** 最新の項目だけが持つ。ベスト値と推定値に差があるときの、原因と想定される曲（下げ幅の大きい順） */
+  gapCauses?: BpiGapCause[];
 }

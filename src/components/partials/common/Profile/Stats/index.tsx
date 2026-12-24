@@ -138,11 +138,7 @@ const ProfileStatsSection = () => {
             "N/A"
           ),
         gauge: (
-          <SegmentGauge
-            size="sm"
-            segments={50}
-            value={(current?.totalBpi ?? 0) / 100}
-          />
+          <SegmentGauge size="sm" value={(current?.totalBpi ?? 0) / 100} />
         ),
       }}
       stats={stats}

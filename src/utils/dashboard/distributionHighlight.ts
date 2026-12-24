@@ -27,18 +27,18 @@ const summarize = (
 };
 
 /**
- * 指定したランク以上をまとめる。1曲も無ければ、曲のあるいちばん上のランクまで下げる
+ * 指定した区間以上をまとめる。1曲も無ければ、曲のあるいちばん上の区間まで下げる
  *
- * @param data - 下のランクから順に並んだ分布
- * @returns from は数えはじめのランク。曲が無い分布なら null
+ * @param data - 下の区間から順に並んだ分布
+ * @returns from は数えはじめの区間。曲が無い分布なら null
  */
-export function rankAtLeast(
+export function bandAtLeast(
   data: ChartData[],
-  rank: string,
+  target: string,
 ): (DistributionHighlight & { from: string }) | null {
   const top = data.findLastIndex((d) => d.count > 0);
   if (top < 0) return null;
-  const wanted = data.findIndex((d) => d.label === rank);
+  const wanted = data.findIndex((d) => d.label === target);
   const start = wanted < 0 ? top : Math.min(wanted, top);
   const labels = data.slice(start).map((d) => d.label);
   return { ...summarize(data, labels), from: data[start].label };

@@ -12,6 +12,7 @@ export const toShareCardSong = (song: BatchDetailItem): ShareCardSong => {
     title: `${song.title}${SUFFIX[song.difficulty] ?? ""}`,
     chart: `☆${song.difficultyLevel} ${song.difficulty}`,
     exScore: song.current.exScore,
+    maxScore: song.notes * 2,
     exDiff: song.previous ? song.current.exScore - song.previous.exScore : null,
     bestDiff: best === null ? null : song.current.exScore - best,
     bpi: song.current.bpi,

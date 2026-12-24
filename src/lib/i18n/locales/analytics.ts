@@ -1442,6 +1442,18 @@ export const analyticsTranslations = {
     "zh-TW": "已達成曲目",
     ko: "달성한 곡",
   },
+  "aaaTable.bOrLower": {
+    ja: "B以下",
+    en: "B or lower",
+    "zh-TW": "B以下",
+    ko: "B 이하",
+  },
+  "aaaTable.unplayed": {
+    ja: "未プレイ",
+    en: "Unplayed",
+    "zh-TW": "未遊玩",
+    ko: "미플레이",
+  },
   "aaaTable.ofTotal": {
     ja: "{total}曲中",
     en: "of {total} songs",
