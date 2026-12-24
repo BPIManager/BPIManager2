@@ -8,7 +8,7 @@ const meta = {
     segments: [
       { count: 120, tone: "primary" },
       { count: 30, tone: "neutral" },
-      { count: 80, tone: "danger" },
+      { count: 80, tone: "overlay" },
     ],
   },
   decorators: [
@@ -29,7 +29,7 @@ export const NarrowEdges: Story = {
     segments: [
       { count: 5, tone: "primary" },
       { count: 200, tone: "neutral" },
-      { count: 4, tone: "danger" },
+      { count: 4, tone: "overlay" },
     ],
   },
 };

@@ -23,7 +23,6 @@ import TendencyDetailSkeleton from "./skeleton";
 import { tendencyGoalName } from "@/utils/goals/name";
 import TendencyDetailView, { SongListActions } from "./ui";
 import Box from "@/components/ui/complex/layout/box/box";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface TendencyDetailProps {
@@ -100,17 +99,13 @@ function TendencyDetail({
         onImport={canImport ? () => setDialog("import") : undefined}
       />
       {rival ? (
-        <Box asChild overflow="hidden">
-          <DashCard padding="sm">
-            <RivalSongsTable
-              myUserId={userId}
-              rivalUserId={rival.userId}
-              version={version}
-              rivalName={rival.name}
-              tendencies={tendencies}
-            />
-          </DashCard>
-        </Box>
+        <RivalSongsTable
+          myUserId={userId}
+          rivalUserId={rival.userId}
+          version={version}
+          rivalName={rival.name}
+          tendencies={tendencies}
+        />
       ) : (
         <SongsTable
           userId={userId}

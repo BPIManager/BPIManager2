@@ -54,7 +54,7 @@ function TotalBpiHistogramChart({
 
   return (
     <Flex asChild direction="col">
-      <DashCard gap={3}>
+      <DashCard hue="bpi" gap={3}>
         <Box asChild shrink={0}>
           <CardHeader
             title={t("siteInfo.histogram.title")}

@@ -4,7 +4,6 @@ import {
 } from "@/constants/iidx/bpiDifficulties";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select,
   SelectContent,
@@ -12,12 +11,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
+import { FilterCheckboxGroup } from "@/components/partials/common/ListControls/FilterControls";
 
 const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
   const { t } = useTranslation();
@@ -33,115 +30,72 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
   } = useStatsFilter();
 
   return (
-    <DashCard padding="md">
-      <Flex
-        direction={{ base: "col", lg: "row" }}
-        align={{ base: "start", lg: "center" }}
-        gap={2}
-      >
-        <Box asChild w={{ base: "full", lg: "auto" }} minW={{ lg: 60 }}>
-          <FilterField
-            label={t("filter.label.version")}
-            htmlFor="dashboard-version"
-          >
-            <Select value={version} onValueChange={(val) => setVersion(val)}>
-              <Box asChild h={9} w="full" textStyle="body">
-                <SelectTrigger id="dashboard-version">
-                  <SelectValue placeholder="Select version" />
-                </SelectTrigger>
+    <Flex wrap="wrap" align="center" gapX={3} gapY={2}>
+      <Flex gap={2} w={{ base: "full", sm: "auto" }}>
+        <Select value={version} onValueChange={(val) => setVersion(val)}>
+          <Box asChild flex={1} minW={{ sm: 36 }} textStyle="bodyStrong">
+            <SelectTrigger size="lg" aria-label={t("filter.label.version")}>
+              <SelectValue />
+            </SelectTrigger>
+          </Box>
+          <SelectContent>
+            {versionsNonDisabledCollection.map((v) => (
+              <Box asChild key={v.value} textStyle="body">
+                <SelectItem value={v.value}>{v.label}</SelectItem>
               </Box>
-              <SelectContent>
-                {versionsNonDisabledCollection.map((v) => (
+            ))}
+          </SelectContent>
+        </Select>
+
+        {withCompare && (
+          <Select
+            value={compareVersion}
+            onValueChange={(val) =>
+              setCompareVersion(val === "_none" ? "" : val)
+            }
+          >
+            <Box asChild flex={1} minW={{ sm: 36 }} textStyle="body">
+              <SelectTrigger size="lg" aria-label={t("filter.label.compare")}>
+                <SelectValue placeholder={t("dashboard.filter.noCompare")} />
+              </SelectTrigger>
+            </Box>
+            <SelectContent>
+              <Box asChild textStyle="body" tone="muted">
+                <SelectItem value="_none">
+                  {t("dashboard.filter.noCompare")}
+                </SelectItem>
+              </Box>
+              {versionsNonDisabledCollection
+                .filter((v) => v.value !== version)
+                .map((v) => (
                   <Box asChild key={v.value} textStyle="body">
                     <SelectItem value={v.value}>{v.label}</SelectItem>
                   </Box>
                 ))}
-              </SelectContent>
-            </Select>
-          </FilterField>
-        </Box>
-
-        {withCompare && (
-          <Box asChild w={{ base: "full", lg: "auto" }} minW={{ lg: 60 }}>
-            <FilterField
-              label={t("filter.label.compare")}
-              htmlFor="dashboard-compare"
-            >
-              <Select
-                value={compareVersion}
-                onValueChange={(val) =>
-                  setCompareVersion(val === "_none" ? "" : val)
-                }
-              >
-                <Box asChild h={9} w="full" textStyle="body">
-                  <SelectTrigger id="dashboard-compare">
-                    <SelectValue placeholder={t("dashboard.filter.noCompare")} />
-                  </SelectTrigger>
-                </Box>
-                <SelectContent>
-                  <Box asChild textStyle="body" tone="muted">
-                    <SelectItem value="_none">
-                      {t("dashboard.filter.noCompare")}
-                    </SelectItem>
-                  </Box>
-                  {versionsNonDisabledCollection
-                    .filter((v) => v.value !== version)
-                    .map((v) => (
-                      <Box asChild key={v.value} textStyle="body">
-                        <SelectItem value={v.value}>{v.label}</SelectItem>
-                      </Box>
-                    ))}
-                </SelectContent>
-              </Select>
-            </FilterField>
-          </Box>
+            </SelectContent>
+          </Select>
         )}
-
-        <Box asChild w="full">
-          <FilterField label={t("filter.label.level")}>
-            <Flex h={9} align="center" wrap="wrap" gapX={4} gapY={2}>
-              {IIDX_LEVELS.map((l) => (
-                <Flex key={l} align="center" gap={2}>
-                  <Box asChild h={4} w={4}>
-                    <Checkbox
-                      id={`level-${l}`}
-                      checked={levels.includes(l)}
-                      onCheckedChange={() => toggleLevel(l)}
-                    />
-                  </Box>
-                  <Box asChild cursor="pointer" textStyle="body" tone="default">
-                    <Label htmlFor={`level-${l}`}>☆{l}</Label>
-                  </Box>
-                </Flex>
-              ))}
-            </Flex>
-          </FilterField>
-        </Box>
-
-        <Box asChild w="full">
-          <FilterField label={t("filter.label.difficulty")}>
-            <Flex h={9} align="center" wrap="wrap" gapX={4} gapY={2}>
-              {IIDX_DIFFICULTIES.map((d) => (
-                <Flex key={d} align="center" gap={2}>
-                  <Box asChild h={4} w={4}>
-                    <Checkbox
-                      id={`diff-${d}`}
-                      checked={diffs.includes(d)}
-                      onCheckedChange={() => toggleDiff(d)}
-                    />
-                  </Box>
-                  <Box asChild cursor="pointer" textStyle="body" tone="default">
-                    <Label htmlFor={`diff-${d}`}>
-                      {d.slice(0, 1).toUpperCase()}
-                    </Label>
-                  </Box>
-                </Flex>
-              ))}
-            </Flex>
-          </FilterField>
-        </Box>
       </Flex>
-    </DashCard>
+
+      <Flex align="center" gapX={4} minH={9}>
+        <FilterCheckboxGroup
+          inline
+          label={t("filter.label.level")}
+          items={[...IIDX_LEVELS]}
+          selected={levels}
+          onToggle={toggleLevel}
+          getLabel={(l) => `☆${l}`}
+        />
+        <FilterCheckboxGroup
+          inline
+          label={t("filter.label.difficulty")}
+          items={[...IIDX_DIFFICULTIES]}
+          selected={diffs}
+          onToggle={toggleDiff}
+          getLabel={(d) => d.slice(0, 1)}
+        />
+      </Flex>
+    </Flex>
   );
 };
 

@@ -1,6 +1,10 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { roleThemeOf } from "@/constants/theme/roles";
+import {
+  HUE,
+  type CardHue,
+} from "@/components/ui/complex/layout/dash-card/dash-card";
 import RoleWatermark from "@/components/ui/complex/user/role-watermark/role-watermark";
 
 export interface UserCardFrameProps {
@@ -11,6 +15,8 @@ export interface UserCardFrameProps {
   stripeColor: string;
   /** ロールのキー（coffee・iidx 等）。枠と塗りをロールの色にし、右下にアイコンを薄く敷く */
   role?: string | null;
+  /** カードの種類の色 */
+  hue?: CardHue;
   children: ReactNode;
 }
 
@@ -20,21 +26,23 @@ export default function UserCardFrame({
   label,
   stripeColor,
   role,
+  hue,
   children,
 }: UserCardFrameProps) {
   const theme = roleThemeOf(role);
   return (
     <div
       className={cn(
-        "group relative w-full overflow-hidden rounded-2xl border bg-bpim-bg/80 p-3 text-left transition-[background-color,border-color,translate] duration-300 hover:-translate-y-1 hover:bg-bpim-surface-2/90 md:p-4",
-        theme?.card ?? "border-bpim-border",
+        "group relative w-full overflow-hidden rounded-xl border bg-bpim-surface p-4 text-left transition-colors hover:bg-bpim-surface-2",
+        theme?.card ?? "border-transparent",
+        hue && HUE[hue],
       )}
     >
       <button
         type="button"
         onClick={onClick}
         aria-label={label}
-        className="absolute inset-0 rounded-2xl focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bpim-primary"
+        className="absolute inset-0 rounded-xl focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bpim-primary"
       />
       <span
         aria-hidden
@@ -43,7 +51,7 @@ export default function UserCardFrame({
       />
       {theme && <RoleWatermark icon={theme.icon} color={theme.text} />}
       {/* 背面のボタンがカード全体のクリックを受ける。中身の操作部品（ロールのバッジ等）だけクリックを受ける */}
-      <div className="pointer-events-none relative flex items-stretch justify-between gap-3 md:gap-6 [&_button]:pointer-events-auto">
+      <div className="pointer-events-none relative flex flex-col gap-3 [&_button]:pointer-events-auto">
         {children}
       </div>
     </div>
@@ -53,7 +61,7 @@ export default function UserCardFrame({
 /** 読み込み中の 1 枚。UserCardFrame と同じ形・余白で、中身にスケルトンを置く */
 export function UserCardFrameSkeleton({ children }: { children: ReactNode }) {
   return (
-    <div className="flex w-full items-stretch justify-between gap-3 rounded-2xl border border-bpim-border bg-bpim-bg/40 p-3 md:gap-6 md:p-4">
+    <div className="flex w-full flex-col gap-3 rounded-xl bg-bpim-surface p-4">
       {children}
     </div>
   );

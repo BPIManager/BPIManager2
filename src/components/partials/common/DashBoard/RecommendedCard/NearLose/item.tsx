@@ -31,6 +31,7 @@ const NearLoseRankItem = ({ item, onClick }: NearLoseRankItemProps) => {
           label: t("dashboard.ranking.toBeat"),
           value: `${item.exDiff}${t("dashboard.ranking.scoreUnit")}`,
           tone: "warning",
+          lead: true,
         },
       ]}
     />

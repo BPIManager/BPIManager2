@@ -76,32 +76,85 @@ export const importTranslations = {
   },
 
   // CSV input (shared)
+  "import.csv.openOfficial": {
+    ja: "公式サイト",
+    en: "Official site",
+    "zh-TW": "官方網站",
+    ko: "공식 사이트",
+  },
+  "import.towerCsv.dayUnit": {
+    ja: "日",
+    en: "days",
+    "zh-TW": "天",
+    ko: "일",
+  },
+  "import.version.short": {
+    ja: "保存先",
+    en: "Save to",
+    "zh-TW": "儲存至",
+    ko: "저장 대상",
+  },
+  "import.button.clipboard": {
+    ja: "クリップボードからインポート",
+    en: "Import from clipboard",
+    "zh-TW": "從剪貼簿匯入",
+    ko: "클립보드에서 임포트",
+  },
+  "import.help.title": {
+    ja: "困ったときは",
+    en: "Help",
+    "zh-TW": "需要協助時",
+    ko: "도움말",
+  },
+  "import.bookmarklet.summary": {
+    ja: "公式サイトのスコアをまとめて読み取る",
+    en: "Read all scores from the official site",
+    "zh-TW": "一次讀取官方網站的所有成績",
+    ko: "공식 사이트의 점수를 한 번에 읽기",
+  },
+  "import.camera.summary": {
+    ja: "リザルト画面を撮影して1曲ずつ登録",
+    en: "Scan the result screen, one song at a time",
+    "zh-TW": "拍攝結果畫面，逐曲登錄",
+    ko: "결과 화면을 촬영해 한 곡씩 등록",
+  },
+  "import.android.summary": {
+    ja: "コピー＆ペーストなしで同期",
+    en: "Sync without copy and paste",
+    "zh-TW": "無需複製貼上即可同步",
+    ko: "복사·붙여넣기 없이 동기화",
+  },
+  "import.mcp.summary": {
+    ja: "MCP対応のAIに話しかけて更新",
+    en: "Update by asking an MCP-capable AI",
+    "zh-TW": "向支援 MCP 的 AI 提出即可更新",
+    ko: "MCP 지원 AI에게 말해 업데이트",
+  },
+  "import.manualEntry.summary": {
+    ja: "曲詳細から1曲ずつ",
+    en: "One song at a time, from the song details",
+    "zh-TW": "從樂曲詳情逐曲輸入",
+    ko: "곡 상세에서 한 곡씩",
+  },
+  "import.csv.songUnit": {
+    ja: "曲",
+    en: "songs",
+    "zh-TW": "首",
+    ko: "곡",
+  },
+  "import.csv.charts": {
+    ja: "({n}譜面)",
+    en: "({n} charts)",
+    "zh-TW": "({n} 譜面)",
+    ko: "({n}채보)",
+  },
   "import.csv.label": { ja: "CSVデータ", en: "CSV Data", "zh-TW": "CSV 資料", ko: "CSV 데이터" },
-  "import.csv.officialDownload": {
-    ja: "公式CSVダウンロードはこちら",
-    en: "Download official CSV",
-    "zh-TW": "官方 CSV 下載請點此",
-    ko: "공식 CSV 다운로드",
-  },
-  "import.csv.pasteHint": {
-    ja: "データを改変しないですべて貼り付けてください",
-    en: "Paste all data without modifications.",
-    "zh-TW": "請勿修改資料，直接全部貼上。",
-    ko: "데이터를 변경하지 말고 모두 붙여넣으세요.",
-  },
-  "import.csv.clipboardHint": {
-    ja: "「インポートを開始」をクリックして、貼り付けを省略してクリップボードから読み取ることもできます。",
-    en: 'Or click "Start Import" to read directly from clipboard.',
-    "zh-TW": '或點擊「開始匯入」直接從剪貼簿讀取，無需手動貼上。',
-    ko: '또는 "임포트 시작"을 클릭하여 클립보드에서 직접 읽어올 수 있습니다.',
-  },
   "import.csv.placeholder": {
-    ja: "バージョン,タイトル,ジャンル,アーティスト,プレー回数,...",
-    en: "version,title,genre,artist,play_count,...",
-    "zh-TW": "version,title,genre,artist,play_count,...",
-    ko: "version,title,genre,artist,play_count,...",
+    ja: "公式サイトのCSVをすべて貼り付け",
+    en: "Paste the entire official CSV here",
+    "zh-TW": "將官方 CSV 全部貼到這裡",
+    ko: "공식 CSV 전체를 붙여넣으세요",
   },
-  "import.csv.detectedPrefix": { ja: "検出: ", en: "Detected: ", "zh-TW": "偵測到: ", ko: "감지됨: " },
   "import.csv.unsupported": {
     ja: "未対応のフォーマットです",
     en: "Unsupported format.",
@@ -117,16 +170,10 @@ export const importTranslations = {
     ko: "IIDX 타워 CSV 데이터",
   },
   "import.towerCsv.detected": {
-    ja: "検出: IIDXタワーCSV",
-    en: "Detected: IIDX Tower CSV",
-    "zh-TW": "偵測到: IIDX Tower CSV",
-    ko: "감지됨: IIDX 타워 CSV",
-  },
-  "import.towerCsv.unsupported": {
-    ja: "対応していないフォーマットです",
-    en: "Unsupported format.",
-    "zh-TW": "不支援的格式。",
-    ko: "지원하지 않는 형식입니다.",
+    ja: "IIDXタワーCSV",
+    en: "IIDX Tower CSV",
+    "zh-TW": "IIDX Tower CSV",
+    ko: "IIDX 타워 CSV",
   },
 
   // Version selector (shared)
@@ -136,35 +183,17 @@ export const importTranslations = {
     "zh-TW": "目標版本",
     ko: "저장 대상 버전",
   },
-  "import.version.desc": {
-    ja: "データを反映させるバージョンを選択してください",
-    en: "Select the version to apply the data to.",
-    "zh-TW": "請選擇要套用資料的版本。",
-    ko: "데이터를 반영할 버전을 선택하세요.",
-  },
-  "import.version.placeholder": {
-    ja: "バージョンを選択",
-    en: "Select version",
-    "zh-TW": "選擇版本",
-    ko: "버전 선택",
-  },
 
   // Buttons (shared)
-  "import.step.run.title": {
-    ja: "取り込み",
-    en: "Import",
-    "zh-TW": "匯入",
-    ko: "가져오기",
-  },
   "import.button.clear": { ja: "入力をクリア", en: "Clear Input", "zh-TW": "清除輸入", ko: "입력 초기화" },
   "import.button.start": { ja: "インポートを開始", en: "Start Import", "zh-TW": "開始匯入", ko: "임포트 시작" },
 
   // Instruction section
   "import.instruction.title": {
-    ja: "INFINITASプレーデータの登録について",
-    en: "About registering INFINITAS play data",
-    "zh-TW": "關於登錄 INFINITAS 遊玩資料",
-    ko: "INFINITAS 플레이 데이터 등록 안내",
+    ja: "INFINITASのデータを登録する",
+    en: "Register INFINITAS data",
+    "zh-TW": "登錄 INFINITAS 資料",
+    ko: "INFINITAS 데이터 등록하기",
   },
   "import.instruction.iidxSiteLink": {
     ja: "IIDX公式サイト",
@@ -211,10 +240,10 @@ export const importTranslations = {
 
   // Android accordion
   "import.android.accordionTitle": {
-    ja: "Android用アプリを使用（コピペ不要）",
-    en: "Use Android App (No Copy-Paste)",
-    "zh-TW": "使用 Android 應用程式（無需複製貼上）",
-    ko: "Android 앱 사용 (복사·붙여넣기 불필요)",
+    ja: "Androidアプリ",
+    en: "Android app",
+    "zh-TW": "Android 應用程式",
+    ko: "Android 앱",
   },
   "import.android.warning.main": {
     ja: "本アプリはGoogle Playに登録しておらず、APKを直接インストールする必要がある「提供元不明のアプリ」扱いです。",
@@ -280,10 +309,10 @@ export const importTranslations = {
 
   // BPIM2 Camera accordion
   "import.camera.accordionTitle": {
-    ja: "BPIM2 Cameraを使用（リザルト画面を撮影して登録）",
-    en: "Use BPIM2 Camera (Scan the Result Screen)",
-    "zh-TW": "使用 BPIM2 Camera（拍攝結果畫面登錄）",
-    ko: "BPIM2 Camera 사용 (결과 화면을 촬영해 등록)",
+    ja: "BPIM2 Camera",
+    en: "BPIM2 Camera",
+    "zh-TW": "BPIM2 Camera",
+    ko: "BPIM2 Camera",
   },
   "import.camera.desc": {
     ja: "スマホのカメラでリザルト画面を撮影（またはスクリーンショットを選択）するだけで、曲とEXスコアを自動で読み取り、BPIM2に登録できます。",
@@ -325,10 +354,10 @@ export const importTranslations = {
 
   // Registration methods section header (Bookmarklet / Android app / Manual entry / MCP)
   "import.registrationMethods.title": {
-    ja: "CSV以外のスコア登録方法",
-    en: "Ways to Register Scores Without CSV",
-    "zh-TW": "CSV 以外的成績登錄方法",
-    ko: "CSV 이외의 점수 등록 방법",
+    ja: "ほかの登録方法",
+    en: "Other ways to register",
+    "zh-TW": "其他登錄方法",
+    ko: "다른 등록 방법",
   },
 
   // MCP accordion
@@ -369,10 +398,10 @@ export const importTranslations = {
     ko: "스코어 업데이트 로그 열기",
   },
   "import.mcp.accordionTitle": {
-    ja: "MCP経由でAIに登録してもらう",
-    en: "Register via MCP (AI Assistant)",
-    "zh-TW": "透過 MCP 讓 AI 登錄",
-    ko: "MCP를 통해 AI에게 등록시키기",
+    ja: "AIに登録してもらう",
+    en: "Let an AI register scores",
+    "zh-TW": "讓 AI 登錄",
+    ko: "AI에게 맡기기",
   },
   "import.mcp.desc": {
     ja: "BPIM2はMCP(Model Context Protocol)サーバーを公開しています。Claude等のMCP対応AIクライアントと連携すると、リザルト画面のスクリーンショットを渡して「このスコアで更新して」と伝えるだけでスコアを登録できます。",
@@ -413,10 +442,10 @@ export const importTranslations = {
 
   // Manual entry accordion
   "import.manualEntry.accordionTitle": {
-    ja: "手動で入力する",
-    en: "Enter Manually",
+    ja: "手動で入力",
+    en: "Enter manually",
     "zh-TW": "手動輸入",
-    ko: "수동으로 입력",
+    ko: "직접 입력",
   },
   "import.manualEntry.desc": {
     ja: "1曲ずつスコアを手入力して更新することもできます。まとめて取り込みたい場合は上記のCSVインポートをご利用ください。",
@@ -451,10 +480,10 @@ export const importTranslations = {
 
   // Bookmarklet accordion
   "import.bookmarklet.accordionTitle": {
-    ja: "ブックマークレット経由で登録",
-    en: "Register via Bookmarklet",
-    "zh-TW": "透過 Bookmarklet 匯入",
-    ko: "북마크릿을 통해 등록",
+    ja: "ブックマークレット",
+    en: "Bookmarklet",
+    "zh-TW": "Bookmarklet",
+    ko: "북마클릿",
   },
   "import.bookmarklet.warning.main": {
     ja: "このブックマークレットはログイン中の e-AMUSEMENT GATE 上で実行されます。",
@@ -520,10 +549,10 @@ export const importTranslations = {
     ko: "을 열고, 주소 표시줄에 북마크 이름을 입력하여 실행합니다.",
   },
   "import.bookmarklet.lastStep": {
-    ja: "このページに戻り、「インポートを開始」ボタンをクリックします。",
-    en: 'Return to this page and click "Start Import".',
-    "zh-TW": '返回此頁面，點擊「開始匯入」按鈕。',
-    ko: '이 페이지로 돌아와 "임포트 시작" 버튼을 클릭합니다.',
+    ja: "このページに戻り、「クリップボードからインポート」ボタンを押します。",
+    en: "Return to this page and press “Import from clipboard”.",
+    "zh-TW": "返回此頁面，點擊「從剪貼簿匯入」按鈕。",
+    ko: "이 페이지로 돌아와 “클립보드에서 임포트” 버튼을 누릅니다.",
   },
   "import.bookmarklet.codeLabel": {
     ja: "ブックマークレット",

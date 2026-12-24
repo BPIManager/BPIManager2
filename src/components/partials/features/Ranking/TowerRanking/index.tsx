@@ -9,17 +9,14 @@ import { Button } from "@/components/ui/button";
 import dayjs from "dayjs";
 import { useIidxTowerRanking } from "@/hooks/stats/useIidxTowerRanking";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import TowerRankingRow from "./row";
+import TowerRankingRow, { type TowerType } from "./row";
 import { Skeleton } from "@/components/ui/skeleton";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
-import type {
-  TowerPeriod,
-  TowerType,
-  TowerRankingEntry,
-} from "@/types/users/ranking";
+import type { TowerPeriod, TowerRankingEntry } from "@/types/users/ranking";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import SelfRankCard from "@/components/partials/common/SelfRank";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
@@ -94,6 +91,7 @@ function isNextDisabled(period: TowerPeriod, date: string): boolean {
 }
 
 interface RowData {
+  sortBy: TowerType;
   rankings: TowerRankingEntry[];
   onRowClick: (userId: string) => void;
 }
@@ -103,6 +101,7 @@ const VirtualRow = ({
   style,
   ariaAttributes,
   rankings,
+  sortBy,
   onRowClick,
 }: RowComponentProps<RowData>) => {
   const entry = rankings[index];
@@ -110,14 +109,13 @@ const VirtualRow = ({
     <div
       style={{
         ...style,
-        paddingLeft: 8,
-        paddingRight: 8,
+        paddingRight: 4,
         paddingTop: 3,
         paddingBottom: 3,
       }}
       {...ariaAttributes}
     >
-      <TowerRankingRow entry={entry} onClick={onRowClick} />
+      <TowerRankingRow entry={entry} sortBy={sortBy} onClick={onRowClick} />
     </div>
   );
 };
@@ -231,16 +229,17 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
   );
 
   const rowProps: RowData = useMemo(
-    () => ({ rankings: sortedRankings, onRowClick: handleRowClick }),
-    [sortedRankings, handleRowClick],
+    () => ({
+      rankings: sortedRankings,
+      sortBy: towerType,
+      onRowClick: handleRowClick,
+    }),
+    [towerType, sortedRankings, handleRowClick],
   );
 
   return (
     <Flex direction="col" gap={3}>
       <Flex direction="col" gap={1}>
-        <Text as="label" textStyle="bodyStrong" tone="muted">
-          Period
-        </Text>
         <SegmentedControl
           fullWidth
           label="Period"
@@ -254,9 +253,6 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
       </Flex>
 
       <Flex direction="col" gap={1}>
-        <Text as="label" textStyle="bodyStrong" tone="muted">
-          Type
-        </Text>
         <SegmentedControl
           fullWidth
           label="Type"
@@ -311,28 +307,11 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
         </Box>
       </Flex>
 
-      {selfRank > 0 && (
-        <Surface padding="lg">
-          <Flex align="center" justify="between">
-            <Text as="p" tone="muted">
-              {translate("ranking.selfRank.outOf")}
-              {data?.totalCount ?? 0}
-              {translate("ranking.selfRank.people")}
-            </Text>
-            <Box textAlign="right">
-              <Text textStyle="body" tone="muted">
-                {translate("ranking.selfRank.label")}
-              </Text>
-              <Box textStyle="display" numeric tone="default">
-                <Text tone="primary">{selfRank}</Text>
-                <Text ml={0.5} textStyle="lead">
-                  {translate("ranking.selfRank.suffix")}
-                </Text>
-              </Box>
-            </Box>
-          </Flex>
-        </Surface>
-      )}
+      <SelfRankCard
+        rank={selfRank}
+        total={data?.totalCount ?? 0}
+        hue="activity"
+      />
 
       {isLoading ? (
         <Flex direction="col" gap={2}>
@@ -357,18 +336,16 @@ const TowerRanking = ({ version }: TowerRankingProps) => {
           {translate("towerRanking.noData")}
         </Surface>
       ) : (
-        <Surface asChild variant="outline" shape="card">
-          <List
-            listRef={listRef}
-            rowComponent={VirtualRow}
-            rowCount={sortedRankings.length}
-            rowHeight={ITEM_SIZE}
-            rowProps={rowProps}
-            defaultHeight={500}
-            overscanCount={5}
-            style={{ height: "calc(100svh - 480px)", minHeight: "300px" }}
-          />
-        </Surface>
+        <List
+          listRef={listRef}
+          rowComponent={VirtualRow}
+          rowCount={sortedRankings.length}
+          rowHeight={ITEM_SIZE}
+          rowProps={rowProps}
+          defaultHeight={500}
+          overscanCount={5}
+          style={{ height: "calc(100svh - 480px)", minHeight: "300px" }}
+        />
       )}
 
       {selectedUserId && (

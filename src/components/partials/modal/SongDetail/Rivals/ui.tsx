@@ -7,10 +7,10 @@ import {
 } from "@/components/partials/common/Songs/SongRankingListRow";
 import type { SongRankingEntry } from "@/types/users/ranking";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import SelfRankCard from "@/components/partials/common/SelfRank";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
-import Text from "@/components/ui/complex/layout/box/text";
 
 interface RankingListProps {
   rankings: SongRankingEntry[];
@@ -67,37 +67,20 @@ export const GlobalRankingView = ({
   highlightedName,
   ...listProps
 }: GlobalRankingViewProps) => {
-  const { t, tFormat } = useTranslation();
+  const { tFormat } = useTranslation();
   return (
     <Flex direction="col" gap={4}>
-      {displayRank > 0 && (
-        <Surface padding="lg">
-          <Flex align="center" justify="between">
-            <div>
-              <Text as="p" tone="muted">
-                {t("ranking.selfRank.outOf")}
-                {totalCount}
-                {t("ranking.selfRank.people")}
-              </Text>
-            </div>
-            <Box textAlign="right">
-              <Text textStyle="body" tone="muted">
-                {highlightedName != null
-                  ? tFormat("ranking.selfRank.userLabel", {
-                      name: highlightedName,
-                    })
-                  : t("ranking.selfRank.label")}
-              </Text>
-              <Box textStyle="display" numeric tone="default">
-                <Text tone="primary">{displayRank}</Text>
-                <Text ml={0.5} textStyle="lead">
-                  {t("ranking.selfRank.suffix")}
-                </Text>
-              </Box>
-            </Box>
-          </Flex>
-        </Surface>
-      )}
+      <SelfRankCard
+        rank={displayRank}
+        total={totalCount}
+        hue="rival"
+        inline
+        title={
+          highlightedName != null
+            ? tFormat("ranking.selfRank.userLabel", { name: highlightedName })
+            : undefined
+        }
+      />
       <RankingList {...listProps} />
     </Flex>
   );

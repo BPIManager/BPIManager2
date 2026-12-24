@@ -1,6 +1,12 @@
-import { useRef, type ComponentType, type KeyboardEvent } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  type ComponentType,
+  type KeyboardEvent,
+} from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { animateSpring } from "@/lib/motion";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -53,6 +59,40 @@ export default function SegmentedControl<T extends string | number>({
   const hasMore = !!more && more.options.length > 0;
   const morePicked = more?.options.find((o) => o.value === value);
 
+  const thumbRef = useRef<HTMLSpanElement>(null);
+  const lastBox = useRef<{ x: number; y: number; w: number } | null>(null);
+
+  // 選択中の背景は選んだボタンの中に置き、前の位置から滑ってきたように動かす
+  useLayoutEffect(() => {
+    const button = thumbRef.current?.parentElement;
+    if (!button || button.offsetWidth === 0) {
+      lastBox.current = null;
+      return;
+    }
+    const box = {
+      x: button.offsetLeft,
+      y: button.offsetTop,
+      w: button.offsetWidth,
+    };
+    const from = lastBox.current;
+    lastBox.current = box;
+    if (!from || (from.x === box.x && from.y === box.y)) return;
+    animateSpring(thumbRef.current, [
+      {
+        transform: `translate(${from.x - box.x}px, ${from.y - box.y}px) scaleX(${from.w / box.w})`,
+      },
+      { transform: "none" },
+    ]);
+  }, [value]);
+
+  const thumb = (
+    <span
+      ref={thumbRef}
+      aria-hidden
+      className="absolute inset-0 -z-1 origin-left rounded-md bg-bpim-primary shadow-sm"
+    />
+  );
+
   const focusOption = (index: number) => {
     onChange(options[index].value);
     refs.current[index]?.focus();
@@ -69,7 +109,7 @@ export default function SegmentedControl<T extends string | number>({
 
   const itemClass = (selected: boolean) =>
     cn(
-      "inline-flex min-w-0 items-center justify-center gap-1.5 rounded-md font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bpim-primary/50",
+      "relative inline-flex min-w-0 items-center justify-center gap-1.5 rounded-md font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bpim-primary/50",
       described
         ? "flex-col gap-0.5 px-3 py-2 text-xs"
         : size === "xs"
@@ -78,7 +118,7 @@ export default function SegmentedControl<T extends string | number>({
             ? "h-7 px-2.5 text-xs"
             : "h-8 px-3 text-xs",
       selected
-        ? "bg-bpim-primary text-white shadow-sm"
+        ? "text-bpim-on-primary"
         : "text-bpim-muted hover:bg-bpim-overlay hover:text-bpim-text",
     );
 
@@ -87,7 +127,7 @@ export default function SegmentedControl<T extends string | number>({
       role="radiogroup"
       aria-label={label}
       className={cn(
-        "items-center gap-0.5",
+        "relative isolate items-center gap-0.5",
         size === "xs"
           ? ""
           : "rounded-lg border border-bpim-border bg-bpim-surface-2 p-0.5",
@@ -96,7 +136,9 @@ export default function SegmentedControl<T extends string | number>({
       )}
       style={
         fullWidth
-          ? { gridTemplateColumns: `repeat(${options.length + (hasMore ? 1 : 0)}, minmax(0, 1fr))` }
+          ? {
+              gridTemplateColumns: `repeat(${options.length + (hasMore ? 1 : 0)}, minmax(0, 1fr))`,
+            }
           : undefined
       }
     >
@@ -127,6 +169,7 @@ export default function SegmentedControl<T extends string | number>({
                     : "w-8 px-0"),
             )}
           >
+            {selected && thumb}
             {Icon && <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />}
             {!iconOnly && <span className="truncate">{option.label}</span>}
             {described && (
@@ -150,6 +193,7 @@ export default function SegmentedControl<T extends string | number>({
             }}
             className={itemClass(!!morePicked)}
           >
+            {morePicked && thumb}
             <span className="truncate">{morePicked?.label ?? more.label}</span>
             <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden />
           </DropdownMenuTrigger>

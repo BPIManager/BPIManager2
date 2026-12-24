@@ -2,7 +2,6 @@ import { useId } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import Box from "@/components/ui/complex/layout/box/box";
-import Surface from "@/components/ui/complex/layout/surface/surface";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 interface LevelCheckboxesProps {
@@ -15,19 +14,9 @@ interface LevelCheckboxesProps {
 function LevelCheckboxes({ levels, selected, onToggle }: LevelCheckboxesProps) {
   const id = useId();
   return (
-    <Surface
-      display="flex"
-      variant="outline"
-      padding="sm"
-      w="fit"
-      wrap="wrap"
-      align="center"
-      gap={4}
-      role="group"
-      aria-label="レベル"
-    >
+    <Flex wrap="wrap" align="center" gap={3} role="group" aria-label="レベル">
       {levels.map((l) => (
-        <Flex key={l} align="center" gap={2}>
+        <Flex key={l} align="center" gap={1}>
           <Box asChild h={4} w={4}>
             <Checkbox
               id={`${id}-${l}`}
@@ -40,7 +29,7 @@ function LevelCheckboxes({ levels, selected, onToggle }: LevelCheckboxesProps) {
           </Box>
         </Flex>
       ))}
-    </Surface>
+    </Flex>
   );
 }
 

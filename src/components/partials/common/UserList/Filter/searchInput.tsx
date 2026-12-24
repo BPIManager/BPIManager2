@@ -37,7 +37,7 @@ const SearchInput = ({
   }, [value, initialValue]);
 
   return (
-    <Box position="relative" flex={1}>
+    <Box position="relative" flex={1} minW={0}>
       <Flex
         pointerEvents="none"
         position="absolute"
@@ -48,7 +48,7 @@ const SearchInput = ({
       >
         <Box as={Search} h={4} w={4} />
       </Flex>
-      <Box asChild h={10} padL="2xl" tone="default">
+      <Box asChild h={9} padL="2xl" tone="default">
         <Input
           ref={inputRef}
           placeholder={t("rivals.search.placeholder")}

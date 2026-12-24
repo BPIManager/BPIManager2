@@ -1,5 +1,4 @@
 import LogsSummaryPageShell from "@/components/partials/shell/LogsSummaryPageShell";
-import PublicLogsCard from "@/components/partials/common/Logs/PublicLogsCard";
 import LogsDetailContent from "@/components/partials/common/Logs/LogsDetail/content";
 import LogsDetailView from "@/components/partials/common/Logs/LogsDetail";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
@@ -31,15 +30,13 @@ export default function SummaryLogsPage() {
               title={`${date}${t("page.dailySummary.titleSuffix")}`}
               description={`${t("profile.desc.datePre")}${date}${t("profile.desc.dateMid")}${getVersionNameFromNumber(Number(version))}${t("profile.desc.datePost")}`}
             />
-            <PublicLogsCard>
-              <LogsDetailContent
-                isPublicPage
-                type="daily"
-                userId={userId}
-                version={version}
-                date={date}
-              />
-            </PublicLogsCard>
+            <LogsDetailContent
+              isPublicPage
+              type="daily"
+              userId={userId}
+              version={version}
+              date={date}
+            />
           </UserProfileLayout>
         );
       }}

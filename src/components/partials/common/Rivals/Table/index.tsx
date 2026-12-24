@@ -176,7 +176,7 @@ const RivalSongsTable = ({
         ) : filterError ? (
           <FetchErrorState error={filterError} />
         ) : (
-          <Flex w="full" pad="sm" direction="col">
+          <Flex w="full" pad="sm" direction="col" gap={2}>
             {visibleSongs.map((song) => {
               const s = song as SongWithRival;
               return (

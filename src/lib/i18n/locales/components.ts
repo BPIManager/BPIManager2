@@ -168,17 +168,11 @@ export const componentsTranslations = {
     "zh-TW": "查看詳細個人檔案",
     ko: "상세 프로필 보기",
   },
-  "winLoss.me": {
-    ja: "自分",
-    en: "Me",
-    "zh-TW": "我",
-    ko: "나",
-  },
-  "winLoss.rival": {
-    ja: "相手",
-    en: "Rival",
-    "zh-TW": "對手",
-    ko: "상대",
+  "winLoss.title": {
+    ja: "☆{level} 勝敗",
+    en: "☆{level} Win / Loss",
+    "zh-TW": "☆{level} 勝敗",
+    ko: "☆{level} 승패",
   },
   "winLoss.noData": {
     ja: "データがありません",
@@ -377,24 +371,6 @@ export const componentsTranslations = {
     en: "Search by song title",
     "zh-TW": "以曲名搜尋",
     ko: "곡명으로 검색",
-  },
-  "songRankingList.colTitle": {
-    ja: "楽曲名",
-    en: "Song",
-    "zh-TW": "曲名",
-    ko: "곡명",
-  },
-  "songRankingList.colRank": {
-    ja: "順位",
-    en: "Rank",
-    "zh-TW": "名次",
-    ko: "순위",
-  },
-  "songRankingList.colPct": {
-    ja: "上位%",
-    en: "Top %",
-    "zh-TW": "前%",
-    ko: "상위%",
   },
   "songRankingList.noMatch": {
     ja: "該当する楽曲がありません",
@@ -659,24 +635,6 @@ export const componentsTranslations = {
     en: "{total} songs",
     "zh-TW": "共 {total} 首",
     ko: "총 {total}곡",
-  },
-  "siteInfo.songPop.song": {
-    ja: "楽曲名",
-    en: "Song",
-    "zh-TW": "曲名",
-    ko: "곡명",
-  },
-  "siteInfo.songPop.difficulty": {
-    ja: "難易度",
-    en: "Difficulty",
-    "zh-TW": "難度",
-    ko: "난이도",
-  },
-  "siteInfo.songPop.players": {
-    ja: "プレイ人数",
-    en: "Players",
-    "zh-TW": "遊玩人數",
-    ko: "플레이 인원",
   },
   "siteInfo.songPop.showMore": {
     ja: "もっと表示 (+10件)",

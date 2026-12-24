@@ -1,192 +1,104 @@
-import { Swords, Crown } from "lucide-react";
 import dayjs from "@/lib/dayjs";
 import { TimelineEntry } from "@/types/social/timeline";
 import Link from "next/link";
+import ScoreLine from "@/components/partials/common/Rivals/ScoreLine";
 import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
-import { Badge } from "@/components/ui/badge";
 import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Box from "@/components/ui/complex/layout/box/box";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Grid from "@/components/ui/complex/layout/box/grid";
-import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
-const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
+/** 自分から見た EX の差。勝っていればカードの色、負けていれば文字の色で出す */
+const Margin = ({ entry }: { entry: TimelineEntry }) => {
   const { t } = useTranslation();
-  const { opponentScore: opp, viewerScore: viewer, isOvertaken } = entry;
-
-  const hasViewerScore = !!viewer;
-
-  const vsEx = hasViewerScore ? viewer.exScore - opp.currentEx : 0;
-  const vsBpi = hasViewerScore ? viewer.bpi - opp.currentBpi : 0;
-
-  const isCurrentlyWinning = hasViewerScore && vsEx >= 0;
-  const isCurrentlyLosing = hasViewerScore && vsEx < 0;
-
+  const { viewerScore: viewer, opponentScore: opp, isOvertaken } = entry;
+  if (!viewer) return null;
+  const diff = viewer.exScore - opp.currentEx;
   return (
-    <Surface
-      variant="divided"
-      padding="md"
-      tint={
-        isOvertaken
-          ? "alert"
-          : isCurrentlyLosing
-            ? "danger"
-            : isCurrentlyWinning
-              ? "success"
-              : "none"
-      }
-    >
-      <Grid cols="[auto_1fr]" gap={3}>
-        <div>
-          <Link href={`/rivals/${entry.userId}`}>
-            <UserAvatar
-              name={entry.userName}
-              src={entry.profileImage}
-              size={8}
-            />
-          </Link>
-        </div>
-
-        <Box minW={0}>
-          <Flex direction="col" gap={1.5}>
-            <Flex align="center" justify="between">
-              <Flex align="center" gap={2} textStyle="body">
-                <TextLink
-                  asChild
-                  textStyle="strong"
-                  tone="default"
-                  truncate
-                  maxW={30}
-                >
-                  <Link href={`/rivals/${entry.userId}`}>{entry.userName}</Link>
-                </TextLink>
-
-                {isCurrentlyLosing && (
-                  <Badge variant="danger">
-                    <Swords aria-hidden /> {t("rivals.card.lose")}
-                  </Badge>
-                )}
-                {isCurrentlyWinning && (
-                  <Badge variant="success">
-                    <Crown aria-hidden /> {t("rivals.card.win")}
-                  </Badge>
-                )}
-              </Flex>
-              <Text textStyle="caption" tone="muted">
-                {dayjs(entry.lastPlayed).fromNow()}
-              </Text>
-            </Flex>
-
-            <Surface
-              display="flex"
-              variant="sunken"
-              padding="md"
-              direction="col"
-              gap={2}
-            >
-              <Flex align="center" justify="between">
-                <Text truncate textStyle="bodyStrong" tone="default">
-                  {entry.title}
-                </Text>
-                <DifficultyChip difficulty={entry.difficulty} shape="label">
-                  {entry.difficulty}
-                </DifficultyChip>
-              </Flex>
-
-              <ComparisonRow
-                label="BPI"
-                oppValue={opp.currentBpi}
-                oppGrowth={opp.diffBpi}
-                viewerValue={viewer?.bpi}
-                diff={vsBpi}
-                color="text-bpim-warning"
-                isFloat
-              />
-
-              <ComparisonRow
-                label="EX"
-                oppValue={opp.currentEx}
-                oppGrowth={opp.diffEx}
-                viewerValue={viewer?.exScore}
-                diff={vsEx}
-                color="text-bpim-text"
-              />
-            </Surface>
-          </Flex>
-        </Box>
-      </Grid>
-    </Surface>
+    <Flex direction="col" align="end" shrink={0}>
+      <Text
+        textStyle="display"
+        numeric
+        tone={diff >= 0 ? "primary" : "default"}
+      >
+        {diff > 0 ? "+" : ""}
+        {diff}
+      </Text>
+      <Text textStyle="label" tone={isOvertaken ? "danger" : "muted"}>
+        {t(
+          isOvertaken
+            ? "timeline.overtaken"
+            : diff >= 0
+              ? "rivals.card.win"
+              : "rivals.card.lose",
+        )}
+      </Text>
+    </Flex>
   );
 };
 
-const ComparisonRow = ({
-  label,
-  oppValue,
-  oppGrowth,
-  viewerValue,
-  diff,
-  color,
-  isFloat = false,
-}: {
-  label: string;
-  oppValue: number;
-  oppGrowth?: number | null;
-  viewerValue?: number;
-  diff?: number | null;
-  color: string;
-  isFloat?: boolean;
-}) => {
-  const format = (v: number) => (isFloat ? v.toFixed(2) : v);
-  const hasViewer = viewerValue !== undefined;
+const TimelineItem = ({ entry }: { entry: TimelineEntry }) => {
+  const { opponentScore: opp, viewerScore: viewer } = entry;
 
   return (
-    <Grid
-      cols="[28px_1.5fr_1fr_1fr_1.2fr]"
-      gap={1}
-      align="center"
-      w="full"
-      numeric
-    >
-      <Text textStyle="label" tone="muted">
-        {label}
-      </Text>
-
-      <Text textStyle="bodyStrong" textAlign="right" className={color}>
-        {format(oppValue)}
-      </Text>
-
-      <Flex justify="end" tone="success">
-        {oppGrowth && oppGrowth > 0 ? (
-          <Text textStyle="label">+{format(oppGrowth)}</Text>
-        ) : (
-          <Text textStyle="caption" dim="max">
-            -
-          </Text>
+    <DashCard hue="rival" padding="sm" gap={2}>
+      <Flex align="start" justify="between" gap={3}>
+        <Flex direction="col" gap={1.5} minW={0} flex={1}>
+          <Flex align="center" gap={2} minW={0}>
+            <UserAvatar
+              name={entry.userName}
+              src={entry.profileImage}
+              size={5}
+            />
+            <TextLink
+              asChild
+              variant="quiet"
+              textStyle="bodyStrong"
+              tone="default"
+              truncate
+            >
+              <Link href={`/rivals/${entry.userId}`}>{entry.userName}</Link>
+            </TextLink>
+            <Text textStyle="caption" tone="muted" shrink={0}>
+              {dayjs(entry.lastPlayed).fromNow()}
+            </Text>
+          </Flex>
+          <Flex align="center" gap={2} minW={0}>
+            <DifficultyChip difficulty={entry.difficulty} shape="level">
+              {entry.difficultyLevel}
+            </DifficultyChip>
+            <Text textStyle="bodyStrong" tone="muted" shrink={0}>
+              {entry.difficulty.charAt(0)}
+            </Text>
+            <Text truncate textStyle="heading" tone="default">
+              {entry.title}
+            </Text>
+          </Flex>
+        </Flex>
+        <Margin entry={entry} />
+      </Flex>
+      <Flex direction="col" gap={1}>
+        <ScoreLine
+          withDiff
+          label={entry.userName}
+          tone="warning"
+          ex={opp.currentEx}
+          bpi={opp.currentBpi}
+          diff={{ ex: opp.diffEx || null, bpi: opp.diffBpi || null }}
+        />
+        {viewer && (
+          <ScoreLine
+            withDiff
+            label="YOU"
+            tone="primary"
+            ex={viewer.exScore}
+            bpi={viewer.bpi}
+          />
         )}
       </Flex>
-
-      <Text
-        textStyle="bodyStrong"
-        tone={hasViewer ? "muted" : "subtle"}
-        textAlign="right"
-      >
-        {hasViewer ? format(viewerValue) : "---"}
-      </Text>
-
-      <Flex justify="end">
-        {hasViewer ? (
-          <Badge variant={(diff ?? 0) >= 0 ? "success" : "danger"}>
-            {(diff ?? 0) >= 0 ? "+" : ""}
-            {format(diff ?? 0)}
-          </Badge>
-        ) : (
-          <Box w={9.5} />
-        )}
-      </Flex>
-    </Grid>
+    </DashCard>
   );
 };
 

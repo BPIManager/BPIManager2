@@ -7,6 +7,7 @@ import {
   useActiveDates,
 } from "@/hooks/stats/useCurrentTotalBpi";
 import { useTotalBpiHistory } from "@/hooks/stats/useTotalBPIHistory";
+import { useHeldData } from "@/hooks/common/useHeldData";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
 import {
   resolveTotalBpiScope,
@@ -46,11 +47,16 @@ const CurrentBpiSection = ({ userId }: { userId: string }) => {
   const historicalVersion = compareVersion || version;
 
   const scope = resolveTotalBpiScope(levels, diffs);
-  const { stats: currentStats, isLoading } = useTotalBpiStats(
+  const { stats: latestStats, isLoading } = useTotalBpiStats(
     userId,
     version,
     undefined,
     scope,
+  );
+  const { data: currentStats, isStale } = useHeldData(
+    latestStats,
+    isLoading,
+    userId,
   );
   const { dates: activeDates, isLoading: isActiveDatesLoading } =
     useActiveDates(userId, historicalVersion);
@@ -84,7 +90,8 @@ const CurrentBpiSection = ({ userId }: { userId: string }) => {
       currentStats={currentStats}
       activeDates={activeDates}
       isActiveDatesLoading={isActiveDatesLoading}
-      isLoading={isLoading}
+      isLoading={isLoading && !isStale}
+      isStale={isStale}
       selectedDate={selectedDate}
       onDateSelect={setSelectedDate}
       historicalComparison={{

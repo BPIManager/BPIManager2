@@ -1,0 +1,96 @@
+import DistributionChart, {
+  type DistributionHeadline,
+} from "@/components/partials/common/DashBoard/DistributionChart/ui";
+import type { ChartData } from "@/types/ui/chart";
+import {
+  averageBpi,
+  averageScoreRate,
+  type SongAverage,
+} from "@/utils/logs/songAverages";
+import {
+  getBpiDistribution,
+  getRankDistribution,
+} from "@/utils/logs/getDistribution";
+import { RANK_COLORS } from "@/constants/theme/djRankColor";
+import { getBpiColor } from "@/constants/theme/bpiColor";
+import { useBpiStep } from "@/hooks/common/useBpiStep";
+import { useTranslation } from "@/hooks/common/useTranslation";
+import Grid from "@/components/ui/complex/layout/box/grid";
+import DifficultyAverages from "./difficultyAverages";
+import type { BatchDetailItem } from "@/types/logs/batchDetail";
+
+/** 曲のまとまりの BPI・DJ RANK の分布。見出しに平均と難易度別の平均を出す */
+const SongDistributions = ({ songs }: { songs: BatchDetailItem[] }) => {
+  const { t } = useTranslation();
+  const { bpiStep, handleStepFiner, handleStepCoarser } = useBpiStep(5);
+
+  const bpiData = getBpiDistribution(songs, bpiStep);
+  const rankData = getRankDistribution(songs);
+  const headlineOf = (
+    average: SongAverage | null,
+    label: string,
+    unit: string | undefined,
+    format: (value: number, digits: number) => string,
+    bandOf: (average: number) => ChartData[],
+  ): DistributionHeadline | undefined =>
+    average
+      ? {
+          value: format(average.value, 2),
+          unit,
+          label,
+          labels: bandOf(average.value)
+            .filter((d) => d.count > 0)
+            .map((d) => d.label),
+          breakdown: (
+            <DifficultyAverages
+              items={average.byDifficulty}
+              format={(v) => format(v, 1)}
+            />
+          ),
+        }
+      : undefined;
+  const bpiHeadline = headlineOf(
+    averageBpi(songs),
+    t("logs.detail.averageBpi"),
+    undefined,
+    (v, digits) => v.toFixed(digits),
+    (v) => getBpiDistribution([{ current: { bpi: v } }], bpiStep),
+  );
+  const rankHeadline = headlineOf(
+    averageScoreRate(songs),
+    t("logs.detail.averageScoreRate"),
+    "%",
+    (v, digits) => (v * 100).toFixed(digits),
+    (v) => getRankDistribution([{ notes: 1, current: { exScore: v * 2 } }]),
+  );
+
+  return (
+    <Grid cols={{ base: 1, lg: 2 }} gap={4}>
+      <DistributionChart
+        title={t("logs.detail.bpiDist")}
+        hue="bpi"
+        headline={bpiHeadline}
+        myData={bpiData}
+        isLoading={false}
+        getColor={getBpiColor}
+        stepControl={{
+          step: bpiStep,
+          onStepFiner: handleStepFiner,
+          onStepCoarser: handleStepCoarser,
+          canStepFiner: true,
+          canStepCoarser: true,
+        }}
+      />
+      <DistributionChart
+        title={t("logs.detail.rankDist")}
+        hue="rank"
+        headline={rankHeadline}
+        myData={rankData}
+        isLoading={false}
+        getColor={(l) => RANK_COLORS[l]}
+      />
+    </Grid>
+  );
+};
+
+export default SongDistributions;

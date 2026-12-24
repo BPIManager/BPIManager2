@@ -9,27 +9,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
-
-function tooltipHeader(
-  label: string,
-  step?: number,
-  unit?: "bpi" | "scoreRate",
-): string {
-  if (step === undefined) return label;
-  if (unit === "scoreRate") {
-    if (label === "100") return "100%";
-    const from = parseInt(label, 10);
-    if (isNaN(from)) return label;
-    const to = from + step;
-    return `${from}% 〜 ${to >= 100 ? "100" : to}%`;
-  }
-  if (label === "<-10") return "BPI < -10";
-  if (label === "100+") return "BPI 100+";
-  const from = parseInt(label, 10);
-  if (isNaN(from)) return label;
-  const to = from + step;
-  return `BPI ${from} 〜 ${to >= 100 ? "100+" : to}`;
-}
+import { bandLabel } from "@/utils/dashboard/distributionHighlight";
 
 const ChartBarUnit = ({
   label,
@@ -42,7 +22,9 @@ const ChartBarUnit = ({
   myCount,
   rivalCount,
   maxCount,
+  countPerSegment,
   color,
+  outOfFocus = false,
   index,
   totalCount,
   primaryColor,
@@ -71,7 +53,11 @@ const ChartBarUnit = ({
   myCount: number;
   rivalCount?: number;
   maxCount: number;
+  /** 棒の 1 目盛りが表す曲数 */
+  countPerSegment: number;
   color: string;
+  /** カードの大きな数字に数えていない棒。薄く描く */
+  outOfFocus?: boolean;
   index: number;
   totalCount: number;
   primaryColor: string;
@@ -88,6 +74,7 @@ const ChartBarUnit = ({
   const hasRival = rivalCount !== undefined;
   const myHeight = `${(myCount / maxCount) * 100}%`;
   const rivalHeight = hasRival ? `${(rivalCount! / maxCount) * 100}%` : "0%";
+  const segment = (countPerSegment / maxCount) * 100;
   const animDelay = `${Math.min((index / totalCount) * 0.5, 0.5)}s`;
 
   return (
@@ -95,7 +82,7 @@ const ChartBarUnit = ({
       <TooltipTrigger asChild>
         <Flex
           ref={maxRef}
-          h={45}
+          h={hasRival ? 45 : 37}
           cursor="default"
           direction="col"
           align="stretch"
@@ -112,10 +99,10 @@ const ChartBarUnit = ({
             if (action) onOpenChange(true);
           }}
         >
-          <Box position="relative" h={37.5} w="full">
+          <Box position="relative" h={hasRival ? 37.5 : 31} w="full">
             <Flex
               position="absolute"
-              bottom={6.25}
+              bottom={hasRival ? 6.25 : 0}
               left={0}
               right={0}
               h={25}
@@ -134,8 +121,9 @@ const ChartBarUnit = ({
                 {showCount && (
                   <Text
                     whitespace="nowrap"
-                    textStyle="label"
-                    tone="primary"
+                    textStyle={outOfFocus ? "bodyStrong" : "heading"}
+                    numeric
+                    tone={outOfFocus ? "muted" : "default"}
                     visibility={myCount > 0 ? "visible" : undefined}
                     display={myCount > 0 ? undefined : "hidden"}
                     position={hasRival ? "absolute" : "relative"}
@@ -151,8 +139,10 @@ const ChartBarUnit = ({
                 )}
                 <GrowBar
                   height={myHeight}
+                  segment={segment}
                   color={color}
-                  edgeColor={primaryColor}
+                  edgeColor={hasRival ? primaryColor : undefined}
+                  faint={outOfFocus}
                   delay={animDelay}
                 />
               </Flex>
@@ -168,7 +158,8 @@ const ChartBarUnit = ({
                 >
                   <GrowBar
                     height={rivalHeight}
-                    color={color}
+                    segment={segment}
+                    color={warningColor}
                     edgeColor={warningColor}
                     faint
                     delay={animDelay}
@@ -195,9 +186,9 @@ const ChartBarUnit = ({
           </Box>
 
           <Swatch paint="track" shape="square" h="px" w="full" />
-          <Flex h={7.5} align="center" justify="center">
+          <Flex h={hasRival ? 7.5 : 6} align="center" justify="center">
             {showLabel && (
-              <Text whitespace="nowrap" textStyle="label" tone="muted">
+              <Text whitespace="nowrap" textStyle="label" numeric tone="muted">
                 {axisLabel ?? label}
               </Text>
             )}
@@ -207,7 +198,7 @@ const ChartBarUnit = ({
       <Flex asChild direction="col" gap={0.5}>
         <TooltipContent side="top">
           <Text textStyle="strong">
-            {displayLabel ?? tooltipHeader(label, step, unit)}
+            {displayLabel ?? bandLabel(label, step, unit)}
           </Text>
           <span style={{ color: primaryColor }}>
             {myName}: {myCount}

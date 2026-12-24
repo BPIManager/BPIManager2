@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Clock, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import LoginRequiredTabContent from "@/components/partials/common/Auth/LoginRequiredTabContent";
@@ -9,13 +8,13 @@ import { useSongNotes } from "@/hooks/songs/useSongNotes";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import SongNoteCard from "@/components/partials/common/Songs/SongNoteCard";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
-import SortButton from "@/components/partials/common/Songs/SortButton";
 import NotesSkeleton from "./skeleton";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
+import { FilterSelect } from "@/components/partials/common/ListControls/FilterControls";
 
 interface NotesProps {
   songId: number;
@@ -62,31 +61,27 @@ function Notes({ songId, onSpot }: NotesProps) {
   }
 
   return (
-    <Flex as="section" direction="col" gap={4}>
-      <Text as="h3" textStyle="heading" tone="default">
-        {t("songDetail.notes.title")}
-      </Text>
-      <Flex align="center" gap={2}>
-        <Text textStyle="bodyStrong" tone="muted">
-          {t("songDetail.notes.sort")}
+    <Flex as="section" direction="col" gap={3}>
+      <Flex align="center" justify="between" gap={2}>
+        <Text as="h3" textStyle="heading" tone="default" whitespace="nowrap">
+          {t("songDetail.notes.title")}
         </Text>
-        <SortButton
-          active={sort === "latest"}
-          icon={<Box as={Clock} h={3} w={3} />}
-          label={t("songDetail.notes.sortLatest")}
-          onClick={() => setSort("latest")}
-        />
-        <SortButton
-          active={sort === "bpi"}
-          icon={<Box as={TrendingUp} h={3} w={3} />}
-          label={t("songDetail.notes.sortBpi")}
-          onClick={() => setSort("bpi")}
-        />
+        <Box w={48}>
+          <FilterSelect
+            label={t("songDetail.notes.sort")}
+            value={sort}
+            onValueChange={(v) => setSort(v as typeof sort)}
+            options={[
+              { value: "latest", label: t("songDetail.notes.sortLatest") },
+              { value: "bpi", label: t("songDetail.notes.sortBpi") },
+            ]}
+          />
+        </Box>
       </Flex>
 
       {isLoggedIn ? (
         <Flex asChild direction="col" gap={2}>
-          <DashCard padding="sm">
+          <DashCard padding="md">
             <Box asChild resize="none" textStyle="lead" tone="default">
               <Textarea
                 value={composeBody}

@@ -1,38 +1,19 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import Box from "@/components/ui/complex/layout/box/box";
-import Surface from "@/components/ui/complex/layout/surface/surface";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 const LogNavigatorSkeleton = () => (
-  <Surface
-    display="flex"
-    variant="sunken"
-    padding="md"
-    w="full"
-    align="center"
-    justify="between"
-  >
-    <Box flex={1}>
-      <Box asChild h={10} w={{ base: 15, md: 30 }}>
-        <Skeleton />
-      </Box>
+  <Flex align="center" justify="between" gap={2} h={11}>
+    <Box asChild h={8} w={16}>
+      <Skeleton />
     </Box>
-
-    <Flex direction="col" align="center" gap={1} padX="sm">
-      <Box asChild h={2.5} w={10}>
-        <Skeleton />
-      </Box>
-      <Box asChild h={3.5} w={{ base: 20, md: 30 }}>
-        <Skeleton />
-      </Box>
-    </Flex>
-
-    <Flex flex={1} justify="end">
-      <Box asChild h={10} w={{ base: 15, md: 30 }}>
-        <Skeleton />
-      </Box>
-    </Flex>
-  </Surface>
+    <Box asChild h={8} w={24}>
+      <Skeleton />
+    </Box>
+    <Box asChild h={8} w={16}>
+      <Skeleton />
+    </Box>
+  </Flex>
 );
 
 export default LogNavigatorSkeleton;

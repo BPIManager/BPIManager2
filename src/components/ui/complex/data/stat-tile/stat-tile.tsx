@@ -42,7 +42,7 @@ export default function StatTile({
       <span className="flex items-baseline gap-1">
         <span
           className={cn(
-            "truncate font-mono text-xl font-black",
+            "truncate font-num text-xl font-black",
             TONE_CLASS[tone],
           )}
         >

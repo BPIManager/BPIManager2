@@ -1,9 +1,8 @@
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
-import { Clock, ThumbsUp } from "lucide-react";
+import { ThumbsUp } from "lucide-react";
 import Link from "next/link";
 import { useRecentNotes } from "@/hooks/songs/useRecentNotes";
-import DifficultyBadge from "@/components/ui/complex/iidx/difficulty-badge/difficulty-badge";
-import SortButton from "@/components/partials/common/Songs/SortButton";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { formatDate } from "@/utils/common/formatDate";
 import { useFormatSpot } from "@/hooks/songs/useFormatSpot";
 import InfiniteScrollContainer from "@/components/partials/common/ListControls/InfiniteScroll/ui";
@@ -14,6 +13,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import { FilterSelect } from "@/components/partials/common/ListControls/FilterControls";
 
 function RecentNoteCard({ note }: { note: RecentNote }) {
   const formatSpot = useFormatSpot();
@@ -28,7 +28,7 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
 
   return (
     <Flex asChild direction="col" gap={2}>
-      <DashCard padding="sm">
+      <DashCard padding="md">
         <TextLink
           asChild
           variant="fade"
@@ -43,10 +43,9 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
               query: spot ? { measure: spot.measure } : {},
             }}
           >
-            <DifficultyBadge
-              difficulty={note.difficulty}
-              level={note.difficultyLevel}
-            />
+            <DifficultyChip difficulty={note.difficulty} shape="level">
+              {note.difficultyLevel}
+            </DifficultyChip>
             <Text textStyle="heading" tone="default" truncate>
               {note.songTitle}
             </Text>
@@ -54,7 +53,7 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
               <Surface
                 as="span"
                 variant="accent"
-                padding="sm"
+                padding="xs"
                 textStyle="bodyStrong"
                 tone="info"
               >
@@ -75,19 +74,11 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
           {note.body}
         </Text>
 
-        <Flex align="center" justify="between" gap={2} padT="xs" rule="top">
+        <Flex align="center" justify="between" gap={2}>
           <Flex align="center" gap={2}>
-            <Surface
-              as="span"
-              variant="tint"
-              padding="sm"
-              shape="pill"
-              textStyle="label"
-              numeric
-              tone="muted"
-            >
+            <Text textStyle="bodyStrong" numeric tone="muted">
               {bpiLabel}
-            </Surface>
+            </Text>
             <Text textStyle="caption" tone="subtle">
               {formatDate(note.createdAt)}
             </Text>
@@ -110,7 +101,7 @@ function RecentNoteCard({ note }: { note: RecentNote }) {
 
 function LoadingSkeleton() {
   return (
-    <Flex direction="col" gap={2} pad="xs">
+    <Flex direction="col" gap={2}>
       {Array.from({ length: 5 }).map((_, i) => (
         <Box asChild key={i} h={27.5} w="full">
           <Skeleton shape="card" />
@@ -132,74 +123,46 @@ function RecentNotesList() {
     setSort,
   } = useRecentNotes();
 
-  const header = (
-    <Surface
-      display="flex"
-      variant="divided"
-      padding="md"
-      direction="col"
-      gap={2}
-    >
-      <Text as="h2" textStyle="heading" tone="default">
-        最新の攻略メモ
-      </Text>
-      <Flex align="center" gap={2}>
-        <Text textStyle="label" tone="muted">
-          並び替え
-        </Text>
-        <SortButton
-          active={sort === "latest"}
-          icon={<Box as={Clock} h={3} w={3} />}
-          label="最新順"
-          onClick={() => setSort("latest")}
-        />
-        <SortButton
-          active={sort === "upvotes"}
-          icon={<Box as={ThumbsUp} h={3} w={3} />}
-          label="GOODが多い順"
-          onClick={() => setSort("upvotes")}
-        />
-      </Flex>
-    </Surface>
-  );
-
   return (
-    <Box asChild overflow="hidden">
-      <DashCard padding="none">
-        {isLoading ? (
-          <>
-            <Surface
-              display="flex"
-              variant="divided"
-              padding="md"
-              direction="col"
-              gap={2}
-            >
-              <Text as="h2" textStyle="heading" tone="default">
-                最新の攻略メモ
-              </Text>
-            </Surface>
-            <LoadingSkeleton />
-          </>
-        ) : (
-          <Box asChild pad="sm">
-            <InfiniteScrollContainer
-              items={notes}
-              renderItem={(note) => (
-                <RecentNoteCard key={note.id} note={note} />
-              )}
-              isLoadingMore={isLoadingMore}
-              isReachingEnd={isReachingEnd}
-              isError={isError}
-              setSize={setSize}
-              maxH="calc(100vh - 220px)"
-              emptyMessage="まだ攻略メモがありません"
-              header={header}
-            />
-          </Box>
-        )}
-      </DashCard>
-    </Box>
+    <Flex direction="col" gap={3}>
+      <Flex align="center" justify="between" gap={2}>
+        <Text
+          as="h2"
+          minW={0}
+          textStyle="heading"
+          tone="default"
+          whitespace="nowrap"
+        >
+          最新の攻略メモ
+        </Text>
+        <Box w={40}>
+          <FilterSelect
+            label="並び替え"
+            value={sort}
+            onValueChange={(v) => setSort(v as typeof sort)}
+            options={[
+              { value: "latest", label: "最新順" },
+              { value: "upvotes", label: "GOODが多い順" },
+            ]}
+          />
+        </Box>
+      </Flex>
+      {isLoading ? (
+        <LoadingSkeleton />
+      ) : (
+        <InfiniteScrollContainer
+          spaced
+          items={notes}
+          renderItem={(note) => <RecentNoteCard key={note.id} note={note} />}
+          isLoadingMore={isLoadingMore}
+          isReachingEnd={isReachingEnd}
+          isError={isError}
+          setSize={setSize}
+          maxH="calc(100vh - 220px)"
+          emptyMessage="まだ攻略メモがありません"
+        />
+      )}
+    </Flex>
   );
 }
 

@@ -1,11 +1,10 @@
-import ToggleChip from "@/components/ui/complex/form/toggle-chip/toggle-chip";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
 import LevelCheckboxes from "@/components/ui/complex/form/level-checkboxes/level-checkboxes";
+import HelpTooltip from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
+import { FilterSelect } from "@/components/partials/common/ListControls/FilterControls";
 import { PRACTICE_LEVELS } from "@/constants/iidx/practice";
 import { SONG_ELEMENTS } from "@/constants/iidx/songElements";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Text from "@/components/ui/complex/layout/box/text";
 
 interface PracticeFilterProps {
   element: ElementId;
@@ -21,29 +20,26 @@ export function PracticeFilter({
   onToggleLevel,
 }: PracticeFilterProps) {
   return (
-    <Flex asChild direction="col" gap={3}>
-      <DashCard padding="md">
-        <Text as="p" textStyle="body" tone="muted">
-          選んだ要素が中心で、ほかの要素はあまり難しくない曲を、練習に向いている順に並べています
-        </Text>
-        <Flex wrap="wrap" gap={1.5} role="group" aria-label="要素">
-          {SONG_ELEMENTS.map((e) => (
-            <ToggleChip
-              key={e}
-              appearance="choice"
-              pressed={e === element}
-              onClick={() => onElement(e)}
-            >
-              {ELEMENT_LABELS[e]}
-            </ToggleChip>
-          ))}
-        </Flex>
+    <Flex direction="col" gap={3}>
+      <FilterSelect
+        label="要素"
+        value={element}
+        onValueChange={(v) => onElement(v as ElementId)}
+        options={SONG_ELEMENTS.map((e) => ({
+          value: e,
+          label: `要素: ${ELEMENT_LABELS[e]}`,
+        }))}
+      />
+      <Flex align="center" justify="between" gap={2}>
         <LevelCheckboxes
           levels={PRACTICE_LEVELS}
           selected={levels}
           onToggle={onToggleLevel}
         />
-      </DashCard>
+        <HelpTooltip align="right">
+          選んだ要素が中心で、ほかの要素はあまり難しくない曲を、練習に向いている順に並べています
+        </HelpTooltip>
+      </Flex>
     </Flex>
   );
 }

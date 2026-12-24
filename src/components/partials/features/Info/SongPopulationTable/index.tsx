@@ -1,18 +1,12 @@
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Button } from "@/components/ui/button";
-import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-} from "@/components/ui/table";
 import { useSongPopulation } from "@/hooks/siteStats/useSongPopulation";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import Box from "@/components/ui/complex/layout/box/box";
 import Text from "@/components/ui/complex/layout/box/text";
+import Flex from "@/components/ui/complex/layout/box/flex";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 
 function SongPopulationTable({
   order,
@@ -26,7 +20,7 @@ function SongPopulationTable({
   const { t, tFormat } = useTranslation();
 
   return (
-    <DashCard gap={3}>
+    <DashCard hue="version" gap={3}>
       <CardHeader
         title={title}
         actions={
@@ -39,60 +33,37 @@ function SongPopulationTable({
           </>
         }
       />
-      <Box overflowX="auto">
-        <Box asChild w="full" textStyle="body">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <Box asChild textAlign="left" textStyle="strong" tone="muted">
-                  <TableHead>#</TableHead>
-                </Box>
-                <Box asChild textAlign="left" textStyle="strong" tone="muted">
-                  <TableHead>{t("siteInfo.songPop.song")}</TableHead>
-                </Box>
-                <Box asChild textAlign="left" textStyle="strong" tone="muted">
-                  <TableHead>{t("siteInfo.songPop.difficulty")}</TableHead>
-                </Box>
-                <Box asChild textAlign="right" textStyle="strong" tone="muted">
-                  <TableHead>{t("siteInfo.songPop.players")}</TableHead>
-                </Box>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {songs.map((s, i) => (
-                <Box asChild key={s.songId}>
-                  <TableRow>
-                    <Box asChild tone="muted">
-                      <TableCell>{i + 1}</TableCell>
-                    </Box>
-                    <Box
-                      asChild
-                      textStyle="strong"
-                      tone="default"
-                      maxW={40}
-                      truncate
-                    >
-                      <TableCell>{s.title}</TableCell>
-                    </Box>
-                    <Box asChild tone="muted">
-                      <TableCell>{s.difficulty}</TableCell>
-                    </Box>
-                    <Box
-                      asChild
-                      textAlign="right"
-                      textStyle="strong"
-                      numeric
-                      tone="primary"
-                    >
-                      <TableCell>{s.playerCount.toLocaleString()}</TableCell>
-                    </Box>
-                  </TableRow>
-                </Box>
-              ))}
-            </TableBody>
-          </Table>
-        </Box>
-      </Box>
+      <Flex as="ol" direction="col" gap={2}>
+        {songs.map((s, i) => (
+          <Flex as="li" key={s.songId} align="center" gap={2}>
+            <Text
+              w={6}
+              shrink={0}
+              textAlign="right"
+              textStyle="body"
+              numeric
+              tone="muted"
+            >
+              {i + 1}
+            </Text>
+            <DifficultyChip difficulty={s.difficulty}>
+              {s.difficulty.charAt(0)}
+            </DifficultyChip>
+            <Text
+              minW={0}
+              flex={1}
+              truncate
+              textStyle="bodyStrong"
+              tone="default"
+            >
+              {s.title}
+            </Text>
+            <Text shrink={0} textStyle="strong" numeric tone="primary">
+              {s.playerCount.toLocaleString()}
+            </Text>
+          </Flex>
+        ))}
+      </Flex>
       {hasMore && (
         <Box asChild w="full" textStyle="body" tone="muted">
           <Button

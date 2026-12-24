@@ -109,10 +109,9 @@ export default function ThemeSettingsUi() {
           </>
         }
       >
-        <Box asChild w={{ base: "full", md: "auto" }} gap={2}>
-          <Button variant="outline" onClick={() => setIsOpen(true)}>
-            <Box as={Palette} h={4} w={4} />
-            {t("settings.theme.customize")}
+        <Box asChild shrink={0}>
+          <Button variant="outline" size="sm" onClick={() => setIsOpen(true)}>
+            {t("common.edit")}
           </Button>
         </Box>
       </SettingRow>

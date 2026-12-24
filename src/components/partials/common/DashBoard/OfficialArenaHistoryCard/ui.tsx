@@ -1,8 +1,6 @@
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
-import HelpTooltip, {
-  HelpSection,
-} from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
+import { HelpSection } from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import dayjs from "@/lib/dayjs";
 import ArenaChart from "./chart";
@@ -11,7 +9,6 @@ import type { ComponentProps } from "react";
 import {
   type Granularity,
   type ArenaHistoryState,
-  type ArenaSummaryStats,
 } from "@/hooks/arena/useArenaHistory";
 import type {
   ArenaEventEntry,
@@ -21,49 +18,10 @@ import SegmentedControl from "@/components/ui/complex/navigation/segmented-contr
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Grid from "@/components/ui/complex/layout/box/grid";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 import NativeSelect from "@/components/ui/complex/form/native-select/native-select";
-
-const ArenaSummaryCards = ({ stats }: { stats: ArenaSummaryStats }) => {
-  const { t } = useTranslation();
-  const items = [
-    {
-      label: t("dashboard.arenaHistory.summary.bestClass"),
-      value: stats.bestClass ?? "-",
-    },
-    {
-      label: t("dashboard.arenaHistory.summary.bestA1Continue"),
-      value: stats.bestA1Continue !== null ? `${stats.bestA1Continue}回` : "-",
-    },
-    {
-      label: t("dashboard.arenaHistory.summary.bestRank"),
-      value: stats.bestRank !== null ? `${stats.bestRank}位` : "-",
-    },
-  ];
-  return (
-    <Grid cols={3} gap={2}>
-      {items.map(({ label, value }) => (
-        <Surface
-          display="flex"
-          padding="sm"
-          direction="col"
-          gap={0.5}
-          key={label}
-          textAlign="center"
-        >
-          <Text as="p" textStyle="caption" tone="muted">
-            {label}
-          </Text>
-          <Text as="p" textStyle="heading" tone="default">
-            {value}
-          </Text>
-        </Surface>
-      ))}
-    </Grid>
-  );
-};
 
 const ArenaHistoryHelpContent = () => {
   const { t } = useTranslation();
@@ -140,16 +98,58 @@ const OfficialArenaHistoryCardUI = ({
   ];
 
   return (
-    <DashCard gap={4}>
-      <Flex align="center" justify="between">
-        <Flex align="center" gap={2}>
-          <Text as="p" textStyle="heading" tone="default">
-            {t("dashboard.arenaHistory.title")}
+    <DashCard hue="arena" gap={3}>
+      <CardLead
+        title={t("dashboard.arenaHistory.title")}
+        help={<ArenaHistoryHelpContent />}
+        actions={
+          selectedEvent && (
+            <SegmentedControl
+              size="sm"
+              label={t("dashboard.arenaHistory.granularity.day")}
+              value={granularity}
+              onChange={setGranularity}
+              options={GRANULARITY_OPTIONS.map(({ id, label }) => ({
+                value: id,
+                label,
+              }))}
+            />
+          )
+        }
+        figure={
+          !isUpcoming && summaryStats && !dataLoading
+            ? {
+                value: summaryStats.bestClass ?? "-",
+                label: t("dashboard.arenaHistory.summary.bestClass"),
+                aside: [
+                  {
+                    label: t("dashboard.arenaHistory.summary.bestA1Continue"),
+                    value:
+                      summaryStats.bestA1Continue !== null
+                        ? `${summaryStats.bestA1Continue}回`
+                        : "-",
+                  },
+                  {
+                    label: t("dashboard.arenaHistory.summary.bestRank"),
+                    value:
+                      summaryStats.bestRank !== null
+                        ? `${summaryStats.bestRank}位`
+                        : "-",
+                  },
+                ],
+              }
+            : undefined
+        }
+      />
+
+      <Flex wrap="wrap" align="center" justify="between" gap={2}>
+        {selectedEvent && (
+          <Text as="p" textStyle="caption" tone="muted">
+            {dayjs(selectedEvent.start).tz().format("YYYY/M/D HH:mm")}
+            {" 〜 "}
+            {dayjs(selectedEvent.end).tz().format("YYYY/M/D HH:mm")} JST
           </Text>
-          <HelpTooltip align="right">
-            <ArenaHistoryHelpContent />
-          </HelpTooltip>
-        </Flex>
+        )}
         {metaLoading ? (
           <Box asChild h={7} w={40}>
             <Skeleton />
@@ -170,26 +170,6 @@ const OfficialArenaHistoryCardUI = ({
           </NativeSelect>
         ) : null}
       </Flex>
-
-      {selectedEvent && (
-        <Flex align="center" justify="between">
-          <Text as="p" textStyle="caption" tone="muted">
-            {dayjs(selectedEvent.start).tz().format("YYYY/M/D HH:mm")}
-            {" 〜 "}
-            {dayjs(selectedEvent.end).tz().format("YYYY/M/D HH:mm")} JST
-          </Text>
-          <SegmentedControl
-            size="sm"
-            label={t("dashboard.arenaHistory.granularity.day")}
-            value={granularity}
-            onChange={setGranularity}
-            options={GRANULARITY_OPTIONS.map(({ id, label }) => ({
-              value: id,
-              label,
-            }))}
-          />
-        </Flex>
-      )}
 
       {isUpcoming && countdown && (
         <Surface
@@ -253,10 +233,6 @@ const OfficialArenaHistoryCardUI = ({
         <Box asChild h={56} w="full">
           <Skeleton shape="control" />
         </Box>
-      )}
-
-      {!isUpcoming && summaryStats && !dataLoading && (
-        <ArenaSummaryCards stats={summaryStats} />
       )}
 
       {processedData && (

@@ -1,73 +1,32 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
-import Surface from "@/components/ui/complex/layout/surface/surface";
 import Grid from "@/components/ui/complex/layout/box/grid";
 
 const WinLossHistoryChartSkeleton = () => (
-  <Flex direction="col" gap={2}>
-    <Flex align="center" gap={3}>
-      <Box asChild h={2} w={2}>
-        <Skeleton />
-      </Box>
-      <Box asChild h={2} w={12}>
-        <Skeleton />
-      </Box>
-      <Box asChild h={2} w={2}>
-        <Skeleton />
-      </Box>
-      <Box asChild h={2} w={12}>
-        <Skeleton />
-      </Box>
-    </Flex>
-    <Box asChild h={36} w="full">
-      <Skeleton />
-    </Box>
-  </Flex>
+  <Box asChild h={36} w="full">
+    <Skeleton />
+  </Box>
 );
 
-/** WIN / LOSS STATS 全体（見出し + LEVEL 11/12 のカード）の読み込み中表示 */
+/** ☆11・☆12 の勝敗カードの読み込み中表示 */
 export const WinLossStatsSkeleton = () => (
-  <Flex direction="col" gap={3}>
-    <Flex align="center" gap={2}>
-      <Box asChild h={3} w={3}>
-        <Skeleton />
-      </Box>
-      <Box asChild h={2.5} w={28}>
-        <Skeleton />
-      </Box>
-    </Flex>
-    <Grid cols={{ base: 1, sm: 2 }} gap={4}>
-      {[11, 12].map((lv) => (
-        <Surface display="flex" padding="lg" direction="col" gap={3} key={lv}>
-          <Flex align="center" justify="between">
-            <Box asChild h={3} w={16}>
-              <Skeleton />
-            </Box>
-            <Box asChild h={2.5} w={10}>
-              <Skeleton />
-            </Box>
-          </Flex>
-          <Flex align="center" justify="around">
-            {[0, 1, 2].map((i) => (
-              <Flex key={i} direction="col" align="center" gap={1}>
-                <Box asChild h={5} w={8}>
-                  <Skeleton />
-                </Box>
-                <Box asChild h={2} w={6}>
-                  <Skeleton />
-                </Box>
-              </Flex>
-            ))}
-          </Flex>
-          <Box asChild h={0.5} w="full">
-            <Skeleton shape="circle" />
-          </Box>
-          <WinLossHistoryChartSkeleton />
-        </Surface>
-      ))}
-    </Grid>
-  </Flex>
+  <Grid cols={{ base: 1, md: 2 }} gap={4}>
+    {[11, 12].map((lv) => (
+      <DashCard key={lv} gap={3}>
+        <Box asChild h={4} w={16}>
+          <Skeleton />
+        </Box>
+        <Box asChild h={14} w={40}>
+          <Skeleton />
+        </Box>
+        <Box asChild h={6} w="full">
+          <Skeleton />
+        </Box>
+        <WinLossHistoryChartSkeleton />
+      </DashCard>
+    ))}
+  </Grid>
 );
 
 export default WinLossHistoryChartSkeleton;

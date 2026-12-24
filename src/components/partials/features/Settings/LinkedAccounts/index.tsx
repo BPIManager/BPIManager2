@@ -21,8 +21,10 @@ export default function LinkedAccountsUi() {
       title={t("settings.linked.title")}
       description={t("settings.linked.desc")}
     >
-      <Box asChild h={9} shrink={0} textStyle="strong">
-        <Button onClick={() => setIsOpen(true)}>{t("common.manage")}</Button>
+      <Box asChild shrink={0}>
+        <Button variant="outline" size="sm" onClick={() => setIsOpen(true)}>
+          {t("common.manage")}
+        </Button>
       </Box>
 
       <LinkedAccountsModal open={isOpen} onOpenChange={setIsOpen} />

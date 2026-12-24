@@ -13,8 +13,8 @@ const RadarSkeleton = () => {
         <Skeleton />
       </Box>
 
-      <Grid cols={{ base: 1, md: 2 }} align="center" gap={8}>
-        <Flex h={75} align="center" justify="center">
+      <Grid cols={{ base: 1, md: 2 }} align="center" gap={{ base: 4, md: 8 }}>
+        <Flex h={{ base: 60, md: 82.5 }} align="center" justify="center">
           <Box position="relative" h={50} w={50}>
             <Surface
               variant="outline"
@@ -47,13 +47,13 @@ const RadarSkeleton = () => {
           </Box>
         </Flex>
 
-        <Flex direction="col" gap={2}>
+        <Grid cols={{ base: 2, md: 1 }} gap={2}>
           {[...Array(6)].map((_, i) => (
             <Box asChild key={i} h={9} w="full">
               <Skeleton />
             </Box>
           ))}
-        </Flex>
+        </Grid>
       </Grid>
     </DashCard>
   );

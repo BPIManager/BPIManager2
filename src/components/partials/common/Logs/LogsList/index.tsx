@@ -1,24 +1,28 @@
-import { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import dayjs from "@/lib/dayjs";
 import { useBatchesList } from "@/hooks/batches/useBatchesList";
-import type { UpdateLog } from "@/types/logs/batches";
-import LogsCard from "../LogsCard/ui";
-import { LogsGroupSkeleton } from "../LogsCard/skeleton";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import CustomPagination from "@/components/partials/common/ListControls/Pagination/ui";
-import Link from "next/link";
-import dayjs from "@/lib/dayjs";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowRightLeft } from "lucide-react";
-import { useTranslation } from "@/hooks/common/useTranslation";
-import type { TranslationKey } from "@/lib/i18n/translations";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
+import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
+import { segmentUnit } from "@/utils/chart/segmentUnit";
+import {
+  groupLogs,
+  sectionTotals,
+  type LogGranularity,
+} from "@/utils/logs/groupLogs";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Swatch from "@/components/ui/complex/data/swatch/swatch";
-import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import LogsRow, { formatDelta } from "../LogsCard/row";
+import TrendChart from "./trendChart";
+import { LogsListSkeleton } from "../LogsCard/skeleton";
 
 interface Props {
   userId: string | undefined;
@@ -27,297 +31,187 @@ interface Props {
   granularity: string;
 }
 
-interface GroupedLog {
-  key: string;
-  label: string;
-  representativeDate: string;
-  logs: UpdateLog[];
-  totalUpdates: number;
-  totalBpiDelta: number;
-}
+/** 1 ページの行数 */
+const PAGE_SIZE = 20;
 
-const PAGE_SIZE = 10;
+const SUMMARY_PATH: Record<LogGranularity, string> = {
+  day: "",
+  week: "week/",
+  month: "month/",
+};
 
-function getGroupKey(date: Date, granularity: string): string {
-  const d = dayjs(date).tz();
-  if (granularity === "week") return d.startOf("isoWeek").format("YYYY-MM-DD");
-  if (granularity === "month") return d.format("YYYY-MM");
-  return d.format("YYYY-MM-DD");
-}
+const GROWN_LABEL = {
+  day: "logs.list.grown.day",
+  week: "logs.list.grown.week",
+  month: "logs.list.grown.month",
+} as const;
 
-function getGroupLabel(
-  key: string,
-  granularity: string,
-  t: (k: TranslationKey) => string,
-): string {
-  if (granularity === "week") {
-    const start = dayjs.tz(key);
-    return `${start.format(t("format.fullDate"))}${t("format.weekRangeSep")}${start.endOf("isoWeek").format(t("format.monthDay"))}`;
-  }
-  if (granularity === "month") {
-    return dayjs.tz(`${key}-01`).format(t("format.monthYear"));
-  }
-  return key;
-}
+const toGranularity = (value: string): LogGranularity =>
+  value === "week" || value === "month" ? value : "day";
 
-function getSummaryPath(
-  userId: string,
-  version: string,
-  granularity: string,
-  representativeDate: string,
-): string {
-  if (granularity === "week")
-    return `/users/${userId}/logs/${version}/summary/week/${representativeDate}`;
-  if (granularity === "month")
-    return `/users/${userId}/logs/${version}/summary/month/${representativeDate}`;
-  return `/users/${userId}/logs/${version}/summary/${representativeDate}`;
-}
-
-const LogsList = ({ userId, version, groupedBy, granularity }: Props) => {
+const LogsList = ({
+  userId,
+  version,
+  groupedBy,
+  granularity: rawGranularity,
+}: Props) => {
   const [page, setPage] = useState(1);
-  const { t } = useTranslation();
+  const { t, tFormat } = useTranslation();
   const { logs, isLoading, isError } = useBatchesList(
     userId,
     version,
     groupedBy,
   );
+  const granularity = toGranularity(rawGranularity);
 
-  const groupedLogs = useMemo(() => {
-    if (!logs) return [];
+  const groups = useMemo(
+    () => groupLogs(logs, granularity),
+    [logs, granularity],
+  );
+  const totals = useMemo(() => sectionTotals(groups), [groups]);
 
-    const groups: Record<string, GroupedLog> = {};
-
-    logs.forEach((log) => {
-      const key = getGroupKey(new Date(log.createdAt), granularity);
-
-      if (!groups[key]) {
-        groups[key] = {
-          key,
-          label: getGroupLabel(key, granularity, t),
-          representativeDate: dayjs(log.createdAt).tz().format("YYYY-MM-DD"),
-          logs: [],
-          totalUpdates: 0,
-          totalBpiDelta: 0,
-        };
-      }
-
-      groups[key].logs.push(log);
-      groups[key].totalUpdates += log.songCount || 0;
-      groups[key].totalBpiDelta += log.diff || 0;
-    });
-
-    return Object.values(groups);
-  }, [logs, granularity, t]);
-
-  const displayGroups = useMemo(() => {
-    const startIndex = (page - 1) * PAGE_SIZE;
-    return groupedLogs.slice(startIndex, startIndex + PAGE_SIZE);
-  }, [groupedLogs, page]);
+  // 粒度やバージョンを切り替えてページ数が減っても、空のページを出さない
+  const lastPage = Math.max(1, Math.ceil(groups.length / PAGE_SIZE));
+  const currentPage = Math.min(page, lastPage);
+  const sections = useMemo(() => {
+    const visible = groups.slice(
+      (currentPage - 1) * PAGE_SIZE,
+      currentPage * PAGE_SIZE,
+    );
+    return [...new Set(visible.map((g) => g.section))].map((key) => ({
+      key,
+      groups: visible.filter((g) => g.section === key),
+    }));
+  }, [groups, currentPage]);
 
   if (isError) return <FetchErrorState error={isError} />;
 
-  if (granularity === "version") {
+  const basePath = `/users/${userId}/logs/${version}`;
+
+  if (rawGranularity === "version") {
     return (
-      <Flex direction="col" align="center" justify="center" gap={4} padY="3xl">
-        <Box asChild textAlign="center" maxW="md">
-          <DashCard gap={4} padding="lg">
-            <Box as={ArrowRightLeft} mx="auto" h={8} w={8} tone="primary" />
-            <Text as="p" textStyle="lead" tone="muted">
-              {t("logs.versionCompareDesc")}
-            </Text>
-            <Box asChild w="full">
-              <Button asChild variant="default">
-                <Link href={`/users/${userId}/logs/${version}/summary/version`}>
-                  {t("logs.versionCompareBtn")}
-                </Link>
-              </Button>
-            </Box>
-          </DashCard>
+      <DashCard hue="version" gap={4}>
+        <CardHeader
+          title={t("logs.granularity.version")}
+          description={t("logs.versionCompareDesc")}
+        />
+        <Box asChild w={{ base: "full", sm: "fit" }}>
+          <Button asChild>
+            <Link href={`${basePath}/summary/version`}>
+              {t("logs.versionCompareBtn")}
+            </Link>
+          </Button>
         </Box>
-      </Flex>
+      </DashCard>
     );
   }
 
-  if (!isLoading && logs?.length === 0) {
-    return <NoDataAlert />;
-  }
+  if (isLoading) return <LogsListSkeleton />;
+  if (groups.length === 0) return <NoDataAlert />;
+
+  // 伸びとグラフは、日・週・月を切り替えても変わらないよう元のログから出す
+  const latest = logs[0];
+  const oldest = logs[logs.length - 1];
+  const grownCount = groups.filter((g) => g.bpiDelta > 0).length;
+
+  const sectionTitle = (key: string) =>
+    granularity === "month"
+      ? tFormat("logs.list.year", { year: key })
+      : dayjs.tz(`${key}-01`).format(t("format.monthYear"));
 
   return (
-    <Flex direction="col" gap={8} position="relative" minH="[50vh]" padB="4xl">
-      <Flex position="relative" direction="col" gap={8} pad="lg">
-        <Swatch
-          paint="track"
-          shape="square"
-          position="absolute"
-          left={10}
-          top={10}
-          bottom={24}
-          w={0.5}
-          display={{ base: "hidden", md: "block" }}
-          aria-hidden="true"
+    <Flex direction="col" gap={4} padB="4xl">
+      <DashCard hue="growth">
+        <CardLead
+          title={tFormat("logs.list.title", {
+            version: getVersionNameFromNumber(version),
+          })}
+          figure={{
+            value: formatDelta(latest.totalBpi - oldest.totalBpi),
+            label: t("dashboard.figure.growth"),
+            sub: tFormat("logs.list.since", {
+              date: dayjs(oldest.createdAt).tz().format("M/D"),
+              bpi: oldest.totalBpi.toFixed(2),
+            }),
+            aside: [
+              {
+                label: t(GROWN_LABEL[granularity]),
+                value: `${grownCount}/${groups.length}`,
+              },
+              {
+                label: t("logs.list.current"),
+                value: latest.totalBpi.toFixed(2),
+              },
+            ],
+          }}
         />
+        {logs.length > 1 && <TrendChart logs={logs} />}
+      </DashCard>
 
-        {isLoading
-          ? [...new Array(3)].map((_, i) => <LogsGroupSkeleton key={i} />)
-          : displayGroups.map((group) => (
-              <Flex direction="col" gap={4} key={group.key} position="relative">
-                <Flex position="relative" z={10} align="center">
-                  <Box
-                    display={{ base: "hidden", md: "flex" }}
-                    w={12}
-                    shrink={0}
-                    justify="center"
-                    aria-hidden="true"
-                  >
-                    <Swatch
-                      paint="primary"
-                      shape="marker"
-                      display="block"
-                      h={3}
-                      w={3}
-                    />
-                  </Box>
-                  <Flex align="center" gap={4}>
-                    <Text as="h2" textStyle="display" tone="default">
-                      {group.label}
-                    </Text>
-                    <Box
-                      asChild
-                      padX="sm"
-                      padY="none"
-                      textStyle="caption"
-                      numeric
-                    >
-                      <Badge variant="secondary">
-                        {group.logs.length} logs
-                      </Badge>
-                    </Box>
-                  </Flex>
-                </Flex>
+      {sections.map((section) => {
+        const total = totals.get(section.key)!;
+        // segmentUnit は整数用のため、0.01 刻みの伸びを 100 倍して選ぶ
+        const perSegment =
+          segmentUnit(Math.max(Math.round(total.maxDelta * 100), 1)) / 100;
+        return (
+          <Box asChild key={section.key} overflow="hidden">
+            <DashCard as="section" hue="growth" padding="none">
+              <Box padX="lg" padY="md">
+                <CardHeader
+                  as="h2"
+                  inline
+                  title={sectionTitle(section.key)}
+                  actions={
+                    <Flex align="baseline" gap={3} numeric>
+                      <Text textStyle="heading" tone="default">
+                        {formatDelta(total.bpiDelta)}
+                      </Text>
+                      <Text textStyle="body" tone="muted">
+                        {total.totalBpi.toFixed(2)}
+                      </Text>
+                    </Flex>
+                  }
+                />
+              </Box>
+              {section.groups.map((group) => {
+                const batchHref = (batchId: string) => ({
+                  pathname: `${basePath}/${batchId}`,
+                  query: { groupedBy },
+                });
+                const byBatch =
+                  granularity === "day" && groupedBy === "createdAt";
+                const single = byBatch && group.logs.length === 1;
+                return (
+                  <LogsRow
+                    key={group.key}
+                    group={group}
+                    granularity={granularity}
+                    maxDelta={total.maxDelta}
+                    perSegment={perSegment}
+                    href={
+                      single
+                        ? batchHref(group.logs[0].batchId)
+                        : {
+                            pathname: `${basePath}/summary/${SUMMARY_PATH[granularity]}${group.representativeDate}`,
+                            query: { groupedBy },
+                          }
+                    }
+                    batchHref={byBatch && !single ? batchHref : undefined}
+                  />
+                );
+              })}
+            </DashCard>
+          </Box>
+        );
+      })}
 
-                <Flex direction="col" gap={4} padL={{ md: "3xl" }}>
-                  {granularity !== "day" ? (
-                    <Box asChild display="block">
-                      <Link
-                        href={{
-                          pathname: getSummaryPath(
-                            userId ?? "",
-                            version,
-                            granularity,
-                            group.representativeDate,
-                          ),
-                          query: { groupedBy },
-                        }}
-                      >
-                        <Surface padding="lg" interactive cursor="pointer">
-                          <Flex gap={8}>
-                            <Flex direction="col">
-                              <Text textStyle="label" tone="muted">
-                                {t("logs.totalUpdates")}
-                              </Text>
-                              <Text textStyle="title" tone="default">
-                                {group.totalUpdates}{" "}
-                                <Text textStyle="body" tone="muted">
-                                  songs
-                                </Text>
-                              </Text>
-                            </Flex>
-                            <Flex direction="col">
-                              <Text textStyle="label" tone="muted">
-                                {t("logs.totalBpiDelta")}
-                              </Text>
-                              <Text
-                                textStyle="title"
-                                tone={
-                                  group.totalBpiDelta >= 0
-                                    ? "success"
-                                    : "danger"
-                                }
-                              >
-                                {group.totalBpiDelta >= 0 ? "+" : ""}
-                                {group.totalBpiDelta.toFixed(2)}
-                              </Text>
-                            </Flex>
-                          </Flex>
-                        </Surface>
-                      </Link>
-                    </Box>
-                  ) : (
-                    <>
-                      <Surface padding="lg">
-                        <Flex
-                          wrap="wrap"
-                          align="center"
-                          justify="between"
-                          gap={4}
-                        >
-                          <Flex gap={8}>
-                            <Flex direction="col">
-                              <Text textStyle="label" tone="muted">
-                                {t("logs.totalUpdates")}
-                              </Text>
-                              <Text textStyle="title" tone="default">
-                                {group.totalUpdates}{" "}
-                                <Text textStyle="body" tone="muted">
-                                  songs
-                                </Text>
-                              </Text>
-                            </Flex>
-                            <Flex direction="col">
-                              <Text textStyle="label" tone="muted">
-                                {t("logs.totalBpiDelta")}
-                              </Text>
-                              <Text
-                                textStyle="title"
-                                tone={
-                                  group.totalBpiDelta >= 0
-                                    ? "success"
-                                    : "danger"
-                                }
-                              >
-                                {group.totalBpiDelta >= 0 ? "+" : ""}
-                                {group.totalBpiDelta.toFixed(2)}
-                              </Text>
-                            </Flex>
-                          </Flex>
-                          <Button
-                            shape="pill"
-                            asChild
-                            variant="outline"
-                            size="sm"
-                          >
-                            <Link
-                              href={{
-                                pathname: `/users/${userId}/logs/${version}/summary/${group.representativeDate}`,
-                                query: { groupedBy },
-                              }}
-                            >
-                              {t("logs.viewDetail")}
-                            </Link>
-                          </Button>
-                        </Flex>
-                      </Surface>
-                      <Flex direction="col" gap={3}>
-                        {group.logs.map((log) => (
-                          <LogsCard key={log.batchId} log={log} />
-                        ))}
-                      </Flex>
-                    </>
-                  )}
-                </Flex>
-              </Flex>
-            ))}
-      </Flex>
-
-      {!isLoading && groupedLogs.length > PAGE_SIZE && (
-        <Box>
-          <CustomPagination
-            count={groupedLogs.length}
-            pageSize={PAGE_SIZE}
-            page={page}
-            onPageChange={setPage}
-          />
-        </Box>
+      {groups.length > PAGE_SIZE && (
+        <CustomPagination
+          count={groups.length}
+          pageSize={PAGE_SIZE}
+          page={currentPage}
+          onPageChange={setPage}
+        />
       )}
     </Flex>
   );

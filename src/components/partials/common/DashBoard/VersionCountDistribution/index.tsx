@@ -10,6 +10,7 @@ import {
   verNameArr,
   versionTitles,
 } from "@/constants/iidx/versionTitles";
+import { useVersionHeadline } from "@/hooks/dashboard/useDistributionHeadline";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 interface VersionCountDistributionSectionProps {
@@ -28,10 +29,13 @@ const KNOWN_VERSION_LABELS = versionTitles
   .map((v) => v.num)
   .filter((n) => n !== "INF");
 
-const getVersionColor = (label: string) => {
-  const n = Number(label);
-  if (Number.isNaN(n)) return "hsl(220 10% 55%)";
-  return `hsl(${(n * 47) % 360} 55% 55%)`;
+/** 選んでいるバージョンだけをテーマの色で塗り、古いものほど地の色に近づける */
+const versionColor = (label: string, version: string) => {
+  if (label === version) return "hsl(var(--bpim-primary))";
+  const age = Number(version) - Number(label);
+  if (Number.isNaN(age)) return "hsl(var(--bpim-text-subtle))";
+  const share = Math.max(20, 62 - Math.abs(age) * 6);
+  return `color-mix(in oklab, hsl(var(--bpim-text-muted)) ${share}%, hsl(var(--bpim-surface)))`;
 };
 
 // サーバー側の並び（新しい順、INFINITASは数値バージョンの後ろ、不明は末尾）に合わせる
@@ -50,7 +54,7 @@ const VersionCountDistributionSection = ({
   showCompareAction = false,
 }: VersionCountDistributionSectionProps) => {
   const router = useRouter();
-  const { levels, diffs } = useStatsFilter();
+  const { version, levels, diffs } = useStatsFilter();
   const { t } = useTranslation();
   const effectiveMyName = myName ?? t("dashboard.me");
 
@@ -65,6 +69,12 @@ const VersionCountDistributionSection = ({
   } = useVersionCountDistribution(myUserId, levels, diffs);
   const { distribution: rivalDist, isLoading: rivalLoading } =
     useVersionCountDistribution(effectiveRivalUserId, levels, diffs);
+
+  const headline = useVersionHeadline(
+    myDist ?? [],
+    version,
+    getVersionNameFromNumber(version),
+  );
 
   const formatLabel = (label: string) =>
     label === UNKNOWN_LABEL
@@ -132,9 +142,11 @@ const VersionCountDistributionSection = ({
   return (
     <DistributionChart
       title={t("dashboard.versionCount.title")}
+      hue="version"
+      headline={headline}
       myData={align(myDist)}
       isLoading={isLoading}
-      getColor={getVersionColor}
+      getColor={(label) => versionColor(label, version)}
       myName={effectiveMyName}
       skeletonCount={8}
       formatLabel={formatLabel}

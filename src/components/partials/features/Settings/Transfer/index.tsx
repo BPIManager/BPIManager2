@@ -60,9 +60,10 @@ export default function TransferUi() {
         </>
       }
     >
-      <Box asChild w={{ base: "full", md: "auto" }} minW={25} gap={2}>
+      <Box asChild shrink={0}>
         <Button
           variant="outline"
+          size="sm"
           onClick={handleOpenConfirm}
           disabled={isSyncing}
         >

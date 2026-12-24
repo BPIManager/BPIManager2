@@ -21,7 +21,6 @@ import AnalyticsComparisonTable from "@/components/partials/features/Analytics/T
 import SavedComparisonsActions from "@/components/partials/features/Analytics/SavedComparisons";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
@@ -244,23 +243,19 @@ export default function AnalyticsPage() {
                 />
               </Flex>
 
-              <Box asChild overflow="hidden">
-                <DashCard padding="sm">
-                  <AnalyticsComparisonTable
-                    songs={songs}
-                    isLoading={isLoading}
-                    error={error}
-                    rivalLabel={labels.join(" / ")}
-                    labels={labels}
-                    version={version}
-                    onScoreSaved={refresh}
-                    withBestVersionFilter={
-                      targets[0]?.kind === "self-best" ||
-                      targets[0]?.kind === "self-best-excl"
-                    }
-                  />
-                </DashCard>
-              </Box>
+              <AnalyticsComparisonTable
+                songs={songs}
+                isLoading={isLoading}
+                error={error}
+                rivalLabel={labels.join(" / ")}
+                labels={labels}
+                version={version}
+                onScoreSaved={refresh}
+                withBestVersionFilter={
+                  targets[0]?.kind === "self-best" ||
+                  targets[0]?.kind === "self-best-excl"
+                }
+              />
             </Flex>
           )}
         </PageContainer>

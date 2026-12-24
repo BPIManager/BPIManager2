@@ -1050,12 +1050,6 @@ export const analyticsTranslations = {
     "zh-TW": "對綜合BPI的貢獻 +{value}",
     ko: "종합BPI 기여 +{value}",
   },
-  "optimizer.bpiJourney.songsAchieved": {
-    ja: "{achieved} / {total} 曲で目標達成",
-    en: "{achieved} / {total} songs achieved",
-    "zh-TW": "{achieved} / {total} 首曲達成目標",
-    ko: "{achieved} / {total} 곡 목표 달성",
-  },
   "optimizer.customGoal.currentScore": {
     ja: "現在のスコア {score}（{rate}%）",
     en: "Current: {score} ({rate}%)",
@@ -1386,30 +1380,6 @@ export const analyticsTranslations = {
     ko: "내 BPI",
   },
   "scatter.diff": { ja: "差", en: "Diff", "zh-TW": "差", ko: "차이" },
-  "scatter.diagonalDescPre": {
-    ja: "対角線より上 = ",
-    en: "Above diagonal = beats ",
-    "zh-TW": "對角線以上 = 超過",
-    ko: "대각선 위 = ",
-  },
-  "scatter.diagonalDescMid": {
-    ja: "を上回っている曲 / 下 = 下回っている曲",
-    en: " / Below = trails",
-    "zh-TW": "的曲 / 以下 = 落後",
-    ko: "을 상회하는 곡 / 아래 = 하회하는 곡",
-  },
-  "scatter.loginToCompare": {
-    ja: "（ログインすると自分のBPIと比較できます）",
-    en: "(Log in to compare with your BPI.)",
-    "zh-TW": "（登入後可與自己的BPI比較）",
-    ko: "（로그인하면 내 BPI와 비교할 수 있습니다）",
-  },
-  "scatter.noVersionData": {
-    ja: "（このバージョンのスコアデータがありません）",
-    en: "(No score data for this version.)",
-    "zh-TW": "（此版本無成績資料）",
-    ko: "（이 버전의 점수 데이터가 없습니다）",
-  },
   "scatter.aboveAvg": {
     ja: "ランク平均より上（カテゴリ色）",
     en: "Above avg (category color)",
@@ -1436,6 +1406,48 @@ export const analyticsTranslations = {
   },
 
   // AAATableFilter
+  "aaa.filter.sort": {
+    ja: "並び",
+    en: "Sort",
+    "zh-TW": "排序",
+    ko: "정렬",
+  },
+  "aaa.filter.show": {
+    ja: "表示",
+    en: "Show",
+    "zh-TW": "顯示",
+    ko: "표시",
+  },
+  "aaa.filter.within": {
+    ja: "あと何点以内",
+    en: "Within … points",
+    "zh-TW": "還差幾分以內",
+    ko: "남은 점수 이내",
+  },
+  "aaa.filter.achieved": {
+    ja: "達成済み",
+    en: "Achieved",
+    "zh-TW": "已達成",
+    ko: "달성",
+  },
+  "aaa.filter.unachieved": {
+    ja: "未達成",
+    en: "Not achieved",
+    "zh-TW": "未達成",
+    ko: "미달성",
+  },
+  "aaaTable.achieved": {
+    ja: "達成した曲",
+    en: "Songs achieved",
+    "zh-TW": "已達成曲目",
+    ko: "달성한 곡",
+  },
+  "aaaTable.ofTotal": {
+    ja: "{total}曲中",
+    en: "of {total} songs",
+    "zh-TW": "共 {total} 首",
+    ko: "{total}곡 중",
+  },
   "aaa.filter.goal": {
     ja: "目標",
     en: "Goal",
@@ -1478,12 +1490,6 @@ export const analyticsTranslations = {
     "zh-TW": "距目標剩餘",
     ko: "목표까지",
   },
-  "aaa.filter.distToGoal.unit": {
-    ja: "点以内",
-    en: "pts or less",
-    "zh-TW": "分以內",
-    ko: "점 이내",
-  },
   "aaa.filter.cardDisplay": {
     ja: "カード表示",
     en: "Card View",
@@ -1497,12 +1503,6 @@ export const analyticsTranslations = {
     en: "Song Name",
     "zh-TW": "樂曲名稱",
     ko: "악곡명",
-  },
-  "arenaAvg.filter.search": {
-    ja: "検索...",
-    en: "Search...",
-    "zh-TW": "搜尋...",
-    ko: "검색...",
   },
   "arenaAvg.filter.label": {
     ja: "フィルタ",

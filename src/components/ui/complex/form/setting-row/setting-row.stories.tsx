@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Download, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
+import SettingRow, {
+  SettingGroup,
+} from "@/components/ui/complex/form/setting-row/setting-row";
 
 const meta = {
   title: "Form/SettingRow",
@@ -14,12 +16,14 @@ const meta = {
   parameters: { layout: "padded" },
   render: (args) => (
     <div className="max-w-3xl">
-      <SettingRow {...args}>
-        <Button variant="outline" className="w-full gap-2 md:w-auto">
-          <LayoutDashboard className="h-4 w-4" />
-          編集する
-        </Button>
-      </SettingRow>
+      <SettingGroup title="表示">
+        <SettingRow {...args}>
+          <Button variant="outline" size="sm">
+            <LayoutDashboard className="h-4 w-4" />
+            編集する
+          </Button>
+        </SettingRow>
+      </SettingGroup>
     </div>
   ),
 } satisfies Meta<typeof SettingRow>;
@@ -30,4 +34,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const WithoutDescription: Story = {
   args: { title: "データの書き出し", description: undefined, icon: Download },
+};
+export const Danger: Story = {
+  args: { title: "アカウントの削除", icon: Download, danger: true },
 };

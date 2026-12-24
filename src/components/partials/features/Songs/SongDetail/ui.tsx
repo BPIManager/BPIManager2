@@ -1,14 +1,16 @@
 import { useMemo } from "react";
 import ElementBars from "@/components/ui/complex/iidx/element-bars/element-bars";
-import DifficultyBadge from "@/components/ui/complex/iidx/difficulty-badge/difficulty-badge";
 import { buildTextageUrl, buildChartViewerUrl } from "@/utils/songs/links";
 import type { SongElement } from "@/types/songs/songElements";
 import type { SongListItem } from "@/types/songs/songInfo";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Grid from "@/components/ui/complex/layout/box/grid";
-import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import { ExternalLink } from "lucide-react";
+import Box from "@/components/ui/complex/layout/box/box";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
+import CardFigure from "@/components/ui/complex/data/card-figure/card-figure";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 
 // ---- helpers ----------------------------------------------------------------
 
@@ -35,157 +37,68 @@ function SongMetaCard({ song, elements }: SongMetaCardProps) {
   );
   const youtubeUrl = useMemo(() => buildYouTubeUrl(song), [song]);
 
+  const links = [
+    { label: "textage 1P", href: textage1pUrl },
+    { label: "textage 2P", href: textage2pUrl },
+    { label: "Chart Viewer", href: chartViewerUrl },
+    { label: "YouTube", href: youtubeUrl },
+  ].filter((l): l is { label: string; href: string } => !!l.href);
+  const scores = [
+    { label: "WR", score: song.wrScore },
+    { label: "皆伝平均", score: song.kaidenAvg },
+  ].flatMap(({ label, score }) =>
+    score ? [{ label, value: String(score) }] : [],
+  );
+
   return (
-    <Flex
-      asChild
-      direction={{ base: "col", sm: "row" }}
-      gap={4}
-      align={{ sm: "start" }}
-    >
-      <DashCard padding="md">
-        <Flex flex={1} direction="col" gap={3}>
-          <Flex direction="col" gap={1.5}>
-            <Text as="p" textStyle="title" tone="default">
-              {song.title}
-            </Text>
-            <Flex wrap="wrap" align="center" gap={2}>
-              <DifficultyBadge
-                difficulty={song.difficulty}
-                level={song.difficultyLevel}
-                size="md"
-              />
-              {textage1pUrl && textage2pUrl && (
-                <Surface
-                  display="inline-flex"
-                  variant="outline"
-                  overflow="hidden"
-                >
-                  <Surface
-                    variant="tint"
-                    shape="square"
-                    padding="sm"
-                    interactive
-                    rule="right"
-                    as="a"
-                    href={textage1pUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    textStyle="label"
-                    tone="muted"
-                  >
-                    textage 1P
-                  </Surface>
-                  <Surface
-                    variant="tint"
-                    shape="square"
-                    padding="sm"
-                    interactive
-                    as="a"
-                    href={textage2pUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    textStyle="label"
-                    tone="muted"
-                  >
-                    2P
-                  </Surface>
-                </Surface>
-              )}
-              {chartViewerUrl && (
-                <Surface
-                  display="inline-flex"
-                  padding="sm"
-                  interactive
-                  as="a"
-                  href={chartViewerUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  align="center"
-                  gap={1}
-                  textStyle="label"
-                  tone="muted"
-                >
-                  Chart Viewer
-                </Surface>
-              )}
-              <Surface
-                display="inline-flex"
-                padding="sm"
-                interactive
-                as="a"
-                href={youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                align="center"
-                gap={1}
-                textStyle="label"
-                tone="muted"
-              >
-                YouTube
-              </Surface>
-            </Flex>
-          </Flex>
-
-          <Grid cols={2} gap={2} textStyle="body">
-            <Surface display="flex" padding="sm" direction="col" gap={0.5}>
-              <Text as="p" textStyle="label" tone="muted">
-                Notes
-              </Text>
-              <Text as="p" textStyle="strong" numeric tone="default">
-                {song.notes}
-              </Text>
-            </Surface>
-            <Surface display="flex" padding="sm" direction="col" gap={0.5}>
-              <Text as="p" textStyle="label" tone="muted">
-                BPM
-              </Text>
-              <Text as="p" textStyle="strong" numeric tone="default">
-                {song.bpm}
-              </Text>
-            </Surface>
-            {song.wrScore && (
-              <Surface display="flex" padding="sm" direction="col" gap={0.5}>
-                <Text as="p" textStyle="label" tone="muted">
-                  WR Score
-                </Text>
-                <Text as="p" textStyle="strong" numeric tone="default">
-                  {song.wrScore}
-                </Text>
-              </Surface>
-            )}
-            {song.kaidenAvg && (
-              <Surface display="flex" padding="sm" direction="col" gap={0.5}>
-                <Text as="p" textStyle="label" tone="muted">
-                  皆伝平均
-                </Text>
-                <Text as="p" textStyle="strong" numeric tone="default">
-                  {song.kaidenAvg}
-                </Text>
-              </Surface>
-            )}
-          </Grid>
-        </Flex>
-
-        <Flex
-          as="section"
-          w={{ base: "full", sm: 96 }}
-          shrink={0}
-          direction="col"
-          gap={2}
-        >
-          <Text as="h3" textStyle="bodyStrong" tone="default">
-            楽曲内評価
+    <DashCard gap={4}>
+      <Flex align="center" gap={2}>
+        <DifficultyChip difficulty={song.difficulty} shape="level">
+          {song.difficultyLevel}
+        </DifficultyChip>
+        <Text as="h1" minW={0} textStyle="title" tone="default">
+          {song.title}
+        </Text>
+      </Flex>
+      <CardFigure
+        tone="primary"
+        value={String(song.notes)}
+        label="ノーツ"
+        sub={`BPM ${song.bpm}`}
+        aside={scores}
+      />
+      <Flex as="section" direction="col" gap={2} rule="top" padT="lg">
+        <Text as="h2" textStyle="bodyStrong" tone="default">
+          楽曲内評価
+        </Text>
+        {song.elements ? (
+          <ElementBars elements={elements} songId={song.songId} />
+        ) : (
+          <Text as="p" textStyle="body" tone="muted">
+            この譜面はまだ解析していません
           </Text>
-          {song.elements ? (
-            <ElementBars elements={elements} songId={song.songId} />
-          ) : (
-            <Text as="p" textStyle="body" tone="muted">
-              この譜面はまだ解析していません
-            </Text>
-          )}
-        </Flex>
-      </DashCard>
-    </Flex>
+        )}
+      </Flex>
+      <Flex wrap="wrap" gapX={4} gapY={2} rule="top" padT="lg">
+        {links.map(({ label, href }) => (
+          <TextLink
+            key={label}
+            variant="quiet"
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            display="inline-flex"
+            align="center"
+            gap={1}
+            textStyle="bodyStrong"
+            tone="muted"
+          >
+            {label}
+            <Box as={ExternalLink} h={3} w={3} aria-hidden />
+          </TextLink>
+        ))}
+      </Flex>
+    </DashCard>
   );
 }
 

@@ -12,6 +12,8 @@ export interface CompactSongRowValue {
   value: ReactNode;
   /** 値の色。見出しは常に控えめな色 */
   tone?: Tone;
+  /** 並び順を決めている値。大きく出す */
+  lead?: boolean;
 }
 
 interface CompactSongRowProps {
@@ -79,7 +81,10 @@ export default function CompactSongRow({
             <Text textStyle="label" tone="subtle">
               {v.label}
             </Text>
-            <Text textStyle="heading" tone={v.tone ?? "default"}>
+            <Text
+              textStyle={v.lead ? "title" : "heading"}
+              tone={v.tone ?? "default"}
+            >
               {v.value}
             </Text>
           </Flex>
