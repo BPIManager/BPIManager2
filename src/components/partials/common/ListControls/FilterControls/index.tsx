@@ -73,6 +73,8 @@ interface FilterCheckboxGroupProps<T> {
   selected: T[] | undefined;
   onToggle: (item: T) => void;
   getLabel?: (item: T) => string | number;
+  /** 見出しを出さず、ほかの項目と同じ行に並べる（チェックの当たり判定が左右 12px 広いため、間隔はこれより詰めない） */
+  inline?: boolean;
 }
 
 export const FilterCheckboxGroup = <T extends string | number>({
@@ -81,37 +83,43 @@ export const FilterCheckboxGroup = <T extends string | number>({
   selected,
   onToggle,
   getLabel,
+  inline = false,
 }: FilterCheckboxGroupProps<T>) => {
   const groupId = useId();
-  return (
-    <FilterField label={label}>
-      <Flex direction="row" wrap="wrap" align="center" gap={4}>
-        {items.map((item) => {
-          const id = `${groupId}-${item}`;
-          return (
-            <Flex key={String(item)} align="center" gap={2}>
-              <Box asChild h={4} w={4}>
-                <Checkbox
-                  id={id}
-                  checked={selected?.includes(item)}
-                  onCheckedChange={() => onToggle(item)}
-                />
-              </Box>
-              <Box
-                asChild
-                textStyle="bodyStrong"
-                tone="default"
-                cursor="pointer"
-                select="none"
-              >
-                <Label htmlFor={id}>{getLabel ? getLabel(item) : item}</Label>
-              </Box>
-            </Flex>
-          );
-        })}
-      </Flex>
-    </FilterField>
+  const boxes = (
+    <Flex
+      role="group"
+      aria-label={label}
+      wrap={inline ? undefined : "wrap"}
+      align="center"
+      gap={inline ? 3 : 4}
+    >
+      {items.map((item) => {
+        const id = `${groupId}-${item}`;
+        return (
+          <Flex key={String(item)} align="center" gap={inline ? 1 : 2}>
+            <Box asChild h={4} w={4}>
+              <Checkbox
+                id={id}
+                checked={selected?.includes(item)}
+                onCheckedChange={() => onToggle(item)}
+              />
+            </Box>
+            <Box
+              asChild
+              textStyle="bodyStrong"
+              tone="default"
+              cursor="pointer"
+              select="none"
+            >
+              <Label htmlFor={id}>{getLabel ? getLabel(item) : item}</Label>
+            </Box>
+          </Flex>
+        );
+      })}
+    </Flex>
   );
+  return inline ? boxes : <FilterField label={label}>{boxes}</FilterField>;
 };
 
 export const FilterStickyToggle = ({

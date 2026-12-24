@@ -20,6 +20,7 @@ import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import {
   FilterBarContainer,
+  FilterCheckboxGroup,
   FilterSearchInput,
   FilterSelect,
 } from "@/components/partials/common/ListControls/FilterControls";
@@ -30,7 +31,6 @@ import { SELF_BEST_COMPARE } from "@/constants/logic/compareTarget";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { type TranslationKey } from "@/lib/i18n/translations";
 import { countAdvancedFilters } from "@/utils/songs/advancedFilterCount";
-import ToggleChip from "@/components/ui/complex/form/toggle-chip/toggle-chip";
 import ScrollStrip from "@/components/ui/complex/layout/scroll-strip/scroll-strip";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -138,58 +138,46 @@ const SongFilterBar = ({
   const sortSelectValue =
     features.rivals && currentSortKey === "bpi" ? "myBpi" : currentSortKey;
 
-  const chips = (
-    items: (number | string)[],
-    selected: (number | string)[] | undefined,
-    label: string,
-    onToggle: (v: never) => void,
-    text: (v: number | string) => string,
-  ) => (
-    <Flex role="group" aria-label={label} gap={1.5} shrink={0}>
-      {items.map((v) => (
-        <ToggleChip
-          key={v}
-          appearance="gauge"
-          size="sm"
-          pressed={!!selected?.includes(v)}
-          aria-label={typeof v === "string" ? v : undefined}
-          onClick={() => onToggle(v as never)}
-        >
-          {text(v)}
-        </ToggleChip>
-      ))}
-    </Flex>
-  );
-
-  const chipRow = (
-    <Flex gap={3}>
-      {features.levelItems.length > 1 &&
-        chips(
-          features.levelItems,
-          params.levels,
-          t("filter.label.level"),
-          (v: number) =>
-            onParamsChange({ levels: toggleArrayItem(params.levels, v) }),
-          (v) => `☆${v}`,
-        )}
-      {chips(
-        features.difficultyItems,
-        params.difficulties,
-        t("filter.label.difficulty"),
-        (v: string) =>
+  const checkRow = (
+    <Flex
+      wrap={features.levelItems.length > 2 ? undefined : "wrap"}
+      align="center"
+      gapX={4}
+      gapY={2}
+      minH={8}
+    >
+      {features.levelItems.length > 1 && (
+        <FilterCheckboxGroup
+          inline
+          label={t("filter.label.level")}
+          items={features.levelItems}
+          selected={params.levels}
+          onToggle={(v) =>
+            onParamsChange({ levels: toggleArrayItem(params.levels, v) })
+          }
+          getLabel={(v) => `☆${v}`}
+        />
+      )}
+      <FilterCheckboxGroup
+        inline
+        label={t("filter.label.difficulty")}
+        items={features.difficultyItems}
+        selected={params.difficulties}
+        onToggle={(v) =>
           onParamsChange({
             difficulties: toggleArrayItem(params.difficulties, v),
-          }),
-        (v) => String(v)[0],
-      )}
+          })
+        }
+        getLabel={(v) => String(v)[0]}
+      />
     </Flex>
   );
   // レベルを全部並べる全曲の一覧だけ、横にスクロールさせる
   const toggles =
     features.levelItems.length > 2 ? (
-      <ScrollStrip>{chipRow}</ScrollStrip>
+      <ScrollStrip>{checkRow}</ScrollStrip>
     ) : (
-      chipRow
+      checkRow
     );
 
   return (
