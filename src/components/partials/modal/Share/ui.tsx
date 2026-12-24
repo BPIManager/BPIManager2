@@ -1,63 +1,134 @@
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
+import NativeSelect from "@/components/ui/complex/form/native-select/native-select";
+import ShareCardPreview from "@/components/ui/complex/media/share-card-preview/share-card-preview";
+import Notice from "@/components/ui/complex/feedback/notice/notice";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import { useState, type RefObject } from "react";
+import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import type { ShareCardShape, ShareCardSong } from "@/types/share/card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
-interface ShareTarget {
-  elements: {
-    summary?: RefObject<HTMLElement | null>;
-    ranking?: RefObject<HTMLElement | null>;
-    list?: RefObject<HTMLElement | null>;
-  };
-  shareData: { bpi: number; diff: number; rank: number; updateCount: number };
+/** day・song は描き起こしたカード、screen は今の画面を写した画像 */
+export type ShareTab = "day" | "song" | "screen";
+export type ScreenTarget = "summary" | "ranking" | "list";
+
+interface CardProps {
+  url: string | null;
+  isRendering: boolean;
+  isError: boolean;
+  shape: ShareCardShape;
+  onShapeChange: (shape: ShareCardShape) => void;
+  showName: boolean;
+  onShowNameChange: (show: boolean) => void;
+  songs: ShareCardSong[];
+  songIndex: number;
+  onSongChange: (index: number) => void;
+  onSave: () => void;
+  onCopyText: () => void;
 }
 
-interface ShareModalProps {
+interface ScreenProps {
+  target: ScreenTarget;
+  onTargetChange: (target: ScreenTarget) => void;
+}
+
+interface ShareResultModalUIProps {
   isOpen: boolean;
   onClose: () => void;
-  target: ShareTarget;
-  onShare: (
-    element: HTMLElement | null,
-    text: string,
-    width?: number,
-  ) => Promise<boolean>;
-  isSharing: boolean;
-  /** 選択された共有種別が変わるたびに通知する。呼び出し元がタブ切り替え等の表示側の関心事を判断する */
-  onShareTypeChange?: (shareType: string) => void;
+  tab: ShareTab;
+  onTabChange: (tab: ShareTab) => void;
+  card: CardProps;
+  screen: ScreenProps;
+  onShare: () => void;
+  isBusy: boolean;
+  canShare: boolean;
 }
 
-const ShareResultModal = ({
-  isOpen,
-  onClose,
-  target,
-  onShare,
-  isSharing,
-  onShareTypeChange,
-}: ShareModalProps) => {
+const CardSection = ({ card, tab }: { card: CardProps; tab: ShareTab }) => {
   const { t } = useTranslation();
-  const [shareType, setShareType] = useState("summary");
+  return (
+    <>
+      <ShareCardPreview
+        src={card.url}
+        alt={t("share.card.alt")}
+        shape={card.shape}
+        busy={card.isRendering}
+      />
+      {card.isError && (
+        <Notice tone="danger">{t("share.card.error")}</Notice>
+      )}
 
-  const handleExecute = async () => {
-    const { elements, shareData } = target;
-    const el =
-      shareType === "summary"
-        ? (elements.summary?.current ?? null)
-        : shareType === "ranking"
-          ? (elements.ranking?.current ?? null)
-          : (elements.list?.current ?? null);
-    if (!el) return;
-    const text = `${t("share.tweet.header")}\n${t("share.tweet.updateCount")}${shareData.updateCount}${t("share.tweet.countUnit")}\n\n${t("share.tweet.totalBpi")} ${shareData.bpi.toFixed(2)} (${shareData.diff >= 0 ? "+" : ""}${shareData.diff.toFixed(2)})\n${t("share.tweet.estimatedRank")} ${shareData.rank.toLocaleString()}${t("share.tweet.rankUnit")} #BPIM2 #IIDX\n${window.location.href}`;
-    if (await onShare(el, text)) onClose();
-  };
+      {tab === "song" && (
+        <FilterField label={t("share.card.song")} htmlFor="share-card-song">
+          <NativeSelect
+            id="share-card-song"
+            value={card.songIndex}
+            onChange={(e) => card.onSongChange(Number(e.target.value))}
+          >
+            {card.songs.map((song, i) => (
+              <option key={i} value={i}>
+                {song.title}
+              </option>
+            ))}
+          </NativeSelect>
+        </FilterField>
+      )}
 
-  const options = [
+      <Flex align="center" justify="between" wrap="wrap" gap={3}>
+        <SegmentedControl
+          size="sm"
+          label={t("share.shape.label")}
+          value={card.shape}
+          onChange={card.onShapeChange}
+          options={[
+            { value: "wide", label: t("share.shape.wide") },
+            { value: "tall", label: t("share.shape.tall") },
+          ]}
+        />
+        <Flex align="center" gap={2}>
+          <Switch
+            id="share-card-name"
+            checked={card.showName}
+            onCheckedChange={card.onShowNameChange}
+          />
+          <Box asChild cursor="pointer" textStyle="body" tone="default">
+            <Label htmlFor="share-card-name">{t("share.card.showName")}</Label>
+          </Box>
+        </Flex>
+      </Flex>
+
+      <Flex gap={2}>
+        <Box asChild flex={1}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={card.onSave}
+            disabled={card.isRendering || card.isError}
+          >
+            {t("share.card.save")}
+          </Button>
+        </Box>
+        <Box asChild flex={1}>
+          <Button variant="outline" size="sm" onClick={card.onCopyText}>
+            {t("share.card.copyText")}
+          </Button>
+        </Box>
+      </Flex>
+    </>
+  );
+};
+
+const ScreenSection = ({ target, onTargetChange }: ScreenProps) => {
+  const { t } = useTranslation();
+  const options: { id: ScreenTarget; label: string; desc: string }[] = [
     {
       id: "summary",
       label: t("share.option.summary.label"),
@@ -76,75 +147,106 @@ const ShareResultModal = ({
   ];
 
   return (
+    <>
+      <Text as="p" textStyle="body" prose tone="muted">
+        {t("share.description")}
+      </Text>
+
+      <Flex asChild direction="col" gap={3}>
+        <RadioGroup
+          value={target}
+          onValueChange={(value) => onTargetChange(value as ScreenTarget)}
+        >
+          {options.map((opt) => (
+            <Surface
+              display="flex"
+              padding="md"
+              interactive
+              key={opt.id}
+              align="start"
+              gap={4}
+            >
+              <Box asChild mt={1} tone="default">
+                <RadioGroupItem value={opt.id} id={opt.id} />
+              </Box>
+              <Flex
+                asChild
+                direction="col"
+                gap={1}
+                cursor="pointer"
+                align="start"
+              >
+                <Label htmlFor={opt.id}>
+                  <Text textStyle="heading" tone="default">
+                    {opt.label}
+                  </Text>
+                  <Text textStyle="caption" tone="muted">
+                    {opt.desc}
+                  </Text>
+                </Label>
+              </Flex>
+            </Surface>
+          ))}
+        </RadioGroup>
+      </Flex>
+    </>
+  );
+};
+
+const ShareResultModalUI = ({
+  isOpen,
+  onClose,
+  tab,
+  onTabChange,
+  card,
+  screen,
+  onShare,
+  isBusy,
+  canShare,
+}: ShareResultModalUIProps) => {
+  const { t } = useTranslation();
+  return (
     <ResponsiveSheet
-      size="sm"
+      size="md"
       open={isOpen}
       onOpenChange={(open) => !open && onClose()}
       title={t("share.title")}
       footer={
         <>
           <Box asChild flex={1} tone="muted">
-            <Button variant="ghost" onClick={onClose} disabled={isSharing}>
+            <Button variant="ghost" onClick={onClose} disabled={isBusy}>
               {t("common.cancel")}
             </Button>
           </Box>
           <Box asChild flex={1} textStyle="strong">
-            <Button disabled={isSharing} onClick={handleExecute}>
-              {isSharing ? <LoadingSpinner size="sm" /> : null}
-              {isSharing ? t("share.processing") : t("share.share")}
+            <Button disabled={isBusy || !canShare} onClick={onShare}>
+              {isBusy ? <LoadingSpinner size="sm" /> : null}
+              {isBusy ? t("share.processing") : t("share.share")}
             </Button>
           </Box>
         </>
       }
     >
-      <Flex padY="lg" direction="col" gap={4}>
-        <Text as="p" textStyle="body" prose tone="muted">
-          {t("share.description")}
-        </Text>
-
-        <Flex asChild direction="col" gap={4}>
-          <RadioGroup
-            value={shareType}
-            onValueChange={(val) => {
-              setShareType(val);
-              onShareTypeChange?.(val);
-            }}
-          >
-            {options.map((opt) => (
-              <Surface
-                display="flex"
-                padding="md"
-                interactive
-                key={opt.id}
-                align="start"
-                gap={4}
-              >
-                <Box asChild mt={1} tone="default">
-                  <RadioGroupItem value={opt.id} id={opt.id} />
-                </Box>
-                <Flex
-                  asChild
-                  direction="col"
-                  gap={1}
-                  cursor="pointer"
-                  align="start"
-                >
-                  <Label htmlFor={opt.id}>
-                    <Text textStyle="heading" tone="default">
-                      {opt.label}
-                    </Text>
-                    <Text textStyle="caption" tone="muted">
-                      {opt.desc}
-                    </Text>
-                  </Label>
-                </Flex>
-              </Surface>
-            ))}
-          </RadioGroup>
-        </Flex>
+      <Flex padY="sm" direction="col" gap={4}>
+        <SegmentedControl
+          fullWidth
+          label={t("share.tab.label")}
+          value={tab}
+          onChange={onTabChange}
+          options={[
+            { value: "day", label: t("share.tab.day") },
+            { value: "song", label: t("share.tab.song") },
+            { value: "screen", label: t("share.tab.screen") },
+          ]}
+        />
+        {tab === "screen" ? (
+          <ScreenSection {...screen} />
+        ) : (
+          <CardSection card={card} tab={tab} />
+        )}
       </Flex>
     </ResponsiveSheet>
   );
 };
 
-export default ShareResultModal;
+export default ShareResultModalUI;

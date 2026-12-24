@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { toBlob } from "html-to-image";
-import { v4 as uuidv4 } from "uuid";
 import { toast } from "sonner";
+import { shareImage } from "@/hooks/share/shareImage";
 
 const getCssVar = (name: string): string =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -49,11 +49,13 @@ export const useShareResult = () => {
       animEls.forEach((el) => {
         savedAnimStyles.push({ el, style: el.getAttribute("style") ?? "" });
         el.style.animation = "none";
-        el.style.transform = "scaleY(1)";
+        // keep は transform で値を見せている要素（回る数字）。動きだけ止める
+        if (el.dataset.captureNoAnim !== "keep")
+          el.style.transform = "scaleY(1)";
       });
 
       // html-to-image は cross-origin を含む全 stylesheet の cssRules を読むため SecurityError になる。
-       // cssRules getter を空の CSSRuleList を返すようパッチし、後で元に戻す。
+      // cssRules getter を空の CSSRuleList を返すようパッチし、後で元に戻す。
       const cssRulesDescriptor = Object.getOwnPropertyDescriptor(
         CSSStyleSheet.prototype,
         "cssRules",
@@ -99,29 +101,8 @@ export const useShareResult = () => {
 
       if (!blob) throw new Error("Failed to generate image");
 
-      const file = new File([blob], `bpim2-result-${uuidv4()}.png`, {
-        type: "image/png",
-      });
-
-      const shareData = { title: "BPIM2 Result", text, files: [file] };
-
-      if (navigator.canShare && navigator.canShare(shareData)) {
-        await navigator.share(shareData);
-        return true;
-      }
-      // Web Share に対応していない環境では画像を保存する
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = file.name;
-      a.click();
-      URL.revokeObjectURL(url);
-      return true;
-    } catch (error) {
-      // 共有シートを閉じただけ（キャンセル）は失敗として扱わない
-      if (error instanceof DOMException && error.name === "AbortError") {
-        return false;
-      }
+      return await shareImage(blob, text);
+    } catch {
       toast.error("Failed to generate a image");
       return false;
     } finally {

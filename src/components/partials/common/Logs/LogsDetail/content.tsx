@@ -14,13 +14,12 @@ import BatchTotalBpiCard from "../TotalBPI/ui";
 import LogsDetailContentSkeleton from "./skeleton";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import type { LogsDetailViewProps } from "@/types/logs/detail";
-import { XIcon } from "lucide-react";
+import { Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRef, useState } from "react";
 import BatchDeleteSection from "./BatchDeleteSection";
-import { useShareResult } from "@/hooks/share/useShare";
-import ShareResultModal from "@/components/partials/modal/Share/ui";
-import { BpiCalculator } from "@/lib/bpi";
+import ShareResultModal from "@/components/partials/modal/Share";
+import { formatLogPeriod } from "@/utils/logs/formatLogPeriod";
 import DistributionChart from "@/components/partials/common/DashBoard/DistributionChart/ui";
 import { RANK_COLORS } from "@/constants/theme/djRankColor";
 import { getBpiColor } from "@/constants/theme/bpiColor";
@@ -75,7 +74,6 @@ const LogsDetailContent = ({
   const listRef = useRef<HTMLDivElement>(null);
 
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const { share, isSharing } = useShareResult();
 
   const showPerformanceTab = type === "daily";
   const activeTab =
@@ -175,9 +173,6 @@ const LogsDetailContent = ({
     return <FetchErrorState error={isError} onRetry={() => mutate()} />;
 
   const currentBpi = details.pagination.current?.totalBpi ?? -15;
-  const prevBpi = details.pagination.prev?.totalBpi ?? -15;
-  const bpiDiff = currentBpi - prevBpi;
-  const currentRank = BpiCalculator.estimateRank(currentBpi);
   const bpiData = getBpiDistribution(details.songs, bpiStep);
   const rankData = getRankDistribution(details.songs);
 
@@ -208,24 +203,26 @@ const LogsDetailContent = ({
       <ShareResultModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        target={{
-          elements: {
-            summary: summaryRef,
-            ranking: rankRef,
-            list: listRef,
+        songs={details.songs}
+        period={formatLogPeriod(
+          type,
+          date ?? details.pagination.current.createdAt,
+          {
+            day: t("share.card.dateFormat"),
+            month: t("logs.nav.fmt.yearMonth"),
           },
-          shareData: {
-            bpi: currentBpi,
-            diff: bpiDiff,
-            rank: currentRank,
-            updateCount: details.songs.length,
-          },
+        )}
+        totalBpi={{
+          current: currentBpi,
+          prev: details.pagination.prev?.totalBpi ?? null,
         }}
-        onShare={share}
-        isSharing={isSharing}
-        onShareTypeChange={(shareType) =>
-          handleTabChange(shareType === "list" ? "songs" : "summary")
-        }
+        screen={{
+          summary: summaryRef,
+          ranking: rankRef,
+          list: listRef,
+          onTargetChange: (target) =>
+            handleTabChange(target === "list" ? "songs" : "summary"),
+        }}
       />
 
       <Box asChild w="full">
@@ -282,7 +279,7 @@ const LogsDetailContent = ({
                     size="sm"
                     onClick={() => setIsModalOpen(true)}
                   >
-                    <Box as={XIcon} h={4} w={4} />
+                    <Box as={Share2} h={4} w={4} />
                     {t("logs.detail.share")}
                   </Button>
                 </Box>
