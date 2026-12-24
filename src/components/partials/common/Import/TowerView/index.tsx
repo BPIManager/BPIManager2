@@ -3,7 +3,6 @@ import BookmarkletAccordion from "@/components/partials/common/Bookmarklet";
 import { GuideGroup } from "@/components/ui/complex/navigation/guide-accordion/guide-accordion";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { countCsvRows } from "@/utils/csv/countRows";
 import ImportForm from "../ImportForm";
 
 export interface TowerImportProps {
@@ -18,15 +17,15 @@ export interface TowerImportProps {
   stacked?: boolean;
 }
 
-function isValidTowerCsv(csv: string): boolean {
-  const lines = csv.trim().split(/\r?\n/);
-  const dataLines = lines[0]?.startsWith("プレー日") ? lines.slice(1) : lines;
-  return dataLines.some((line) => {
+/** プレー日・鍵盤・スクラッチの 3 列が揃った日数 */
+function countTowerDays(csv: string): number {
+  return csv.split(/\r?\n/).filter((line) => {
     const parts = line.split(",");
-    if (parts.length < 3) return false;
-    const dateStr = parts[0].trim().replace(/\//g, "-");
-    return /^\d{4}-\d{2}-\d{2}$/.test(dateStr);
-  });
+    return (
+      parts.length >= 3 &&
+      /^\d{4}-\d{2}-\d{2}$/.test(parts[0].trim().replace(/\//g, "-"))
+    );
+  }).length;
 }
 
 const TowerImportView = ({
@@ -38,6 +37,7 @@ const TowerImportView = ({
   ...run
 }: TowerImportProps) => {
   const { t } = useTranslation();
+  const days = countTowerDays(csvData);
 
   return (
     <Grid cols={{ base: 1, lg: stacked ? 1 : 2 }} gap={6} align="start">
@@ -50,13 +50,10 @@ const TowerImportView = ({
         csvData={csvData}
         setCsvData={setCsvData}
         detected={
-          isValidTowerCsv(csvData)
+          days > 0
             ? {
                 label: t("import.towerCsv.detected"),
-                count: countCsvRows(
-                  csvData,
-                  csvData.trim().startsWith("プレー日"),
-                ),
+                count: days,
                 unit: t("import.towerCsv.dayUnit"),
               }
             : null

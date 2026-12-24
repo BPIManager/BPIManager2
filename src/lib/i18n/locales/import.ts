@@ -82,12 +82,6 @@ export const importTranslations = {
     "zh-TW": "官方網站",
     ko: "공식 사이트",
   },
-  "import.csv.rowUnit": {
-    ja: "行",
-    en: "rows",
-    "zh-TW": "列",
-    ko: "행",
-  },
   "import.towerCsv.dayUnit": {
     ja: "日",
     en: "days",
@@ -141,6 +135,18 @@ export const importTranslations = {
     en: "One song at a time, from the song details",
     "zh-TW": "從樂曲詳情逐曲輸入",
     ko: "곡 상세에서 한 곡씩",
+  },
+  "import.csv.songUnit": {
+    ja: "曲",
+    en: "songs",
+    "zh-TW": "首",
+    ko: "곡",
+  },
+  "import.csv.charts": {
+    ja: "({n}譜面)",
+    en: "({n} charts)",
+    "zh-TW": "({n} 譜面)",
+    ko: "({n}채보)",
   },
   "import.csv.label": { ja: "CSVデータ", en: "CSV Data", "zh-TW": "CSV 資料", ko: "CSV 데이터" },
   "import.csv.placeholder": {

@@ -26,6 +26,8 @@ export interface DetectedCsv {
   label: string;
   count: number;
   unit: string;
+  /** 件数に添える内訳 */
+  note?: string;
 }
 
 interface ImportFormProps {
@@ -86,7 +88,7 @@ const ImportForm = ({
 
       {detected ? (
         <Flex align="center" justify="between" gap={3}>
-          <Flex direction="col" gap={2} minW={0} role="status">
+          <Flex direction="col" gap={2} flex={1} minW={0} role="status">
             <Flex align="center" gap={1}>
               <Box
                 as={CheckCircle2}
@@ -101,6 +103,7 @@ const ImportForm = ({
               tone="primary"
               value={String(detected.count)}
               unit={detected.unit}
+              label={detected.note}
             />
           </Flex>
           <Box asChild shrink={0}>

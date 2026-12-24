@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { iidxUrl } from "@/constants/iidx/eamusementUrls";
 import BookmarkletAccordion from "@/components/partials/common/Bookmarklet";
 import ImportForm from "@/components/partials/common/Import/ImportForm";
@@ -13,7 +14,7 @@ import {
   CSV_TYPE_LABELS,
   validateCsvTypeForVersion,
 } from "@/utils/csv/detect";
-import { countCsvRows } from "@/utils/csv/countRows";
+import { countCsvSongs } from "@/utils/csv/countSongs";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -37,8 +38,8 @@ const ScoreImportView = ({
   setSelectedVersion,
   ...run
 }: ScoreImportProps) => {
-  const { t } = useTranslation();
-  const readable = !!csvData.trim() && detectedType !== "unknown";
+  const { t, tFormat } = useTranslation();
+  const count = useMemo(() => countCsvSongs(csvData), [csvData]);
 
   return (
     <Grid cols={{ base: 1, lg: 2 }} gap={6} align="start">
@@ -49,18 +50,19 @@ const ScoreImportView = ({
         csvData={csvData}
         setCsvData={setCsvData}
         detected={
-          readable
+          count
             ? {
                 label: CSV_TYPE_LABELS[detectedType],
-                count: countCsvRows(csvData),
-                unit: t("import.csv.rowUnit"),
+                count: count.songs,
+                unit: t("import.csv.songUnit"),
+                note: tFormat("import.csv.charts", { n: count.charts }),
               }
             : null
         }
         version={selectedVersion[0]}
         setVersion={(v) => setSelectedVersion([v])}
         versionError={
-          readable
+          count
             ? validateCsvTypeForVersion(detectedType, selectedVersion[0])
             : null
         }
