@@ -20,6 +20,15 @@ export interface ApiMeta {
   pagination?: ApiPagination;
 }
 
+/** 入力の検証エラーの詳細 */
+export interface ApiErrorDetails {
+  /** 不正なパラメータの置き場所 */
+  in: "query" | "body";
+  issues: { path: (string | number)[]; code: string; message: string }[];
+  /** 受け付けるパラメータの JSON Schema */
+  schema?: unknown;
+}
+
 /** `/api/v2/` 全エンドポイント共通のレスポンスエンベロープ */
 export interface ApiResponse<T> {
   /** true のとき body は null、errorMessage は非 null */
@@ -27,6 +36,8 @@ export interface ApiResponse<T> {
   errorMessage: string | null;
   body: T | null;
   meta?: ApiMeta;
+  /** 入力の検証エラー（400）のときだけ付く */
+  errorDetails?: ApiErrorDetails;
 }
 
 /**
@@ -34,4 +45,4 @@ export interface ApiResponse<T> {
  */
 export type HandlerResult<T> =
   | { ok: true; body: T; meta?: Partial<ApiMeta> }
-  | { ok: false; status: number; message: string };
+  | { ok: false; status: number; message: string; details?: ApiErrorDetails };
