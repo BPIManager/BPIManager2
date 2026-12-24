@@ -56,7 +56,7 @@ function Compare({
 }
 
 const meta = {
-  title: "Migration/BeforeAfter",
+  title: "Foundations/BeforeAfter",
   parameters: { layout: "padded" },
 } satisfies Meta;
 

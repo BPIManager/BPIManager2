@@ -14,21 +14,25 @@ import {
 const meta = {
   title: "Layout/Box",
   component: Box,
+  args: {
+    p: 4,
+    rounded: "xl",
+    border: true,
+    borderColor: "bpim-border",
+    bg: "bpim-surface",
+    children: (
+      <Text fontSize="sm" fontWeight="bold" color="bpim-text">
+        Box
+      </Text>
+    ),
+  },
 } satisfies Meta<typeof Box>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** 値は Tailwind のまま（p={4} → p-4、bg="bpim-surface" → bg-bpim-surface） */
-export const Basic: Story = {
-  render: () => (
-    <Box p={4} rounded="xl" border borderColor="bpim-border" bg="bpim-surface">
-      <Text fontSize="sm" fontWeight="bold" color="bpim-text">
-        Box
-      </Text>
-    </Box>
-  ),
-};
+export const Basic: Story = {};
 
 /** 並べ方は Flex・Grid と gap。兄弟の間隔は親の gap だけで取る */
 export const Layout: Story = {
@@ -116,7 +120,7 @@ export const AsChild: Story = {
   ),
 };
 
-/** 画面側の文字は textStyle（役割）と tone（色の意味）で選ぶ（決定記録 0018） */
+/** 余白の段 */
 export const Pad: Story = {
   render: () => (
     <Flex direction="col" gap={2}>
@@ -136,6 +140,7 @@ export const Pad: Story = {
   ),
 };
 
+/** 画面側の文字は textStyle（役割）と tone（色の意味）で選ぶ（決定記録 0018） */
 export const Typography: Story = {
   render: () => (
     <Flex direction="col" gap={6}>

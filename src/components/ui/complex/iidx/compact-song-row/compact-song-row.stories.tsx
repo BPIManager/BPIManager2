@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import CompactSongRow from "@/components/ui/complex/iidx/compact-song-row/compact-song-row";
 
 const meta = {
-  title: "Value/CompactSongRow",
+  title: "IIDX/CompactSongRow",
   component: CompactSongRow,
   args: {
     title: "CHRONO DIVER -NORNIR-",
@@ -62,5 +62,12 @@ export const NearLose: Story = {
       { label: "My EX", value: 3413 },
       { label: "あと", value: "3点", tone: "warning" },
     ],
+  },
+};
+/** 長い曲名は省略し、右の値を押し出さない */
+export const LongTitle: Story = {
+  args: {
+    title:
+      "とても長い曲名を付けた譜面で名前が省略されて右の値を押し出さないことを確かめる -Extended Long Version-",
   },
 };

@@ -5,8 +5,7 @@ import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { PageLoader } from "@/components/ui/loading-spinner";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
-import { authFetch } from "@/utils/common/fetch";
-import { unwrapApiResponse } from "@/services/swr/fetchV2";
+import { fetcherV2, type FetchError } from "@/services/swr/fetchV2";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import FollowInviteContent from "@/components/partials/features/Invite/FollowInvite";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -45,21 +44,17 @@ export default function InvitePage() {
     // 認証確定後の取り直しで成功したら、前回の失敗表示を消す
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLookupError(null);
-    authFetch(`${API_V2_PREFIX}/invite/${encodeURIComponent(token)}`, "GET", fbUser ?? null)
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error(res.status >= 500 ? "failed" : "invalid");
-        }
-        return unwrapApiResponse<InvitePreviewData>(res);
-      })
-      .then((data: InvitePreviewData) => {
+    fetcherV2<InvitePreviewData>([
+      `${API_V2_PREFIX}/invite/${encodeURIComponent(token)}`,
+      fbUser ?? null,
+    ])
+      .then((data) => {
         if (!cancelled) setPreview(data);
       })
-      .catch((e: unknown) => {
+      .catch((e: Partial<FetchError>) => {
+        const status = e.status ?? 0;
         if (!cancelled)
-          setLookupError(
-            e instanceof Error && e.message === "invalid" ? "invalid" : "failed",
-          );
+          setLookupError(status >= 400 && status < 500 ? "invalid" : "failed");
       });
     return () => {
       cancelled = true;

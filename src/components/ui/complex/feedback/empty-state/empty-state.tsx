@@ -1,6 +1,34 @@
 import type { ComponentType, ReactNode } from "react";
 import { Inbox } from "lucide-react";
 import { cn } from "@/lib/utils";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+
+const SIZE = {
+  compact: {
+    root: "gap-2 py-6",
+    bubble: "bg-bpim-surface-2 p-2.5 text-bpim-muted",
+    icon: "h-4 w-4",
+    text: "max-w-md gap-1",
+    title: "text-xs",
+    description: "text-xs leading-relaxed",
+  },
+  default: {
+    root: "gap-4 py-12",
+    bubble: "bg-bpim-surface-2 p-4 text-bpim-muted",
+    icon: "h-6 w-6",
+    text: "max-w-md gap-1",
+    title: "text-sm",
+    description: "text-xs leading-relaxed",
+  },
+  page: {
+    root: "gap-4",
+    bubble: "h-18 w-18 overflow-hidden bg-bpim-primary/20 text-bpim-primary",
+    icon: "h-10 w-10",
+    text: "items-center gap-3",
+    title: "text-xl md:text-2xl",
+    description: "flex max-w-lg flex-col gap-3 text-sm leading-relaxed",
+  },
+} as const;
 
 export interface EmptyStateProps {
   title: ReactNode;
@@ -8,8 +36,8 @@ export interface EmptyStateProps {
   icon?: ComponentType<{ className?: string }>;
   /** 次に取れる操作（ボタン・リンク） */
   action?: ReactNode;
-  /** compact はカード内の一覧が空のとき、default はページ・カード全体が空のとき */
-  size?: "compact" | "default";
+  /** compact はカード内の一覧、default はカード全体が空のとき。page は破線のカードごと描き、最初の一歩を大きく案内する */
+  size?: keyof typeof SIZE;
   className?: string;
 }
 
@@ -24,39 +52,42 @@ export default function EmptyState({
   size = "default",
   className,
 }: EmptyStateProps) {
-  const compact = size === "compact";
-  return (
+  const style = SIZE[size];
+  const Title = size === "page" ? "h3" : "p";
+  const body = (
     <div
       className={cn(
         "flex w-full flex-col items-center justify-center text-center",
-        compact ? "gap-2 py-6" : "gap-4 py-12",
+        style.root,
         className,
       )}
     >
       <div
         className={cn(
-          "flex items-center justify-center rounded-full bg-bpim-surface-2 text-bpim-muted",
-          compact ? "p-2.5" : "p-4",
+          "flex items-center justify-center rounded-full",
+          style.bubble,
         )}
       >
-        <Icon className={compact ? "h-4 w-4" : "h-6 w-6"} aria-hidden />
+        <Icon className={style.icon} aria-hidden />
       </div>
-      <div className="flex max-w-md flex-col gap-1">
-        <p
-          className={cn(
-            "font-bold text-bpim-text",
-            compact ? "text-xs" : "text-sm",
-          )}
-        >
+      <div className={cn("flex flex-col", style.text)}>
+        <Title className={cn("font-bold text-bpim-text", style.title)}>
           {title}
-        </p>
+        </Title>
         {description && (
-          <p className="text-xs leading-relaxed text-bpim-muted">
+          <div className={cn("text-bpim-muted", style.description)}>
             {description}
-          </p>
+          </div>
         )}
       </div>
       {action}
     </div>
+  );
+  return size === "page" ? (
+    <DashCard variant="dashed" padding="xl">
+      {body}
+    </DashCard>
+  ) : (
+    body
   );
 }

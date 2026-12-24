@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   collectBoxClasses,
   renderSafelist,
-} from "@/components/ui/complex/layout/box/collect";
+} from "../../../tools/boxSafelist/collect";
 
 const root = path.resolve(__dirname, "../../..");
 

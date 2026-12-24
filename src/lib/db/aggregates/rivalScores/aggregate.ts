@@ -19,7 +19,7 @@ class RivalAggregateRepository {
   }) {
     const { userId, version, songIds } = params;
 
-    const latestPerRival = latestLogIdPerUserSongSubquery({
+    const latestPerRival = latestLogIdPerUserSongSubquery(db, {
       table: "scores",
       version,
       followersOf: userId,
@@ -62,7 +62,7 @@ class RivalAggregateRepository {
     const { userId, version, songIds } = params;
     if (songIds.length === 0) return [];
 
-    const latestPerRival = latestLogIdPerUserSongSubquery({
+    const latestPerRival = latestLogIdPerUserSongSubquery(db, {
       table: "scores",
       version,
       followersOf: userId,
@@ -138,7 +138,7 @@ class RivalAggregateRepository {
       .where(
         "s.logId",
         "in",
-        latestLogIdPerUserSongScalarSubquery({
+        latestLogIdPerUserSongScalarSubquery(db, {
           table: "scores",
           version,
           songIds: [songId],
@@ -159,7 +159,7 @@ class RivalAggregateRepository {
   }) {
     const { userId, version, songIds } = params;
 
-    const latestPerRival = latestLogIdPerUserSongSubquery({
+    const latestPerRival = latestLogIdPerUserSongSubquery(db, {
       table: "scores",
       version,
       followersOf: userId,

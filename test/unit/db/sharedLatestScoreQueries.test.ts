@@ -1,29 +1,21 @@
-import { describe, it, expect, vi } from "vitest";
-import { createDbSpy, createQueryBuilderSpy, callsFor } from "../helpers/dbQuerySpy";
+import { describe, it, expect } from "vitest";
+import { DummyDriver, Kysely, MysqlAdapter, MysqlIntrospector, MysqlQueryCompiler, type QueryCreator } from "kysely";
+import type { Database } from "@/types/db";
+import { createDbSpy, callsFor } from "../helpers/dbQuerySpy";
+import { latestLogIdPerSongSubquery, latestLogIdPerSongScalarSubquery } from "@/lib/db/shared/latestScore/perSong";
+import { latestLogIdPerUserSongSubquery, latestLogIdPerUserSongScalarSubquery } from "@/lib/db/shared/latestScore/perUser";
+import { correlatedLatestLogId } from "@/lib/db/shared/latestScore/correlated";
 
-const { dbHolder } = vi.hoisted(() => ({
-  dbHolder: {
-    current: null as ReturnType<
-      typeof import("../helpers/dbQuerySpy")["createDbSpy"]
-    > | null,
-  },
-}));
-
-vi.mock("@/lib/db", () => ({
-  get db() {
-    return dbHolder.current!.db;
-  },
-}));
-
-const { latestLogIdPerSongSubquery, latestLogIdPerSongScalarSubquery } = await import("@/lib/db/shared/latestScore/perSong");
-const { latestLogIdPerUserSongSubquery, latestLogIdPerUserSongScalarSubquery } = await import("@/lib/db/shared/latestScore/perUser");
-const { correlatedLatestLogId } = await import("@/lib/db/shared/latestScore/correlated");
+type Db = QueryCreator<Database>;
+const dbHolder: { current: ReturnType<typeof createDbSpy> } = { current: createDbSpy(undefined) };
+/** スパイを Kysely の接続として渡す */
+const spyDb = () => dbHolder.current.db as unknown as Db;
 
 describe("latestLogIdPerSongSubquery", () => {
   it("table/userId/versionでのwhereとsongIdでのgroupByを組み立てること", () => {
     dbHolder.current = createDbSpy(undefined);
 
-    latestLogIdPerSongSubquery({
+    latestLogIdPerSongSubquery(spyDb(), {
       table: "scores",
       userId: "user-1",
       version: "33",
@@ -49,7 +41,7 @@ describe("latestLogIdPerSongSubquery", () => {
   it("versionを省略した場合、version絞り込みのwhereが呼ばれないこと", () => {
     dbHolder.current = createDbSpy(undefined);
 
-    latestLogIdPerSongSubquery({
+    latestLogIdPerSongSubquery(spyDb(), {
       table: "allScores",
       userId: "user-1",
     });
@@ -62,7 +54,7 @@ describe("latestLogIdPerSongSubquery", () => {
   it("extraコールバックで追加の絞り込みを差し込めること", () => {
     dbHolder.current = createDbSpy(undefined);
 
-    latestLogIdPerSongSubquery({
+    latestLogIdPerSongSubquery(spyDb(), {
       table: "scores",
       userId: "user-1",
       version: "33",
@@ -81,7 +73,7 @@ describe("latestLogIdPerUserSongSubquery", () => {
   it("followersOf指定時はuserIdをfollows経由のinサブクエリで絞り込むこと", () => {
     dbHolder.current = createDbSpy(undefined);
 
-    latestLogIdPerUserSongSubquery({
+    latestLogIdPerUserSongSubquery(spyDb(), {
       table: "scores",
       version: "33",
       followersOf: "viewer-1",
@@ -92,7 +84,7 @@ describe("latestLogIdPerUserSongSubquery", () => {
       (c) => c.args[0] === "userId" && c.args[1] === "in",
     );
     expect(inCall).toBeDefined();
-    expect(typeof inCall!.args[2]).toBe("function");
+    expect(callsFor(dbHolder.current.calls, "selectFrom").map((c) => c.args[0])).toContain("follows as f");
     expect(callsFor(dbHolder.current.calls, "groupBy")[0].args).toEqual([
       ["userId", "songId"],
     ]);
@@ -101,7 +93,7 @@ describe("latestLogIdPerUserSongSubquery", () => {
   it("userIds配列指定時はuserIdを配列でinフィルタすること", () => {
     dbHolder.current = createDbSpy(undefined);
 
-    latestLogIdPerUserSongSubquery({
+    latestLogIdPerUserSongSubquery(spyDb(), {
       table: "scores",
       version: "33",
       userIds: ["a", "b"],
@@ -117,7 +109,7 @@ describe("latestLogIdPerUserSongSubquery", () => {
   it("songIds指定時はsongIdのinフィルタが追加されること", () => {
     dbHolder.current = createDbSpy(undefined);
 
-    latestLogIdPerUserSongSubquery({
+    latestLogIdPerUserSongSubquery(spyDb(), {
       table: "scores",
       version: "33",
       userIds: ["a"],
@@ -134,7 +126,7 @@ describe("latestLogIdPerUserSongSubquery", () => {
   it("userIds/followersOfどちらも省略した場合、userIdのinフィルタは呼ばれないこと(全ユーザー対象)", () => {
     dbHolder.current = createDbSpy(undefined);
 
-    latestLogIdPerUserSongSubquery({
+    latestLogIdPerUserSongSubquery(spyDb(), {
       table: "scores",
       version: "33",
       songIds: [1],
@@ -149,7 +141,7 @@ describe("latestLogIdPerSongScalarSubquery", () => {
   it("logId列のみを選択しsongIdでgroupByすること(IN句用スカラーサブクエリ)", () => {
     dbHolder.current = createDbSpy(undefined);
 
-    latestLogIdPerSongScalarSubquery({
+    latestLogIdPerSongScalarSubquery(spyDb(), {
       table: "scores",
       userId: "user-1",
       version: "33",
@@ -166,7 +158,7 @@ describe("latestLogIdPerUserSongScalarSubquery", () => {
   it("songIdsを1件のみ指定した場合でもuserId,songIdでgroupByすること", () => {
     dbHolder.current = createDbSpy(undefined);
 
-    latestLogIdPerUserSongScalarSubquery({
+    latestLogIdPerUserSongScalarSubquery(spyDb(), {
       table: "allScores",
       version: "33",
       songIds: [42],
@@ -183,53 +175,36 @@ describe("latestLogIdPerUserSongScalarSubquery", () => {
   });
 });
 
+// 接続せずに SQL へコンパイルするだけの Kysely
+const compiler = new Kysely<Database>({
+  dialect: {
+    createAdapter: () => new MysqlAdapter(),
+    createDriver: () => new DummyDriver(),
+    createIntrospector: (db) => new MysqlIntrospector(db),
+    createQueryCompiler: () => new MysqlQueryCompiler(),
+  },
+});
+
 describe("correlatedLatestLogId", () => {
+  const compile = (extra: { userId?: string; followersOf?: string; userIdRef?: string }) =>
+    correlatedLatestLogId(compiler, { table: "scores", alias: "r2", songIdRef: "s.songId", version: "33", ...extra }).compile();
+  const base = "select max(`r2`.`logId`) as `m` from `scores` as `r2` where `r2`.`version` = ? and `r2`.`songId` = `s`.`songId`";
+
   it("固定userIdで相関サブクエリを組み立てること", () => {
-    const { proxy: eb, calls } = createQueryBuilderSpy(undefined);
-
-    correlatedLatestLogId(eb, {
-      table: "scores",
-      alias: "v2",
-      songIdRef: "s.songId",
-      version: "33",
-      userId: "viewer-1",
-    });
-
-    expect(callsFor(calls, "selectFrom")[0].args).toEqual(["scores as v2"]);
-    const whereCalls = callsFor(calls, "where");
-    expect(
-      whereCalls.some((c) => c.args[1] === "=" && c.args[2] === "viewer-1"),
-    ).toBe(true);
-    expect(callsFor(calls, "whereRef")).toHaveLength(1);
+    const { sql, parameters } = compile({ userId: "viewer-1" });
+    expect(sql).toBe(`${base} and \`r2\`.\`userId\` = ?`);
+    expect(parameters).toEqual(["33", "viewer-1"]);
   });
 
-  it("followersOf指定時はfollowsサブクエリでのinフィルタになること", () => {
-    const { proxy: eb, calls } = createQueryBuilderSpy(undefined);
-
-    correlatedLatestLogId(eb, {
-      table: "scores",
-      alias: "r2",
-      songIdRef: "s.songId",
-      version: "33",
-      followersOf: "viewer-1",
-    });
-
-    const whereCalls = callsFor(calls, "where");
-    expect(whereCalls.some((c) => c.args[1] === "in")).toBe(true);
+  it("followersOf指定時は、公開か承認済みのフォロー相手だけに絞ること", () => {
+    const { sql, parameters } = compile({ followersOf: "viewer-1" });
+    expect(sql).toBe(
+      `${base} and \`r2\`.\`userId\` in (select \`f\`.\`followingId\` from \`follows\` as \`f\` inner join \`users\` as \`u\` on \`u\`.\`userId\` = \`f\`.\`followingId\` where \`f\`.\`followerId\` = ? and (\`u\`.\`isPublic\` = ? or exists (select \`fan\`.\`id\` from \`followApprovalNotifications\` as \`fan\` where \`fan\`.\`recipientId\` = ? and \`fan\`.\`actorId\` = \`f\`.\`followingId\`)))`,
+    );
+    expect(parameters).toEqual(["33", "viewer-1", 1, "viewer-1"]);
   });
 
-  it("userIdRef指定時はwhereRefで外側カラムに相関させること", () => {
-    const { proxy: eb, calls } = createQueryBuilderSpy(undefined);
-
-    correlatedLatestLogId(eb, {
-      table: "scores",
-      alias: "r2",
-      songIdRef: "s.songId",
-      version: "33",
-      userIdRef: "r.userId",
-    });
-
-    // songId相関 + userId相関で計2回whereRefが呼ばれる
-    expect(callsFor(calls, "whereRef")).toHaveLength(2);
+  it("userIdRef指定時は外側カラムに相関させること", () => {
+    expect(compile({ userIdRef: "r.userId" }).sql).toBe(`${base} and \`r2\`.\`userId\` = \`r\`.\`userId\``);
   });
 });

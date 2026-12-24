@@ -60,5 +60,3 @@ export const JAPAN_PREFECTURES = [
   "オーストラリア",
   "ニュージーランド",
 ] as const;
-
-export type JapanPrefecture = (typeof JAPAN_PREFECTURES)[number];

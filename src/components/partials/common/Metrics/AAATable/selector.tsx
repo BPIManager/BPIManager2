@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { GroupingMode } from "@/types/metrics/aaa";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import {
@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Loader, Pencil } from "lucide-react";
 import CustomGoalModal from "./CustomGoalModal";
 import { CustomGoalConfig, GoalType, CardDisplay } from "@/types/metrics/aaa";
+import { useDistToGoalDraft } from "@/hooks/metrics/useDistToGoalDraft";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
@@ -26,31 +27,6 @@ import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
-
-function useDistToGoalDraft(
-  maxDiffFilter: number | undefined,
-  onMaxDiffFilterChange: (v: number | undefined) => void,
-) {
-  const [draftDiff, setDraftDiff] = useState<string>(
-    maxDiffFilter !== undefined ? String(maxDiffFilter) : "",
-  );
-  const [isPending, setIsPending] = useState(false);
-
-  useEffect(() => {
-    // draftDiffの変更を検知した瞬間にpending表示を出すためのデバウンス起点
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setIsPending(true);
-    const timer = setTimeout(() => {
-      const v = draftDiff.trim();
-      onMaxDiffFilterChange(v === "" ? undefined : Math.max(0, Number(v)));
-      setIsPending(false);
-    }, 400);
-    return () => clearTimeout(timer);
-    // onMaxDiffFilterChangeを依存に含めると親の再レンダーでデバウンスが毎回リセットされるため、draftDiffの変化時のみ再実行する
-  }, [draftDiff]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  return { draftDiff, setDraftDiff, isPending };
-}
 
 interface Props {
   version: { value: string; onChange: (v: string) => void };

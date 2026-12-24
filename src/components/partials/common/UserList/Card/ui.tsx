@@ -7,8 +7,7 @@ import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import UserCardFrame from "@/components/ui/complex/user/user-card-frame/user-card-frame";
 import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
 import type { RecommendedUser } from "@/types/users/list";
-import RoleBadge from "@/components/partials/common/Badge/UserRole";
-import { ROLE_ICON } from "@/constants/theme/roleIcon";
+import RoleBadge from "@/components/ui/complex/user/role-badge/role-badge";
 import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -51,7 +50,6 @@ const UserRecommendationCard = ({
 
   const diff = displayValue - viewerCompareValue;
   const isTarget = diff > 0;
-  const roleIcon = user.role ? ROLE_ICON[user.role.role] : null;
 
   return (
     <UserCardFrame
@@ -59,7 +57,6 @@ const UserRecommendationCard = ({
       label={user.userName}
       stripeColor={getBpiColorStyle(user.totalBpi).bg}
       role={user.role?.role}
-      roleIcon={roleIcon ?? undefined}
     >
       <Flex
         flex={1}
@@ -84,7 +81,7 @@ const UserRecommendationCard = ({
               {user.role && <RoleBadge {...user.role} />}
             </Flex>
             <Flex align="center" gap={1.5} wrap="wrap">
-              <ArenaClassBadge arenaClass={user.arenaClass} size="sm" />
+              <ArenaClassBadge arenaClass={user.arenaClass} />
               <Text textStyle="caption" numeric tone="muted">
                 ID: {formatIIDXId(user.iidxId)}
               </Text>

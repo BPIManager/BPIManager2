@@ -5,6 +5,7 @@ import { BpiCalculator } from "@/lib/bpi";
 import { usersRepo } from "@/lib/db/domains/users";
 import { monthlyActivityRepo } from "@/lib/db/aggregates/monthly-review/activity";
 import { buildRadarGrowth } from "@/lib/monthly-review/radar";
+import { getArenaVisibility, maskArenaRows } from "@/lib/arena/visibility";
 import { buildArena } from "@/lib/monthly-review/arena";
 import { periodHeadingOf } from "@/lib/monthly-review/period";
 
@@ -234,6 +235,7 @@ export async function generateMonthlyReviewOgpImage(q: {
     arenaRows,
     versionHistoryRows,
     compareBpiTimeline,
+    arenaVisibility,
   ] = await Promise.all([
     usersRepo.getDisplayInfo(q.userId),
     computeOwnerBpiTimeline(
@@ -265,6 +267,8 @@ export async function generateMonthlyReviewOgpImage(q: {
           compareVersion,
         )
       : Promise.resolve(null),
+    // 画像は CDN で共有されるので、本人が開いたときも公開設定どおりに伏せる
+    getArenaVisibility(q.userId, null),
   ]);
   const { topBpiSongs, topImprovedSongs } = await computeOwnerTopSongs(
     q.userId,
@@ -282,7 +286,7 @@ export async function generateMonthlyReviewOgpImage(q: {
     topBpiSongs,
   );
 
-  const arena = q.version !== "INF" ? buildArena(arenaRows) : null;
+  const arena = q.version !== "INF" ? buildArena(maskArenaRows(arenaRows, arenaVisibility)) : null;
   const arenaCurrent = arena
     ? {
         version: q.version,
@@ -292,7 +296,7 @@ export async function generateMonthlyReviewOgpImage(q: {
     : null;
   // 「現在」カードと重複しないよう対象バージョン自身を除き、INFはアリーナランクが
   // 存在しないため常に除外する（現在枠・履歴の両方から排除する仕様）
-  const arenaHistory = versionHistoryRows
+  const arenaHistory = maskArenaRows(versionHistoryRows, arenaVisibility)
     .filter((r) => r.version !== q.version && r.version !== "INF")
     .map((r) => ({
       version: r.version,

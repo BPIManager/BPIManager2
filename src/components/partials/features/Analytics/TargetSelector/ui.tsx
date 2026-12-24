@@ -192,7 +192,7 @@ export const RivalPickList = ({
                     {rival.userName}
                   </Text>
                   <Flex align="center" gap={2}>
-                    <ArenaClassBadge arenaClass={rival.arenaClass} size="sm" />
+                    <ArenaClassBadge arenaClass={rival.arenaClass} />
                     <Text textStyle="caption" numeric tone="muted">
                       {formatIIDXId(rival.iidxId || "")}
                     </Text>

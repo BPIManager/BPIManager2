@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { useUser } from "@/contexts/users/UserContext";
-import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { invalidateFollowRelationCache } from "@/hooks/users/followRelationCache";
-import { authFetch } from "@/utils/common/fetch";
+import { removeFollower } from "@/services/swr/follows/followRequests";
 
 /**
  * 任意のフォロワーを強制的にフォロー解除する。恒久的なブロックではないため、相手は招待URLで再度リクエストできる。
@@ -17,14 +16,7 @@ export const useForceUnfollow = (followerId: string) => {
     if (!fbUser || isUpdating) return;
     setIsUpdating(true);
     try {
-      const res = await authFetch(
-        `${API_V2_PREFIX}/users/${fbUser.uid}/followers/${followerId}`,
-        "DELETE",
-        fbUser,
-      );
-      if (!res.ok) {
-        throw new Error("Failed to force-unfollow");
-      }
+      await removeFollower(fbUser, followerId);
       refresh();
       invalidateFollowRelationCache(fbUser.uid);
     } finally {

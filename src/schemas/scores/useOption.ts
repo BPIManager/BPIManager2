@@ -12,5 +12,3 @@ export const scoresUseOptionBodySchema = z.object({
   songDomain: z.enum(["bpi", "allSongs"]),
   useOption: z.string().trim().min(1).max(32).nullable(),
 });
-
-export type ScoresUseOptionBodyInput = z.output<typeof scoresUseOptionBodySchema>;

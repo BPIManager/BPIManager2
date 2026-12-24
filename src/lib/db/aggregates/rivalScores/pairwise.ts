@@ -31,8 +31,8 @@ class RivalPairwiseRepository {
           .onRef("v.songId", "=", "s.songId")
           .on("v.userId", "=", viewerId)
           .on("v.version", "=", version)
-          .on("v.logId", "=", (eb) =>
-            correlatedLatestLogId(eb, {
+          .on("v.logId", "=", () =>
+            correlatedLatestLogId(db, {
               table: "scores",
               alias: "v2",
               songIdRef: "s.songId",
@@ -45,8 +45,8 @@ class RivalPairwiseRepository {
         const base = join
           .onRef("r.songId", "=", "s.songId")
           .on("r.version", "=", rVersion)
-          .on("r.logId", "=", (eb) =>
-            correlatedLatestLogId(eb, {
+          .on("r.logId", "=", () =>
+            correlatedLatestLogId(db, {
               table: "scores",
               alias: "r2",
               songIdRef: "s.songId",
@@ -165,8 +165,8 @@ class RivalPairwiseRepository {
           .onRef("v.songId", "=", "s.songId")
           .on("v.userId", "=", userId)
           .on("v.version", "=", version)
-          .on("v.logId", "=", (eb) =>
-            correlatedLatestLogId(eb, {
+          .on("v.logId", "=", () =>
+            correlatedLatestLogId(db, {
               table: "scores",
               alias: "v2",
               songIdRef: "s.songId",
@@ -199,8 +199,8 @@ class RivalPairwiseRepository {
                 ]),
               ),
           )
-          .on("r.logId", "=", (eb) =>
-            correlatedLatestLogId(eb, {
+          .on("r.logId", "=", () =>
+            correlatedLatestLogId(db, {
               table: "scores",
               alias: "r2",
               songIdRef: "s.songId",

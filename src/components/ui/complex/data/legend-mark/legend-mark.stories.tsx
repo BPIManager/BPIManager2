@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import LegendMark from "@/components/ui/complex/data/legend-mark/legend-mark";
 
 const meta = {
-  title: "Value/LegendMark",
+  title: "Data/LegendMark",
   component: LegendMark,
   args: { kind: "dot" },
 } satisfies Meta<typeof LegendMark>;

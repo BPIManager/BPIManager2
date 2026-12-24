@@ -1,5 +1,6 @@
 import fs from "fs/promises";
 import path from "path";
+import { getArenaVisibility, maskArenaRows } from "@/lib/arena/visibility";
 import { getArenaStatsHistory } from "@/lib/db/domains/arenaHistory";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { toErrorMessage } from "@/lib/subhandlers/shared";
@@ -7,17 +8,17 @@ import type { HandlerResult } from "@/types/api";
 
 export async function handleStatsArenaHistory(q: {
   userId: string;
+  viewerId: string | null;
   version: string;
   startDate: Date;
   endDate: Date;
 }): Promise<HandlerResult<unknown>> {
   try {
-    const rows = await getArenaStatsHistory(
-      q.userId,
-      q.version,
-      q.startDate,
-      q.endDate,
-    );
+    const [history, visibility] = await Promise.all([
+      getArenaStatsHistory(q.userId, q.version, q.startDate, q.endDate),
+      getArenaVisibility(q.userId, q.viewerId),
+    ]);
+    const rows = maskArenaRows(history, visibility);
     const classOffsets = new Map<string, number>();
     try {
       const distPath = path.join(

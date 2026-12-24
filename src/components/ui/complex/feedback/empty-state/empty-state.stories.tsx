@@ -5,18 +5,21 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
 
 const meta = {
-  title: "Status/EmptyState",
+  title: "Feedback/EmptyState",
   component: EmptyState,
   args: {
     title: "スコアがまだありません",
     description: "公式サイトのデータを取り込むと、ここに一覧が表示されます。",
   },
   decorators: [
-    (Story) => (
-      <DashCard className="max-w-xl">
+    (Story, { args }) =>
+      args.size === "page" ? (
         <Story />
-      </DashCard>
-    ),
+      ) : (
+        <DashCard className="max-w-xl">
+          <Story />
+        </DashCard>
+      ),
   ],
 } satisfies Meta<typeof EmptyState>;
 
@@ -42,4 +45,8 @@ export const Compact: Story = {
     title: "ライバルがいません",
     description: undefined,
   },
+};
+/** ページにまだ何も無いとき。破線のカードごと描く */
+export const Page: Story = {
+  args: { size: "page", icon: Import, action: <Button>取り込む</Button> },
 };

@@ -25,13 +25,6 @@ export const versionsOptions = versionTitles.map((v) => ({
   disabled: v.disabled,
 }));
 
-export const activeVersionsOptions = versionTitles
-  .filter((v) => !v.disabled)
-  .map((v) => ({
-    label: v.title,
-    value: v.num,
-  }));
-
 export const versionsNonDisabledCollection = versionTitles.map((v) => ({
   label: v.title,
   value: v.num,

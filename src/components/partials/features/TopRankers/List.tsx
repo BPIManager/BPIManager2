@@ -69,10 +69,8 @@ const TopRankersList = ({
         onParamsChange={updateParams}
         totalCount={totalCount}
         onOpenAdvancedFilter={() => setIsAdvancedOpen(true)}
-        disableVersionSelect
+        preset="topRankers"
         currentVersion={version}
-        levelItems={ALL_LEVELS}
-        difficultyItems={ALL_DIFFICULTIES}
       />
 
       {!isLoading && songs && songs.length === 0 && (

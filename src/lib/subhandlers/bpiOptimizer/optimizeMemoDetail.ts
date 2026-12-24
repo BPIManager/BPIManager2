@@ -1,5 +1,6 @@
 import type { NextApiRequest } from "next";
-import { bpiOptimizerRepo } from "@/lib/db/domains/bpiOptimizer/memos";
+import { optimizeGoalsRepo } from "@/lib/db/domains/bpiOptimizer/goals";
+import { updateOptimizeGoal } from "@/lib/db/orchestrators/optimizeGoals";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import {
@@ -14,7 +15,7 @@ export async function handleDeleteOptimizeMemo(
   const uid = authUidOf(req);
   const rid = String(req.query.memoId);
   try {
-    const success = await bpiOptimizerRepo.deleteMemo(uid, rid);
+    const success = await optimizeGoalsRepo.delete(uid, rid);
     if (!success) {
       return {
         result: err(404, "Memo not found"),
@@ -56,7 +57,7 @@ export async function handleUpdateOptimizeMemo(
     };
   }
   try {
-    const success = await bpiOptimizerRepo.updateMemo(
+    const success = await updateOptimizeGoal(
       uid,
       rid,
       parsed.data.targetBpi,
@@ -102,7 +103,7 @@ export async function handleRenameOptimizeMemo(
     };
   }
   try {
-    const success = await bpiOptimizerRepo.renameMemo(
+    const success = await optimizeGoalsRepo.rename(
       uid,
       rid,
       parsed.data.name,

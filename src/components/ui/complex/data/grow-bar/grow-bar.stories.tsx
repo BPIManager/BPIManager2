@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import GrowBar from "@/components/ui/complex/data/grow-bar/grow-bar";
 
 const meta = {
-  title: "Value/GrowBar",
+  title: "Data/GrowBar",
   component: GrowBar,
   args: { height: "70%", color: "#3b82f6", edgeColor: "#60a5fa" },
   decorators: [

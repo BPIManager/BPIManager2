@@ -1,18 +1,8 @@
 import { useEffect } from "react";
-import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import VoteButtons from "@/components/ui/complex/feedback/vote-buttons/vote-buttons";
 import { ELEMENT_LABELS, type ElementId } from "@bpim/chart-detect";
-import {
-  appTabsListVariants,
-  appTabsTriggerVariants,
-} from "@/components/ui/complex/navigation/tabs/tabs";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import type { RowComponentProps } from "react-window";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -188,64 +178,18 @@ export function FocusTabs({
   others,
   onChange,
 }: FocusTabsProps) {
-  const otherPicked = others.find((e) => e === value);
   return (
-    <div
-      role="radiogroup"
-      aria-label="重視する要素"
-      className={appTabsListVariants({ visual: "flat" })}
-      style={{
-        gridTemplateColumns: `repeat(${choices.length + (others.length > 0 ? 1 : 0)}, minmax(0, 1fr))`,
+    <SegmentedControl
+      label="重視する要素"
+      fullWidth
+      options={choices}
+      value={value}
+      onChange={onChange}
+      more={{
+        label: "その他",
+        options: others.map((e) => ({ value: e, label: ELEMENT_LABELS[e] })),
       }}
-    >
-      {choices.map((c) => (
-        <button
-          key={c.value}
-          type="button"
-          role="radio"
-          aria-checked={value === c.value}
-          data-state={value === c.value ? "active" : "inactive"}
-          onClick={() => onChange(c.value)}
-          className={appTabsTriggerVariants({ visual: "flat", radio: true })}
-        >
-          <Text minW={0} truncate>
-            {c.label}
-          </Text>
-        </button>
-      ))}
-      {others.length > 0 && (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Box
-              as="button"
-              type="button"
-              role="radio"
-              aria-checked={!!otherPicked}
-              data-state={otherPicked ? "active" : "inactive"}
-              gap={1}
-              className={appTabsTriggerVariants({
-                visual: "flat",
-                radio: true,
-              })}
-            >
-              <Text minW={0} truncate>
-                {otherPicked ? ELEMENT_LABELS[otherPicked] : "その他"}
-              </Text>
-              <Box as={ChevronDown} h={3.5} w={3.5} shrink={0} aria-hidden />
-            </Box>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            {others.map((e) => (
-              <Box asChild key={e} textStyle="body">
-                <DropdownMenuItem onSelect={() => onChange(e)}>
-                  {ELEMENT_LABELS[e]}
-                </DropdownMenuItem>
-              </Box>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      )}
-    </div>
+    />
   );
 }
 
@@ -264,30 +208,16 @@ export function OptionFilterTabs({
   onChange: (v: PatternFilter) => void;
 }) {
   return (
-    <div
-      role="radiogroup"
-      aria-label="オプション"
-      className={appTabsListVariants({ visual: "flat" })}
-      style={{
-        gridTemplateColumns: `repeat(${PATTERN_FILTERS.length}, minmax(0, 1fr))`,
-      }}
-    >
-      {PATTERN_FILTERS.map((f) => (
-        <button
-          key={f}
-          type="button"
-          role="radio"
-          aria-checked={value === f}
-          data-state={value === f ? "active" : "inactive"}
-          onClick={() => onChange(f)}
-          className={appTabsTriggerVariants({ visual: "flat", radio: true })}
-        >
-          <Text minW={0} truncate>
-            {FILTER_LABELS[f]}
-          </Text>
-        </button>
-      ))}
-    </div>
+    <SegmentedControl
+      label="オプション"
+      fullWidth
+      options={PATTERN_FILTERS.map((f) => ({
+        value: f,
+        label: FILTER_LABELS[f],
+      }))}
+      value={value}
+      onChange={onChange}
+    />
   );
 }
 

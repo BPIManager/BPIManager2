@@ -1,4 +1,5 @@
 import type { ApiResponse } from "@/types/api";
+import { authFetch } from "@/utils/common/fetch";
 
 /**
  * API v2 共通エンベロープ（ApiResponse<T>）を解釈する SWR フェッチャー。v1 の fetcher とは別で、v2 移行済みエンドポイント専用。
@@ -7,7 +8,7 @@ import type { ApiResponse } from "@/types/api";
 
 type FetcherUser = { getIdToken: () => Promise<string> } | null;
 
-interface FetchError extends Error {
+export interface FetchError extends Error {
   info?: unknown;
   status?: number;
 }
@@ -59,3 +60,19 @@ export const fetcherV2 = async <T = unknown>(
 
   return unwrapApiResponse<T>(res);
 };
+
+/** v2 の書き込み系エンドポイントを呼び、body を返す。失敗時は fetcherV2 と同じ Error を throw する */
+export async function mutateV2<T = unknown>(
+  url: string,
+  method: "POST" | "PUT" | "PATCH" | "DELETE",
+  fbUser: FetcherUser,
+  body?: unknown,
+): Promise<T> {
+  return unwrapApiResponse<T>(await authFetch(url, method, fbUser, body));
+}
+
+/** API が返したエラー文。通信の失敗など、API の応答でないエラーは undefined */
+export function apiErrorMessageOf(error: unknown): string | undefined {
+  const info = (error as FetchError | null)?.info;
+  return isApiResponse(info) ? (info.errorMessage ?? undefined) : undefined;
+}

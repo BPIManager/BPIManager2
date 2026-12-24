@@ -21,6 +21,3 @@ export const galleryUploadSchema = z.object({
   turnstileToken: z.string().min(1),
   images: z.array(galleryImageSchema).min(1).max(GALLERY_MAX_IMAGES),
 });
-
-export type GalleryImageInput = z.infer<typeof galleryImageSchema>;
-export type GalleryUploadInput = z.infer<typeof galleryUploadSchema>;

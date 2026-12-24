@@ -3,9 +3,8 @@ import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import { RivalSummaryResult } from "@/types/social/rival";
 import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import UserCardFrame from "@/components/ui/complex/user/user-card-frame/user-card-frame";
-import { ROLE_ICON } from "@/constants/theme/roleIcon";
 import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
-import RoleBadge from "@/components/partials/common/Badge/UserRole";
+import RoleBadge from "@/components/ui/complex/user/role-badge/role-badge";
 import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
 import dayjs from "@/lib/dayjs";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -40,7 +39,6 @@ const RivalSummaryCard = ({
   const drawRate =
     stats.totalCount > 0 ? (stats.draw / stats.totalCount) * 100 : 0;
   const bpiStyle = getBpiColorStyle(totalBpi ?? -15);
-  const roleIcon = rival.role ? ROLE_ICON[rival.role.role] : null;
 
   return (
     <UserCardFrame
@@ -48,7 +46,6 @@ const RivalSummaryCard = ({
       label={userName}
       stripeColor={bpiStyle.bg}
       role={rival.role?.role}
-      roleIcon={roleIcon ?? undefined}
     >
       <Flex flex={1} direction="col" gap={3} minW={0}>
         <Flex w="full" align="center" gap={3}>
@@ -65,7 +62,7 @@ const RivalSummaryCard = ({
               {rival.role && <RoleBadge {...rival.role} />}
             </Flex>
             <Flex align="center" gap={2}>
-              <ArenaClassBadge arenaClass={arenaClass} size="sm" />
+              <ArenaClassBadge arenaClass={arenaClass} />
               <Text textStyle="caption" numeric tone="muted">
                 {formatIIDXId(iidxId || "")}
               </Text>

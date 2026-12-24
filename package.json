@@ -27,7 +27,7 @@
     "eval-tendency": "tsx tools/evals/tendency.ts",
     "eval-lanes": "tsx tools/evals/lanes.ts",
     "export-chart-elements": "tsx tools/chartElements/export-sql.ts",
-    "gen-box-safelist": "tsx src/components/ui/complex/layout/box/gen-safelist.ts",
+    "gen-box-safelist": "tsx tools/boxSafelist/gen-safelist.ts",
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build -o storybook-static"
   },

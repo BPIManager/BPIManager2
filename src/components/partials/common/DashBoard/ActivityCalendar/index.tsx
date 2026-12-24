@@ -2,25 +2,21 @@ import { useActivity } from "@/hooks/stats/useActivity";
 import ActivityCalendar from "./ui";
 import ActivityCalendarSkeleton from "./skeleton";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
-import { Dispatch, SetStateAction, useEffect } from "react";
+import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
 
-const ActivitySection = ({
-  userId,
-  setNodata,
-}: {
-  userId?: string;
-  setNodata: Dispatch<SetStateAction<boolean>>;
-}) => {
+const useFilteredActivity = (userId?: string) => {
   const { levels, diffs, version } = useStatsFilter();
-  const { activity, isLoading } = useActivity(userId, levels, diffs, version);
+  return { ...useActivity(userId, levels, diffs, version), version };
+};
 
-  useEffect(() => {
-    if (!isLoading && (!activity || activity.length === 0)) {
-      setNodata(true);
-    } else {
-      setNodata(false);
-    }
-  }, [isLoading, activity, setNodata]);
+/** 絞り込みの範囲にスコアの更新が 1 件も無いときの案内 */
+export const NoActivityNotice = ({ userId }: { userId: string }) => {
+  const { activity } = useFilteredActivity(userId);
+  return activity?.length === 0 ? <NoDataAlert /> : null;
+};
+
+const ActivitySection = ({ userId }: { userId?: string }) => {
+  const { activity, isLoading, version } = useFilteredActivity(userId);
 
   if (isLoading) return <ActivityCalendarSkeleton />;
 

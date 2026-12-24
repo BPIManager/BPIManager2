@@ -3,7 +3,9 @@ import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import LoginPage from "@/components/partials/features/LogIn/ui";
 import { DashBoardFilter } from "@/components/partials/common/DashBoard/Filter";
-import ActivitySection from "@/components/partials/common/DashBoard/ActivityCalendar";
+import ActivitySection, {
+  NoActivityNotice,
+} from "@/components/partials/common/DashBoard/ActivityCalendar";
 import CurrentBpiSection from "@/components/partials/common/DashBoard/CurrentBpi";
 import { RankDistributionSection } from "@/components/partials/common/DashBoard/DJRankDistribution";
 import { BpiDistributionSection } from "@/components/partials/common/DashBoard/BPIDistribution";
@@ -21,7 +23,6 @@ import BpiHistorySection from "@/components/partials/common/DashBoard/TotalBPIHi
 import BpiBoxStatsSection from "@/components/partials/common/DashBoard/BpiBoxStats";
 import { PageLoader } from "@/components/ui/loading-spinner";
 import { useState } from "react";
-import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
 import BpiChangeNotice from "@/components/partials/common/DashBoard/BpiChangeNotice";
 import MonthlyReviewNotice from "@/components/partials/common/DashBoard/MonthlyReviewNotice";
 import IidxTowerSection from "@/components/partials/common/DashBoard/IidxTowerCard";
@@ -42,17 +43,15 @@ import Grid from "@/components/ui/complex/layout/box/grid";
 function WidgetRenderer({
   id,
   userId,
-  setNodata,
 }: {
   id: WidgetId;
   userId: string;
-  setNodata: React.Dispatch<React.SetStateAction<boolean>>;
 }) {
   switch (id) {
     case "currentBpi":
       return <CurrentBpiSection userId={userId} />;
     case "activity":
-      return <ActivitySection setNodata={setNodata} userId={userId} />;
+      return <ActivitySection userId={userId} />;
     case "rankDistribution":
       return <RankDistributionSection myUserId={userId} showListAction />;
     case "bpiDistribution":
@@ -86,7 +85,6 @@ function WidgetRenderer({
 
 export default function DashboardPage() {
   const { isLoading: isUserLoading, fbUser } = useUser();
-  const [nodata, setNodata] = useState<boolean>(false);
   const [isLayoutSettingsOpen, setIsLayoutSettingsOpen] = useState(false);
   const { config, updateConfig, hydrated } = useLayoutConfig();
   const { t } = useTranslation();
@@ -115,6 +113,9 @@ export default function DashboardPage() {
   const visibleSidebarWidgets = hydrated
     ? config.widgets.filter((w) => w.section === "sidebar" && w.visible)
     : [];
+  const showsActivity = [...visibleMainWidgets, ...visibleSidebarWidgets].some(
+    (w) => w.id === "activity",
+  );
   const hasSidebar = visibleSidebarWidgets.length > 0;
 
   return (
@@ -153,7 +154,7 @@ export default function DashboardPage() {
             <MonthlyReviewNotice />
             <BpiChangeNotice />
             <DashBoardFilter withCompare />
-            {nodata && <NoDataAlert />}
+            {showsActivity && <NoActivityNotice userId={fbUser.uid} />}
 
             <Grid
               cols={{
@@ -186,7 +187,6 @@ export default function DashboardPage() {
                       <WidgetRenderer
                         id={widget.id}
                         userId={fbUser.uid}
-                        setNodata={setNodata}
                       />
                     </Box>
                   ))}
@@ -207,7 +207,6 @@ export default function DashboardPage() {
                       key={widget.id}
                       id={widget.id}
                       userId={fbUser.uid}
-                      setNodata={setNodata}
                     />
                   ))}
                 </Flex>

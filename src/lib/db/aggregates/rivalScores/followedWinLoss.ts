@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { maskedArenaClass } from "@/lib/db/shared/arenaClassVisibility";
 import { latestLogIdPerSongScalarSubquery } from "@/lib/db/shared/latestScore/perSong";
 import { latestLogIdPerUserSongScalarSubquery } from "@/lib/db/shared/latestScore/perUser";
 
@@ -41,7 +42,7 @@ class SocialFollowedWinLossRepository {
       .where(
         "s.logId",
         "in",
-        latestLogIdPerSongScalarSubquery({
+        latestLogIdPerSongScalarSubquery(db, {
           table: "scores",
           userId: viewerId,
           version,
@@ -57,7 +58,7 @@ class SocialFollowedWinLossRepository {
       .where(
         "s.logId",
         "in",
-        latestLogIdPerUserSongScalarSubquery({
+        latestLogIdPerUserSongScalarSubquery(db, {
           table: "scores",
           version,
           followersOf: viewerId,
@@ -135,13 +136,14 @@ class SocialFollowedWinLossRepository {
         join.on("vrc.userId", "=", viewerId).on("vrc.version", "=", version),
       )
       .leftJoin("userRoles as ur", "u.userId", "ur.userId")
+      .leftJoin("statsPrivacy as sp", "sp.userId", "u.userId")
       .leftJoin(winLossByRival.as("wl"), "wl.userId", "u.userId")
       .select([
         "u.userId",
         "u.userName",
         "u.profileImage",
         "u.iidxId",
-        "oas.arenaClass",
+        maskedArenaClass.as("arenaClass"),
         "usl.totalBpi",
         "urc.notes as r_notes",
         "urc.chord as r_chord",

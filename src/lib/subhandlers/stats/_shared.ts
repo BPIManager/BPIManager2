@@ -6,8 +6,6 @@ import type { StatsQuery } from "@/types/stats/query";
 import type { IIDXVersion } from "@/types/iidx/version";
 import type { ValidStep } from "@/schemas/stats/singleBPIDistribution";
 
-export const L12_DIFFICULTIES = IIDX_DIFFICULTIES;
-
 /**
  * 総合BPI・レーダーを記録している範囲（☆12・全難易度）と同じ絞り込みか。難易度の指定がなければ全難易度とみなす。
  * 記録済みの最高値（☆12・全難易度の値）を下限にしてよいのは、この範囲のときだけ

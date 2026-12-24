@@ -2,7 +2,7 @@ import { calculateRadar, buildRadarSongMaster } from "@/lib/radar/calculator";
 import { buildElementSongs, calculateElementBpis } from "@/lib/elementTendency/elements";
 import { getElementProfiles } from "@/lib/songElements/profiles";
 import { computeCanonicalTotalBpi } from "@/lib/bpi/canonicalTotalBpi";
-import { latestVersion } from "@/constants/iidx/iidxVersions";
+import { INFINITAS_VERSION, latestVersion } from "@/constants/iidx/iidxVersions";
 import { statsLatestScoresRepo } from "@/lib/db/aggregates/stats/latestScores";
 import { statsSongTablesRepo } from "@/lib/db/aggregates/stats/songTables";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
@@ -11,6 +11,7 @@ import {
   radarCacheRepo,
   type NewUserRadarCache,
 } from "@/lib/db/domains/radar";
+import type { IIDXVersion } from "@/types/iidx/version";
 import { userElementsRepo, type NewUserElementCache } from "@/lib/db/domains/userElements";
 
 /**
@@ -19,17 +20,32 @@ import { userElementsRepo, type NewUserElementCache } from "@/lib/db/domains/use
  */
 const USER_PAGE_SIZE = 200;
 
+/** キャッシュを作るバージョン。ライバル検索はキャッシュとの結合で絞るため、ここに無いバージョンでは誰も見つからない */
+const CACHE_VERSIONS = [latestVersion, INFINITAS_VERSION];
+
+/** 全ユーザーのレーダーと要素ごとの総合BPIのキャッシュを、CACHE_VERSIONS の各バージョンについて作り直す */
+export async function updateAllUserRadarCache() {
+  const [users, profiles] = await Promise.all([
+    usersRepo.getAllUserIds(),
+    getElementProfiles(),
+  ]);
+  for (const version of CACHE_VERSIONS) {
+    await updateCacheForVersion(version, users, profiles);
+  }
+}
+
 /**
- * 全ユーザーのレーダーキャッシュと要素ごとの総合BPI（userElementCache）を最新スコアから算出し、bulk UPSERTでまとめて書き込む。
+ * 1 バージョン分のレーダーキャッシュと要素ごとの総合BPI（userElementCache）を最新スコアから算出し、bulk UPSERTでまとめて書き込む。
  * ユーザーを USER_PAGE_SIZE ごとのページに区切り、ページ単位でスコアを取得してDBラウンドトリップを抑える。
  */
-export async function updateAllUserRadarCache() {
-  const version = latestVersion;
-  const [users, fullMaster, validSongKeys, profiles] = await Promise.all([
-    usersRepo.getAllUserIds(),
+async function updateCacheForVersion(
+  version: IIDXVersion,
+  users: { userId: string }[],
+  profiles: Awaited<ReturnType<typeof getElementProfiles>>,
+) {
+  const [fullMaster, validSongKeys] = await Promise.all([
     songMasterRepo.getSongMasterWithDef(undefined, version),
     statsSongTablesRepo.getFilteredSongKeys(version),
-    getElementProfiles(),
   ]);
   const elementSongs = buildElementSongs(fullMaster, profiles);
   const radarSongMaster = buildRadarSongMaster(fullMaster);
@@ -126,6 +142,6 @@ export async function updateAllUserRadarCache() {
   await userElementsRepo.deleteForUsers(staleUserIds, version);
 
   console.log(
-    `[Radar] Cache update done: ${pendingRows.length}/${total} users updated`,
+    `[Radar] Cache update done (${version}): ${pendingRows.length}/${total} users updated`,
   );
 }

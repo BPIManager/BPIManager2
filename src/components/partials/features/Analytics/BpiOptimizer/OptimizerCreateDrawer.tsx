@@ -225,28 +225,36 @@ export const OptimizerCreateDrawer = ({
           </TextLink>
 
           <OptimizerForm
-            targetBpiInput={targetBpiInput}
-            onTargetBpiChange={setTargetBpiInput}
-            maxStepsInput={maxStepsInput}
-            onMaxStepsChange={setMaxStepsInput}
-            searchMode={searchMode}
-            onSearchModeChange={setSearchMode}
-            onKeyDown={handleKeyDown}
-            onSubmit={handleSubmit}
-            inputError={inputError}
-            isLoading={isLoading}
-            strategies={{ value: strategies, onToggle: toggleStrategy }}
-            radarElements={{
-              value: radarElements,
-              onToggle: toggleRadarElement,
+            target={{
+              targetBpiInput,
+              onTargetBpiChange: setTargetBpiInput,
+              maxStepsInput,
+              onMaxStepsChange: setMaxStepsInput,
+              onKeyDown: handleKeyDown,
+              inputError,
             }}
-            strongRadarCategories={strongRadarCategories}
-            weakRadarCategories={weakRadarCategories}
+            dataset={{
+              datasetVersion,
+              onDatasetVersionChange: setDatasetVersion,
+            }}
+            algorithm={{
+              searchMode,
+              onSearchModeChange: setSearchMode,
+              considerCurrentTotalBpi,
+              onConsiderCurrentTotalBpiChange: setConsiderCurrentTotalBpi,
+            }}
+            strategies={{ value: strategies, onToggle: toggleStrategy }}
+            radar={{
+              radarElements: {
+                value: radarElements,
+                onToggle: toggleRadarElement,
+              },
+              strongRadarCategories,
+              weakRadarCategories,
+            }}
             currentTotalBpi={currentTotalBpi}
-            considerCurrentTotalBpi={considerCurrentTotalBpi}
-            onConsiderCurrentTotalBpiChange={setConsiderCurrentTotalBpi}
-            datasetVersion={datasetVersion}
-            onDatasetVersionChange={setDatasetVersion}
+            isLoading={isLoading}
+            onSubmit={handleSubmit}
           />
 
           <div ref={resultRef}>

@@ -94,10 +94,7 @@ const BatchSongsTable = ({
   return (
     <Flex w="full" direction="col" gap={4}>
       <SongFilterBar
-        disableVersionSelect
-        withSelfCompare
-        withSelfBestCompare
-        withCompareResultFilter
+        preset="updateLog"
         currentVersion={version}
         params={params}
         onParamsChange={updateParams}

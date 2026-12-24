@@ -1,23 +1,29 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, within, waitFor } from "storybook/test";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import HelpTooltip, {
   HelpSection,
 } from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 
+/** どの表示言語でも開けるようにする */
+const HELP_NAME = /^(ヘルプ|Help|說明|도움말)$/;
+
 const openPanel: Story["play"] = async ({ canvasElement }) => {
   const trigger = within(canvasElement.ownerDocument.body).getAllByRole(
     "button",
-    { name: "ヘルプ" },
+    { name: HELP_NAME },
   )[0];
   await userEvent.click(trigger);
-  await expect(
-    within(canvasElement.ownerDocument.body).getByRole("dialog"),
-  ).toBeVisible();
+  // 開くアニメーションの最初は透明なので、見えるまで待つ
+  await waitFor(() =>
+    expect(
+      within(canvasElement.ownerDocument.body).getByRole("dialog"),
+    ).toBeVisible(),
+  );
 };
 
 const meta = {
-  title: "UI/HelpTooltip",
+  title: "Feedback/HelpTooltip",
   component: HelpTooltip,
   args: { align: "left", children: null },
   parameters: { layout: "padded" },
@@ -99,7 +105,10 @@ export const InsideDialog: Story = {
   ),
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
-    await userEvent.click(body.getByRole("button", { name: "ヘルプ" }));
+    const trigger = body.getByRole("button", { name: HELP_NAME });
+    // ダイアログは開いた直後、効果が走るまで中身のクリックを受けない
+    await waitFor(() => expect(getComputedStyle(trigger).pointerEvents).not.toBe("none"));
+    await userEvent.click(trigger);
     await expect(body.getAllByRole("dialog")).toHaveLength(2);
   },
 };

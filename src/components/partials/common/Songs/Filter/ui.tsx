@@ -17,7 +17,6 @@ import {
 } from "@/constants/ui/sort";
 import { FilterParamsFrontend } from "@/types/songs/score";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
-import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import {
   FilterBarContainer,
@@ -26,6 +25,7 @@ import {
   FilterSelect,
 } from "@/components/partials/common/ListControls/FilterControls";
 import { SlidersHorizontal } from "lucide-react";
+import { songFilterFeaturesOf, type SongFilterPreset } from "./presets";
 import { toggleArrayItem } from "@/hooks/common/useToggleArray";
 import { SELF_BEST_COMPARE } from "@/constants/logic/compareTarget";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -50,29 +50,9 @@ interface SongFilterBarProps {
   onParamsChange: (params: Partial<FilterParamsFrontend>) => void;
   onOpenAdvancedFilter: () => void;
   totalCount: number;
-  disableVersionSelect?: boolean;
-  withRivals?: "full" | "score-only" | false;
-  withSelfCompare?: boolean;
-  /** 比較対象に「自己歴代」(更新前時点の全バージョン自己ベスト)を追加する。更新ログ用 */
-  withSelfBestCompare?: boolean;
-  /** 比較対象とのEX差(プラス/マイナス)で絞り込むセレクトを出す。更新ログ用 */
-  withCompareResultFilter?: boolean;
-  /** 自己歴代を出したバージョンで絞り込むセレクトを出す（比較対象が自己歴代のときのみ意味を持つ）。比較ページ用 */
-  withBestVersionFilter?: boolean;
-  /** 詳細フィルターに「プレイ状態」がある一覧のとき true（バッジの件数に含める） */
-  withPlayStateFilter?: boolean;
-  withScoreRate?: boolean;
-  /** 目標までの距離などのソートを追加する（一覧の曲に `goal` があるとき） */
-  withGoalSort?: boolean;
-  /** 伸びしろ・要素の強さのソートを追加する（一覧の曲に `tendency` があるとき） */
-  withTendencySort?: boolean;
+  /** 一覧の用途。出す項目が決まる */
+  preset: SongFilterPreset;
   currentVersion?: string;
-  /** LEVELチェックボックスの選択肢（1 つなら出さない。既定: ☆11/12。全曲ページでは☆1〜12を渡す） */
-  levelItems?: number[];
-  /** DIFFICULTYチェックボックスの選択肢（既定: HYPER/ANOTHER/LEGGENDARIA。全曲ページではBEGINNER/NORMALも渡す） */
-  difficultyItems?: string[];
-  /** ソート選択肢から除外するsortKey（BPI算出対象外の全曲ページで"bpi"を除く場合等） */
-  excludeSortKeys?: string[];
   /** 複数ターゲット比較時の各ターゲット名。2件以上のとき、ライバル系のソート選択肢をターゲットごとに増やす */
   rivalLabels?: string[];
 }
@@ -82,22 +62,11 @@ const SongFilterBar = ({
   onParamsChange,
   onOpenAdvancedFilter,
   totalCount,
-  disableVersionSelect,
-  withRivals,
-  withSelfCompare = false,
-  withSelfBestCompare = false,
-  withCompareResultFilter = false,
-  withBestVersionFilter = false,
-  withPlayStateFilter = false,
-  withScoreRate = false,
-  withGoalSort = false,
-  withTendencySort = false,
+  preset,
   currentVersion,
-  levelItems = [11, 12],
-  difficultyItems = IIDX_DIFFICULTIES,
-  excludeSortKeys = [],
   rivalLabels,
 }: SongFilterBarProps) => {
+  const features = songFilterFeaturesOf(preset);
   const { t } = useTranslation();
   const router = useRouter();
   const currentStoreVersion = router.query.version;
@@ -111,7 +80,7 @@ const SongFilterBar = ({
         v.value !==
         (currentVersion ?? String(currentStoreVersion ?? latestVersion)),
     );
-    const selfBest = withSelfBestCompare
+    const selfBest = features.selfBestCompare
       ? [{ label: t("filter.selfBest"), value: SELF_BEST_COMPARE }]
       : [];
     return [
@@ -119,10 +88,10 @@ const SongFilterBar = ({
       ...selfBest,
       ...base,
     ];
-  }, [currentVersion, currentStoreVersion, withSelfBestCompare, t]);
+  }, [currentVersion, currentStoreVersion, features.selfBestCompare, t]);
 
   const advancedCount = countAdvancedFilters(params, {
-    playState: withPlayStateFilter,
+    playState: !!features.playState,
   });
 
   const hasCompare = params.compareVersion && params.compareVersion !== "none";
@@ -143,34 +112,24 @@ const SongFilterBar = ({
         );
 
   const combinedSortOptions = useMemo(() => {
-    const base = withRivals
+    const base = features.rivals
       ? [
-          ...(withTendencySort ? translateOpts(tendencySortOptions) : []),
+          ...(features.tendencySort ? translateOpts(tendencySortOptions) : []),
           ...translateOpts(sortOptions),
           ...expandRivalSortOptions(translateOpts(rivalSortOptions)),
         ]
       : [
-          ...(withGoalSort ? translateOpts(goalSortOptions) : []),
-          ...(withTendencySort ? translateOpts(tendencySortOptions) : []),
+          ...(features.goalSort ? translateOpts(goalSortOptions) : []),
+          ...(features.tendencySort ? translateOpts(tendencySortOptions) : []),
           ...translateOpts(soleSortOptions),
-          ...(withScoreRate ? translateOpts([scoreRateSortOption]) : []),
+          ...(features.scoreRateSort ? translateOpts([scoreRateSortOption]) : []),
           ...translateOpts(sortOptions),
         ];
-    const filtered =
-      excludeSortKeys.length > 0
-        ? base.filter((o) => !excludeSortKeys.includes(o.value))
-        : base;
-    if (hasCompare) return [...filtered];
-    return filtered;
+    return base.filter((o) => !features.excludeSortKeys?.includes(o.value));
     // translateOpts は毎レンダー生成されるが挙動は t だけで決まるため、依存から除外して無意味な再計算を防ぐ。
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    withRivals,
-    withScoreRate,
-    withGoalSort,
-    withTendencySort,
-    hasCompare,
-    excludeSortKeys,
+    features,
     targetCount,
     t,
   ]);
@@ -178,12 +137,12 @@ const SongFilterBar = ({
   // 比較系の選択肢に "bpi" は無く、並び順が同じ "myBpi" として表示する
   const currentSortKey = params.sortKey || "bpi";
   const sortSelectValue =
-    withRivals && currentSortKey === "bpi" ? "myBpi" : currentSortKey;
+    features.rivals && currentSortKey === "bpi" ? "myBpi" : currentSortKey;
 
   return (
     <FilterBarContainer totalCount={totalCount}>
       <Flex w="full" gap={2} wrap="wrap">
-        {!disableVersionSelect && (
+        {features.versionSelect && (
           <Box asChild flex={1} minW={27.5}>
             <FilterSelect
               value={String(currentStoreVersion ?? latestVersion)}
@@ -230,7 +189,7 @@ const SongFilterBar = ({
           value={params.search || ""}
           onChange={(val) => onParamsChange({ search: val })}
         />
-        {withSelfCompare && (
+        {features.selfCompare && (
           <Box position="relative" flex={1} h={9}>
             <Box asChild h={9}>
               <FilterSelect
@@ -247,7 +206,7 @@ const SongFilterBar = ({
             </Box>
           </Box>
         )}
-        {withBestVersionFilter && (
+        {features.bestVersion && (
           <Box position="relative" flex={1} h={9}>
             <Box asChild h={9}>
               <FilterSelect
@@ -266,7 +225,7 @@ const SongFilterBar = ({
             </Box>
           </Box>
         )}
-        {withSelfCompare && withCompareResultFilter && hasCompare && (
+        {features.selfCompare && features.compareResult && hasCompare && (
           <Box position="relative" flex={1} h={9}>
             <Box asChild h={9}>
               <FilterSelect
@@ -305,10 +264,10 @@ const SongFilterBar = ({
       </Flex>
 
       <Flex gap={6} wrap="wrap" align="center">
-        {levelItems.length > 1 && (
+        {features.levelItems.length > 1 && (
           <FilterCheckboxGroup
             label={t("filter.label.level")}
-            items={levelItems}
+            items={features.levelItems}
             selected={params.levels}
             onToggle={(v) =>
               onParamsChange({ levels: toggleArrayItem(params.levels, v) })
@@ -318,7 +277,7 @@ const SongFilterBar = ({
         )}
         <FilterCheckboxGroup
           label={t("filter.label.difficulty")}
-          items={difficultyItems}
+          items={features.difficultyItems}
           selected={params.difficulties}
           onToggle={(v) =>
             onParamsChange({
@@ -329,7 +288,7 @@ const SongFilterBar = ({
         />
       </Flex>
 
-      {withRivals === "full" && (
+      {features.rivals && (
         <Flex gap={6} wrap="wrap" padT="md" rule="top">
           <FilterField label={t("filter.playState")}>
             <Flex align="center" gap={4}>

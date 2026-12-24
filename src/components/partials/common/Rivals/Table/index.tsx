@@ -35,9 +35,6 @@ const TENDENCY_DEFAULT_FILTERS: Parameters<typeof useSongFilter>[1] = {
   levels: [TENDENCY_LEVEL],
   difficulties: ["HYPER", "ANOTHER", "LEGGENDARIA"],
 };
-const TENDENCY_LEVELS = [TENDENCY_LEVEL];
-/** 予想スコアは自分の分しかないので、比較では予想に基づく並べ替えを出さない */
-const TENDENCY_EXCLUDED_SORTS = ["tendencyGain", "tendencyPredictedBpi"];
 
 const SubTabBar = ({
   subTab,
@@ -160,15 +157,11 @@ const RivalSongsTable = ({
     <Flex mx="auto" w="full" minH="svh" direction="col">
       <SubTabBar subTab={subTab} onTabChange={setSubTab} />
       <SongFilterBar
-        withRivals="full"
+        preset={tendencies ? "rivalsTendency" : "rivals"}
         params={params}
         onParamsChange={updateParams}
         totalCount={totalCount}
         onOpenAdvancedFilter={() => setIsAdvancedOpen(true)}
-        withTendencySort={!!tendencies}
-        excludeSortKeys={tendencies ? TENDENCY_EXCLUDED_SORTS : undefined}
-        levelItems={tendencies ? TENDENCY_LEVELS : undefined}
-        disableVersionSelect={!!tendencies}
       />
 
       {!isLoading && songs && songs.length === 0 && (

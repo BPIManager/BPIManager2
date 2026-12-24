@@ -1,5 +1,6 @@
 import type { NextApiRequest } from "next";
-import { bpiOptimizerRepo } from "@/lib/db/domains/bpiOptimizer/memos";
+import { optimizeGoalsAggregateRepo } from "@/lib/db/aggregates/bpiOptimizer/goals";
+import { saveOptimizeGoal } from "@/lib/db/orchestrators/optimizeGoals";
 import { checkUserAccess } from "@/middlewares/api/withApi";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
 import { toErrorMessage, authUidOf, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
@@ -15,7 +16,7 @@ export async function handleOptimizeMemoList(
     const denied = accessError(access);
     if (denied) return { result: denied, targetUserId: uid, viewerId };
 
-    const memos = await bpiOptimizerRepo.getMemosByUserId(uid);
+    const memos = await optimizeGoalsAggregateRepo.getByUserId(uid);
     return { result: ok(memos), targetUserId: uid, viewerId };
   } catch (error: unknown) {
     return {
@@ -43,7 +44,7 @@ export async function handleCreateOptimizeMemo(
     };
   }
   try {
-    const reportId = await bpiOptimizerRepo.saveMemo(
+    const reportId = await saveOptimizeGoal(
       uid,
       parsed.data.targetBpi,
       parsed.data.reportData,

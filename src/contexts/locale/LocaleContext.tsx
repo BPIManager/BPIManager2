@@ -19,7 +19,7 @@ type LocaleContextType = {
   setLocale: (locale: Locale) => void;
 };
 
-const LocaleContext = createContext<LocaleContextType>({
+export const LocaleContext = createContext<LocaleContextType>({
   locale: "ja",
   setLocale: () => {},
 });

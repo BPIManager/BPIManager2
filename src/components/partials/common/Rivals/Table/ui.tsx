@@ -11,7 +11,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
-import SongTendencyBar from "@/components/partials/common/Songs/SongTendencyBar";
+import SongTendencyBar from "@/components/ui/complex/iidx/song-tendency-bar/song-tendency-bar";
 
 const f = (val: number | null | undefined, p?: number) => {
   if (val === null || val === undefined || !Number.isFinite(val)) return "---";

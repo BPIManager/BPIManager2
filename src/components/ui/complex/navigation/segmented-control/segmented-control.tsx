@@ -1,5 +1,12 @@
 import { useRef, type ComponentType, type KeyboardEvent } from "react";
+import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export interface SegmentedOption<T extends string | number> {
   value: T;
@@ -21,6 +28,8 @@ export interface SegmentedControlProps<T extends string | number> {
   fullWidth?: boolean;
   /** アイコンだけを表示し、ラベルは読み上げ名に回す */
   iconOnly?: boolean;
+  /** 並べきれない選択肢を、右端のボタンのメニューにまとめる。選ぶとその名前がボタンに出る */
+  more?: { label: string; options: readonly SegmentedOption<T>[] };
   className?: string;
 }
 
@@ -36,10 +45,18 @@ export default function SegmentedControl<T extends string | number>({
   size = "md",
   fullWidth = false,
   iconOnly = false,
+  more,
   className,
 }: SegmentedControlProps<T>) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const described = options.some((o) => o.description);
+  const hasMore = !!more && more.options.length > 0;
+  const morePicked = more?.options.find((o) => o.value === value);
+
+  const focusOption = (index: number) => {
+    onChange(options[index].value);
+    refs.current[index]?.focus();
+  };
 
   const move = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[
@@ -47,10 +64,23 @@ export default function SegmentedControl<T extends string | number>({
     ];
     if (step === undefined) return;
     e.preventDefault();
-    const next = (index + step + options.length) % options.length;
-    onChange(options[next].value);
-    refs.current[next]?.focus();
+    focusOption((index + step + options.length) % options.length);
   };
+
+  const itemClass = (selected: boolean) =>
+    cn(
+      "inline-flex min-w-0 items-center justify-center gap-1.5 rounded-md font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bpim-primary/50",
+      described
+        ? "flex-col gap-0.5 px-3 py-2 text-xs"
+        : size === "xs"
+          ? "h-6 px-2 text-xs"
+          : size === "sm"
+            ? "h-7 px-2.5 text-xs"
+            : "h-8 px-3 text-xs",
+      selected
+        ? "bg-bpim-primary text-white shadow-sm"
+        : "text-bpim-muted hover:bg-bpim-overlay hover:text-bpim-text",
+    );
 
   return (
     <div
@@ -66,7 +96,7 @@ export default function SegmentedControl<T extends string | number>({
       )}
       style={
         fullWidth
-          ? { gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }
+          ? { gridTemplateColumns: `repeat(${options.length + (hasMore ? 1 : 0)}, minmax(0, 1fr))` }
           : undefined
       }
     >
@@ -88,23 +118,13 @@ export default function SegmentedControl<T extends string | number>({
             onClick={() => onChange(option.value)}
             onKeyDown={(e) => move(e, index)}
             className={cn(
-              "inline-flex min-w-0 items-center justify-center gap-1.5 rounded-md font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bpim-primary/50",
-              described
-                ? "flex-col gap-0.5 px-3 py-2 text-xs"
-                : size === "xs"
-                  ? "h-6 px-2 text-xs"
-                  : size === "sm"
-                    ? "h-7 px-2.5 text-xs"
-                    : "h-8 px-3 text-xs",
+              itemClass(selected),
               iconOnly &&
                 (size === "xs"
                   ? "w-6 px-0"
                   : size === "sm"
                     ? "w-7 px-0"
                     : "w-8 px-0"),
-              selected
-                ? "bg-bpim-primary text-white shadow-sm"
-                : "text-bpim-muted hover:bg-bpim-overlay hover:text-bpim-text",
             )}
           >
             {Icon && <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />}
@@ -117,6 +137,35 @@ export default function SegmentedControl<T extends string | number>({
           </button>
         );
       })}
+      {hasMore && (
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            role="radio"
+            aria-checked={!!morePicked}
+            tabIndex={morePicked ? 0 : -1}
+            onKeyDown={(e) => {
+              // 上下はメニューを開く操作に使うので、左右だけで隣へ移る
+              if (e.key === "ArrowRight") focusOption(0);
+              if (e.key === "ArrowLeft") focusOption(options.length - 1);
+            }}
+            className={itemClass(!!morePicked)}
+          >
+            <span className="truncate">{morePicked?.label ?? more.label}</span>
+            <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {more.options.map((o) => (
+              <DropdownMenuItem
+                key={o.value}
+                className="text-xs"
+                onSelect={() => onChange(o.value)}
+              >
+                {o.label}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
     </div>
   );
 }

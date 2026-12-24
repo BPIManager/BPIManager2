@@ -6,8 +6,11 @@ import { useUser } from "@/contexts/users/UserContext";
 import { LoginButtons } from "@/components/partials/common/Auth/Buttons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
-import { authFetch } from "@/utils/common/fetch";
+import { apiErrorMessageOf } from "@/services/swr/fetchV2";
+import {
+  submitFollowRequest,
+  withdrawFollowRequest,
+} from "@/services/swr/follows/followRequests";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -56,23 +59,13 @@ const FollowInviteContent = ({
     if (!fbUser) return;
     setIsSubmitting(true);
     try {
-      const res = await authFetch(
-        `${API_V2_PREFIX}/follow-requests`,
-        "POST",
-        fbUser,
-        { token },
-      );
-      const data = await res.json();
-      if (!res.ok || data?.error) {
-        setResult({
-          status: "error",
-          message: data?.errorMessage ?? data?.message ?? t("invite.failed"),
-        });
-        return;
-      }
-      setResult({ status: data.body?.status ?? data.status });
-    } catch {
-      setResult({ status: "error", message: t("invite.failed") });
+      const { status } = await submitFollowRequest(fbUser, token);
+      setResult({ status });
+    } catch (e) {
+      setResult({
+        status: "error",
+        message: apiErrorMessageOf(e) ?? t("invite.failed"),
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -82,15 +75,7 @@ const FollowInviteContent = ({
     if (!fbUser) return;
     setIsSubmitting(true);
     try {
-      const res = await authFetch(
-        `${API_V2_PREFIX}/follow-requests/${preview.userId}`,
-        "DELETE",
-        fbUser,
-      );
-      if (!res.ok) {
-        setResult({ status: "error", message: t("invite.failed") });
-        return;
-      }
+      await withdrawFollowRequest(fbUser, preview.userId);
       setResult(null);
     } catch {
       setResult({ status: "error", message: t("invite.failed") });

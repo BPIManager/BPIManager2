@@ -1,5 +1,6 @@
 import { Html, Head, Main, NextScript } from "next/document";
 import Script from "next/script";
+import { DEFAULT_THEME, STORAGE_KEY, THEMES } from "@/hooks/common/useTheme";
 
 const fontScript = `
 (function() {
@@ -36,14 +37,9 @@ const fontScript = `
 
 const themeScript = `
 (function() {
-  var STORAGE_KEY = 'bpim2-theme';
-  var DEFAULT = 'dark-blue';
-  var valid = [
-    'dark-blue','dark-green','dark-red','dark-orange','dark-yellow',
-    'dark-purple','dark-pink','dark-cyan',
-    'dark-abyss','dark-midnight','dark-forest','dark-ember','dark-onsen','dark-v34',
-    'light-blue','light-green','light-rose','light-purple','light-v20'
-  ];
+  var STORAGE_KEY = ${JSON.stringify(STORAGE_KEY)};
+  var DEFAULT = ${JSON.stringify(DEFAULT_THEME)};
+  var valid = ${JSON.stringify(THEMES.map((t) => t.id))};
   var stored = localStorage.getItem(STORAGE_KEY);
   var theme = valid.indexOf(stored) !== -1 ? stored : DEFAULT;
   var html = document.documentElement;

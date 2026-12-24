@@ -2,10 +2,10 @@ import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import VoteButtons from "@/components/ui/complex/feedback/vote-buttons/vote-buttons";
 import { useUser } from "@/contexts/users/UserContext";
-import ElementChips from "@/components/partials/common/Songs/ElementChips";
+import ElementChips from "@/components/ui/complex/iidx/element-chips/element-chips";
 import { ELEMENT_LABELS } from "@bpim/chart-detect";
 import { Badge } from "@/components/ui/badge";
-import { API_PREFIX } from "@/constants/logic/apiEndpoints";
+import { voteSongPattern } from "@/services/swr/songs/patternVotes";
 import { buildChartViewerUrl } from "@/utils/songs/links";
 import { formatTopRatio } from "@/utils/songs/patternUtils";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -56,17 +56,12 @@ function SongCard({ song, totalBpi, votePattern, onOpenChart }: SongCardProps) {
       }
 
       try {
-        const token = await fbUser.getIdToken();
-        const url = `${API_PREFIX}/songs/${song.songId}/patterns/${votePattern}/vote`;
-        const res = await fetch(url, {
-          method: isUndo ? "DELETE" : "POST",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-          body: isUndo ? undefined : JSON.stringify({ voteType }),
-        });
-        if (!res.ok) throw new Error();
+        await voteSongPattern(
+          fbUser,
+          song.songId,
+          votePattern,
+          isUndo ? null : voteType,
+        );
       } catch {
         setMyVote(prev.myVote);
         setUpvoteCount(prev.upvoteCount);
