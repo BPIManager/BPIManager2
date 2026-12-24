@@ -1,16 +1,10 @@
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
-import Box from "@/components/ui/complex/layout/box/box";
+import { FilterCheckboxGroup } from "@/components/partials/common/ListControls/FilterControls";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Swatch from "@/components/ui/complex/data/swatch/swatch";
-import Text from "@/components/ui/complex/layout/box/text";
 
-const LEVELS = [11, 12] as const;
-const DIFFICULTIES = IIDX_DIFFICULTIES;
-export type DifficultyName = (typeof DIFFICULTIES)[number];
+const LEVELS = [11, 12];
+export type DifficultyName = (typeof IIDX_DIFFICULTIES)[number];
 
 const SongFilter = ({
   selectedLevels,
@@ -25,65 +19,24 @@ const SongFilter = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <DashCard padding="md">
-      <Flex wrap="wrap" align="center" gapX={6} gapY={3}>
-        <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
-          <Text shrink={0} textStyle="label" tone="muted">
-            {t("filter.label.level")}
-          </Text>
-          {LEVELS.map((level) => {
-            const active = selectedLevels.has(level);
-            return (
-              <Flex key={level} align="center" gap={1.5}>
-                <Box asChild h={4} w={4}>
-                  <Checkbox
-                    id={`filter-level-${level}`}
-                    checked={active}
-                    onCheckedChange={() => onLevelToggle(level)}
-                  />
-                </Box>
-                <Box
-                  asChild
-                  cursor="pointer"
-                  textStyle="bodyStrong"
-                  tone="default"
-                >
-                  <Label htmlFor={`filter-level-${level}`}>☆{level}</Label>
-                </Box>
-              </Flex>
-            );
-          })}
-        </Flex>
-        <Swatch paint="rule" shape="square" h={4} w="px" />
-        <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
-          <Text shrink={0} textStyle="label" tone="muted">
-            {t("filter.label.difficulty")}
-          </Text>
-          {DIFFICULTIES.map((diff) => {
-            const active = selectedDifficulties.has(diff);
-            return (
-              <Flex key={diff} align="center" gap={1.5}>
-                <Box asChild h={4} w={4}>
-                  <Checkbox
-                    id={`filter-diff-${diff}`}
-                    checked={active}
-                    onCheckedChange={() => onDifficultyToggle(diff)}
-                  />
-                </Box>
-                <Box
-                  asChild
-                  cursor="pointer"
-                  textStyle="bodyStrong"
-                  tone="default"
-                >
-                  <Label htmlFor={`filter-diff-${diff}`}>{diff}</Label>
-                </Box>
-              </Flex>
-            );
-          })}
-        </Flex>
-      </Flex>
-    </DashCard>
+    <Flex wrap="wrap" align="center" gapX={4} gapY={2}>
+      <FilterCheckboxGroup
+        inline
+        label={t("filter.label.level")}
+        items={LEVELS}
+        selected={[...selectedLevels]}
+        onToggle={onLevelToggle}
+        getLabel={(level) => `☆${level}`}
+      />
+      <FilterCheckboxGroup
+        inline
+        label={t("filter.label.difficulty")}
+        items={[...IIDX_DIFFICULTIES]}
+        selected={[...selectedDifficulties]}
+        onToggle={onDifficultyToggle}
+        getLabel={(diff) => diff.charAt(0)}
+      />
+    </Flex>
   );
 };
 

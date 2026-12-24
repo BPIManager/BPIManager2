@@ -68,6 +68,8 @@ export interface DashCardProps extends HTMLAttributes<HTMLElement> {
   stale?: boolean;
   /** 読み込み中に点滅させる */
   pulse?: boolean;
+  /** カード全体を押せるとき */
+  interactive?: boolean;
   className?: string;
 }
 
@@ -85,6 +87,7 @@ export default function DashCard({
   selected,
   stale,
   pulse,
+  interactive,
   className,
   ref,
   ...rest
@@ -105,6 +108,8 @@ export default function DashCard({
         stale !== undefined && "transition-opacity duration-200",
         stale && "opacity-60",
         pulse && "animate-pulse",
+        interactive &&
+          "cursor-pointer transition-colors hover:border-bpim-primary/40",
         className,
       )}
       {...rest}
