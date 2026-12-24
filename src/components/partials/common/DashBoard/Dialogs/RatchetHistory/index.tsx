@@ -9,6 +9,7 @@ import SegmentedControl from "@/components/ui/complex/navigation/segmented-contr
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import { GapAlert } from "./gapAlert";
+import { NoGapNotice } from "./noGapNotice";
 import { RatchetChart } from "./chart";
 import { buildChartSeries } from "./derive";
 import { ContributionList } from "./list";
@@ -111,12 +112,16 @@ export const RatchetHistoryDialog = ({
           />
         ))}
 
-      {metric === "bpi" && gap >= 0.005 && (
-        <GapAlert
-          causes={data?.[data.length - 1]?.gapCauses ?? []}
-          suggestions={data?.[data.length - 1]?.gapSuggestions ?? []}
-        />
-      )}
+      {metric === "bpi" &&
+        latest &&
+        (gap >= 0.005 ? (
+          <GapAlert
+            causes={data?.[data.length - 1]?.gapCauses ?? []}
+            suggestions={data?.[data.length - 1]?.gapSuggestions ?? []}
+          />
+        ) : (
+          <NoGapNotice />
+        ))}
 
       <Flex direction="col" gap={2}>
         {metric === "bpi" && (

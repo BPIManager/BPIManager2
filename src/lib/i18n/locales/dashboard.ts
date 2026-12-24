@@ -322,6 +322,36 @@ export const dashboardTranslations = {
     "zh-TW": "與最佳值相同",
     ko: "베스트와 동일",
   },
+  "dashboard.currentBpi.ratchetHistory.noGap": {
+    ja: "乖離はありません",
+    en: "No gap",
+    "zh-TW": "沒有落差",
+    ko: "차이가 없습니다",
+  },
+  "dashboard.currentBpi.ratchetHistory.noGapNote": {
+    ja: "総合BPIより低いスコアや捨てゲーのスコアが残っていると、総合BPIが伸びにくくなることがあります。",
+    en: "Scores well below your total BPI, including ones from abandoned plays, can make your total BPI harder to raise.",
+    "zh-TW": "若留有低於總合 BPI 的成績或棄局的成績，總合 BPI 可能會較難提升。",
+    ko: "종합 BPI보다 낮은 스코어나 포기한 플레이의 스코어가 남아 있으면 종합 BPI가 잘 오르지 않을 수 있습니다.",
+  },
+  "dashboard.currentBpi.ratchetHistory.mechanism.estimate": {
+    ja: "総合BPIは、プレイした曲のBPIと、未プレイの曲の予測値をまとめた値です。予測値は、登録されているスコアから推定した実力をもとに出します。",
+    en: "Total BPI combines the BPI of songs you played with predicted values for the rest. The predictions come from a skill level estimated from your registered scores.",
+    "zh-TW": "總合 BPI 是由已遊玩樂曲的 BPI 與未遊玩樂曲的預測值彙整而成。預測值依據從已登錄成績推估的實力計算。",
+    ko: "종합 BPI는 플레이한 곡의 BPI와 미플레이 곡의 예측값을 합친 값입니다. 예측값은 등록된 스코어로 추정한 실력을 바탕으로 계산합니다.",
+  },
+  "dashboard.currentBpi.ratchetHistory.mechanism.low": {
+    ja: "実力より大きく低いスコアがあると推定した実力が下がり、未プレイの曲の予測値も下がります。そのスコアを更新すると戻ります。",
+    en: "A score far below your level lowers the estimated skill, and with it the predictions for unplayed songs. Improving that score restores them.",
+    "zh-TW": "若有遠低於實力的成績，推估實力會下降，未遊玩樂曲的預測值也會跟著下降。更新該成績後即可恢復。",
+    ko: "실력보다 크게 낮은 스코어가 있으면 추정 실력이 내려가고 미플레이 곡의 예측값도 내려갑니다. 해당 스코어를 갱신하면 회복됩니다.",
+  },
+  "dashboard.currentBpi.ratchetHistory.mechanism.best": {
+    ja: "計算し直した値が下がっても、総合BPIの表示は過去の最高値のままです。",
+    en: "Even if the recalculated value drops, the displayed total BPI stays at your past best.",
+    "zh-TW": "即使重新計算的值下降，顯示的總合 BPI 仍維持過去的最高值。",
+    ko: "다시 계산한 값이 내려가도 표시되는 종합 BPI는 과거 최고값으로 유지됩니다.",
+  },
   "dashboard.currentBpi.ratchetHistory.bestUpdated": {
     ja: "ベスト更新",
     en: "New best",
