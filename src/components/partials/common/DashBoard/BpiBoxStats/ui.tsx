@@ -135,7 +135,7 @@ const BpiBoxStatsChart = ({
   onGroupByChange: (g: StatsGroupBy) => void;
 }) => {
   const c = useChartColors();
-  const { t } = useTranslation();
+  const { t, tFormat } = useTranslation();
   const [visible, setVisible] = useState({
     median: true,
     band: true,
@@ -181,9 +181,25 @@ const BpiBoxStatsChart = ({
     };
   }, [data, groupBy]);
 
+  // 下のつまみで選んだ範囲。データが変わったら既定の範囲に戻す
+  const [picked, setPicked] = useState<{
+    data: typeof chartData;
+    start: number;
+    end: number;
+  } | null>(null);
+
   if (isLoading) return <BpiBoxStatsSkeleton />;
   if (!data || chartData.length === 0) return null;
-  const latest = chartData[chartData.length - 1];
+  const range =
+    picked?.data === chartData
+      ? picked
+      : { start: startIndex, end: chartData.length - 1 };
+  const first = chartData[range.start];
+  const last = chartData[range.end];
+  const growthOf = (key: "totalBpi" | "totalBpiTop25" | "totalBpiTop75") => {
+    const diff = last[key] - first[key];
+    return `${diff > 0 ? "+" : ""}${diff.toFixed(2)}`;
+  };
 
   return (
     <Flex asChild h={{ base: 90, lg: 110 }} direction="col">
@@ -191,17 +207,17 @@ const BpiBoxStatsChart = ({
         <CardLead
           title={TITLE_MAP[groupBy]}
           figure={{
-            value: latest.totalBpi.toFixed(2),
-            label: t("dashboard.bpiBoxStats.periodBpi"),
-            sub: latest.date,
+            value: growthOf("totalBpi"),
+            label: t("dashboard.figure.growth"),
+            sub: tFormat("dashboard.figure.since", { date: first.date }),
             aside: [
               {
                 label: t("dashboard.bpiBoxStats.top25"),
-                value: latest.totalBpiTop25.toFixed(1),
+                value: growthOf("totalBpiTop25"),
               },
               {
                 label: t("dashboard.bpiBoxStats.top75"),
-                value: latest.totalBpiTop75.toFixed(1),
+                value: growthOf("totalBpiTop75"),
               },
             ],
           }}
@@ -403,6 +419,13 @@ const BpiBoxStatsChart = ({
                 fill={c.surface}
                 startIndex={startIndex}
                 tickFormatter={() => ""}
+                onChange={({ startIndex: start, endIndex: end }) =>
+                  setPicked({
+                    data: chartData,
+                    start: start ?? startIndex,
+                    end: end ?? chartData.length - 1,
+                  })
+                }
               />
             </ComposedChart>
           </ResponsiveContainer>

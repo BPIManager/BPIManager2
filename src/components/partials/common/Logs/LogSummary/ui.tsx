@@ -1,11 +1,12 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, ListMusic } from "lucide-react";
 import HelpTooltip from "@/components/ui/complex/feedback/help-tooltip/help-tooltip";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { Button } from "@/components/ui/button";
 import { SELF_BEST_COMPARE } from "@/constants/logic/compareTarget";
 import { IIDX_VERSIONS } from "@/constants/iidx/iidxVersions";
 import type { BatchRecordCounts } from "@/types/logs/batchDetail";
+import { clickableProps } from "@/utils/common/clickableProps";
+import Surface from "@/components/ui/complex/layout/surface/surface";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -35,7 +36,7 @@ export const BatchSummaryCards = ({
   recordCounts?: BatchRecordCounts;
   isSharing: boolean;
 }) => {
-  const { t, tFormat } = useTranslation();
+  const { t } = useTranslation();
   const versionIdx = version
     ? (IIDX_VERSIONS as readonly string[]).indexOf(version)
     : -1;
@@ -68,9 +69,6 @@ export const BatchSummaryCards = ({
     <DashCard hue="activity" gap={3}>
       <CardLead
         title={t("logs.summary.title")}
-        description={tFormat("dashboard.distribution.perSegment", {
-          count: perBlock,
-        })}
         figure={{
           value: String(total),
           unit: t("dashboard.songUnit"),
@@ -109,42 +107,44 @@ export const BatchSummaryCards = ({
       />
 
       <Grid cols={{ base: 1, sm: 2 }} gapX={8} gapY={3}>
-        {rows.map((row) => (
-          <Flex key={row.label} direction="col" gap={1}>
-            <Flex align="center" justify="between" gap={2} minH={7}>
-              <Text textStyle="bodyStrong" tone="muted">
-                {row.label}
-              </Text>
-              <Flex align="center" gap={3}>
-                {row.compareTarget !== undefined &&
-                  onOpenList &&
-                  !isSharing && (
-                    <Box asChild h={7} shrink={0} textStyle="bodyStrong">
-                      <Button
-                        shape="pill"
-                        variant="outline"
-                        size="sm"
-                        disabled={!row.compareTarget || row.count == null}
-                        onClick={() => onOpenList(row.compareTarget!)}
-                      >
-                        {t("logs.summary.openList")}
-                      </Button>
-                    </Box>
+        {rows.map((row) => {
+          const target = row.compareTarget;
+          const canOpen =
+            !!target && !!onOpenList && !isSharing && row.count != null;
+          return (
+            <Surface
+              key={row.label}
+              {...(canOpen
+                ? clickableProps(() => onOpenList(target))
+                : undefined)}
+              title={canOpen ? t("logs.summary.openList") : undefined}
+              variant="ghost"
+              interactive={canOpen}
+              display="flex"
+              direction="col"
+              gap={1}
+            >
+              <Flex align="center" justify="between" gap={2}>
+                <Flex align="center" gap={1.5} tone="muted">
+                  <Text textStyle="bodyStrong">{row.label}</Text>
+                  {canOpen && (
+                    <Box as={ListMusic} h={3.5} w={3.5} aria-hidden />
                   )}
+                </Flex>
                 <Text textStyle="title" numeric tone="default">
                   {row.count ?? "-"}
                 </Text>
               </Flex>
-            </Flex>
-            <Text display="block" tone="primary">
-              <SegmentGauge
-                size="sm"
-                segments={Math.max(total / perBlock, 1)}
-                value={total > 0 ? (row.count ?? 0) / total : 0}
-              />
-            </Text>
-          </Flex>
-        ))}
+              <Text display="block" tone="primary">
+                <SegmentGauge
+                  size="sm"
+                  segments={Math.max(total / perBlock, 1)}
+                  value={total > 0 ? (row.count ?? 0) / total : 0}
+                />
+              </Text>
+            </Surface>
+          );
+        })}
       </Grid>
     </DashCard>
   );

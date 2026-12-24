@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { TrendingUp } from "lucide-react";
+import { ListMusic } from "lucide-react";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Switch } from "@/components/ui/switch";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
@@ -32,7 +32,7 @@ const LogRadarGrowthCard = ({
   /** 指定時、行クリックで更新楽曲タブ（カテゴリで絞り込み）へ遷移する */
   onOpenList?: (category: RadarCategory) => void;
 }) => {
-  const { t, tFormat } = useTranslation();
+  const { t } = useTranslation();
   // 相対評価（更新前=1.00）はレーダーの描画だけに適用し、右側の数値は常に絶対値（BPI）を出す
   const [isRelative, setIsRelative] = useState(true);
   const digits = isRelative ? 3 : 2;
@@ -71,9 +71,6 @@ const LogRadarGrowthCard = ({
       <CardLead
         title={t("logs.detail.radarGrowth")}
         help={t("logs.detail.radarGrowth.mode.help")}
-        description={tFormat("logs.detail.radarGrowth.scale", {
-          unit: gainPerBlock,
-        })}
         figure={{
           value: formatDiff(most.diff, 2),
           label: most.category,
@@ -188,7 +185,7 @@ const LogRadarGrowthCard = ({
                       title={t("logs.detail.radarGrowth.openSongs")}
                       tone="muted"
                     >
-                      <Box as={TrendingUp} h={3.5} w={3.5} />
+                      <Box as={ListMusic} h={3.5} w={3.5} />
                     </Surface>
                   )}
                 </Flex>

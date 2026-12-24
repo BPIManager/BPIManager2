@@ -70,6 +70,7 @@ const songColumns = (
       ex,
       {
         label: "Rate",
+        lead: true,
         value:
           song.exScore !== null && song.notes > 0
             ? `${((song.exScore / (song.notes * 2)) * 100).toFixed(1)}%`
@@ -81,6 +82,7 @@ const songColumns = (
     ex,
     {
       label: "BPI",
+      lead: true,
       value: song.bpi != null ? song.bpi.toFixed(2) : "---",
       extra: showCompare ? (
         <PrevValue

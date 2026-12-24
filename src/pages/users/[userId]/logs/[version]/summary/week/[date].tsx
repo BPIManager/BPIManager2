@@ -1,5 +1,4 @@
 import LogsSummaryPageShell from "@/components/partials/shell/LogsSummaryPageShell";
-import PublicLogsCard from "@/components/partials/common/Logs/PublicLogsCard";
 import LogsDetailContent from "@/components/partials/common/Logs/LogsDetail/content";
 import LogsDetailView from "@/components/partials/common/Logs/LogsDetail";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
@@ -38,15 +37,13 @@ export default function WeeklyLogsPage() {
               title={`${weekLabel}${t("page.weeklySummary.titleSuffix")}`}
               description={`${t("profile.desc.datePre")}${weekLabel}${t("profile.desc.dateMid")}${getVersionNameFromNumber(Number(version))}${t("profile.desc.datePost")}`}
             />
-            <PublicLogsCard>
-              <LogsDetailContent
-                isPublicPage
-                type="weekly"
-                userId={userId}
-                version={version}
-                date={dateStr}
-              />
-            </PublicLogsCard>
+            <LogsDetailContent
+              isPublicPage
+              type="weekly"
+              userId={userId}
+              version={version}
+              date={dateStr}
+            />
           </UserProfileLayout>
         );
       }}

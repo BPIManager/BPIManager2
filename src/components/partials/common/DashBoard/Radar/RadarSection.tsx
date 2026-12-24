@@ -110,7 +110,6 @@ const RadarSection = ({
     <DashCard hue="radar" gap={3} stale={isStale}>
       <CardLead
         title={t("dashboard.radar.title")}
-        description={t("dashboard.radar.gaugeScale")}
         figure={
           top && bottom
             ? {

@@ -31,6 +31,7 @@ import { SELF_BEST_COMPARE } from "@/constants/logic/compareTarget";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { type TranslationKey } from "@/lib/i18n/translations";
 import { countAdvancedFilters } from "@/utils/songs/advancedFilterCount";
+import ScrollStrip from "@/components/ui/complex/layout/scroll-strip/scroll-strip";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -122,28 +123,68 @@ const SongFilterBar = ({
           ...(features.goalSort ? translateOpts(goalSortOptions) : []),
           ...(features.tendencySort ? translateOpts(tendencySortOptions) : []),
           ...translateOpts(soleSortOptions),
-          ...(features.scoreRateSort ? translateOpts([scoreRateSortOption]) : []),
+          ...(features.scoreRateSort
+            ? translateOpts([scoreRateSortOption])
+            : []),
           ...translateOpts(sortOptions),
         ];
     return base.filter((o) => !features.excludeSortKeys?.includes(o.value));
     // translateOpts は毎レンダー生成されるが挙動は t だけで決まるため、依存から除外して無意味な再計算を防ぐ。
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    features,
-    targetCount,
-    t,
-  ]);
+  }, [features, targetCount, t]);
 
   // 比較系の選択肢に "bpi" は無く、並び順が同じ "myBpi" として表示する
   const currentSortKey = params.sortKey || "bpi";
   const sortSelectValue =
     features.rivals && currentSortKey === "bpi" ? "myBpi" : currentSortKey;
 
+  const checkRow = (
+    <Flex
+      wrap={features.levelItems.length > 2 ? undefined : "wrap"}
+      align="center"
+      gapX={4}
+      gapY={2}
+      minH={8}
+    >
+      {features.levelItems.length > 1 && (
+        <FilterCheckboxGroup
+          inline
+          label={t("filter.label.level")}
+          items={features.levelItems}
+          selected={params.levels}
+          onToggle={(v) =>
+            onParamsChange({ levels: toggleArrayItem(params.levels, v) })
+          }
+          getLabel={(v) => `☆${v}`}
+        />
+      )}
+      <FilterCheckboxGroup
+        inline
+        label={t("filter.label.difficulty")}
+        items={features.difficultyItems}
+        selected={params.difficulties}
+        onToggle={(v) =>
+          onParamsChange({
+            difficulties: toggleArrayItem(params.difficulties, v),
+          })
+        }
+        getLabel={(v) => String(v)[0]}
+      />
+    </Flex>
+  );
+  // レベルを全部並べる全曲の一覧だけ、横にスクロールさせる
+  const toggles =
+    features.levelItems.length > 2 ? (
+      <ScrollStrip>{checkRow}</ScrollStrip>
+    ) : (
+      checkRow
+    );
+
   return (
-    <FilterBarContainer totalCount={totalCount}>
+    <FilterBarContainer totalCount={totalCount} toggles={toggles}>
       <Flex w="full" gap={2} wrap="wrap">
         {features.versionSelect && (
-          <Box asChild flex={1} minW={27.5}>
+          <Box asChild flex={1} minW={22}>
             <FilterSelect
               value={String(currentStoreVersion ?? latestVersion)}
               onValueChange={(newVersion) => {
@@ -157,7 +198,7 @@ const SongFilterBar = ({
             />
           </Box>
         )}
-        <Box asChild flex={1} minW={27.5}>
+        <Box asChild flex={1} minW={22}>
           <FilterSelect
             value={sortSelectValue}
             onValueChange={(val) =>
@@ -190,7 +231,7 @@ const SongFilterBar = ({
           onChange={(val) => onParamsChange({ search: val })}
         />
         {features.selfCompare && (
-          <Box position="relative" flex={1} h={9}>
+          <Box position="relative" flex={1} minW={0} h={9}>
             <Box asChild h={9}>
               <FilterSelect
                 value={params.compareVersion || ""}
@@ -207,7 +248,7 @@ const SongFilterBar = ({
           </Box>
         )}
         {features.bestVersion && (
-          <Box position="relative" flex={1} h={9}>
+          <Box position="relative" flex={1} minW={0} h={9}>
             <Box asChild h={9}>
               <FilterSelect
                 value={params.bestVersion || "all"}
@@ -226,7 +267,7 @@ const SongFilterBar = ({
           </Box>
         )}
         {features.selfCompare && features.compareResult && hasCompare && (
-          <Box position="relative" flex={1} h={9}>
+          <Box position="relative" flex={1} minW={0} h={9}>
             <Box asChild h={9}>
               <FilterSelect
                 value={params.compareResult || "all"}
@@ -261,31 +302,6 @@ const SongFilterBar = ({
             <CountBadge count={advancedCount} />
           </Button>
         </Box>
-      </Flex>
-
-      <Flex gap={6} wrap="wrap" align="center">
-        {features.levelItems.length > 1 && (
-          <FilterCheckboxGroup
-            label={t("filter.label.level")}
-            items={features.levelItems}
-            selected={params.levels}
-            onToggle={(v) =>
-              onParamsChange({ levels: toggleArrayItem(params.levels, v) })
-            }
-            getLabel={(v) => `☆${v}`}
-          />
-        )}
-        <FilterCheckboxGroup
-          label={t("filter.label.difficulty")}
-          items={features.difficultyItems}
-          selected={params.difficulties}
-          onToggle={(v) =>
-            onParamsChange({
-              difficulties: toggleArrayItem(params.difficulties, v),
-            })
-          }
-          getLabel={(v) => v[0]}
-        />
       </Flex>
 
       {features.rivals && (

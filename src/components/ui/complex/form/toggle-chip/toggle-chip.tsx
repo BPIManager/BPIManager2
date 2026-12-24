@@ -26,12 +26,6 @@ const APPEARANCE = {
     on: "bg-bpim-primary/15 text-bpim-primary",
     off: "text-bpim-muted hover:bg-bpim-overlay/50 hover:text-bpim-text",
   },
-  /** 絞り込みの帯に並べる四角い入り・切り */
-  gauge: {
-    base: "h-9 min-w-10 justify-center rounded-md border-transparent px-2.5 font-num text-sm font-bold",
-    on: "bg-bpim-text text-bpim-bg",
-    off: "bg-bpim-overlay text-bpim-muted hover:text-bpim-text",
-  },
   /** 一つを選ぶ選択肢 */
   choice: {
     base: "px-3 py-2 text-xs font-bold",

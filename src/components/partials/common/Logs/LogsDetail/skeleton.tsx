@@ -19,38 +19,21 @@ const LogsDetailContentSkeleton = () => {
           </Box>
         </Flex>
 
-        <Box asChild h={20} w="full">
-          <Skeleton shape="card" />
-        </Box>
-
-        <Grid cols={{ base: 1, md: 3 }} gap={4}>
-          <Box asChild h={25}>
-            <Skeleton shape="card" />
-          </Box>
-          <Box asChild h={25}>
-            <Skeleton shape="card" />
-          </Box>
-          <Box asChild h={25}>
-            <Skeleton shape="card" />
-          </Box>
-        </Grid>
-
-        <Grid cols={{ base: 1, lg: 2 }} gap={4}>
-          <Box asChild h={75}>
-            <Skeleton shape="card" />
-          </Box>
-          <Box asChild h={75}>
-            <Skeleton shape="card" />
-          </Box>
-        </Grid>
-
         <Flex direction="col" gap={4}>
           <Box asChild h={50} w="full">
             <Skeleton shape="card" />
           </Box>
-          <Box asChild h={50} w="full">
+          <Box asChild h={75} w="full">
             <Skeleton shape="card" />
           </Box>
+          <Grid cols={{ base: 1, lg: 2 }} gap={4}>
+            <Box asChild h={75}>
+              <Skeleton shape="card" />
+            </Box>
+            <Box asChild h={75}>
+              <Skeleton shape="card" />
+            </Box>
+          </Grid>
         </Flex>
       </Flex>
     </Flex>

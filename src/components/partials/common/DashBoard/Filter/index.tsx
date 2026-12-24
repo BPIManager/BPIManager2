@@ -14,7 +14,7 @@ import {
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import ToggleChip from "@/components/ui/complex/form/toggle-chip/toggle-chip";
+import { FilterCheckboxGroup } from "@/components/partials/common/ListControls/FilterControls";
 
 const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
   const { t } = useTranslation();
@@ -77,30 +77,23 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
         )}
       </Flex>
 
-      <Flex role="group" aria-label={t("filter.label.level")} gap={1.5}>
-        {IIDX_LEVELS.map((l) => (
-          <ToggleChip
-            key={l}
-            appearance="gauge"
-            pressed={levels.includes(l)}
-            onClick={() => toggleLevel(l)}
-          >
-            ☆{l}
-          </ToggleChip>
-        ))}
-      </Flex>
-      <Flex role="group" aria-label={t("filter.label.difficulty")} gap={1.5}>
-        {IIDX_DIFFICULTIES.map((d) => (
-          <ToggleChip
-            key={d}
-            appearance="gauge"
-            pressed={diffs.includes(d)}
-            aria-label={d}
-            onClick={() => toggleDiff(d)}
-          >
-            {d.slice(0, 1).toUpperCase()}
-          </ToggleChip>
-        ))}
+      <Flex align="center" gapX={4} minH={9}>
+        <FilterCheckboxGroup
+          inline
+          label={t("filter.label.level")}
+          items={[...IIDX_LEVELS]}
+          selected={levels}
+          onToggle={toggleLevel}
+          getLabel={(l) => `☆${l}`}
+        />
+        <FilterCheckboxGroup
+          inline
+          label={t("filter.label.difficulty")}
+          items={[...IIDX_DIFFICULTIES]}
+          selected={diffs}
+          onToggle={toggleDiff}
+          getLabel={(d) => d.slice(0, 1)}
+        />
       </Flex>
     </Flex>
   );

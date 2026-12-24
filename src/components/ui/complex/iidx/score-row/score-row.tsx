@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { getDJRank } from "@/utils/songs/djRank";
 import { clickableProps } from "@/utils/common/clickableProps";
 import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
+import RankReach from "@/components/ui/complex/iidx/rank-reach/rank-reach";
 import LampBar from "@/components/ui/complex/iidx/lamp-bar/lamp-bar";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -40,6 +40,8 @@ export const DjRankLabels = ({
 export interface ScoreRowColumn {
   label: string;
   value: ReactNode;
+  /** 一覧の主な値。大きく出す */
+  lead?: boolean;
   /** 値の下に出す前回の値・差分等 */
   extra?: ReactNode;
 }
@@ -60,7 +62,7 @@ interface ScoreRowProps {
   children?: ReactNode;
 }
 
-/** 楽曲一覧の 1 曲。左端にランプの線、曲名と難易度・DJ RANK、右に値の列 */
+/** 楽曲一覧の 1 曲のカード。左端にランプの線、曲名の下に次のDJ RANKまでの進み具合、右に値の列 */
 export default function ScoreRow({
   title,
   difficulty,
@@ -86,31 +88,21 @@ export default function ScoreRow({
       <LampBar clearState={clearState} />
       <Grid cols="[1fr_auto]">
         <Flex align="center" padL="lg" padR="md" padY="sm" minW={0}>
-          <Flex direction="col" gap={0.5} w="full">
+          <Flex direction="col" gap={1} w="full">
             <Text as="h3" textStyle="heading" tone="default" truncate>
               {title}
             </Text>
-            <Box
-              display={{ base: "flex", sm: "grid" }}
-              align="center"
-              gap={{ base: 1.5, sm: 2 }}
-              cols={{ sm: "[32px_12px_70px_70px]" }}
-            >
+            <Flex align="center" gap={1.5}>
               <DifficultyChip difficulty={difficulty} shape="level">
                 {difficultyLevel}
               </DifficultyChip>
-              <Text
-                shrink={0}
-                textStyle="bodyStrong"
-                tone="muted"
-                textAlign={{ sm: "center" }}
-              >
+              <Text shrink={0} w={3} textStyle="bodyStrong" tone="muted">
                 {difficulty.charAt(0)}
               </Text>
               {exScore !== null && notes > 0 && (
-                <DjRankLabels exScore={exScore} maxScore={notes * 2} />
+                <RankReach exScore={exScore} maxScore={notes * 2} />
               )}
-            </Box>
+            </Flex>
           </Flex>
         </Flex>
         <Flex align="center" pad={{ base: "sm", lg: "lg" }} shrink={0}>
@@ -118,15 +110,20 @@ export default function ScoreRow({
             {columns.map((c) => (
               <Flex
                 key={c.label}
-                gap={0.5}
                 direction="col"
                 align="end"
-                minW={13}
+                minW={c.lead ? 13 : 10}
               >
                 <Text textStyle="caption" tone="muted">
                   {c.label}
                 </Text>
-                <Text textStyle="heading" tone="default">
+                <Text
+                  display="flex"
+                  align="center"
+                  h={6}
+                  textStyle={c.lead ? "title" : "heading"}
+                  tone={c.lead ? "default" : "muted"}
+                >
                   {c.value}
                 </Text>
                 {c.extra}

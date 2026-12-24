@@ -1,6 +1,6 @@
+import { Fragment } from "react";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import {
   Select,
   SelectContent,
@@ -14,6 +14,7 @@ import OvertakeRankItem from "../LogOvertaken/item";
 import VersionOvertakeRankItem from "../LogVersionOvertaken/item";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import type { SongWithScore } from "@/types/songs/score";
+import type { CardFigureProps } from "@/components/ui/complex/data/card-figure/card-figure";
 import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import DashCard, {
   type CardHue,
@@ -48,6 +49,8 @@ interface DetailModalProps {
 }
 
 interface LogRankViewProps {
+  /** 大きな数字。BPI と伸び幅は 1 位の行が兼ねるので渡さない */
+  figure?: CardFigureProps;
   type: "growth" | "top" | "overtake" | "versionOvertake";
   isSharing?: boolean;
   config: { title: ReactNode; help?: ReactNode; hue: CardHue };
@@ -103,6 +106,7 @@ const LogRankView = ({
   type,
   isSharing,
   config,
+  figure,
   hideNew,
   newOnly,
   rivalFilter,
@@ -120,6 +124,7 @@ const LogRankView = ({
         <CardLead
           title={config.title}
           help={config.help}
+          figure={figure}
           actions={
             <>
               {hideNew.visible && (
@@ -159,8 +164,9 @@ const LogRankView = ({
       </Flex>
       <Surface
         display="flex"
-        variant="plain"
+        variant="ghost"
         shape="square"
+        rule="top"
         direction="col"
         overflow="hidden"
       >
@@ -178,16 +184,17 @@ const LogRankView = ({
           </Surface>
         ) : (
           visibleSongs.map((item, index) => (
-            <div key={item.songId}>
+            <Fragment key={item.songId}>
               {type === "overtake" ? (
                 <OvertakeRankItem
+                  isSharing={isSharing}
                   item={item}
                   onClick={() => onItemClick(item)}
                 />
               ) : type === "versionOvertake" ? (
                 <VersionOvertakeRankItem
                   item={item}
-                  showAllDiffs={!newOnly.value}
+                  isSharing={isSharing}
                   onClick={() => onItemClick(item)}
                 />
               ) : (
@@ -199,8 +206,7 @@ const LogRankView = ({
                   onClick={() => onItemClick(item)}
                 />
               )}
-              {index !== visibleSongs.length - 1 && <Separator />}
-            </div>
+            </Fragment>
           ))
         )}
       </Surface>
