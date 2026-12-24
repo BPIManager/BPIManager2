@@ -1,56 +1,27 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { GroupingMode } from "@/types/metrics/aaa";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Loader, Pencil } from "lucide-react";
 import CustomGoalModal from "./CustomGoalModal";
 import { CustomGoalConfig, GoalType, CardDisplay } from "@/types/metrics/aaa";
+import { useDistToGoalDraft } from "@/hooks/metrics/useDistToGoalDraft";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { ALL_RADAR_CATEGORIES, RADAR_COLORS } from "@/constants/iidx/radars";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import { ALL_RADAR_CATEGORIES } from "@/constants/iidx/radars";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Surface from "@/components/ui/complex/layout/surface/surface";
-import Text from "@/components/ui/complex/layout/box/text";
-import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
-
-function useDistToGoalDraft(
-  maxDiffFilter: number | undefined,
-  onMaxDiffFilterChange: (v: number | undefined) => void,
-) {
-  const [draftDiff, setDraftDiff] = useState<string>(
-    maxDiffFilter !== undefined ? String(maxDiffFilter) : "",
-  );
-  const [isPending, setIsPending] = useState(false);
-
-  useEffect(() => {
-    // draftDiffの変更を検知した瞬間にpending表示を出すためのデバウンス起点
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setIsPending(true);
-    const timer = setTimeout(() => {
-      const v = draftDiff.trim();
-      onMaxDiffFilterChange(v === "" ? undefined : Math.max(0, Number(v)));
-      setIsPending(false);
-    }, 400);
-    return () => clearTimeout(timer);
-    // onMaxDiffFilterChangeを依存に含めると親の再レンダーでデバウンスが毎回リセットされるため、draftDiffの変化時のみ再実行する
-  }, [draftDiff]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  return { draftDiff, setDraftDiff, isPending };
-}
+import Grid from "@/components/ui/complex/layout/box/grid";
+import ScrollStrip from "@/components/ui/complex/layout/scroll-strip/scroll-strip";
+import { Button } from "@/components/ui/button";
+import type { RadarCategory } from "@/types/stats/radar";
+import { toggleArrayItem } from "@/hooks/common/useToggleArray";
+import {
+  FilterCheckboxGroup,
+  FilterSelect,
+} from "@/components/partials/common/ListControls/FilterControls";
 
 interface Props {
   version: { value: string; onChange: (v: string) => void };
@@ -106,349 +77,157 @@ const AAATableFilter = ({
     maxDiffFilter,
     onMaxDiffFilterChange,
   );
-  const sections = [
-    {
-      id: "version",
-      label: t("filter.label.version"),
-      minW: 40 as const,
-      render: () => (
-        <Select value={version} onValueChange={onVersionChange}>
-          <Box asChild h={9} textStyle="body" tone="default">
-            <SelectTrigger>
-              <SelectValue placeholder="Version" />
-            </SelectTrigger>
-          </Box>
-          <SelectContent>
-            {versionsNonDisabledCollection.map((v) => (
-              <Box asChild key={v.value} textStyle="body">
-                <SelectItem value={v.value}>{v.label}</SelectItem>
-              </Box>
-            ))}
-          </SelectContent>
-        </Select>
-      ),
-    },
-    {
-      id: "level",
-      label: t("filter.label.level"),
-      render: () => (
-        <Flex asChild h={9} align="center" gap={4}>
-          <RadioGroup
-            value={level.toString()}
-            onValueChange={(v) => onLevelChange(Number(v))}
-          >
-            {[11, 12].map((lv) => (
-              <Flex key={lv} align="center" gap={1.5}>
-                <Box asChild tone="default">
-                  <RadioGroupItem value={lv.toString()} id={`level-${lv}`} />
-                </Box>
-                <Box
-                  asChild
-                  textStyle="bodyStrong"
-                  tone="default"
-                  cursor="pointer"
-                >
-                  <Label htmlFor={`level-${lv}`}>☆{lv}</Label>
-                </Box>
-              </Flex>
-            ))}
-          </RadioGroup>
-        </Flex>
-      ),
-    },
-    {
-      id: "goal",
-      label: t("aaa.filter.goal"),
-      render: () => {
-        const customLabel = (() => {
-          if (!customGoal) return null;
-          if (customGoal.type === "percentage")
-            return `${Math.round(customGoal.ratio * 1000) / 10}%`;
-          const offsetStr =
-            customGoal.offset !== 0
-              ? `${customGoal.offset > 0 ? "+" : ""}${customGoal.offset}`
-              : "";
-          return `${customGoal.label}${offsetStr}`;
-        })();
-
-        return (
-          <>
-            <Flex asChild h={9} align="center" gap={4}>
-              <RadioGroup
-                value={goal}
-                onValueChange={(v) => {
-                  if (v === "custom" && !customGoal) {
-                    setModalOpen(true);
-                  }
-                  onGoalChange(v as GoalType);
-                }}
-              >
-                {[
-                  { id: "aaa", label: "AAA" },
-                  { id: "maxMinus", label: "MAX-" },
-                  { id: "custom", label: t("aaa.filter.goal.custom") },
-                ].map((g) => (
-                  <Flex key={g.id} align="center" gap={1.5}>
-                    <Box asChild tone="default">
-                      <RadioGroupItem value={g.id} id={`goal-${g.id}`} />
-                    </Box>
-                    <Box
-                      asChild
-                      textStyle="bodyStrong"
-                      tone="default"
-                      cursor="pointer"
-                    >
-                      <Label htmlFor={`goal-${g.id}`}>
-                        {g.label}
-                        {g.id === "custom" && customLabel && (
-                          <Text ml={1} numeric tone="muted">
-                            ({customLabel})
-                          </Text>
-                        )}
-                      </Label>
-                    </Box>
-                  </Flex>
-                ))}
-              </RadioGroup>
-            </Flex>
-            {goal === "custom" && (
-              <Surface
-                display="flex"
-                variant="outline"
-                padding="xs"
-                interactive
-                as="button"
-                type="button"
-                onClick={() => setModalOpen(true)}
-                shrink={0}
-                align="center"
-                gap={1}
-                textStyle="label"
-                tone="muted"
-                whitespace="nowrap"
-              >
-                <Box as={Pencil} h={2.5} w={2.5} />
-                {t("common.edit")}
-              </Surface>
-            )}
-            <CustomGoalModal
-              open={modalOpen}
-              onOpenChange={setModalOpen}
-              initial={customGoal}
-              onSave={onCustomGoalChange}
-            />
-          </>
-        );
-      },
-    },
-    {
-      id: "grouping",
-      label: t("aaa.filter.grouping"),
-      render: () => (
-        <Flex asChild h={9} align="center" gap={4}>
-          <RadioGroup
-            value={groupingMode}
-            onValueChange={(v) => onGroupingModeChange(v as GroupingMode)}
-          >
-            {[
-              { id: "target", label: t("aaa.filter.grouping.target") },
-              { id: "self", label: t("aaa.filter.grouping.myScore") },
-            ].map((m) => (
-              <Flex key={m.id} align="center" gap={1.5}>
-                <Box asChild tone="default">
-                  <RadioGroupItem value={m.id} id={`mode-${m.id}`} />
-                </Box>
-                <Box
-                  asChild
-                  textStyle="bodyStrong"
-                  tone="default"
-                  cursor="pointer"
-                >
-                  <Label htmlFor={`mode-${m.id}`}>{m.label}</Label>
-                </Box>
-              </Flex>
-            ))}
-          </RadioGroup>
-        </Flex>
-      ),
-    },
-    {
-      id: "achievement",
-      label: t("aaa.filter.achievement"),
-      render: () => (
-        <Flex h={9} align="center" gap={4}>
-          {[
-            {
-              id: "above",
-              label: "+",
-              checked: showAbove,
-              onChange: onShowAboveChange,
-            },
-            {
-              id: "below",
-              label: "-",
-              checked: showBelow,
-              onChange: onShowBelowChange,
-            },
-          ].map((item) => (
-            <Flex key={item.id} align="center" gap={1.5}>
-              <Checkbox
-                id={`filter-${item.id}`}
-                checked={item.checked}
-                onCheckedChange={(v) => item.onChange(v === true)}
-              />
-              <Box
-                asChild
-                textStyle="bodyStrong"
-                numeric
-                tone="default"
-                cursor="pointer"
-              >
-                <Label htmlFor={`filter-${item.id}`}>{item.label}</Label>
-              </Box>
-            </Flex>
-          ))}
-        </Flex>
-      ),
-    },
-    {
-      id: "distToGoal",
-      label: t("aaa.filter.distToGoal"),
-      render: () => (
-        <Flex h={9} align="center" gap={1.5}>
-          <Box position="relative">
-            <Box asChild h={9} w={24} padR="xl" textStyle="body" tone="default">
-              <Input
-                type="number"
-                min={0}
-                placeholder=""
-                value={draftDiff}
-                onChange={(e) => setDraftDiff(e.target.value)}
-              />
-            </Box>
-            {isPending && (
-              <InlineSpinner
-                icon={Loader}
-                size="xs"
-                position="absolute"
-                right={1.5}
-                top="1/2"
-                translateY="-1/2"
-                tone="muted"
-              />
-            )}
-          </Box>
-          <Text textStyle="bodyStrong" tone="muted">
-            {t("aaa.filter.distToGoal.unit")}
-          </Text>
-        </Flex>
-      ),
-    },
-    {
-      id: "cardDisplay",
-      label: t("aaa.filter.cardDisplay"),
-      render: () => (
-        <Flex asChild h={9} align="center" gap={4}>
-          <RadioGroup
-            value={cardDisplay}
-            onValueChange={(v) => onCardDisplayChange(v as CardDisplay)}
-          >
-            {[
-              { id: "bpi", label: "BPI" },
-              { id: "exScore", label: t("sort.exScore") },
-            ].map((m) => (
-              <Flex key={m.id} align="center" gap={1.5}>
-                <Box asChild tone="default">
-                  <RadioGroupItem value={m.id} id={`card-${m.id}`} />
-                </Box>
-                <Box
-                  asChild
-                  textStyle="bodyStrong"
-                  tone="default"
-                  cursor="pointer"
-                >
-                  <Label htmlFor={`card-${m.id}`}>{m.label}</Label>
-                </Box>
-              </Flex>
-            ))}
-          </RadioGroup>
-        </Flex>
-      ),
-    },
-    {
-      id: "radar",
-      label: t("filter.radarCategory"),
-      render: () => (
-        <Flex wrap="wrap" gapX={4} gapY={2}>
-          {ALL_RADAR_CATEGORIES.map((cat) => {
-            const toggle = () => {
-              const next = radarCategories.includes(cat)
-                ? radarCategories.filter((c) => c !== cat)
-                : [...radarCategories, cat];
-              onRadarCategoriesChange(next);
-            };
-            return (
-              <Flex key={cat} align="center" gap={1.5}>
-                <Checkbox
-                  id={`aaa-radar-${cat}`}
-                  checked={radarCategories.includes(cat)}
-                  onCheckedChange={toggle}
-                />
-                <Box asChild textStyle="bodyStrong" cursor="pointer">
-                  <Label
-                    htmlFor={`aaa-radar-${cat}`}
-                    style={{ color: RADAR_COLORS[cat] }}
-                  >
-                    {cat}
-                  </Label>
-                </Box>
-              </Flex>
-            );
-          })}
-        </Flex>
-      ),
-    },
-  ];
-
-  const renderSection = (id: string) => {
-    const section = sections.find((s) => s.id === id)!;
-    return (
-      <Box asChild key={id} minW={"minW" in section ? section.minW : undefined}>
-        <FilterField label={section.label}>
-          <Flex align="center">{section.render()}</Flex>
-        </FilterField>
-      </Box>
-    );
-  };
+  const goalLabel = (() => {
+    if (!customGoal) return t("aaa.filter.goal.custom");
+    if (customGoal.type === "percentage")
+      return `${Math.round(customGoal.ratio * 1000) / 10}%`;
+    const { label, offset } = customGoal;
+    return `${label}${offset > 0 ? "+" : ""}${offset || ""}`;
+  })();
+  const named = (name: string, value: string) => `${name}: ${value}`;
 
   return (
-    <DashCard padding="md">
-      <Box display={{ base: "flex", md: "hidden" }} direction="col" gap={4}>
-        <Flex wrap="wrap" align="start" gapX={8} gapY={3}>
-          {renderSection("version")}
-          {renderSection("level")}
+    <Flex direction="col" gap={2}>
+      <Grid cols={{ base: 2, md: 3, lg: 6 }} gap={2}>
+        <FilterSelect
+          label={t("filter.label.version")}
+          value={version}
+          onValueChange={onVersionChange}
+          options={versionsNonDisabledCollection}
+        />
+        <FilterSelect
+          label={t("filter.label.level")}
+          value={String(level)}
+          onValueChange={(v) => onLevelChange(Number(v))}
+          options={["12", "11"].map((lv) => ({ value: lv, label: `☆${lv}` }))}
+        />
+        <Flex gap={1}>
+          <Box flex={1} minW={0}>
+            <FilterSelect
+              label={t("aaa.filter.goal")}
+              value={goal}
+              onValueChange={(v) => {
+                if (v === "custom" && !customGoal) setModalOpen(true);
+                onGoalChange(v as GoalType);
+              }}
+              options={[
+                { value: "aaa", label: named(t("aaa.filter.goal"), "AAA") },
+                {
+                  value: "maxMinus",
+                  label: named(t("aaa.filter.goal"), "MAX-"),
+                },
+                {
+                  value: "custom",
+                  label: named(t("aaa.filter.goal"), goalLabel),
+                },
+              ]}
+            />
+          </Box>
+          {goal === "custom" && (
+            <Button
+              variant="outline"
+              size="icon-lg"
+              aria-label={t("common.edit")}
+              onClick={() => setModalOpen(true)}
+            >
+              <Box as={Pencil} h={4} w={4} />
+            </Button>
+          )}
         </Flex>
-        <div>{renderSection("goal")}</div>
-        <Flex wrap="wrap" align="start" gapX={8} gapY={3}>
-          {renderSection("grouping")}
-          {renderSection("achievement")}
-        </Flex>
-        <Flex wrap="wrap" align="start" gapX={8} gapY={3}>
-          {renderSection("distToGoal")}
-          {renderSection("cardDisplay")}
-        </Flex>
-        <div>{renderSection("radar")}</div>
-      </Box>
-      <Box
-        display={{ base: "hidden", md: "flex" }}
-        wrap={{ md: "wrap" }}
-        align={{ md: "start" }}
-        gapX={{ md: 8 }}
-        gapY={{ md: 6 }}
-      >
-        {sections.map((section) => renderSection(section.id))}
-      </Box>
-    </DashCard>
+        <FilterSelect
+          label={t("aaa.filter.grouping")}
+          value={groupingMode}
+          onValueChange={(v) => onGroupingModeChange(v as GroupingMode)}
+          options={[
+            {
+              value: "target",
+              label: named(
+                t("aaa.filter.sort"),
+                t("aaa.filter.grouping.target"),
+              ),
+            },
+            {
+              value: "self",
+              label: named(
+                t("aaa.filter.sort"),
+                t("aaa.filter.grouping.myScore"),
+              ),
+            },
+          ]}
+        />
+        <FilterSelect
+          label={t("aaa.filter.cardDisplay")}
+          value={cardDisplay}
+          onValueChange={(v) => onCardDisplayChange(v as CardDisplay)}
+          options={[
+            { value: "bpi", label: named(t("aaa.filter.show"), "BPI") },
+            {
+              value: "exScore",
+              label: named(t("aaa.filter.show"), t("sort.exScore")),
+            },
+          ]}
+        />
+        <Box position="relative">
+          <Box asChild h={9} w="full" textStyle="body" tone="default">
+            <Input
+              type="number"
+              min={0}
+              aria-label={t("aaa.filter.distToGoal")}
+              placeholder={t("aaa.filter.within")}
+              value={draftDiff}
+              onChange={(e) => setDraftDiff(e.target.value)}
+            />
+          </Box>
+          {isPending && (
+            <InlineSpinner
+              icon={Loader}
+              size="xs"
+              position="absolute"
+              right={3}
+              top="1/2"
+              translateY="-1/2"
+              tone="muted"
+            />
+          )}
+        </Box>
+      </Grid>
+      <Flex align="center" minH={8}>
+        <FilterCheckboxGroup
+          inline
+          label={t("aaa.filter.achievement")}
+          items={["above", "below"]}
+          selected={[
+            ...(showAbove ? ["above"] : []),
+            ...(showBelow ? ["below"] : []),
+          ]}
+          onToggle={(v) =>
+            v === "above"
+              ? onShowAboveChange(!showAbove)
+              : onShowBelowChange(!showBelow)
+          }
+          getLabel={(v) =>
+            t(v === "above" ? "aaa.filter.achieved" : "aaa.filter.unachieved")
+          }
+        />
+      </Flex>
+      <ScrollStrip>
+        <FilterCheckboxGroup
+          inline
+          label={t("filter.radarCategory")}
+          items={[...ALL_RADAR_CATEGORIES]}
+          selected={radarCategories as RadarCategory[]}
+          onToggle={(cat) =>
+            onRadarCategoriesChange(toggleArrayItem(radarCategories, cat))
+          }
+        />
+      </ScrollStrip>
+      <CustomGoalModal
+        open={modalOpen}
+        onOpenChange={setModalOpen}
+        initial={customGoal}
+        onSave={onCustomGoalChange}
+      />
+    </Flex>
   );
 };
 

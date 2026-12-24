@@ -6,13 +6,8 @@ import type { RowComponentProps } from "react-window";
 import { useUserSongRankings } from "@/hooks/stats/useUserSongRankings";
 import { useUser } from "@/contexts/users/UserContext";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { FilterSelect } from "@/components/partials/common/ListControls/FilterControls";
+import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import type { SongRankEntry } from "@/types/users/ranking";
 import type { AllDifficulties } from "@/types/songs/allSongs";
 import type { SongWithScore } from "@/types/songs/score";
@@ -26,8 +21,6 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
-import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 
 type SortKey =
   | "pct_asc"
@@ -37,7 +30,9 @@ type SortKey =
   | "title"
   | "updated";
 
-const ITEM_SIZE = 58;
+const ITEM_SIZE = 68;
+/** この割合（%）より上の順位を目立たせる */
+const TOP_PCT = 5;
 
 const SORT_OPTIONS: { value: SortKey; labelKey: TranslationKey }[] = [
   { value: "pct_asc", labelKey: "songRankingList.sort.pctAsc" },
@@ -73,14 +68,6 @@ function sortSongs(songs: SongRankEntry[], sort: SortKey): SongRankEntry[] {
   }
 }
 
-function getPctColor(p: number): { text: string; border: string; bg: string } {
-  if (p <= 5) return { text: "#facc15", border: "#facc15", bg: "#facc1522" }; // gold
-  if (p <= 15) return { text: "#60a5fa", border: "#60a5fa", bg: "#60a5fa22" }; // blue
-  if (p <= 35) return { text: "#4ade80", border: "#4ade80", bg: "#4ade8022" }; // green
-  if (p <= 60) return { text: "#94a3b8", border: "#94a3b8", bg: "#94a3b822" }; // slate
-  return { text: "#f87171", border: "#f87171", bg: "#f8717122" }; // red
-}
-
 function toAllSongWithScore(entry: SongRankEntry): SongWithScore {
   return {
     songId: entry.songId,
@@ -114,7 +101,6 @@ interface SongRankRowProps {
 const SongRankRowComponent = ({ entry, onClick }: SongRankRowProps) => {
   const { tFormat } = useTranslation();
   const p = pct(entry);
-  const pctColor = getPctColor(p);
 
   return (
     <Box
@@ -124,40 +110,39 @@ const SongRankRowComponent = ({ entry, onClick }: SongRankRowProps) => {
       textAlign="left"
       onClick={() => onClick(entry)}
     >
-      <Surface display="flex" padding="sm" interactive align="center" gap={3}>
-        <Box minW={0} flex={1}>
-          <Text display="block" truncate textStyle="bodyStrong" tone="default">
+      <Surface
+        display="flex"
+        variant="plain"
+        padding="sm"
+        interactive
+        align="center"
+        gap={3}
+      >
+        <Flex direction="col" gap={1} minW={0} flex={1}>
+          <Text truncate textStyle="heading" tone="default">
             {entry.title}
           </Text>
-          <Text textStyle="caption" tone="muted">
-            ☆{entry.difficultyLevel} {entry.difficulty}
-          </Text>
-        </Box>
-
-        <Flex shrink={0} align="center" gap={2}>
-          <Text textStyle="caption" tone="muted" whitespace="nowrap">
-            <Text as="b" tone="default">
-              {tFormat("songRankingList.rankValue", { rank: entry.rank })}
-            </Text>{" "}
-            {tFormat("songRankingList.ofTotal", { total: entry.totalPlayers })}
-          </Text>
-          <Surface
-            display="inline-flex"
-            variant="outline"
-            padding="sm"
-            minW={15}
-            align="center"
-            justify="center"
-            textStyle="bodyStrong"
+          <Flex align="center" gap={1.5}>
+            <DifficultyChip difficulty={entry.difficulty} shape="level">
+              {entry.difficultyLevel}
+            </DifficultyChip>
+            <Text textStyle="bodyStrong" tone="muted">
+              {entry.difficulty.charAt(0)}
+            </Text>
+          </Flex>
+        </Flex>
+        <Flex direction="col" align="end" shrink={0} whitespace="nowrap">
+          <Text
+            textStyle="title"
             numeric
-            style={{
-              borderColor: pctColor.border,
-              backgroundColor: pctColor.bg,
-              color: pctColor.text,
-            }}
+            tone={p <= TOP_PCT ? "primary" : "default"}
           >
             {tFormat("songRankingList.topPct", { pct: p.toFixed(1) })}
-          </Surface>
+          </Text>
+          <Text textStyle="caption" numeric tone="muted">
+            {tFormat("songRankingList.rankValue", { rank: entry.rank })}{" "}
+            {tFormat("songRankingList.ofTotal", { total: entry.totalPlayers })}
+          </Text>
         </Flex>
       </Surface>
     </Box>
@@ -263,92 +248,38 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
   return (
     <>
       <Flex direction="col" gap={3}>
-        <DashCard padding="md">
-          <Flex gap={2}>
-            <Box asChild minW={22.5}>
-              <FilterField
-                label={t("filter.label.level")}
-                htmlFor="song-ranking-level"
-              >
-                <Select value={levelFilter} onValueChange={setLevelFilter}>
-                  <Box asChild h={9} tone="default">
-                    <SelectTrigger id="song-ranking-level">
-                      <SelectValue />
-                    </SelectTrigger>
-                  </Box>
-                  <Box asChild tone="default">
-                    <SelectContent>
-                      <SelectItem value="all">{t("common.all")}</SelectItem>
-                      {ALL_LEVELS.map((lv) => (
-                        <SelectItem key={lv} value={String(lv)}>
-                          ☆{lv}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Box>
-                </Select>
-              </FilterField>
-            </Box>
-
-            <Box asChild flex={1}>
-              <FilterField
-                label={t("filter.label.sort")}
-                htmlFor="song-ranking-sort"
-              >
-                <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-                  <Box asChild w="full" h={9} tone="default">
-                    <SelectTrigger id="song-ranking-sort">
-                      <SelectValue />
-                    </SelectTrigger>
-                  </Box>
-                  <Box asChild tone="default">
-                    <SelectContent>
-                      {SORT_OPTIONS.map((o) => (
-                        <SelectItem key={o.value} value={o.value}>
-                          {t(o.labelKey)}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Box>
-                </Select>
-              </FilterField>
-            </Box>
-
-            <Box asChild flex={1}>
-              <FilterField label={t("filter.label.search")}>
-                <SearchField
-                  value={searchQuery}
-                  onChange={handleSearchChange}
-                  label={t("songRankingList.searchPlaceholder")}
-                />
-              </FilterField>
-            </Box>
-          </Flex>
-        </DashCard>
-
-        <Flex align="center" gap={3} padX="md" padY="xs">
-          <Box minW={0} flex={1}>
-            <Text textStyle="label" tone="muted">
-              {t("songRankingList.colTitle")}
-            </Text>
+        <Flex gap={2}>
+          <Box flex={1} minW={0}>
+            <FilterSelect
+              label={t("filter.label.sort")}
+              value={sort}
+              onValueChange={(v) => setSort(v as SortKey)}
+              options={SORT_OPTIONS.map((o) => ({
+                value: o.value,
+                label: t(o.labelKey),
+              }))}
+            />
           </Box>
-          <Flex shrink={0} align="center" gap={2}>
-            <Text textStyle="label" tone="muted" whitespace="nowrap">
-              {t("songRankingList.colRank")}
-            </Text>
-            <Flex
-              as="span"
-              inline
-              minW={15}
-              align="center"
-              justify="center"
-              textStyle="label"
-              tone="muted"
-            >
-              {t("songRankingList.colPct")}
-            </Flex>
-          </Flex>
+          <Box w={24} shrink={0}>
+            <FilterSelect
+              label={t("filter.label.level")}
+              value={levelFilter}
+              onValueChange={setLevelFilter}
+              options={[
+                { value: "all", label: t("common.all") },
+                ...ALL_LEVELS.map((lv) => ({
+                  value: String(lv),
+                  label: `☆${lv}`,
+                })),
+              ]}
+            />
+          </Box>
         </Flex>
+        <SearchField
+          value={searchQuery}
+          onChange={handleSearchChange}
+          label={t("songRankingList.searchPlaceholder")}
+        />
 
         {filtered.length === 0 ? (
           <Flex
@@ -363,17 +294,15 @@ const SongRankingList = ({ version }: SongRankingListProps) => {
               : t("songRankingList.noData")}
           </Flex>
         ) : (
-          <Surface asChild variant="outline" shape="card">
-            <List
-              rowComponent={VirtualRow}
-              rowCount={filtered.length}
-              rowHeight={ITEM_SIZE}
-              rowProps={rowProps}
-              defaultHeight={500}
-              overscanCount={5}
-              style={{ height: "calc(100svh - 440px)", minHeight: "300px" }}
-            />
-          </Surface>
+          <List
+            rowComponent={VirtualRow}
+            rowCount={filtered.length}
+            rowHeight={ITEM_SIZE}
+            rowProps={rowProps}
+            defaultHeight={500}
+            overscanCount={5}
+            style={{ height: "calc(100svh - 440px)", minHeight: "300px" }}
+          />
         )}
       </Flex>
 

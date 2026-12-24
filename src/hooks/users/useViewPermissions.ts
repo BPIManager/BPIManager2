@@ -1,7 +1,7 @@
 import { useUser } from "@/contexts/users/UserContext";
 import { useAuthedSWRV2 } from "@/hooks/common/useAuthedSWRV2";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
-import { authFetch } from "@/utils/common/fetch";
+import { revokeViewPermission } from "@/services/swr/follows/followRequests";
 
 export interface ApprovedFollower {
   followerId: string;
@@ -30,12 +30,7 @@ export const useViewPermissions = (enabled = true) => {
 
   const revoke = async (followerId: string) => {
     if (!fbUser) return;
-    const res = await authFetch(
-      `${API_V2_PREFIX}/users/${fbUser.uid}/view-permissions/${followerId}`,
-      "DELETE",
-      fbUser,
-    );
-    if (!res.ok) throw new Error("Failed to revoke view permission");
+    await revokeViewPermission(fbUser, followerId);
     await mutate();
   };
 

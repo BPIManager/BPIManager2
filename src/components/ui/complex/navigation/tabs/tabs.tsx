@@ -11,7 +11,7 @@ import type {
   AppTabsGroupProps,
 } from "@/types/ui/tabs";
 
-export const appTabsListVariants = cva(
+const appTabsListVariants = cva(
   "grid w-full items-stretch transition-all",
   {
     variants: {
@@ -51,7 +51,7 @@ export const AppTabsList = React.forwardRef<
 ));
 AppTabsList.displayName = "AppTabsList";
 
-export const appTabsTriggerVariants = cva(
+const appTabsTriggerVariants = cva(
   [
     "flex h-full min-w-0 items-center justify-center gap-2",
     "text-xs font-bold transition-all",
@@ -74,13 +74,6 @@ export const appTabsTriggerVariants = cva(
           "text-bpim-muted hover:text-bpim-text",
           "data-[state=active]:border-bpim-primary data-[state=active]:bg-transparent data-[state=active]:text-bpim-text data-[state=active]:shadow-none",
           "focus-visible:outline-2 focus-visible:outline-bpim-primary",
-        ],
-      },
-      /** Radix の Tabs を使わず role="radio" の button で並べるとき。選んでいない項目を控えめにする */
-      radio: {
-        true: [
-          "focus-visible:outline-2 focus-visible:outline-bpim-primary",
-          "data-[state=inactive]:text-bpim-muted data-[state=inactive]:hover:text-bpim-text",
         ],
       },
     },

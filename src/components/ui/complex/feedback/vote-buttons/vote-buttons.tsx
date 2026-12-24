@@ -52,7 +52,7 @@ export default function VoteButtons({
             )}
           >
             <Icon className="h-3 w-3" aria-hidden />
-            <span className="font-mono tabular-nums">{counts[kind]}</span>
+            <span className="font-num tabular-nums">{counts[kind]}</span>
           </button>
         );
       })}

@@ -33,6 +33,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
 import Surface from "@/components/ui/complex/layout/surface/surface";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 
 type StatusFilter = "all" | "unachieved" | "achieved";
 const STATUS_FILTERS: StatusFilter[] = ["all", "unachieved", "achieved"];
@@ -107,18 +108,15 @@ const SavedMemoList = ({
         )}
         {memos.length === 0 && <OptimizerIntro />}
         {visibleGoals.map(({ memo, steps, isAchieved }) => (
-          <Surface
+          <DashCard
             key={memo.reportId}
             {...clickableProps(() =>
               router.push(`/optimizer/${memo.reportId}`),
             )}
-            cursor="pointer"
-            direction="col"
-            gap={2}
-            variant="sunken"
+            gap={3}
+            hue="goal"
             padding="md"
             interactive
-            display="flex"
           >
             <Flex align="center" gap={2}>
               <GoalName memo={memo} />
@@ -164,22 +162,27 @@ const SavedMemoList = ({
               </Flex>
             </Flex>
 
-            <GoalMeta memo={memo} />
-
-            {steps.length > 0 && (
-              <Flex align="center" gap={2}>
-                <Text shrink={0} textStyle="bodyStrong" numeric tone="muted">
-                  {tFormat("optimizer.bpiJourney.songsAchieved", {
-                    achieved: countAchievedGoals(steps),
-                    total: steps.length,
-                  })}
-                </Text>
-                <Box minW={0} flex={1}>
-                  <SongStatusBar steps={steps} />
-                </Box>
+            {steps.length > 0 ? (
+              <Flex direction="col" gap={2}>
+                <Flex align="end" justify="between" gap={2}>
+                  <Flex align="baseline" gap={1} numeric>
+                    <Text textStyle="title" tone="primary">
+                      {countAchievedGoals(steps)}
+                    </Text>
+                    <Text textStyle="bodyStrong" tone="muted">
+                      {tFormat("dashboard.figure.goalsOf", {
+                        total: steps.length,
+                      })}
+                    </Text>
+                  </Flex>
+                  <GoalMeta memo={memo} />
+                </Flex>
+                <SongStatusBar steps={steps} />
               </Flex>
+            ) : (
+              <GoalMeta memo={memo} />
             )}
-          </Surface>
+          </DashCard>
         ))}
       </Flex>
 

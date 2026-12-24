@@ -5,6 +5,7 @@ import { useOAuthClient } from "@/hooks/users/useOAuthClient";
 import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
 import { KeyRound, RefreshCw, Trash2 } from "lucide-react";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
@@ -15,6 +16,7 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import OAuthConnections from "./Connections";
 import CopyField from "@/components/ui/complex/form/copy-field/copy-field";
 
 const MCP_ENDPOINT_URL = `${SITE_URL}/api/mcp`;
@@ -221,6 +223,9 @@ function OAuthClientContent() {
           </Box>
         )}
       </Flex>
+
+      <Separator />
+      <OAuthConnections />
 
       <ActionConfirmDialog
         isOpen={isReissueConfirmOpen}

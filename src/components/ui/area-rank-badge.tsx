@@ -9,6 +9,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 interface AreaRankBadgeProps {
@@ -17,6 +18,8 @@ interface AreaRankBadgeProps {
   totalInArea: number;
   /** false なら順位だけを出し、人数は吹き出しに回す */
   showTotal?: boolean;
+  /** 塗った面（BpiPoster）の上に置く。文字色で塗りつぶす */
+  solid?: boolean;
 }
 
 type RankTier = "first" | "top10" | "top25" | "top50" | "default";
@@ -78,12 +81,13 @@ export const AreaRankBadge = ({
   areaRank,
   totalInArea,
   showTotal = true,
+  solid = false,
 }: AreaRankBadgeProps) => {
   const { t, tFormat } = useTranslation();
   const [open, setOpen] = useState(false);
   const tier = getRankTier(areaRank, totalInArea);
   const s = TIER_STYLE[tier];
-  const hasSparkle = tier === "first" || tier === "top10";
+  const hasSparkle = !solid && (tier === "first" || tier === "top10");
   const sparkleColor = tier === "first" ? "#fbbf24" : "#f59e0b";
 
   return (
@@ -103,13 +107,20 @@ export const AreaRankBadge = ({
             tabIndex={0}
             onClick={() => setOpen((v) => !v)}
             onKeyDown={(e) => e.key === "Enter" && setOpen((v) => !v)}
-            className="relative inline-flex cursor-pointer items-center gap-0.5 rounded-full px-1.5 py-0.5 text-2xs font-bold tabular-nums select-none"
-            style={{
-              background: s.bg,
-              color: s.text,
-              border: `1px solid ${s.border}`,
-              boxShadow: s.glow ? `0 0 6px ${s.glow}` : undefined,
-            }}
+            className={cn(
+              "relative inline-flex cursor-pointer items-center gap-0.5 rounded-full px-1.5 py-0.5 text-2xs font-bold tabular-nums select-none",
+              solid && "bg-bpim-text px-2 text-bpim-primary",
+            )}
+            style={
+              solid
+                ? undefined
+                : {
+                    background: s.bg,
+                    color: s.text,
+                    border: `1px solid ${s.border}`,
+                    boxShadow: s.glow ? `0 0 6px ${s.glow}` : undefined,
+                  }
+            }
           >
             {hasSparkle &&
               SPARKLE_POSITIONS.map((pos, i) => (

@@ -9,10 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Tabs } from "@/components/ui/tabs";
 import { AppTabsGroup } from "@/components/ui/complex/navigation/tabs/tabs";
 import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
-import {
-  useFollowRequests,
-  type PendingFollowRequest,
-} from "@/hooks/users/useFollowRequests";
+import { useFollowRequests } from "@/hooks/users/useFollowRequests";
+import type { PendingFollowRequest } from "@/types/users/followRequest";
 import {
   useViewPermissions,
   type ApprovedFollower,

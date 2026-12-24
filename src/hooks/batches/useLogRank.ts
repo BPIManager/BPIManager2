@@ -13,7 +13,10 @@ export const useLogRank = (
   type: "growth" | "top" | "overtake" | "versionOvertake",
 ) => {
   const [displayLimit, setDisplayLimit] = useState(5);
-  const [hideNewRecords, setHideNewRecords] = useState(false);
+  const [hideNewRecords, setHideNewRecords] = useState(
+    // 初プレイは最低値からの伸びになり上位を占めるため、伸び幅の順では外しておく
+    type === "growth",
+  );
 
   const sortedSongs = useMemo(() => {
     return [...details]

@@ -1,7 +1,12 @@
 import type { NextApiRequest } from "next";
 import crypto from "crypto";
 import { oauthRepo } from "@/lib/db/domains/oauth";
+import {
+  deleteUserOAuthClient,
+  reissueUserOAuthClient,
+} from "@/lib/db/orchestrators/oauthRevocation";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidBody } from "@/middlewares/api/validationError";
 import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { manageClientSchema } from "@/schemas/oauth";
 
@@ -40,10 +45,7 @@ export async function handleUpsertOauthClient(
   const parsed = manageClientSchema.safeParse(req.body);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid request body",
-      ),
+      result: invalidBody(parsed.error, manageClientSchema),
       targetUserId: uid,
       viewerId: uid,
     };
@@ -51,7 +53,7 @@ export async function handleUpsertOauthClient(
   try {
     const clientId = crypto.randomBytes(16).toString("hex");
     const clientSecret = crypto.randomBytes(32).toString("hex");
-    await oauthRepo.upsertUserClient({
+    await reissueUserOAuthClient({
       userId: uid,
       clientId,
       clientSecret,
@@ -81,7 +83,7 @@ export async function handleDeleteOauthClient(
 ): Promise<HandleOutcome<{ deleted: true }>> {
   const uid = authUidOf(req);
   try {
-    await oauthRepo.deleteClientByUserId(uid);
+    await deleteUserOAuthClient(uid);
     return {
       result: ok({ deleted: true }),
       targetUserId: uid,

@@ -7,7 +7,7 @@ import {
   PolarRadiusAxis,
   Tooltip,
 } from "recharts";
-import { useMemo } from "react";
+import { useId, useMemo } from "react";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -17,28 +17,41 @@ import Text from "@/components/ui/complex/layout/box/text";
 import { Badge } from "@/components/ui/badge";
 
 const RadarDefs = ({
+  idPrefix,
   primaryColor,
   warningColor,
 }: {
+  /** 同じ画面に複数のレーダーがあっても、塗りを取り違えないための接頭辞 */
+  idPrefix: string;
   primaryColor: string;
   warningColor: string;
 }) => (
   <svg style={{ height: 0, width: 0, position: "absolute" }} aria-hidden="true">
     <defs>
-      <radialGradient id="radarMeGradient" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stopColor={primaryColor} stopOpacity={0.1} />
-        <stop offset="100%" stopColor={primaryColor} stopOpacity={0.5} />
+      <radialGradient
+        id={`${idPrefix}-radarMeGradient`}
+        cx="50%"
+        cy="50%"
+        r="50%"
+      >
+        <stop offset="0%" stopColor={primaryColor} stopOpacity={0.45} />
+        <stop offset="100%" stopColor={primaryColor} stopOpacity={0.75} />
       </radialGradient>
-      <radialGradient id="radarRivalGradient" cx="50%" cy="50%" r="50%">
+      <radialGradient
+        id={`${idPrefix}-radarRivalGradient`}
+        cx="50%"
+        cy="50%"
+        r="50%"
+      >
         <stop offset="0%" stopColor={warningColor} stopOpacity={0.1} />
         <stop offset="100%" stopColor={warningColor} stopOpacity={0.5} />
       </radialGradient>
 
-      <radialGradient id="dotMeMax" cx="50%" cy="50%" r="50%">
+      <radialGradient id={`${idPrefix}-dotMeMax`} cx="50%" cy="50%" r="50%">
         <stop offset="0%" stopColor="white" stopOpacity={1} />
         <stop offset="100%" stopColor={primaryColor} stopOpacity={1} />
       </radialGradient>
-      <radialGradient id="dotRivalMax" cx="50%" cy="50%" r="50%">
+      <radialGradient id={`${idPrefix}-dotRivalMax`} cx="50%" cy="50%" r="50%">
         <stop offset="0%" stopColor="white" stopOpacity={1} />
         <stop offset="100%" stopColor={warningColor} stopOpacity={1} />
       </radialGradient>
@@ -52,17 +65,29 @@ interface CustomDotProps {
   payload?: { isMeMax?: boolean; isRivalMax?: boolean };
   dataKey?: string;
   r?: number;
+  idPrefix: string;
   primaryColor: string;
   warningColor: string;
 }
 
 const CustomDot = (props: CustomDotProps) => {
-  const { cx, cy, payload, dataKey, r = 2, primaryColor, warningColor } = props;
+  const {
+    cx,
+    cy,
+    payload,
+    dataKey,
+    r = 2,
+    idPrefix,
+    primaryColor,
+    warningColor,
+  } = props;
   if (!payload) return null;
   const isMe = dataKey === "value";
   const isMax = isMe ? payload.isMeMax : payload.isRivalMax;
   const color = isMe ? primaryColor : warningColor;
-  const grad = isMe ? "url(#dotMeMax)" : "url(#dotRivalMax)";
+  const grad = isMe
+    ? `url(#${idPrefix}-dotMeMax)`
+    : `url(#${idPrefix}-dotRivalMax)`;
 
   if (isMax) {
     return (
@@ -226,6 +251,7 @@ const RadarSectionChart = ({
   domain: domainOverride,
 }: RadarChartProps) => {
   const c = useChartColors();
+  const idPrefix = useId();
 
   const chartData = useMemo(() => {
     const categories =
@@ -275,23 +301,26 @@ const RadarSectionChart = ({
     return [Math.floor(min - padding), Math.ceil(max + padding)];
   }, [chartData, rivalOnly, domainOverride]);
 
-  const chartHeight = isMini ? miniHeight : 330;
-
   return (
     <Box
       position="relative"
       w="full"
       overflow="visible"
-      style={{ height: chartHeight }}
+      h={isMini ? undefined : { base: 60, md: 82.5 }}
+      style={isMini ? { height: miniHeight } : undefined}
     >
-      <RadarDefs primaryColor={c.primary} warningColor={c.warning} />
+      <RadarDefs
+        idPrefix={idPrefix}
+        primaryColor="hsl(var(--bpim-primary))"
+        warningColor={c.warning}
+      />
       <ResponsiveContainer width="100%" height="100%">
         <RadarChart cx="50%" cy="50%" outerRadius="80%" data={chartData}>
           <PolarGrid stroke={`${c.grid}`} />
           {!isMini && (
             <PolarAngleAxis
               dataKey="category"
-              tick={{ fill: c.muted, fontSize: 10, fontWeight: "bold" }}
+              tick={{ fill: c.muted, fontSize: 11, fontWeight: "bold" }}
             />
           )}
           <PolarRadiusAxis domain={domain} tick={false} axisLine={false} />
@@ -307,12 +336,16 @@ const RadarSectionChart = ({
             <Radar
               name={labels?.me ?? "YOU"}
               dataKey="value"
-              stroke={c.primary}
-              strokeWidth={1.5}
-              fill="url(#radarMeGradient)"
+              stroke="hsl(var(--bpim-primary))"
+              strokeWidth={2.5}
+              fill={`url(#${idPrefix}-radarMeGradient)`}
               fillOpacity={1}
               dot={
-                <CustomDot primaryColor={c.primary} warningColor={c.warning} />
+                <CustomDot
+                  idPrefix={idPrefix}
+                  primaryColor="hsl(var(--bpim-primary))"
+                  warningColor={c.warning}
+                />
               }
               isAnimationActive={!isMini}
             />
@@ -324,10 +357,14 @@ const RadarSectionChart = ({
               dataKey="rivalValue"
               stroke={c.warning}
               strokeWidth={1.5}
-              fill="url(#radarRivalGradient)"
+              fill={`url(#${idPrefix}-radarRivalGradient)`}
               fillOpacity={0.6}
               dot={
-                <CustomDot primaryColor={c.primary} warningColor={c.warning} />
+                <CustomDot
+                  idPrefix={idPrefix}
+                  primaryColor="hsl(var(--bpim-primary))"
+                  warningColor={c.warning}
+                />
               }
               isAnimationActive={!isMini}
             />

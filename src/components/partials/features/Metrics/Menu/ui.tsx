@@ -21,7 +21,7 @@ const ReusableMenuItem = ({
   icon: IconComponent,
   title,
   subtitle,
-  iconColor = "text-bpim-text",
+  iconColor = "text-bpim-primary",
   href,
   isExternal,
   className,
@@ -34,7 +34,7 @@ const ReusableMenuItem = ({
       asChild
       display="block"
       w="full"
-      variant="raised"
+      variant="plain"
       padding="lg"
       interactive
     >

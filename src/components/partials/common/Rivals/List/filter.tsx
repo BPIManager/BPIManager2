@@ -1,12 +1,8 @@
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  FilterCheckboxGroup,
+  FilterDivider,
+  FilterSelect,
+} from "@/components/partials/common/ListControls/FilterControls";
 import {
   IIDX_LEVELS,
   IIDX_DIFFICULTIES,
@@ -17,11 +13,8 @@ import {
 } from "@/hooks/social/useRivalListFilter";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { FollowListSummary } from "@/types/users/followList";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
-import NativeInput from "@/components/ui/complex/form/native-input/native-input";
 
 interface RivalFilterProps {
   levels: string[];
@@ -48,115 +41,54 @@ const RivalFilter = ({
 }: RivalFilterProps) => {
   const { t } = useTranslation();
   return (
-    <Flex
-      asChild
-      direction={{ base: "col", lg: "row" }}
-      gap={{ base: 6, lg: 8 }}
-      align={{ lg: "start" }}
-    >
-      <DashCard padding="md">
+    <Flex direction="col" gap={2}>
+      <Flex gap={2}>
+        <Box flex={1} minW={0}>
+          <FilterSelect
+            value={sortOrder}
+            onValueChange={(v) => onChangeSortOrder(v as RivalSortOrder)}
+            options={(Object.keys(RIVAL_SORT_LABELS) as RivalSortOrder[]).map(
+              (key) => ({ value: key, label: t(RIVAL_SORT_LABELS[key]) }),
+            )}
+          />
+        </Box>
         {lists && lists.length > 0 && onChangeListId && (
-          <FilterField label={t("filter.label.list")} htmlFor="rival-list">
-            <Select
+          <Box flex={1} minW={0}>
+            <FilterSelect
               value={listId != null ? String(listId) : "all"}
               onValueChange={(v) =>
                 onChangeListId(v === "all" ? null : Number(v))
               }
-            >
-              <Box asChild h={8} minW={32} textStyle="body" tone="default">
-                <SelectTrigger size="sm" id="rival-list">
-                  <SelectValue />
-                </SelectTrigger>
-              </Box>
-              <SelectContent>
-                <Box asChild textStyle="body">
-                  <SelectItem value="all">
-                    {t("rivals.list.filterAll")}
-                  </SelectItem>
-                </Box>
-                {lists.map((list) => (
-                  <Box asChild key={list.id} textStyle="body">
-                    <SelectItem value={String(list.id)}>{list.name}</SelectItem>
-                  </Box>
-                ))}
-              </SelectContent>
-            </Select>
-          </FilterField>
+              options={[
+                {
+                  value: "all",
+                  label: `${t("filter.label.list")}: ${t("rivals.list.filterAll")}`,
+                },
+                ...lists.map((l) => ({ value: String(l.id), label: l.name })),
+              ]}
+            />
+          </Box>
         )}
-        <FilterField label={t("filter.label.level")}>
-          <Flex wrap="wrap" gap={4}>
-            {IIDX_LEVELS.map((l) => (
-              <Flex key={l} align="center" gap={2}>
-                <Box asChild h={4} w={4}>
-                  <Checkbox
-                    id={`lv-${l}`}
-                    checked={levels.includes(l)}
-                    onCheckedChange={() => onToggleLevel(l)}
-                  />
-                </Box>
-                <Box
-                  asChild
-                  textStyle="bodyStrong"
-                  tone="default"
-                  cursor="pointer"
-                >
-                  <Label htmlFor={`lv-${l}`}>☆{l}</Label>
-                </Box>
-              </Flex>
-            ))}
-          </Flex>
-        </FilterField>
-
-        <FilterField label={t("filter.label.difficulty")}>
-          <Flex wrap="wrap" gap={4}>
-            {IIDX_DIFFICULTIES.map((d) => (
-              <Flex key={d} align="center" gap={2}>
-                <Box asChild h={4} w={4}>
-                  <Checkbox
-                    id={`diff-${d}`}
-                    checked={difficulties.includes(d)}
-                    onCheckedChange={() => onToggleDifficulty(d)}
-                  />
-                </Box>
-                <Box
-                  asChild
-                  textStyle="bodyStrong"
-                  tone="default"
-                  cursor="pointer"
-                >
-                  <Label htmlFor={`diff-${d}`}>{d}</Label>
-                </Box>
-              </Flex>
-            ))}
-          </Flex>
-        </FilterField>
-
-        <FilterField label={t("filter.label.sort")}>
-          <Flex wrap="wrap" gap={4}>
-            {(Object.keys(RIVAL_SORT_LABELS) as RivalSortOrder[]).map((key) => (
-              <Flex key={key} align="center" gap={2}>
-                <NativeInput
-                  type="radio"
-                  id={`sort-${key}`}
-                  name="rivalSort"
-                  checked={sortOrder === key}
-                  onChange={() => onChangeSortOrder(key)}
-                />
-                <Box
-                  asChild
-                  textStyle="bodyStrong"
-                  tone="default"
-                  cursor="pointer"
-                >
-                  <Label htmlFor={`sort-${key}`}>
-                    {t(RIVAL_SORT_LABELS[key])}
-                  </Label>
-                </Box>
-              </Flex>
-            ))}
-          </Flex>
-        </FilterField>
-      </DashCard>
+      </Flex>
+      <Flex align="center" gap={4} minH={8}>
+        <FilterCheckboxGroup
+          inline
+          label={t("filter.label.level")}
+          items={[...IIDX_LEVELS] as string[]}
+          selected={levels}
+          onToggle={onToggleLevel}
+          getLabel={(l) => `☆${l}`}
+        />
+        <FilterDivider />
+        <FilterCheckboxGroup
+          inline
+          label={t("filter.label.difficulty")}
+          items={[...IIDX_DIFFICULTIES] as string[]}
+          selected={difficulties}
+          onToggle={onToggleDifficulty}
+          getLabel={(d) => d[0]}
+        />
+      </Flex>
     </Flex>
   );
 };

@@ -1,23 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
-import {
-  Activity,
-  ListChecks,
-  LucideIcon,
-  Swords,
-  UserCheck,
-  Users,
-} from "lucide-react";
 import { SectionLoader } from "@/components/ui/loading-spinner";
 import TimelineList from "./TimelineList";
 import {
   FilterCheckboxGroup,
+  FilterDivider,
   FilterSearchInput,
+  FilterSelect,
 } from "@/components/partials/common/ListControls/FilterControls";
 import { useUser } from "@/contexts/users/UserContext";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
-import { Button } from "@/components/ui/button";
 import { useTimelineFilter } from "@/hooks/social/useTimelineFilter";
 import { useFollowLists } from "@/hooks/users/useFollowLists";
 import { IidxDifficulty } from "@/types/iidx/difficulty";
@@ -28,19 +21,12 @@ import {
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import { versionTitles } from "@/constants/iidx/versionTitles";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
-import Surface from "@/components/ui/complex/layout/surface/surface";
-import Text from "@/components/ui/complex/layout/box/text";
+
+const MODES = ["all", "played", "overtaken"] as const;
 
 const TimelineContainer = () => {
   const { t } = useTranslation();
@@ -85,155 +71,87 @@ const TimelineContainer = () => {
         description={t("page.timeline.desc")}
       />
       <PageContainer>
-        <Grid cols={{ base: 1, lg: "[260px_1fr]" }} gap={8} align="start">
-          <Box as="aside" position={{ lg: "sticky" }} top={{ lg: 20 }} z={10}>
-            <Flex asChild direction="col" gap={6}>
-              <DashCard padding="md">
-                <Flex direction="col" gap={1}>
-                  <FilterHeader label={t("timeline.version.label")} />
-                  <Select value={version} onValueChange={setVersion}>
-                    <Box asChild h={8} textStyle="body" w="full">
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                    </Box>
-                    <SelectContent>
-                      {versionTitles
-                        .filter((v) => !v.disabled)
-                        .map((v) => (
-                          <Box asChild key={v.num} textStyle="body">
-                            <SelectItem value={v.num}>{v.title}</SelectItem>
-                          </Box>
-                        ))}
-                    </SelectContent>
-                  </Select>
-                </Flex>
-
-                {lists.length > 0 && (
-                  <Flex direction="col" gap={1}>
-                    <FilterHeader label={t("timeline.list.label")} />
-                    <MenuButton
-                      isActive={listId === null}
-                      icon={Users}
-                      label={t("timeline.list.all")}
-                      onClick={() => setListId(null)}
-                    />
-                    {lists.map((list) => (
-                      <MenuButton
-                        key={list.id}
-                        isActive={listId === list.id}
-                        icon={ListChecks}
-                        label={list.name}
-                        onClick={() => setListId(list.id)}
-                      />
-                    ))}
-                  </Flex>
-                )}
-
-                <Flex direction="col" gap={1}>
-                  <FilterHeader label={t("timeline.mode.label")} />
-                  <MenuButton
-                    isActive={mode === "all"}
-                    icon={Activity}
-                    label={t("timeline.mode.all")}
-                    onClick={() => setMode("all")}
-                  />
-                  <MenuButton
-                    isActive={mode === "played"}
-                    icon={UserCheck}
-                    label={t("timeline.mode.played")}
-                    onClick={() => setMode("played")}
-                  />
-                  <MenuButton
-                    isActive={mode === "overtaken"}
-                    icon={Swords}
-                    label={t("timeline.mode.overtaken")}
-                    activeVariant="destructive"
-                    onClick={() => setMode("overtaken")}
-                  />
-                </Flex>
-
-                <FilterCheckboxGroup
-                  label={t("filter.label.level")}
-                  items={[11, 12]}
-                  selected={filterParams.levels || []}
-                  onToggle={(lv: number) => toggleLevel(lv)}
-                  getLabel={(lv: number) => `☆${lv}`}
-                />
-
-                <FilterCheckboxGroup
-                  label={t("filter.label.difficulty")}
-                  items={IIDX_DIFFICULTIES}
-                  selected={filterParams.difficulties || []}
-                  onToggle={(diff: string) =>
-                    toggleDifficulty(diff as IidxDifficulty)
+        <Flex direction="col" gap={3}>
+          <Flex direction="col" gap={2}>
+            <SegmentedControl
+              fullWidth
+              label={t("timeline.mode.label")}
+              value={mode}
+              onChange={setMode}
+              options={MODES.map((m) => ({
+                value: m,
+                label: t(`timeline.mode.${m}`),
+              }))}
+            />
+            <Grid cols={lists.length > 0 ? 2 : 1} gap={2}>
+              <FilterSelect
+                label={t("timeline.version.label")}
+                value={version}
+                onValueChange={setVersion}
+                options={versionTitles
+                  .filter((v) => !v.disabled)
+                  .map((v) => ({ value: v.num, label: v.title }))}
+              />
+              {lists.length > 0 && (
+                <FilterSelect
+                  label={t("timeline.list.label")}
+                  value={listId === null ? "all" : String(listId)}
+                  onValueChange={(v) =>
+                    setListId(v === "all" ? null : Number(v))
                   }
-                  getLabel={(diff: string) => diff[0]}
+                  options={[
+                    {
+                      value: "all",
+                      label: `${t("timeline.list.label")}: ${t("timeline.list.all")}`,
+                    },
+                    ...lists.map((l) => ({
+                      value: String(l.id),
+                      label: l.name,
+                    })),
+                  ]}
                 />
-              </DashCard>
-            </Flex>
-          </Box>
-
-          <Flex direction="col" gap={4} minW={0}>
-            <Surface variant="sunken" padding="md">
+              )}
+            </Grid>
+            <Flex>
               <FilterSearchInput
                 value={filterParams.search || ""}
                 onChange={(search: string) => updateParams({ search })}
                 placeholder={t("timeline.search.placeholder")}
               />
-            </Surface>
-
-            <TimelineList
-              mode={mode}
-              params={filterParams}
-              version={version}
-              listId={listId}
-            />
+            </Flex>
+            <Flex align="center" gap={4} minH={8}>
+              <FilterCheckboxGroup
+                inline
+                label={t("filter.label.level")}
+                items={[11, 12]}
+                selected={filterParams.levels || []}
+                onToggle={(lv: number) => toggleLevel(lv)}
+                getLabel={(lv: number) => `☆${lv}`}
+              />
+              <FilterDivider />
+              <FilterCheckboxGroup
+                inline
+                label={t("filter.label.difficulty")}
+                items={IIDX_DIFFICULTIES}
+                selected={filterParams.difficulties || []}
+                onToggle={(diff: string) =>
+                  toggleDifficulty(diff as IidxDifficulty)
+                }
+                getLabel={(diff: string) => diff[0]}
+              />
+            </Flex>
           </Flex>
-        </Grid>
+
+          <TimelineList
+            mode={mode}
+            params={filterParams}
+            version={version}
+            listId={listId}
+          />
+        </Flex>
       </PageContainer>
     </>
   );
 };
-
-const FilterHeader = ({ label }: { label: string }) => (
-  <Text mb={1} padX="xs" textStyle="label" tone="muted">
-    {label}
-  </Text>
-);
-
-const MenuButton = ({
-  isActive,
-  icon: Icon,
-  label,
-  onClick,
-  activeVariant = "secondary",
-}: {
-  isActive: boolean;
-  icon: LucideIcon;
-  label: string;
-  onClick: () => void;
-  activeVariant?: "secondary" | "destructive";
-}) => (
-  <Box
-    asChild
-    w="full"
-    justify="start"
-    gap={3}
-    textStyle="strong"
-    tone={isActive ? undefined : "muted"}
-  >
-    <Button
-      variant={isActive ? activeVariant : "ghost"}
-      size="sm"
-      onClick={onClick}
-    >
-      <Box asChild h={4} w={4} dim={isActive ? undefined : "medium"}>
-        <Icon />
-      </Box>
-      <Text textStyle="body">{label}</Text>
-    </Button>
-  </Box>
-);
 
 export default TimelineContainer;

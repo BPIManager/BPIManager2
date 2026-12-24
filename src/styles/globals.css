@@ -21,6 +21,43 @@
 );
 
 @layer base {
+  /* カードの種類の色。大きな数字とグラフに使い、どのテーマでも同じ意味を持つ */
+  :root {
+    /* 主色で塗った選択中の上の文字 */
+    --bpim-on-primary: 0 0% 100%;
+    --bpim-hue-ink: 222 47% 6%;
+    /* on-primary の中でも変わらない、テーマの文字の色。塗った面の地の模様に使う */
+    --bpim-ink: var(--bpim-text);
+    /* on-primary の中でも黄色のままの、注意の印の色 */
+    --bpim-alert: 45 96% 55%;
+    /* 更新・打鍵 */
+    --bpim-hue-activity: 150 45% 56%;
+    /* DJ RANK */
+    --bpim-hue-rank: 53 74% 62%;
+    /* BPI の帯・BPM 帯 */
+    --bpim-hue-bpi: 200 72% 64%;
+    /* バージョン・過去の自分 */
+    --bpim-hue-version: 256 68% 78%;
+    /* ライバル */
+    --bpim-hue-rival: 10 72% 70%;
+    /* レーダー */
+    --bpim-hue-radar: 172 45% 56%;
+    /* 目標 */
+    --bpim-hue-goal: 330 62% 76%;
+    /* アリーナ */
+    --bpim-hue-arena: 24 74% 66%;
+  }
+  [data-theme^="light-"] {
+    --bpim-hue-ink: 0 0% 100%;
+    --bpim-hue-activity: 150 70% 28%;
+    --bpim-hue-rank: 47 92% 25%;
+    --bpim-hue-bpi: 200 90% 34%;
+    --bpim-hue-version: 258 52% 52%;
+    --bpim-hue-rival: 8 62% 46%;
+    --bpim-hue-radar: 174 75% 28%;
+    --bpim-hue-goal: 330 58% 46%;
+    --bpim-hue-arena: 22 80% 39%;
+  }
   :root,
   [data-theme="dark-blue"] {
     --bpim-bg: 222 47% 4%;
@@ -40,10 +77,10 @@
     --bpim-warning: 38 92% 55%;
     --bpim-info: 199 89% 48%;
     --activity-0: #161b22;
-    --activity-1: #0e4429;
-    --activity-2: #006d32;
-    --activity-3: #26a641;
-    --activity-4: #39d353;
+    --activity-1: #0c2a5e;
+    --activity-2: #1747a6;
+    --activity-3: #2a6ae0;
+    --activity-4: #7db4ff;
   }
 
   [data-theme="dark-green"] {
@@ -589,6 +626,85 @@
   --sidebar-ring: hsl(var(--bpim-primary));
 }
 
+/* 1 件ごとの切れ目。1 件の長さ --segment（%）は使う側で渡す */
+@utility segments-x {
+  mask-image: repeating-linear-gradient(
+    to right,
+    #000 0 calc(var(--segment) - 1.5px),
+    #0000 calc(var(--segment) - 1.5px) var(--segment)
+  );
+}
+/* テーマの色で塗った面の中では、文字も状態の色もすべて背景色（ink）で描く */
+@utility on-primary {
+  --bpim-text: var(--bpim-bg);
+  --bpim-text-muted: var(--bpim-bg);
+  --bpim-text-subtle: var(--bpim-bg);
+  --bpim-success: var(--bpim-bg);
+  --bpim-danger: var(--bpim-bg);
+  --bpim-warning: var(--bpim-bg);
+  --bpim-border: var(--bpim-bg) / 0.3;
+  --bpim-surface-2: var(--bpim-bg) / 0.12;
+  --bpim-overlay: var(--bpim-bg) / 0.16;
+  color: hsl(var(--bpim-bg));
+}
+
+/* カードの中だけ、主色をそのカードの種類の色に差し替える */
+@utility hue-activity {
+  --bpim-primary: var(--bpim-hue-activity);
+  --bpim-on-primary: var(--bpim-hue-ink);
+  --primary: hsl(var(--bpim-primary));
+  --primary-foreground: hsl(var(--bpim-on-primary));
+}
+@utility hue-rank {
+  --bpim-primary: var(--bpim-hue-rank);
+  --bpim-on-primary: var(--bpim-hue-ink);
+  --primary: hsl(var(--bpim-primary));
+  --primary-foreground: hsl(var(--bpim-on-primary));
+}
+@utility hue-bpi {
+  --bpim-primary: var(--bpim-hue-bpi);
+  --bpim-on-primary: var(--bpim-hue-ink);
+  --primary: hsl(var(--bpim-primary));
+  --primary-foreground: hsl(var(--bpim-on-primary));
+}
+@utility hue-version {
+  --bpim-primary: var(--bpim-hue-version);
+  --bpim-on-primary: var(--bpim-hue-ink);
+  --primary: hsl(var(--bpim-primary));
+  --primary-foreground: hsl(var(--bpim-on-primary));
+}
+@utility hue-rival {
+  --bpim-primary: var(--bpim-hue-rival);
+  --bpim-on-primary: var(--bpim-hue-ink);
+  --primary: hsl(var(--bpim-primary));
+  --primary-foreground: hsl(var(--bpim-on-primary));
+}
+@utility hue-radar {
+  --bpim-primary: var(--bpim-hue-radar);
+  --bpim-on-primary: var(--bpim-hue-ink);
+  --primary: hsl(var(--bpim-primary));
+  --primary-foreground: hsl(var(--bpim-on-primary));
+}
+@utility hue-goal {
+  --bpim-primary: var(--bpim-hue-goal);
+  --bpim-on-primary: var(--bpim-hue-ink);
+  --primary: hsl(var(--bpim-primary));
+  --primary-foreground: hsl(var(--bpim-on-primary));
+}
+@utility hue-arena {
+  --bpim-primary: var(--bpim-hue-arena);
+  --bpim-on-primary: var(--bpim-hue-ink);
+  --primary: hsl(var(--bpim-primary));
+  --primary-foreground: hsl(var(--bpim-on-primary));
+}
+/* カードの見出しに並べる切り替え。選択中を地に近い色にして、数字とグラフより目立たせない */
+@utility quiet-controls {
+  & [role="radiogroup"] {
+    --bpim-primary: var(--bpim-text) / 0.14;
+    --bpim-on-primary: var(--bpim-text);
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -633,6 +749,29 @@
   --text-2xs: 0.625rem;
   --text-2xs--line-height: 0.875rem;
   --font-sans: var(--font-sans);
+  /* 数値の書体。英数字だけを持つので、日本語は本文の書体で出る */
+  --font-num: var(--bpim-font-family, ui-sans-serif), sans-serif;
+
+  /* 少し行き過ぎて戻るばね。値は src/lib/motion の SPRING_EASING と同じ式 */
+  --ease-spring: linear(
+    0,
+    0.137,
+    0.4,
+    0.653,
+    0.841,
+    0.957,
+    1.016,
+    1.037,
+    1.037,
+    1.028,
+    1.017,
+    1.009,
+    1.003,
+    1,
+    0.999,
+    0.999,
+    1
+  );
 
   --color-bpim-bg: hsl(var(--bpim-bg));
   --color-bpim-surface: hsl(var(--bpim-surface));
@@ -644,12 +783,14 @@
   --color-bpim-border-dim: hsl(var(--bpim-border-dim));
   --color-bpim-chart-grid: hsl(var(--bpim-chart-grid));
   --color-bpim-text: hsl(var(--bpim-text));
+  --color-bpim-ink: hsl(var(--bpim-ink));
   --color-bpim-muted: hsl(var(--bpim-text-muted));
   --color-bpim-subtle: hsl(var(--bpim-text-subtle));
   --color-bpim-success: hsl(var(--bpim-success));
   --color-bpim-danger: hsl(var(--bpim-danger));
   --color-bpim-warning: hsl(var(--bpim-warning));
   --color-bpim-info: hsl(var(--bpim-info));
+  --color-bpim-on-primary: hsl(var(--bpim-on-primary));
 }
 
 html,
@@ -763,6 +904,42 @@ body {
   }
   to {
     transform: scaleY(1);
+  }
+}
+
+@keyframes bpimRollIn {
+  from {
+    transform: translateY(0);
+  }
+}
+
+@keyframes bpimRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes bpimReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes bpimPing {
+  from {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(5);
+  }
+}
+
+@keyframes bpimFadeIn {
+  from {
+    opacity: 0;
   }
 }
 
@@ -897,9 +1074,18 @@ body {
 }
 /* 動画解析の譜面で、押した所を数回点滅させてから残す */
 @keyframes vaFocus {
-  0%, 30%, 60% { opacity: 1; }
-  15%, 45% { opacity: 0.15; }
-  100% { opacity: 1; }
+  0%,
+  30%,
+  60% {
+    opacity: 1;
+  }
+  15%,
+  45% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 .va-focus {
   animation: vaFocus 1.2s ease-in-out both;
@@ -935,7 +1121,8 @@ body {
 }
 
 /* V34: 半透明のパネル越しに背景が透けても文字が読めるよう、透過背景の要素をぼかす（装飾用の pointer-events-none 要素は除く） */
-[data-theme="dark-v34"] [class*=" bg-bpim-"][class*="/"]:not(.pointer-events-none) {
+[data-theme="dark-v34"]
+  [class*=" bg-bpim-"][class*="/"]:not(.pointer-events-none) {
   backdrop-filter: blur(6px);
 }
 
@@ -963,8 +1150,10 @@ body {
 }
 
 /* V20: 枠付きカードの左上・右下を斜めに切る。切り口の枠線は角の背景グラデーションで描く（ring/影が切れるモーダル等の *-content は除外） */
-[data-theme="light-v20"] .rounded-xl.border-bpim-border:not([data-slot$="-content"]),
-[data-theme="light-v20"] .rounded-2xl.border-bpim-border:not([data-slot$="-content"]) {
+[data-theme="light-v20"]
+  .rounded-xl.border-bpim-border:not([data-slot$="-content"]),
+[data-theme="light-v20"]
+  .rounded-2xl.border-bpim-border:not([data-slot$="-content"]) {
   --cut: 10px;
   --edge: hsl(var(--bpim-border));
   clip-path: polygon(
@@ -1018,7 +1207,8 @@ body {
 }
 
 /* V20: モーダル・ポップアップは ring で縁取るため、白地でも輪郭が分かるよう灰色を濃くする */
-[data-theme="light-v20"] :is(
+[data-theme="light-v20"]
+  :is(
     [data-slot="dialog-content"],
     [data-slot="sheet-content"],
     [data-slot="drawer-content"],
@@ -1060,7 +1250,8 @@ body {
 
 /* 押せる要素の中に置いた譜面は、その要素に乗せたときにも流れる */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(.element-preview, a, button):is(:hover, :focus-visible) :is(.element-flow, .element-flow-soflan) {
+  :is(.element-preview, a, button):is(:hover, :focus-visible)
+    :is(.element-flow, .element-flow-soflan) {
     animation-play-state: running;
   }
 }

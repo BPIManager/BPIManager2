@@ -1,6 +1,7 @@
 import type { NextApiRequest } from "next";
 import { savedComparisonsRepo } from "@/lib/db/domains/savedComparisons";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidBody } from "@/middlewares/api/validationError";
 import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { updateSavedComparisonBodySchema } from "@/schemas/savedComparisons";
 
@@ -21,7 +22,7 @@ export async function handleUpdateSavedComparison(
   const parsed = updateSavedComparisonBodySchema.safeParse(req.body);
   if (!parsed.success) {
     return {
-      result: err(400, parsed.error.issues[0]?.message ?? "Invalid request body"),
+      result: invalidBody(parsed.error, updateSavedComparisonBodySchema),
       targetUserId: uid,
       viewerId: uid,
     };

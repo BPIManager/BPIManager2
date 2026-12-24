@@ -77,7 +77,7 @@ export function resolveTypography<P extends TypographyProps>(
   const classes = [
     textStyle && TEXT_STYLES[textStyle],
     tone && TONES[tone],
-    numeric && "font-mono tabular-nums",
+    numeric && "font-num tabular-nums",
     prose && "leading-relaxed",
     hoverTone && `transition-colors ${HOVER_TONES[hoverTone]}`,
   ].filter(Boolean);

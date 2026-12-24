@@ -65,7 +65,3 @@ export const createOptimizeMemoBodySchema = z.object({
 export const renameOptimizeMemoBodySchema = z.object({
   name: z.string().trim().min(1).max(GOAL_NAME_MAX_LENGTH),
 });
-
-export type CreateOptimizeMemoBodyInput = z.output<
-  typeof createOptimizeMemoBodySchema
->;

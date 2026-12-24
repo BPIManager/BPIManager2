@@ -1,42 +1,37 @@
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { useBatchesList } from "@/hooks/batches/useBatchesList";
+import { trailUntil } from "@/utils/logs/trail";
 import { useLogsDetail } from "@/hooks/batches/useBatchDetail";
-import {
-  getBpiDistribution,
-  getRankDistribution,
-} from "@/utils/logs/getDistribution";
 import { useRouter } from "next/router";
+import SongDistributions from "../SongDistributions";
 import DailyBatchNotice from "../DailyBatchNotice/ui";
 import { BatchSummaryCards } from "../LogSummary/ui";
 import LogRank from "../LogRanking";
 import BatchSongsTable from "../LogTable";
+import LogSongsSheet, { type LogSongsTarget } from "../LogSongsSheet";
+import { useSheetTarget } from "@/hooks/table/useSheetTarget";
 import LogNavigator from "../LogsNav/ui";
 import BatchTotalBpiCard from "../TotalBPI/ui";
 import LogsDetailContentSkeleton from "./skeleton";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import type { LogsDetailViewProps } from "@/types/logs/detail";
-import { XIcon } from "lucide-react";
+import { Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import BatchDeleteSection from "./BatchDeleteSection";
-import { useShareResult } from "@/hooks/share/useShare";
-import ShareResultModal from "@/components/partials/modal/Share/ui";
-import { BpiCalculator } from "@/lib/bpi";
-import DistributionChart from "@/components/partials/common/DashBoard/DistributionChart/ui";
-import { RANK_COLORS } from "@/constants/theme/djRankColor";
-import { getBpiColor } from "@/constants/theme/bpiColor";
+import ShareResultModal from "@/components/partials/modal/Share";
+import { formatLogPeriod } from "@/utils/logs/formatLogPeriod";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import {
   AppTabsList,
   AppTabsTrigger,
 } from "@/components/ui/complex/navigation/tabs/tabs";
-import { useBpiStep } from "@/hooks/common/useBpiStep";
 import MonthlyReviewBanner from "@/components/partials/common/MonthlyReviewBanner";
 import dayjs from "@/lib/dayjs";
 import PerformanceTab from "../Performance";
 import LogRadarGrowth from "../LogRadarGrowth";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Grid from "@/components/ui/complex/layout/box/grid";
 
 const LogsDetailContent = ({
   userId,
@@ -48,7 +43,6 @@ const LogsDetailContent = ({
 }: LogsDetailViewProps) => {
   const { t, tFormat } = useTranslation();
   const router = useRouter();
-  const { bpiStep, handleStepFiner, handleStepCoarser } = useBpiStep(5);
 
   const groupedBy = (router.query.groupedBy as string) || "createdAt";
   const apiType =
@@ -75,7 +69,6 @@ const LogsDetailContent = ({
   const listRef = useRef<HTMLDivElement>(null);
 
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const { share, isSharing } = useShareResult();
 
   const showPerformanceTab = type === "daily";
   const activeTab =
@@ -120,35 +113,29 @@ const LogsDetailContent = ({
     router.push({ query: nextQuery }, undefined, { shallow: true });
   };
 
-  const handleOpenList = (compareVersion: string) => {
-    const nextQuery = {
-      ...router.query,
-      levels: "11,12",
-      difficulties: "ANOTHER,LEGGENDARIA,HYPER",
-      page: "1",
-      compareVersion,
-      compareResult: "plus",
-    };
-    router.push({ query: nextQuery }, undefined, { shallow: true });
-  };
+  const { open: openSongs, sheetProps } = useSheetTarget<LogSongsTarget>();
 
-  // レーダーのカテゴリで絞り込んだ更新楽曲タブを開く（レーダーは☆12のみが対象）
-  const handleOpenRadarCategory = (category: string) => {
-    const { view: _view, ...rest } = router.query;
-    router.push(
-      {
-        query: {
-          ...rest,
-          levels: "12",
-          difficulties: "ANOTHER,LEGGENDARIA,HYPER",
-          page: "1",
-          radarCategories: category,
-        },
+  const handleOpenList = (title: string, compareVersion: string) =>
+    openSongs({
+      title,
+      query: {
+        levels: "11,12",
+        difficulties: "ANOTHER,LEGGENDARIA,HYPER",
+        compareVersion,
+        compareResult: "plus",
       },
-      undefined,
-      { shallow: true },
-    );
-  };
+    });
+
+  // レーダーは☆12のみが対象
+  const handleOpenRadarCategory = (category: string) =>
+    openSongs({
+      title: category,
+      query: {
+        levels: "12",
+        difficulties: "ANOTHER,LEGGENDARIA,HYPER",
+        radarCategories: category,
+      },
+    });
 
   // パフォーマンスタブはプレイ日(lastPlayed)基準のため、同じ集合になるよう groupedBy も合わせる
   const handleOpenUpdatedSongs = () => {
@@ -170,16 +157,19 @@ const LogsDetailContent = ({
     );
   };
 
+  const { logs } = useBatchesList(
+    version ? userId : undefined,
+    version ?? "",
+    groupedBy,
+  );
+  const until = details?.pagination.current?.createdAt;
+  const trail = useMemo(() => trailUntil(logs, until), [logs, until]);
+
   if (isLoading) return <LogsDetailContentSkeleton />;
   if (isError || !details)
     return <FetchErrorState error={isError} onRetry={() => mutate()} />;
 
   const currentBpi = details.pagination.current?.totalBpi ?? -15;
-  const prevBpi = details.pagination.prev?.totalBpi ?? -15;
-  const bpiDiff = currentBpi - prevBpi;
-  const currentRank = BpiCalculator.estimateRank(currentBpi);
-  const bpiData = getBpiDistribution(details.songs, bpiStep);
-  const rankData = getRankDistribution(details.songs);
 
   return (
     <Flex direction="col" gap={6} w="full">
@@ -208,24 +198,33 @@ const LogsDetailContent = ({
       <ShareResultModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        target={{
-          elements: {
-            summary: summaryRef,
-            ranking: rankRef,
-            list: listRef,
+        songs={details.songs}
+        period={formatLogPeriod(
+          type,
+          date ?? details.pagination.current.createdAt,
+          {
+            day: t("share.card.dateFormat"),
+            month: t("logs.nav.fmt.yearMonth"),
           },
-          shareData: {
-            bpi: currentBpi,
-            diff: bpiDiff,
-            rank: currentRank,
-            updateCount: details.songs.length,
-          },
+        )}
+        totalBpi={{
+          current: currentBpi,
+          prev: details.pagination.prev?.totalBpi ?? null,
         }}
-        onShare={share}
-        isSharing={isSharing}
-        onShareTypeChange={(shareType) =>
-          handleTabChange(shareType === "list" ? "songs" : "summary")
-        }
+        radarTarget={{
+          userId,
+          version,
+          periodKey: type === "batch" ? batchId : date,
+          type: type === "batch" ? "batch" : apiType,
+          groupedBy,
+        }}
+        screen={{
+          summary: summaryRef,
+          ranking: rankRef,
+          list: listRef,
+          onTargetChange: (target) =>
+            handleTabChange(target === "list" ? "songs" : "summary"),
+        }}
       />
 
       <Box asChild w="full">
@@ -282,7 +281,7 @@ const LogsDetailContent = ({
                     size="sm"
                     onClick={() => setIsModalOpen(true)}
                   >
-                    <Box as={XIcon} h={4} w={4} />
+                    <Box as={Share2} h={4} w={4} />
                     {t("logs.detail.share")}
                   </Button>
                 </Box>
@@ -299,7 +298,10 @@ const LogsDetailContent = ({
                   gap={4}
                   pad={isModalOpen ? "lg" : "none"}
                 >
-                  <BatchTotalBpiCard pagination={details.pagination} />
+                  <BatchTotalBpiCard
+                    pagination={details.pagination}
+                    trail={trail}
+                  />
                   {summary && (
                     <BatchSummaryCards
                       isSharing={isModalOpen}
@@ -309,27 +311,11 @@ const LogsDetailContent = ({
                       onOpenList={handleOpenList}
                     />
                   )}
-                  <Grid cols={{ base: 1, lg: 2 }} gap={4}>
-                    <DistributionChart
-                      title={t("logs.detail.bpiDist")}
-                      myData={bpiData}
-                      isLoading={isLoading}
-                      getColor={getBpiColor}
-                      stepControl={{
-                        step: bpiStep,
-                        onStepFiner: handleStepFiner,
-                        onStepCoarser: handleStepCoarser,
-                        canStepFiner: true,
-                        canStepCoarser: true,
-                      }}
-                    />
-                    <DistributionChart
-                      title={t("logs.detail.rankDist")}
-                      myData={rankData}
-                      isLoading={isLoading}
-                      getColor={(l) => RANK_COLORS[l]}
-                    />
-                  </Grid>
+                  <SongDistributions
+                    songs={details.songs}
+                    session
+                    isSharing={isModalOpen}
+                  />
                   <LogRadarGrowth
                     userId={userId}
                     version={version}
@@ -415,6 +401,14 @@ const LogsDetailContent = ({
           )}
         </Tabs>
       </Box>
+
+      <LogSongsSheet
+        {...sheetProps}
+        songs={details.songs}
+        userId={userId}
+        version={version}
+        onScoreSaved={() => mutate()}
+      />
 
       {!isPublicPage && type === "batch" && (
         <BatchDeleteSection

@@ -36,7 +36,7 @@ export async function getSongRankingFromTable(params: {
 }): Promise<SongRankingResult> {
   const { table, songId, version, viewerId } = params;
 
-  const latest = latestLogIdPerUserSongSubquery({
+  const latest = latestLogIdPerUserSongSubquery(db, {
     table,
     version,
     songIds: [songId],

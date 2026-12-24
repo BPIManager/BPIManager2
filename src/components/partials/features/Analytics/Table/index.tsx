@@ -1,7 +1,6 @@
 "use client";
 
-import ToggleChip from "@/components/ui/complex/form/toggle-chip/toggle-chip";
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { useSongFilter } from "@/hooks/table/useSongFilter";
 import { PAGE_SIZE } from "@/constants/logic/pagination";
 import { SongWithRival, SongWithScore } from "@/types/songs/score";
@@ -14,9 +13,7 @@ import CustomPagination from "@/components/partials/common/ListControls/Paginati
 import AdvancedFilterModal from "@/components/partials/common/Songs/AdvancedFilter/ui";
 import SongDetailView from "@/components/partials/modal/SongDetail";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
-import RivalSongItem, {
-  rivalRowMinWidth,
-} from "@/components/partials/common/Rivals/Table/ui";
+import RivalSongItem from "@/components/partials/common/Rivals/Table/ui";
 import RivalAnalysis from "@/components/partials/common/Rivals/Analysis";
 import { useUser } from "@/contexts/users/UserContext";
 import { buildComparisonCsv } from "@/utils/analytics/comparisonCsv";
@@ -27,6 +24,8 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import { Button } from "@/components/ui/button";
 
 type SubTab = "list" | "analysis";
 
@@ -45,53 +44,32 @@ const SubTabBar = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <Surface
-      display="flex"
-      variant="divided"
-      padding="sm"
-      align="center"
-      gap={1}
-    >
-      {tabs.map((tab) => {
-        const Icon = tab === "list" ? List : BarChart2;
-        const label =
-          tab === "list"
-            ? t("analyticsTable.songList")
-            : t("analyticsTable.analysis");
-        return (
-          <ToggleChip
-            key={tab}
-            appearance="tab"
-            pressed={subTab === tab}
-            onClick={() => onTabChange(tab)}
-          >
-            <Box asChild h={3.5} w={3.5}>
-              <Icon />
-            </Box>
-            {label}
-          </ToggleChip>
-        );
-      })}
-      {onDownloadCsv && (
-        <Surface
-          display="flex"
-          variant="ghost"
-          padding="sm"
-          interactive
-          hoverTone="default"
-          as="button"
-          onClick={onDownloadCsv}
-          ml="auto"
-          align="center"
-          gap={1.5}
-          textStyle="bodyStrong"
-          tone="muted"
-        >
-          <Box as={Download} h={3.5} w={3.5} />
-          {t("analyticsTable.downloadCsv")}
-        </Surface>
+    <Flex align="center" justify="between" gap={2}>
+      {tabs.length > 1 && (
+        <SegmentedControl
+          label={t("page.analytics.title")}
+          value={subTab}
+          onChange={onTabChange}
+          options={tabs.map((tab) => ({
+            value: tab,
+            label: t(
+              tab === "list"
+                ? "analyticsTable.songList"
+                : "analyticsTable.analysis",
+            ),
+            icon: tab === "list" ? List : BarChart2,
+          }))}
+        />
       )}
-    </Surface>
+      {onDownloadCsv && (
+        <Box asChild ml="auto">
+          <Button variant="ghost" size="sm" onClick={onDownloadCsv}>
+            <Download />
+            {t("analyticsTable.downloadCsv")}
+          </Button>
+        </Box>
+      )}
+    </Flex>
   );
 };
 
@@ -169,7 +147,7 @@ const AnalyticsComparisonTable = ({
 
   if (activeTab === "analysis") {
     return (
-      <Flex mx="auto" w="full" minH="svh" direction="col">
+      <Flex w="full" direction="col" gap={3}>
         <SubTabBar subTab={activeTab} onTabChange={setSubTab} tabs={tabs} />
         {isLoading ? (
           <Flex
@@ -192,7 +170,7 @@ const AnalyticsComparisonTable = ({
   }
 
   return (
-    <Flex mx="auto" w="full" minH="svh" direction="col">
+    <Flex w="full" direction="col" gap={3}>
       <SubTabBar
         subTab={activeTab}
         onTabChange={setSubTab}
@@ -203,9 +181,8 @@ const AnalyticsComparisonTable = ({
       />
 
       <SongFilterBar
-        withRivals={"full"}
+        preset={withBestVersionFilter ? "rivalsBestVersion" : "rivals"}
         rivalLabels={labels}
-        withBestVersionFilter={withBestVersionFilter}
         params={params}
         onParamsChange={updateParams}
         totalCount={totalCount}
@@ -213,13 +190,7 @@ const AnalyticsComparisonTable = ({
       />
 
       {withBestVersionFilter && params.bestVersion && (
-        <Surface
-          display="flex"
-          variant="divided"
-          padding="sm"
-          align="center"
-          gap={2}
-        >
+        <Surface display="flex" variant="ghost" align="center" gap={2}>
           <Surface
             as="span"
             variant="accent"
@@ -253,11 +224,7 @@ const AnalyticsComparisonTable = ({
         </Surface>
       )}
 
-      {!isLoading && songs && songs.length === 0 && (
-        <Box pad="lg">
-          <NoDataAlert />
-        </Box>
-      )}
+      {!isLoading && songs && songs.length === 0 && <NoDataAlert />}
 
       <Box as="main" flex={1}>
         {isLoading || isFilterLoading ? (
@@ -265,40 +232,22 @@ const AnalyticsComparisonTable = ({
         ) : filterError ? (
           <FetchErrorState error={filterError} />
         ) : (
-          <Box overflowX={isMulti ? "auto" : undefined}>
-            <Flex
-              w="full"
-              pad="sm"
-              direction="col"
-              minW={{
-                base: isMulti ? "(--rival-min-sm)" : undefined,
-                lg: isMulti ? "(--rival-min-lg)" : undefined,
-              }}
-              style={
-                isMulti
-                  ? ({
-                      "--rival-min-sm": `${rivalRowMinWidth(labels!.length).mobile}px`,
-                      "--rival-min-lg": `${rivalRowMinWidth(labels!.length).desktop}px`,
-                    } as CSSProperties)
-                  : undefined
-              }
-            >
-              {visibleSongs.map((song) => {
-                const s = song as SongWithRival;
-                return (
-                  <RivalSongItem
-                    key={`${s.songId}-${s.difficulty}`}
-                    song={s}
-                    labels={labels}
-                    onClick={() => {
-                      setSelectedSong(s);
-                      setIsDetailOpen(true);
-                    }}
-                  />
-                );
-              })}
-            </Flex>
-          </Box>
+          <Flex w="full" direction="col" gap={2}>
+            {visibleSongs.map((song) => {
+              const s = song as SongWithRival;
+              return (
+                <RivalSongItem
+                  key={`${s.songId}-${s.difficulty}`}
+                  song={s}
+                  labels={labels}
+                  onClick={() => {
+                    setSelectedSong(s);
+                    setIsDetailOpen(true);
+                  }}
+                />
+              );
+            })}
+          </Flex>
         )}
       </Box>
 

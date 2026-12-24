@@ -19,7 +19,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="group/sidebar w-56">
+      <div className="w-56">
         <Story />
       </div>
     ),
@@ -35,7 +35,7 @@ export const Nested: Story = { args: { indent: "nested" } };
 export const Unavailable: Story = { args: { unavailable: true } };
 export const Section: Story = { args: { section: true } };
 
-/** 畳んだサイドバー。触れると文字と札が出る */
+/** 畳んだサイドバー。文字と札は出ない */
 export const Collapsed: Story = {
   args: {
     children: (

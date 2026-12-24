@@ -212,6 +212,30 @@ export const rivalsTranslations = {
   },
 
   // Rival songs filter (RIVAL_SORT_LABELS)
+  "rivals.card.ahead": {
+    ja: "勝ち越し",
+    en: "Ahead",
+    "zh-TW": "勝多",
+    ko: "앞섬",
+  },
+  "rivals.card.behind": {
+    ja: "負け越し",
+    en: "Behind",
+    "zh-TW": "敗多",
+    ko: "뒤처짐",
+  },
+  "rivals.card.even": {
+    ja: "互角",
+    en: "Even",
+    "zh-TW": "平手",
+    ko: "동률",
+  },
+  "rivals.card.diffFromMe": {
+    ja: "自分との差",
+    en: "vs you",
+    "zh-TW": "與自己的差",
+    ko: "나와의 차이",
+  },
   "rivals.filter.winDesc": {
     ja: "勝ち越しが多い順",
     en: "Most Wins",
@@ -252,17 +276,11 @@ export const rivalsTranslations = {
     "zh-TW": "無符合曲目",
     ko: "해당 곡 없음",
   },
-  "rivals.analysis.winCount": {
-    ja: "勝ち（BPI上回り）",
-    en: "Wins (BPI Ahead)",
-    "zh-TW": "勝（BPI超前）",
-    ko: "승리（BPI 앞섬）",
-  },
-  "rivals.analysis.lossCount": {
-    ja: "負け（BPI下回り）",
-    en: "Losses (BPI Behind)",
-    "zh-TW": "敗（BPI落後）",
-    ko: "패배（BPI 뒤짐）",
+  "rivals.analysis.record": {
+    ja: "{rival}との勝敗",
+    en: "Record vs {rival}",
+    "zh-TW": "與 {rival} 的勝負",
+    ko: "{rival}와의 승패",
   },
   "rivals.analysis.avgBpiDiff": {
     ja: "平均BPI差",
@@ -289,7 +307,7 @@ export const rivalsTranslations = {
     ko: "{rival}에게 뒤지는 상위 {count}곡",
   },
   "rivals.analysis.bpiVs": {
-    ja: "{rival}BPI vs 自分のBPI",
+    ja: "{rival}のBPI vs 自分のBPI",
     en: "{rival} BPI vs Your BPI",
     "zh-TW": "{rival} BPI vs 自己BPI",
     ko: "{rival} BPI vs 내 BPI",

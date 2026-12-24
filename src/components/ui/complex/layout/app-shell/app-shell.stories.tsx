@@ -43,12 +43,13 @@ const header = (
 );
 
 const meta = {
-  title: "Shell/AppShell",
+  title: "Layout/AppShell",
   component: AppShell,
   parameters: { layout: "fullscreen" },
   args: {
     sidebar: <Sidebar />,
     sidebarPinned: false,
+    sidebarOpen: false,
     header,
     children: (
       <div className="flex flex-col gap-6 p-4">
@@ -63,7 +64,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** サイドバーにカーソルを乗せると開く */
 export const Default: Story = {};
-export const Pinned: Story = { args: { sidebarPinned: true } };
+/** 触れて開いた状態。本文の上に重なる */
+export const Open: Story = { args: { sidebarOpen: true } };
+export const Pinned: Story = {
+  args: { sidebarPinned: true, sidebarOpen: true },
+};
 export const Loading: Story = { args: { children: <PageLoading /> } };

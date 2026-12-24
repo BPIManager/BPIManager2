@@ -41,6 +41,14 @@ describe("followListAggregateRepo.getFollowList", () => {
     return { db: new Proxy({}, dbHandler), calls };
   }
 
+  it("アリーナクラスを非公開にしている人のクラスは、本人以外に出さないこと", async () => {
+    const row = (userId: string, isArenaClassPublic: number) => ({ userId, isPublic: 1, arenaClass: "A1", isArenaClassPublic });
+    dbHolder.current = createFollowListDbSpy({ total: 3 }, [row("open", 1), row("hidden", 0), row("me", 0)]);
+    const { users } = await followListAggregateRepo.getFollowList({ targetUserId: "t", viewerId: "me", type: "followers", version: "33", page: 1, limit: 10 });
+    expect(users.map((u) => u.arenaClass)).toEqual(["A1", null, "A1"]);
+    expect(users[0]).not.toHaveProperty("isArenaClassPublic");
+  });
+
   it("非公開ユーザーの情報をマスクすること", async () => {
     dbHolder.current = createFollowListDbSpy({ total: 2 }, [
       {

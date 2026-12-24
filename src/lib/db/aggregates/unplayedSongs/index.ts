@@ -19,7 +19,7 @@ class UnplayedSongsAggregateRepository {
         join
           .onRef("sd.songId", "=", "s.songId")
           .on("sd.isCurrent", "=", 1)
-          .on("sd.defId", "=", currentSongDefIdOf("s.songId")),
+          .on("sd.defId", "=", currentSongDefIdOf(db, "s.songId")),
       )
       .leftJoin(
         (qb) =>

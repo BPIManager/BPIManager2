@@ -23,7 +23,6 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Surface from "@/components/ui/complex/layout/surface/surface";
 import Grid from "@/components/ui/complex/layout/box/grid";
 
 function UpdateNotice({ generatedAt }: { generatedAt?: string }) {
@@ -40,22 +39,15 @@ function UpdateNotice({ generatedAt }: { generatedAt?: string }) {
     : null;
 
   return (
-    <Surface
-      display="flex"
-      padding="sm"
-      align="center"
-      gap={2}
-      textStyle="body"
-      tone="muted"
-    >
+    <Flex align="center" gap={2} textStyle="body" tone="muted">
       <Box asChild shrink={0}>
         <Clock size={12} />
       </Box>
       <span>
         {t("page.stats.updateNote")}
-        {formatted && <>{formatted}</>}
+        {formatted}
       </span>
-    </Surface>
+    </Flex>
   );
 }
 
@@ -77,8 +69,8 @@ export default function SiteStatsPage() {
         {error ? (
           <FetchErrorState error={error} />
         ) : isLoading || !data ? (
-          <Flex direction="col" gap={4}>
-            <Grid cols={{ base: 1, sm: 3 }} gap={4}>
+          <Flex direction="col" gap={3}>
+            <Grid cols={{ base: 1, sm: 3 }} gap={3}>
               <SkeletonCard />
               <SkeletonCard />
               <SkeletonCard />
@@ -89,7 +81,7 @@ export default function SiteStatsPage() {
             <Box asChild h={80}>
               <SkeletonCard />
             </Box>
-            <Grid cols={{ base: 1, lg: 2 }} gap={4}>
+            <Grid cols={{ base: 1, lg: 2 }} gap={3}>
               <Box asChild h={80}>
                 <SkeletonCard />
               </Box>
@@ -99,27 +91,27 @@ export default function SiteStatsPage() {
             </Grid>
           </Flex>
         ) : (
-          <Flex direction="col" gap={6}>
+          <Flex direction="col" gap={3}>
             <UpdateNotice generatedAt={data.generatedAt} />
 
-            <Grid cols={{ base: 1, sm: 3 }} gap={4}>
+            <Grid cols={{ base: 1, sm: 3 }} gap={3}>
               <SummaryCard
                 label={t("page.stats.registeredUsers")}
                 total={data.summary.totalUsers}
                 today={data.summary.newUsersToday}
-                color="text-bpim-success"
+                hue="growth"
               />
               <SummaryCard
                 label={t("page.stats.csvImports")}
                 total={data.summary.totalLogs}
                 today={data.summary.newLogsToday}
-                color="text-bpim-primary"
+                hue="activity"
               />
               <SummaryCard
                 label={t("page.stats.registeredScores")}
                 total={data.summary.totalAllScores}
                 today={data.summary.newAllScoresToday}
-                color="text-bpim-warning"
+                hue="version"
               />
             </Grid>
 
@@ -129,12 +121,12 @@ export default function SiteStatsPage() {
             <TotalBpiHistogramChart data={data.totalBpiHistogram} />
             <TotalBpiVersionStatsTable data={data.totalBpiVersionStats} />
 
-            <Grid cols={{ base: 1, lg: 2 }} gap={4}>
+            <Grid cols={{ base: 1, lg: 2 }} gap={3}>
               <HourlyChart data={data.hourlyDistribution} />
               <WeekdayChart data={data.weekdayDistribution} />
             </Grid>
 
-            <Grid cols={{ base: 1, lg: 2 }} gap={4}>
+            <Grid cols={{ base: 1, lg: 2 }} gap={3}>
               <SongPopulationTable
                 order="top"
                 title={t("page.stats.topPlayed")}

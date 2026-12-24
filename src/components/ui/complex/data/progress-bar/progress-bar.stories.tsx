@@ -22,3 +22,9 @@ export const Done: Story = { args: { ratio: 1 } };
 export const Achieved: Story = {
   args: { ratio: 1, size: "md", tone: "success" },
 };
+/** 行の下に添える細線 */
+export const Thin: Story = { args: { size: "xs" } };
+/** 負け */
+export const Danger: Story = { args: { tone: "danger" } };
+/** 進み具合が分からないとき */
+export const Unknown: Story = { args: { ratio: null } };

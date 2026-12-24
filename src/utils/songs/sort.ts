@@ -10,6 +10,7 @@ import { getMaxBpm } from "./getMaxBPM";
 import { remainingBpiToGoal, remainingScoreToGoal } from "@/utils/goals/progress";
 import { goalDistanceSortValue } from "@/utils/goals/sort";
 import { gainOf } from "@/utils/stats/elementTendency";
+import { nextTargetOf, type NextTargetSetting } from "@/utils/songs/nextTarget";
 
 /** `<key>#<index>` 形式のソートキーを基底キーとターゲットindexに分解する */
 const parseSortKey = (sortKey: string): [string, number] => {
@@ -25,9 +26,21 @@ const targetOf = (s: SongForSort, index: number): TargetComparison => {
   return (s as SongWithRival).targets?.[index] ?? { rival: null };
 };
 
+/** 次の目標までの点数。未プレイ・達成済みは無し */
+const nextTargetGapOf = (
+  s: SongWithScore,
+  setting: NextTargetSetting,
+): number | undefined => {
+  if (s.exScore === null || !s.notes) return undefined;
+  const { shortage } = nextTargetOf(Number(s.exScore), s.bpi, s, setting);
+  return shortage > 0 ? shortage : undefined;
+};
+
+/** @param nextTarget - 「次の目標まで」で並べるときの、目標の決め方 */
 export const sortSongs = (
   songs: SongWithScore[],
   p: FilterParamsFrontend,
+  nextTarget?: NextTargetSetting,
 ): SongWithScore[] => {
   const { sortKey: rawSortKey = "level", sortOrder = "desc", search } = p;
   const [sortKey, targetIndex] = parseSortKey(rawSortKey);
@@ -39,6 +52,12 @@ export const sortSongs = (
     if (ex === null || ex === undefined || !notes) return -1;
     return ex / (notes * 2);
   };
+
+  // 比較のたびに BPI の逆算をしないよう、先に全曲分を求める
+  const gaps =
+    sortKey === "nextTargetGap" && nextTarget
+      ? new Map(songs.map((s) => [s, nextTargetGapOf(s, nextTarget)]))
+      : undefined;
 
   return [...songs].sort((a: SongForSort, b: SongForSort) => {
     if (search) {
@@ -101,6 +120,10 @@ export const sortSongs = (
       case "goalBpiGap":
         vA = goalDistanceSortValue(a.goal, remainingBpiToGoal, isAsc);
         vB = goalDistanceSortValue(b.goal, remainingBpiToGoal, isAsc);
+        break;
+      case "nextTargetGap":
+        vA = gaps?.get(a) ?? last;
+        vB = gaps?.get(b) ?? last;
         break;
       case "tendencyGain":
         vA = gainOf(a.exScore, a.tendency?.predicted) ?? last;

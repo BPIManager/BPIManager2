@@ -1,7 +1,6 @@
 import type { RankingTabSetting, SavedComparison } from "@/types/analytics/saved";
 
 export const BUILTIN_RANKING_TABS = ["weapons", "potential", "nearLose"] as const;
-export type BuiltinRankingTab = (typeof BUILTIN_RANKING_TABS)[number];
 
 export const SAVED_TAB_PREFIX = "saved:";
 
@@ -70,12 +69,6 @@ export function toTabSettings(entries: RankingTabEntry[]): RankingTabSetting[] {
     visible: e.visible,
     ...(isSavedTabKey(e.key) ? { targetIndex: e.targetIndex } : {}),
   }));
-}
-
-export interface BehindSong {
-  songId: number;
-  /** 比較対象まであと何点か（正の値） */
-  remaining: number;
 }
 
 /**

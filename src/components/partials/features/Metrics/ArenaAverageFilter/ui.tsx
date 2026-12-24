@@ -1,7 +1,5 @@
 "use client";
 
-import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Select,
   SelectContent,
@@ -11,19 +9,21 @@ import {
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
-import { Checkbox } from "@/components/ui/checkbox";
 import { X, Plus } from "lucide-react";
 import type { DisplayMetric } from "@/components/partials/common/Charts/ArenaAverage/ui";
 import { A_RANKS } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
-import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
+import SearchField from "@/components/ui/complex/form/search-field/search-field";
+import {
+  FilterCheckboxGroup,
+  FilterSelect,
+} from "@/components/partials/common/ListControls/FilterControls";
 
 const DJRANK_OPTIONS = [
   "MAX-",
@@ -59,8 +59,8 @@ interface ArenaAverageFilterProps {
   onNameSearchChange: (search: string) => void;
   detailFilters: DetailFilter[];
   onDetailFiltersChange: (filters: DetailFilter[]) => void;
-  displayMetric?: DisplayMetric;
-  onDisplayMetricChange?: (metric: DisplayMetric) => void;
+  displayMetric: DisplayMetric;
+  onDisplayMetricChange: (metric: DisplayMetric) => void;
 }
 
 const ArenaAverageFilter = ({
@@ -89,112 +89,7 @@ const ArenaAverageFilter = ({
     onDifficultiesChange(next);
   };
 
-  return (
-    <DashCard padding="md">
-      <Flex direction="col" gap={4}>
-        <Grid cols={{ base: 1, md: 4 }} gap={4}>
-          <FilterField
-            label={t("filter.label.version")}
-            htmlFor="arena-avg-version"
-          >
-            <Select value={version} onValueChange={onVersionChange}>
-              <Box asChild h={9} textStyle="body" tone="default">
-                <SelectTrigger id="arena-avg-version">
-                  <SelectValue placeholder={t("logs.versionPlaceholder")} />
-                </SelectTrigger>
-              </Box>
-              <SelectContent>
-                {versionsNonDisabledCollection.map((v) => (
-                  <Box asChild key={v.value} textStyle="body">
-                    <SelectItem value={v.value}>{v.label}</SelectItem>
-                  </Box>
-                ))}
-              </SelectContent>
-            </Select>
-          </FilterField>
-
-          <FilterField label={t("filter.label.level")}>
-            <Flex asChild h={9} align="center" gap={8}>
-              <RadioGroup value={level} onValueChange={onLevelChange}>
-                {["11", "12"].map((lv) => (
-                  <Flex key={lv} align="center" gap={2}>
-                    <Box asChild tone="default">
-                      <RadioGroupItem value={lv} id={`lv-${lv}`} />
-                    </Box>
-                    <Box
-                      asChild
-                      textStyle="heading"
-                      tone="default"
-                      cursor="pointer"
-                    >
-                      <Label htmlFor={`lv-${lv}`}>☆{lv}</Label>
-                    </Box>
-                  </Flex>
-                ))}
-              </RadioGroup>
-            </Flex>
-          </FilterField>
-
-          <FilterField label={t("filter.label.difficulty")}>
-            <Flex h={9} align="center" gapX={4} gapY={2} wrap="wrap">
-              {IIDX_DIFFICULTIES.map((str) => (
-                <Flex key={str} align="center" gap={2}>
-                  <Box asChild h={4} w={4}>
-                    <Checkbox
-                      id={`diff-${str}`}
-                      checked={selectedDifficulties.has(str)}
-                      onCheckedChange={() => toggleDifficulty(str)}
-                    />
-                  </Box>
-                  <Box asChild cursor="pointer" textStyle="body" tone="default">
-                    <Label htmlFor={`diff-${str}`}>{str[0]}</Label>
-                  </Box>
-                </Flex>
-              ))}
-            </Flex>
-          </FilterField>
-
-          <FilterField
-            label={t("arenaAvg.filter.songName")}
-            htmlFor="arena-avg-song"
-          >
-            <Box asChild h={9} textStyle="body" tone="default">
-              <Input
-                id="arena-avg-song"
-                value={nameSearch}
-                onChange={(e) => onNameSearchChange(e.target.value)}
-                placeholder={t("arenaAvg.filter.search")}
-              />
-            </Box>
-          </FilterField>
-        </Grid>
-
-        <DetailFilterSection
-          detailFilters={detailFilters}
-          onDetailFiltersChange={onDetailFiltersChange}
-        />
-
-        {onDisplayMetricChange && displayMetric && (
-          <DisplayMetricToggle
-            displayMetric={displayMetric}
-            onDisplayMetricChange={onDisplayMetricChange}
-          />
-        )}
-      </Flex>
-    </DashCard>
-  );
-};
-
-const DetailFilterSection = ({
-  detailFilters,
-  onDetailFiltersChange,
-}: {
-  detailFilters: DetailFilter[];
-  onDetailFiltersChange: (filters: DetailFilter[]) => void;
-}) => {
-  const { t } = useTranslation();
-
-  const addFilter = () => {
+  const addFilter = () =>
     onDetailFiltersChange([
       ...detailFilters,
       {
@@ -205,97 +100,85 @@ const DetailFilterSection = ({
         value: "",
       },
     ]);
-  };
-
-  const removeFilter = (id: string) => {
-    onDetailFiltersChange(detailFilters.filter((f) => f.id !== id));
-  };
-
-  const updateFilter = (id: string, updates: Partial<DetailFilter>) => {
-    onDetailFiltersChange(
-      detailFilters.map((f) => (f.id === id ? { ...f, ...updates } : f)),
-    );
-  };
 
   return (
     <Flex direction="col" gap={2}>
-      <Flex align="center" gap={3} padX="xs">
-        <Text textStyle="label" tone="muted">
-          {t("arenaAvg.filter.label")}
-        </Text>
+      <Grid cols={{ base: 6, md: 3 }} gap={2}>
+        <Box colSpan={{ base: 6, md: 1 }}>
+          <FilterSelect
+            label={t("filter.label.version")}
+            value={version}
+            onValueChange={onVersionChange}
+            options={versionsNonDisabledCollection}
+          />
+        </Box>
+        <Box colSpan={{ base: 2, md: 1 }}>
+          <FilterSelect
+            label={t("filter.label.level")}
+            value={level}
+            onValueChange={onLevelChange}
+            options={["12", "11"].map((lv) => ({ value: lv, label: `☆${lv}` }))}
+          />
+        </Box>
+        <Box colSpan={{ base: 4, md: 1 }}>
+          <FilterSelect
+            label={t("arenaAvg.filter.display")}
+            value={displayMetric}
+            onValueChange={(v) => onDisplayMetricChange(v as DisplayMetric)}
+            options={[
+              { value: "exScore", label: t("arenaAvg.metric.exScore") },
+              { value: "rate", label: t("arenaAvg.metric.scoreRate") },
+              { value: "bpi", label: "BPI" },
+            ]}
+          />
+        </Box>
+      </Grid>
+      <SearchField
+        value={nameSearch}
+        onChange={onNameSearchChange}
+        label={t("arenaAvg.filter.songName")}
+      />
+      <Flex align="center" justify="between" gap={3} minH={8}>
+        <FilterCheckboxGroup
+          inline
+          label={t("filter.label.difficulty")}
+          items={[...IIDX_DIFFICULTIES] as string[]}
+          selected={[...selectedDifficulties]}
+          onToggle={toggleDifficulty}
+          getLabel={(d) => d[0]}
+        />
         <TextLink
           variant="quiet"
           as="button"
           onClick={addFilter}
           align="center"
           gap={1}
-          textStyle="label"
+          textStyle="bodyStrong"
           tone="primary"
         >
           <Box as={Plus} h={3} w={3} />
-          {t("filter.scoreConditionAdd")}
+          {t("arenaAvg.filter.label")}
         </TextLink>
       </Flex>
-
-      {detailFilters.length > 0 && (
-        <Flex direction="col" gap={2}>
-          {detailFilters.map((filter) => (
-            <DetailFilterRow
-              key={filter.id}
-              filter={filter}
-              onChange={(updates) => updateFilter(filter.id, updates)}
-              onRemove={() => removeFilter(filter.id)}
-            />
-          ))}
-        </Flex>
-      )}
+      {detailFilters.map((filter) => (
+        <DetailFilterRow
+          key={filter.id}
+          filter={filter}
+          onChange={(updates) =>
+            onDetailFiltersChange(
+              detailFilters.map((f) =>
+                f.id === filter.id ? { ...f, ...updates } : f,
+              ),
+            )
+          }
+          onRemove={() =>
+            onDetailFiltersChange(
+              detailFilters.filter((f) => f.id !== filter.id),
+            )
+          }
+        />
+      ))}
     </Flex>
-  );
-};
-
-const DisplayMetricToggle = ({
-  displayMetric,
-  onDisplayMetricChange,
-}: {
-  displayMetric: DisplayMetric;
-  onDisplayMetricChange: (metric: DisplayMetric) => void;
-}) => {
-  const { t } = useTranslation();
-  const DISPLAY_METRICS = [
-    { value: "exScore", label: t("arenaAvg.metric.exScore") },
-    { value: "rate", label: t("arenaAvg.metric.scoreRate") },
-    { value: "bpi", label: "BPI" },
-  ] as const;
-
-  return (
-    <Box rule="top" padT="md">
-      <Flex wrap="wrap" align="center" gapX={6} gapY={2}>
-        <Text textStyle="label" tone="muted" padX="xs" shrink={0}>
-          {t("arenaAvg.filter.display")}
-        </Text>
-        <Flex asChild wrap="nowrap" align="center" gap={6}>
-          <RadioGroup
-            value={displayMetric}
-            onValueChange={(v) => onDisplayMetricChange(v as DisplayMetric)}
-          >
-            {DISPLAY_METRICS.map((opt) => (
-              <Flex key={opt.value} align="center" gap={1.5} shrink={0}>
-                <RadioGroupItem value={opt.value} id={`metric-${opt.value}`} />
-                <Box
-                  asChild
-                  cursor="pointer"
-                  textStyle="body"
-                  tone="default"
-                  whitespace="nowrap"
-                >
-                  <Label htmlFor={`metric-${opt.value}`}>{opt.label}</Label>
-                </Box>
-              </Flex>
-            ))}
-          </RadioGroup>
-        </Flex>
-      </Flex>
-    </Box>
   );
 };
 

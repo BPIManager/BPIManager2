@@ -116,7 +116,7 @@ class ScoreActivityRepository {
     return await db
       .selectFrom("scores as s")
       .innerJoin(
-        latestLogIdPerSongSubquery({
+        latestLogIdPerSongSubquery(db, {
           table: "scores",
           userId,
           version,

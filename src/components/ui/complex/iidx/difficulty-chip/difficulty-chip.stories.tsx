@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 
 const meta = {
-  title: "Value/DifficultyChip",
+  title: "IIDX/DifficultyChip",
   component: DifficultyChip,
   args: { difficulty: "ANOTHER", children: "A" },
 } satisfies Meta<typeof DifficultyChip>;

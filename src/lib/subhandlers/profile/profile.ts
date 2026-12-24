@@ -3,6 +3,7 @@ import type { ProfileResponse } from "./_shared";
 import type { HandlerResult } from "@/types/api";
 import type { NextApiRequest } from "next";
 import { accessError } from "@/middlewares/api/apiResult";
+import { invalidBody } from "@/middlewares/api/validationError";
 import { err, ok } from "@/middlewares/api/apiResult";
 import { getUserAreaRank } from "@/lib/arena/prefectureRankings";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
@@ -73,7 +74,7 @@ async function upsertProfile(
 ): Promise<HandlerResult<unknown>> {
   const parsed = profileUpsertSchema.safeParse(req.body);
   if (!parsed.success) {
-    return err(400, parsed.error.issues[0]?.message ?? "Invalid request body");
+    return invalidBody(parsed.error, profileUpsertSchema);
   }
 
   if (isBlockedIidxId(parsed.data.iidxId)) {

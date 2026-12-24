@@ -3,6 +3,7 @@ import { allScoresRepo } from "@/lib/db/domains/allScores";
 import { scoresUseOptionBodySchema } from "@/schemas/scores/useOption";
 import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidBody } from "@/middlewares/api/validationError";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
 
 /**
@@ -13,7 +14,7 @@ export async function handleScoreUseOption(req: AuthenticatedNextApiRequest): Pr
   const base = { targetUserId: viewerId, viewerId };
 
   const parsed = scoresUseOptionBodySchema.safeParse(req.body);
-  if (!parsed.success) return { result: err(400, parsed.error.issues[0]?.message ?? "Invalid request body"), ...base };
+  if (!parsed.success) return { result: invalidBody(parsed.error, scoresUseOptionBodySchema), ...base };
   const { logId, songDomain, useOption } = parsed.data;
 
   try {

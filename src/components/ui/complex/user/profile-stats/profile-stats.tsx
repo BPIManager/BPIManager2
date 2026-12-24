@@ -7,6 +7,8 @@ export interface ProfileStat {
   /** スマホで label の代わりに出す短い名前 */
   shortLabel?: string;
   value: ReactNode;
+  /** 値の下に敷くゲージ */
+  gauge?: ReactNode;
 }
 
 export interface ProfileStatsProps {
@@ -20,7 +22,7 @@ export interface ProfileStatsProps {
 
 /**
  * ユーザーの成績を横に並べたカード。main を左端に大きく置き、残りを等幅で続ける。
- * スマホでは main を 1 行（名前は左、値は右）にし、残りの 3 つを 1 行に並べる
+ * スマホでは main を上に、残りの 3 つを 1 行に並べる
  */
 export default function ProfileStats({
   main,
@@ -30,19 +32,17 @@ export default function ProfileStats({
 }: ProfileStatsProps) {
   return (
     <section
-      className={cn(
-        "overflow-hidden rounded-xl border border-bpim-border bg-bpim-surface",
-        className,
-      )}
+      className={cn("overflow-hidden rounded-xl bg-bpim-surface", className)}
     >
       {/* 右端・下端の区切り線は -mr-px -mb-px で枠の外へ逃がし、折り返し位置に関わらず内側の線だけを残す */}
       <div className="overflow-hidden">
         <dl className="-mr-px -mb-px grid grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-3 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
-          <div className="col-span-3 flex min-w-0 items-center justify-between gap-1 border-r border-b border-bpim-border px-4 py-3 sm:flex-col sm:items-start sm:justify-start lg:col-span-1">
-            <dt className="text-xs text-bpim-muted">{main.label}</dt>
-            <dd className="flex items-center gap-2 font-mono text-2xl font-black text-bpim-primary sm:text-3xl">
+          <div className="col-span-3 flex min-w-0 flex-col gap-2 border-r border-b border-bpim-border px-4 py-4 text-bpim-primary lg:col-span-1">
+            <dt className="text-sm font-black text-bpim-text">{main.label}</dt>
+            <dd className="flex items-center gap-2 font-num text-4xl leading-none font-bold tracking-tight">
               {main.value}
             </dd>
+            {main.gauge && <dd>{main.gauge}</dd>}
           </div>
           {stats.map((s) => (
             <div

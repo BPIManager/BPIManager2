@@ -10,13 +10,6 @@ import {
   TableHead,
   TableCell,
 } from "@/components/ui/table";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectItem,
-} from "@/components/ui/select";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import {
   IIDX_LEVELS,
@@ -36,9 +29,18 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
+import { FilterSelect } from "@/components/partials/common/ListControls/FilterControls";
 
 type LevelFilter = "all" | 11 | 12;
 type DifficultyFilter = "all" | (typeof IIDX_DIFFICULTIES)[number];
+
+const SORT_KEYS: SortKey[] = [
+  "deltaDesc",
+  "deltaAsc",
+  "level",
+  "currentBpiDesc",
+  "newBpiDesc",
+];
 
 const sortRows = (rows: NewBpiRow[], key: SortKey): NewBpiRow[] => {
   const sorted = [...rows];
@@ -126,83 +128,41 @@ const ListTab = ({
   );
 
   return (
-    <Flex direction="col" gap={4}>
+    <Flex direction="col" gap={3}>
       <ListSummary rows={filtered} />
       <RadarComparisonCard radarCurrent={radarCurrent} radarNew={radarNew} />
 
       <DashCard padding="none">
-        <Flex wrap="wrap" align="center" justify="between" gap={2} pad="md">
-          <Flex wrap="wrap" gap={2}>
-            <Select
-              value={String(levelFilter)}
-              onValueChange={(v) =>
-                setLevelFilter(v === "all" ? "all" : (Number(v) as 11 | 12))
-              }
-            >
-              <Box asChild w={32}>
-                <SelectTrigger size="sm">
-                  <SelectValue />
-                </SelectTrigger>
-              </Box>
-              <SelectContent>
-                <SelectItem value="all">
-                  {t("newBpi.filter.allLevels")}
-                </SelectItem>
-                {IIDX_LEVELS.map((level) => (
-                  <SelectItem key={level} value={level}>
-                    ☆{level}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Select
-              value={difficultyFilter}
-              onValueChange={(v) => setDifficultyFilter(v as DifficultyFilter)}
-            >
-              <Box asChild w={40}>
-                <SelectTrigger size="sm">
-                  <SelectValue />
-                </SelectTrigger>
-              </Box>
-              <SelectContent>
-                <SelectItem value="all">
-                  {t("newBpi.filter.allDifficulties")}
-                </SelectItem>
-                {IIDX_DIFFICULTIES.map((difficulty) => (
-                  <SelectItem key={difficulty} value={difficulty}>
-                    {difficulty}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Flex>
-
-          <Select
-            value={sortKey}
-            onValueChange={(v) => onSortKeyChange(v as SortKey)}
-          >
-            <Box asChild w={48}>
-              <SelectTrigger size="sm">
-                <SelectValue />
-              </SelectTrigger>
-            </Box>
-            <SelectContent>
-              <SelectItem value="deltaDesc">
-                {t("newBpi.sort.deltaDesc")}
-              </SelectItem>
-              <SelectItem value="deltaAsc">
-                {t("newBpi.sort.deltaAsc")}
-              </SelectItem>
-              <SelectItem value="level">{t("newBpi.sort.level")}</SelectItem>
-              <SelectItem value="currentBpiDesc">
-                {t("newBpi.sort.currentBpiDesc")}
-              </SelectItem>
-              <SelectItem value="newBpiDesc">
-                {t("newBpi.sort.newBpiDesc")}
-              </SelectItem>
-            </SelectContent>
-          </Select>
-        </Flex>
+        <Grid cols={{ base: 2, sm: 3 }} gap={2} pad="md">
+          <FilterSelect
+            value={String(levelFilter)}
+            onValueChange={(v) =>
+              setLevelFilter(v === "all" ? "all" : (Number(v) as 11 | 12))
+            }
+            options={[
+              { value: "all", label: t("newBpi.filter.allLevels") },
+              ...IIDX_LEVELS.map((l) => ({ value: String(l), label: `☆${l}` })),
+            ]}
+          />
+          <FilterSelect
+            value={difficultyFilter}
+            onValueChange={(v) => setDifficultyFilter(v as DifficultyFilter)}
+            options={[
+              { value: "all", label: t("newBpi.filter.allDifficulties") },
+              ...IIDX_DIFFICULTIES.map((d) => ({ value: d, label: d })),
+            ]}
+          />
+          <Box colSpan={{ base: 2, sm: 1 }}>
+            <FilterSelect
+              value={sortKey}
+              onValueChange={(v) => onSortKeyChange(v as SortKey)}
+              options={SORT_KEYS.map((k) => ({
+                value: k,
+                label: t(`newBpi.sort.${k}`),
+              }))}
+            />
+          </Box>
+        </Grid>
 
         <Grid gap={4} rule="top" pad="md" cols={{ sm: 2 }}>
           <RadarSection

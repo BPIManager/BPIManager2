@@ -25,6 +25,7 @@ const McpEntryAccordion = () => {
       value="mcp-entry"
       icon={Sparkles}
       title={t("import.mcp.accordionTitle")}
+      description={t("import.mcp.summary")}
     >
       <Text as="p" textStyle="lead" prose tone="muted">
         {t("import.mcp.desc")}

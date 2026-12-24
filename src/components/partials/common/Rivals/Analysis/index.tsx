@@ -12,9 +12,11 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import SongFilter, { type DifficultyName } from "./SongFilter";
 import DiffRankingList from "./DiffRankingList";
 import CategoryBpiComparison from "./CategoryBpiComparison";
-import StatTile from "@/components/ui/complex/data/stat-tile/stat-tile";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
+import VersusBar from "@/components/ui/complex/data/versus-bar/versus-bar";
 
 const LEVELS = [11, 12] as const;
 const DIFFICULTIES = IIDX_DIFFICULTIES;
@@ -89,10 +91,11 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
     categoryStats,
   } = useRivalAnalysis(filteredSongs, selectedCategories);
 
+  const margin = winCount - lossCount;
   const label = rivalName ?? t("rivals.analysis.rival");
 
   return (
-    <Flex direction="col" gap={6} pad="lg">
+    <Flex direction="col" gap={3} padT="md">
       <SongFilter
         selectedLevels={selectedLevels}
         selectedDifficulties={selectedDifficulties}
@@ -105,33 +108,40 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
         idPrefix="rival-cat"
       />
 
-      <Grid cols={{ base: 1, sm: 3 }} gap={3}>
-        <StatTile
-          label={t("rivals.analysis.winCount")}
-          value={songs ? String(winCount) : "-"}
-          tone="success"
-        />
-        <StatTile
-          label={t("rivals.analysis.lossCount")}
-          value={songs ? String(lossCount) : "-"}
-          tone="danger"
-        />
-        <StatTile
-          label={t("rivals.analysis.avgBpiDiff")}
-          value={
-            avgBpiDiff !== null
-              ? `${avgBpiDiff >= 0 ? "+" : ""}${avgBpiDiff.toFixed(2)}`
-              : "-"
-          }
-          tone={
-            avgBpiDiff === null
-              ? "default"
-              : avgBpiDiff >= 0
-                ? "success"
-                : "danger"
-          }
-        />
-      </Grid>
+      <DashCard hue="rival" gap={3}>
+        <CardLead
+          title={tFormat("rivals.analysis.record", { rival: label })}
+          figure={{
+            value: !songs ? "-" : margin > 0 ? `+${margin}` : String(margin),
+            tone: margin > 0 ? "primary" : "default",
+            label: t(
+              margin > 0
+                ? "rivals.card.ahead"
+                : margin < 0
+                  ? "rivals.card.behind"
+                  : "rivals.card.even",
+            ),
+            sub: tFormat("dashboard.figure.songs", {
+              count: scatterPoints.length,
+            }),
+            aside: [
+              {
+                label: t("rivals.analysis.avgBpiDiff"),
+                value:
+                  avgBpiDiff !== null
+                    ? `${avgBpiDiff >= 0 ? "+" : ""}${avgBpiDiff.toFixed(2)}`
+                    : "-",
+              },
+            ],
+          }}
+        >
+          <VersusBar
+            win={winCount}
+            draw={scatterPoints.length - winCount - lossCount}
+            lose={lossCount}
+          />
+        </CardLead>
+      </DashCard>
 
       <BpiScatterChart
         rank={label}
@@ -145,7 +155,7 @@ const RivalAnalysis = ({ songs, rivalName }: RivalAnalysisProps) => {
         userLoading={songs === undefined}
       />
 
-      <Grid cols={{ base: 1, lg: 2 }} gap={6}>
+      <Grid cols={{ base: 1, lg: 2 }} gap={3}>
         <DiffRankingList
           title={tFormat("rivals.analysis.topWins", { count: topWins.length })}
           items={topWins}

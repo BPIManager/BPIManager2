@@ -23,6 +23,7 @@ const ManualEntryAccordion = () => {
       value="manual-entry"
       icon={PencilLine}
       title={t("import.manualEntry.accordionTitle")}
+      description={t("import.manualEntry.summary")}
     >
       <Text as="p" textStyle="lead" prose tone="muted">
         {t("import.manualEntry.desc")}

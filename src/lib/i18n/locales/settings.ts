@@ -1,4 +1,28 @@
 export const settingsTranslations = {
+  "settings.group.account": {
+    ja: "アカウント",
+    en: "Account",
+    "zh-TW": "帳號",
+    ko: "계정",
+  },
+  "settings.group.display": {
+    ja: "表示",
+    en: "Display",
+    "zh-TW": "顯示",
+    ko: "표시",
+  },
+  "settings.group.connect": {
+    ja: "外部連携",
+    en: "Integrations",
+    "zh-TW": "外部連結",
+    ko: "외부 연동",
+  },
+  "settings.group.data": {
+    ja: "データ",
+    en: "Data",
+    "zh-TW": "資料",
+    ko: "데이터",
+  },
   "settings.profile.title": {
     ja: "プロフィール設定",
     en: "Profile Settings",
@@ -759,6 +783,48 @@ export const settingsTranslations = {
     "zh-TW": "已複製",
     ko: "복사됨",
   },
+  "settings.oauthConnections.title": {
+    ja: "連携中のクライアント",
+    en: "Connected clients",
+    "zh-TW": "已連線的客戶端",
+    ko: "연결된 클라이언트",
+  },
+  "settings.oauthConnections.empty": {
+    ja: "連携中のクライアントはありません",
+    en: "No connected clients",
+    "zh-TW": "沒有已連線的客戶端",
+    ko: "연결된 클라이언트가 없습니다",
+  },
+  "settings.oauthConnections.expires": {
+    ja: "{date} まで有効",
+    en: "Valid until {date}",
+    "zh-TW": "有效至 {date}",
+    ko: "{date}까지 유효",
+  },
+  "settings.oauthConnections.revoke": {
+    ja: "連携を解除",
+    en: "Disconnect",
+    "zh-TW": "解除連線",
+    ko: "연결 해제",
+  },
+  "settings.oauthConnections.revokeTitle": {
+    ja: "連携の解除",
+    en: "Disconnect client",
+    "zh-TW": "解除連線",
+    ko: "연결 해제",
+  },
+  "settings.oauthConnections.revokeDesc": {
+    ja: "{name} との連携を解除しますか？発行済みのアクセスはすぐに無効になります。",
+    en: "Disconnect {name}? Its access will be revoked immediately.",
+    "zh-TW": "要解除與 {name} 的連線嗎？已授予的存取權將立即失效。",
+    ko: "{name} 연결을 해제하시겠습니까? 발급된 액세스는 즉시 무효화됩니다.",
+  },
+  "settings.oauthConnections.revoked": {
+    ja: "連携を解除しました",
+    en: "Disconnected.",
+    "zh-TW": "已解除連線",
+    ko: "연결을 해제했습니다",
+  },
 
   "settings.deletion.title": {
     ja: "アカウント削除",
@@ -816,16 +882,10 @@ export const settingsTranslations = {
     ko: "테마・폰트 설정",
   },
   "settings.theme.desc": {
-    ja: "アプリ全体の配色とフォントを選択します。設定はブラウザに保存されます。",
-    en: "Choose the app's color scheme and font. Saved in your browser.",
-    "zh-TW": "選擇應用程式的配色及字型。設定儲存於瀏覽器。",
-    ko: "앱 전체의 배색과 폰트를 선택합니다. 설정은 브라우저에 저장됩니다.",
-  },
-  "settings.theme.customize": {
-    ja: "外観を変更",
-    en: "Customize Appearance",
-    "zh-TW": "更改外觀",
-    ko: "외관 변경",
+    ja: "アプリ全体の配色とフォントを選択します。",
+    en: "Choose the app's color scheme and font.",
+    "zh-TW": "選擇應用程式的配色及字型。",
+    ko: "앱 전체의 배색과 폰트를 선택합니다.",
   },
   "settings.theme.savedInBrowser": {
     ja: "設定はブラウザに保存されます",
@@ -964,18 +1024,66 @@ export const settingsTranslations = {
     ko: "대시보드 레이아웃",
   },
   "settings.layout.desc": {
-    ja: "ウィジェットの表示・非表示や並び順、カラム数を設定します。設定はこの端末のみに保存されます。",
-    en: "Toggle, reorder, and set columns for widgets. Saved on this device only.",
-    "zh-TW": "設定小工具的顯示・隱藏、排序及欄數。設定僅儲存於此裝置。",
-    ko: "위젯의 표시・숨기기, 정렬 순서, 컬럼 수를 설정합니다. 설정은 이 기기에만 저장됩니다.",
-  },
-  "settings.layout.edit": {
-    ja: "レイアウトを編集",
-    en: "Edit Layout",
-    "zh-TW": "編輯版面",
-    ko: "레이아웃 편집",
+    ja: "ウィジェットの表示・非表示や並び順、カラム数を設定します。",
+    en: "Toggle, reorder, and set columns for widgets.",
+    "zh-TW": "設定小工具的顯示・隱藏、排序及欄數。",
+    ko: "위젯의 표시・숨기기, 정렬 순서, 컬럼 수를 설정합니다.",
   },
 
+  "settings.nextTarget.bpi.title": {
+    ja: "次の目標（BPI算出対象曲）",
+    en: "Next target (BPI songs)",
+    "zh-TW": "下一個目標（BPI計算對象曲）",
+    ko: "다음 목표 (BPI 산출 대상곡)",
+  },
+  "settings.nextTarget.bpi.desc": {
+    ja: "楽曲一覧や更新ログ、曲の詳細に出す「あと何点」の目標です。",
+    en: "The target used for the points-to-go shown in song lists, update logs and song details.",
+    "zh-TW": "樂曲列表、更新紀錄與樂曲詳情中「還差幾分」所用的目標。",
+    ko: "곡 목록, 갱신 로그, 곡 상세에 표시되는 남은 점수의 목표입니다.",
+  },
+  "settings.nextTarget.all.title": {
+    ja: "次の目標（全曲一覧）",
+    en: "Next target (all songs)",
+    "zh-TW": "下一個目標（全曲列表）",
+    ko: "다음 목표 (전곡 목록)",
+  },
+  "settings.nextTarget.all.desc": {
+    ja: "☆10以下を含む全曲一覧に出す「あと何点」の目標です。",
+    en: "The target used for the points-to-go in the all-songs list, including ☆10 and below.",
+    "zh-TW": "包含☆10以下的全曲列表中「還差幾分」所用的目標。",
+    ko: "☆10 이하를 포함한 전곡 목록에 표시되는 남은 점수의 목표입니다.",
+  },
+  "settings.nextTarget.mode.bpi": {
+    ja: "次のBPIマイルストーン",
+    en: "Next BPI milestone",
+    "zh-TW": "下一個BPI里程碑",
+    ko: "다음 BPI 마일스톤",
+  },
+  "settings.nextTarget.mode.rank": {
+    ja: "次のDJ LEVELマイルストーン",
+    en: "Next DJ LEVEL milestone",
+    "zh-TW": "下一個DJ LEVEL里程碑",
+    ko: "다음 DJ LEVEL 마일스톤",
+  },
+  "settings.nextTarget.mode.customBpi": {
+    ja: "カスタムBPI",
+    en: "Custom BPI",
+    "zh-TW": "自訂BPI",
+    ko: "사용자 지정 BPI",
+  },
+  "settings.nextTarget.mode.customRate": {
+    ja: "カスタムパーセンテージ",
+    en: "Custom percentage",
+    "zh-TW": "自訂百分比",
+    ko: "사용자 지정 퍼센트",
+  },
+  "settings.nextTarget.range": {
+    ja: "{min}〜{max}の範囲で入力してください",
+    en: "Enter a value from {min} to {max}",
+    "zh-TW": "請輸入{min}～{max}之間的數值",
+    ko: "{min}~{max} 범위로 입력해 주세요",
+  },
   "settings.language.title": {
     ja: "言語設定",
     en: "Language",

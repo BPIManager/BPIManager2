@@ -3,6 +3,7 @@
  */
 export * from "./apiKey";
 export * from "./oauthClient";
+export * from "./oauthConnections";
 export * from "./token";
 export * from "./invite";
 export * from "./username";

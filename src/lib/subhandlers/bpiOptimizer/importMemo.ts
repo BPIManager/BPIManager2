@@ -1,6 +1,6 @@
 import type { NextApiRequest } from "next";
 import type { ImportedGoalTarget } from "@/types/songs/goal";
-import { bpiOptimizerRepo } from "@/lib/db/domains/bpiOptimizer/memos";
+import { optimizeGoalsAggregateRepo } from "@/lib/db/aggregates/bpiOptimizer/goals";
 import { bpiOptimizerAggregateRepo } from "@/lib/db/aggregates/bpiOptimizer";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
@@ -28,7 +28,7 @@ export async function handleImportOptimizeMemo(
   }
 
   try {
-    const memo = await bpiOptimizerRepo.getMemoByReportId(reportId);
+    const memo = await optimizeGoalsAggregateRepo.getByReportId(reportId);
     if (!memo) {
       return {
         result: err(404, "Memo not found"),

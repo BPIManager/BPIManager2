@@ -20,7 +20,7 @@ const DiffRankingList = ({
   const maxDiff = Math.max(...items.map((i) => i.diff), 1);
   return (
     <Flex asChild direction="col" gap={4}>
-      <DashCard>
+      <DashCard hue="rival">
         <CardHeader title={title} />
         {items.length === 0 ? (
           <Text as="p" textAlign="center" textStyle="body" tone="muted">
@@ -30,7 +30,6 @@ const DiffRankingList = ({
           <Flex direction="col" gap={1.5}>
             {items.map((item, i) => {
               const pct = Math.min(100, (item.diff / maxDiff) * 100);
-              const color = isWin ? "#4ade80" : "#ef4444";
               return (
                 <Flex key={i} align="center" gap={2}>
                   <Text
@@ -69,7 +68,10 @@ const DiffRankingList = ({
                         textStyle="caption"
                         numeric
                       >
-                        <Text textStyle="strong" style={{ color }}>
+                        <Text
+                          textStyle="strong"
+                          tone={isWin ? "primary" : "warning"}
+                        >
                           {isWin ? "+" : "-"}
                           {item.diff.toFixed(1)}
                         </Text>
@@ -87,14 +89,10 @@ const DiffRankingList = ({
                     >
                       <Swatch
                         as="div"
-                        paint="data"
+                        paint={isWin ? "primary" : "warning"}
                         display="block"
                         h="full"
-                        style={{
-                          width: `${pct}%`,
-                          backgroundColor: color,
-                          opacity: 0.8,
-                        }}
+                        style={{ width: `${pct}%` }}
                       />
                     </Swatch>
                   </Flex>

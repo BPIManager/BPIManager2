@@ -56,12 +56,12 @@ const eslintConfig = defineConfig([
       ],
     },
   },
-  // shared は DB 接続を持たない純粋なクエリ部品。既存の違反があるため warn
+  // shared は DB 接続を持たない純粋なクエリ部品
   {
     files: ["src/lib/db/shared/**/*.ts"],
     rules: {
       "no-restricted-imports": [
-        "warn",
+        "error",
         {
           paths: [
             { name: "@/lib/db", message: "shared/ から DB インスタンスを import しない。クエリビルダーを引数で受け取る。" },
@@ -86,8 +86,17 @@ const eslintConfig = defineConfig([
         {
           patterns: [
             {
-              group: ["swr", "swr/*", "firebase", "firebase/*", "@/lib/firebase", "@/lib/firebase/**", "@/services", "@/services/**"],
-              message: "ui/complex/ の部品は SWR・firebase・src/services に依存しない。データは呼び出し側から props で渡す。",
+              group: [
+                "swr", "swr/*", "firebase", "firebase/*", "firebase-admin", "firebase-admin/*",
+                "@/lib/firebase", "@/lib/firebase/**", "@/lib/db", "@/lib/db/**", "@/services", "@/services/**",
+                "@/contexts", "@/contexts/**", "next/router", "next/navigation",
+              ],
+              message: "ui/complex/ の部品はデータ取得・認証・context・ルーターに依存しない。値は呼び出し側から props で渡す。",
+            },
+            {
+              // Provider なしで描ける 2 つだけを許す。ほかの hook は SWR や context を内包しうる
+              regex: "^@/hooks/(?!common/(useTranslation|useMediaQuery)$)",
+              message: "ui/complex/ の部品が使ってよい hook は useTranslation と useMediaQuery だけ。",
             },
           ],
         },
@@ -96,7 +105,7 @@ const eslintConfig = defineConfig([
   },
   // story は ui/complex/ の部品の隣にだけ置く
   {
-    files: ["**/*.stories.tsx"],
+    files: ["**/*.stories.{ts,tsx}"],
     ignores: ["src/components/ui/complex/**"],
     plugins: { bpim: bpimPlugin },
     rules: { "bpim/stories-location": "error" },

@@ -17,7 +17,7 @@ export const topRankersAreaScoresRepo = {
         join
           .onRef("sd.songId", "=", "bs.songId")
           .on("sd.isCurrent", "=", 1)
-          .on("sd.defId", "=", currentSongDefIdOf("bs.songId")),
+          .on("sd.defId", "=", currentSongDefIdOf(db, "bs.songId")),
       )
       .select([
         "bs.songId",

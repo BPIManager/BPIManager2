@@ -2,6 +2,7 @@ import type { NextApiRequest } from "next";
 import { v4 as uuidv4 } from "uuid";
 import type { AccessResult } from "@/middlewares/api/withApi";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
+import { invalidBody } from "@/middlewares/api/validationError";
 import { resultImagesRepo } from "@/lib/db/domains/resultImages";
 import { profileSettingsRepo } from "@/lib/db/domains/profileSettings";
 import { fetchExternalGalleryItems } from "@/lib/externalFeeds";
@@ -76,10 +77,7 @@ export async function createGalleryUpload(
   const parsed = galleryUploadSchema.safeParse(req.body);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid request body",
-      ),
+      result: invalidBody(parsed.error, galleryUploadSchema),
       ...base,
     };
   }

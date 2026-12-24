@@ -1,5 +1,8 @@
-import ProgressBar from "@/components/ui/complex/data/progress-bar/progress-bar";
-import { Swords, ChevronDown, ChevronUp } from "lucide-react";
+import VersusBar from "@/components/ui/complex/data/versus-bar/versus-bar";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
+import DisclosureChevron from "@/components/ui/complex/navigation/disclosure-chevron/disclosure-chevron";
+import { Button } from "@/components/ui/button";
 import { useState, useMemo } from "react";
 import { useWinLossHistory } from "@/hooks/social/useWinLossHistory";
 import {
@@ -18,7 +21,6 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
-import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 
@@ -33,41 +35,18 @@ export interface WinLossStatsProps {
   winLossData: WinLossEntry[];
   viewerId?: string;
   rivalId?: string;
-  myName?: string;
-  rivalName?: string;
   /** 勝敗推移グラフを初期表示で開くか（未指定は開く） */
   defaultExpanded?: boolean;
 }
-
-interface StatBoxProps {
-  label: string;
-  value: number;
-  color: string;
-}
-
-const StatBox = ({ label, value, color }: StatBoxProps) => (
-  <Flex direction="col" align="center" gap={0}>
-    <Text textStyle="display" className={color}>
-      {value}
-    </Text>
-    <Text textStyle="label" tone="subtle">
-      {label}
-    </Text>
-  </Flex>
-);
 
 const WinLossHistoryChart = ({
   viewerId,
   rivalId,
   level,
-  myName,
-  rivalName,
 }: {
   viewerId: string;
   rivalId: string;
   level: 11 | 12;
-  myName?: string;
-  rivalName?: string;
 }) => {
   const { t, locale } = useTranslation();
   const { data, isLoading, error } = useWinLossHistory(
@@ -139,21 +118,6 @@ const WinLossHistoryChart = ({
 
   return (
     <Flex direction="col" gap={2}>
-      <Flex align="center" gap={3}>
-        <Flex align="center" gap={1}>
-          <Swatch paint="danger" shape="bar" h={2} w={2} />
-          <Text textStyle="caption" tone="muted">
-            {myName ?? t("winLoss.me")}
-          </Text>
-        </Flex>
-        <Flex align="center" gap={1}>
-          <Swatch paint="info" shape="bar" h={2} w={2} />
-          <Text textStyle="caption" tone="muted">
-            {rivalName ?? t("winLoss.rival")}
-          </Text>
-        </Flex>
-      </Flex>
-
       {chartData.length === 0 ? (
         <Flex h={36} align="center" justify="center">
           <Text textStyle="caption" tone="muted">
@@ -171,24 +135,24 @@ const WinLossHistoryChart = ({
                 <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
                   <stop
                     offset={gradientOffset}
-                    stopColor="#ef4444"
+                    stopColor="hsl(var(--bpim-primary))"
                     stopOpacity={0.35}
                   />
                   <stop
                     offset={gradientOffset}
-                    stopColor="#3b82f6"
+                    stopColor="hsl(var(--bpim-text-muted))"
                     stopOpacity={0.35}
                   />
                 </linearGradient>
                 <linearGradient id={strokeId} x1="0" y1="0" x2="0" y2="1">
                   <stop
                     offset={gradientOffset}
-                    stopColor="#ef4444"
+                    stopColor="hsl(var(--bpim-primary))"
                     stopOpacity={1}
                   />
                   <stop
                     offset={gradientOffset}
-                    stopColor="#3b82f6"
+                    stopColor="hsl(var(--bpim-text-muted))"
                     stopOpacity={1}
                   />
                 </linearGradient>
@@ -248,7 +212,7 @@ const WinLossHistoryChart = ({
                         as="p"
                         textStyle="strong"
                         numeric
-                        tone={d.cumulative >= 0 ? "danger" : "info"}
+                        tone={d.cumulative >= 0 ? "primary" : "muted"}
                       >
                         {t("winLoss.cumulative")}: {d.cumulative > 0 ? "+" : ""}
                         {d.cumulative}
@@ -284,11 +248,9 @@ const WinLossStats = ({
   winLossData,
   viewerId,
   rivalId,
-  myName,
-  rivalName,
   defaultExpanded = true,
 }: WinLossStatsProps) => {
-  const { t } = useTranslation();
+  const { t, tFormat } = useTranslation();
   const [expandedLevels, setExpandedLevels] = useState<Set<number>>(
     new Set(defaultExpanded ? [11, 12] : []),
   );
@@ -305,107 +267,67 @@ const WinLossStats = ({
     });
 
   return (
-    <Flex direction="col" gap={3}>
-      <Flex align="center" gap={2}>
-        <Box as={Swords} h={3} w={3} tone="muted" />
-        <Text textStyle="label" tone="muted">
-          WIN / LOSS STATS
-        </Text>
-      </Flex>
+    <Grid cols={{ base: 1, md: 2 }} gap={4}>
+      {([11, 12] as const).map((lv) => {
+        const stats = winLossData.find((s) => s.level === lv) ?? {
+          win: 0,
+          lose: 0,
+          draw: 0,
+        };
+        const total = stats.win + stats.lose + stats.draw;
+        const margin = stats.win - stats.lose;
+        const isExpanded = expandedLevels.has(lv);
 
-      <Grid cols={{ base: 1, sm: 2 }} gap={4}>
-        {([11, 12] as const).map((lv) => {
-          const stats = winLossData.find((s) => s.level === lv) ?? {
-            win: 0,
-            lose: 0,
-            draw: 0,
-          };
-          const total = stats.win + stats.lose + stats.draw;
-          const winRate =
-            total > 0 ? ((stats.win / total) * 100).toFixed(1) : "0.0";
-          const isExpanded = expandedLevels.has(lv);
-
-          return (
-            <Surface
-              display="flex"
-              padding="lg"
-              direction="col"
-              gap={3}
-              key={lv}
-            >
-              <Flex justify="between" align="center">
-                <Text textStyle="bodyStrong" tone="primary">
-                  LEVEL {lv}
-                </Text>
-                <Text textStyle="label" tone="success">
-                  {winRate}%
-                </Text>
-              </Flex>
-
-              <Flex justify="around" align="center">
-                <StatBox
-                  label="WIN"
-                  value={stats.win}
-                  color="text-bpim-success"
-                />
-                <StatBox
-                  label="DRAW"
-                  value={stats.draw}
-                  color="text-bpim-muted"
-                />
-                <StatBox
-                  label="LOSE"
-                  value={stats.lose}
-                  color="text-bpim-danger"
-                />
-              </Flex>
-
-              <ProgressBar
-                ratio={Number(winRate) / 100}
-                size="xs"
-                tone="success"
+        return (
+          <DashCard key={lv} hue="rival" gap={3}>
+            <CardLead
+              title={tFormat("winLoss.title", { level: lv })}
+              figure={{
+                value: margin > 0 ? `+${margin}` : String(margin),
+                tone: margin > 0 ? "primary" : "default",
+                label: t(
+                  margin > 0
+                    ? "rivals.card.ahead"
+                    : margin < 0
+                      ? "rivals.card.behind"
+                      : "rivals.card.even",
+                ),
+                sub: tFormat("dashboard.figure.songs", { count: total }),
+                aside: [
+                  {
+                    label: t("dashboard.figure.winRate"),
+                    value: `${total > 0 ? Math.round((stats.win / total) * 100) : 0}%`,
+                  },
+                ],
+              }}
+              actions={
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-expanded={isExpanded}
+                  onClick={() => toggleLevel(lv)}
+                  aria-label={
+                    isExpanded
+                      ? t("winLoss.hideHistory")
+                      : t("winLoss.showHistory")
+                  }
+                >
+                  <DisclosureChevron open={isExpanded} />
+                </Button>
+              }
+            />
+            <VersusBar win={stats.win} draw={stats.draw} lose={stats.lose} />
+            {isExpanded && (
+              <WinLossHistoryChart
+                viewerId={viewerId!}
+                rivalId={rivalId!}
+                level={lv}
               />
-
-              <>
-                <Flex justify="center">
-                  <Surface
-                    display="flex"
-                    padding="xs"
-                    interactive
-                    as="button"
-                    onClick={() => toggleLevel(lv)}
-                    align="center"
-                    justify="center"
-                    tone="muted"
-                    aria-label={
-                      isExpanded
-                        ? t("winLoss.hideHistory")
-                        : t("winLoss.showHistory")
-                    }
-                  >
-                    {isExpanded ? (
-                      <Box as={ChevronUp} h={3.5} w={3.5} />
-                    ) : (
-                      <Box as={ChevronDown} h={3.5} w={3.5} />
-                    )}
-                  </Surface>
-                </Flex>
-
-                {isExpanded && (
-                  <WinLossHistoryChart
-                    viewerId={viewerId!}
-                    rivalId={rivalId!}
-                    level={lv}
-                    myName={myName}
-                    rivalName={rivalName}
-                  />
-                )}
-              </>
-            </Surface>
-          );
-        })}
-      </Grid>
-    </Flex>
+            )}
+          </DashCard>
+        );
+      })}
+    </Grid>
   );
 };
 

@@ -19,6 +19,7 @@ import {
 import SongTab from "./Song";
 import StatsTab from "./Stats";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import type { NextTarget } from "@/utils/songs/nextTarget";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -74,7 +75,8 @@ interface SongDetailModalViewProps {
     displayEx: number;
     rankInfo: RankInfo;
     draftBpi: number | null;
-    bpiInfo: { next: number | string; diff: number };
+    /** BPI の欄と DJ RANK の欄に出す次の目標 */
+    targets: { bpi: NextTarget | null; rank: NextTarget | null };
   };
 }
 
@@ -98,7 +100,7 @@ const SongDetailModalView = ({
   display,
 }: SongDetailModalViewProps) => {
   const { t, tFormat } = useTranslation();
-  const { maxScore, displayEx, rankInfo, draftBpi, bpiInfo } = display;
+  const { maxScore, displayEx, rankInfo, draftBpi, targets } = display;
 
   return (
     <ResponsiveSheet
@@ -213,10 +215,10 @@ const SongDetailModalView = ({
                 {draftBpi != null ? draftBpi.toFixed(2) : "-"}
               </Text>
               <Text textStyle="label" tone="primary">
-                {draftBpi != null
-                  ? tFormat("songDetail.bpiToNext", {
-                      next: bpiInfo.next,
-                      diff: bpiInfo.diff,
+                {targets.bpi
+                  ? tFormat("songDetail.toNext", {
+                      next: targets.bpi.label,
+                      diff: targets.bpi.shortage,
                     })
                   : "-"}
               </Text>
@@ -252,10 +254,8 @@ const SongDetailModalView = ({
                 : `${rankInfo.label} + ${rankInfo.surplus}`}
             </Text>
             <Text textStyle="label" tone="danger">
-              {tFormat("songDetail.untilRank", {
-                label: rankInfo.label === "MAX-" ? "MAX" : rankInfo.nextLabel,
-              })}{" "}
-              {rankInfo.shortage}
+              {targets.rank &&
+                `${tFormat("songDetail.untilRank", { label: targets.rank.label })} ${targets.rank.shortage}`}
             </Text>
           </Flex>
         </Grid>

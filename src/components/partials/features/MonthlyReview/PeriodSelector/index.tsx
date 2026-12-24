@@ -3,7 +3,12 @@
 import { useMemo, useState } from "react";
 import { useAvailablePeriods } from "@/hooks/stats/useAvailablePeriods";
 import { useRouter } from "next/router";
-import PeriodSelectorUI from "./ui";
+import { useTranslation } from "@/hooks/common/useTranslation";
+import PeriodSelectorUI, { type PeriodGranularity } from "./ui";
+import { AllPanel } from "./AllPanel";
+import { MonthGrid } from "./MonthGrid";
+import { PanelMessage } from "./PanelMessage";
+import { YearGrid } from "./YearGrid";
 
 interface Props {
   currentVersion: string;
@@ -12,13 +17,14 @@ interface Props {
 }
 
 const PeriodSelector = ({ currentVersion, currentPeriod, onSelect }: Props) => {
+  const { t } = useTranslation();
   const router = useRouter();
   const userId = router.query.userId as string | undefined;
 
   const isCurrentAllMode = currentPeriod === "all";
   const isCurrentYearMode = !isCurrentAllMode && /^\d{4}$/.test(currentPeriod);
 
-  const [granularity, setGranularity] = useState<"month" | "year" | "all">(
+  const [granularity, setGranularity] = useState<PeriodGranularity>(
     isCurrentAllMode ? "all" : isCurrentYearMode ? "year" : "month",
   );
   const [version, setVersion] = useState(currentVersion);
@@ -49,37 +55,60 @@ const PeriodSelector = ({ currentVersion, currentPeriod, onSelect }: Props) => {
   const canPrevYear = calendarYearIdx < availableYears.length - 1;
   const canNextYear = calendarYearIdx > 0;
 
-  const handleVersionChange = (v: string) => {
-    setVersion(v);
+  const panel = () => {
+    if (granularity === "all")
+      return (
+        <AllPanel
+          version={version}
+          currentVersion={currentVersion}
+          isCurrentAllMode={isCurrentAllMode}
+          onAllClick={() => onSelect(version, "all")}
+        />
+      );
+    if (isLoading)
+      return <PanelMessage tall>{t("monthlyReview.period.loading")}</PanelMessage>;
+    if (availableMonths.length === 0)
+      return <PanelMessage>{t("monthlyReview.period.noData")}</PanelMessage>;
+
+    const current = {
+      version,
+      currentVersion,
+      currentPeriod,
+      isCurrentYearMode,
+    };
+    return granularity === "month" ? (
+      <MonthGrid
+        {...current}
+        calendarYear={calendarYear}
+        canPrevYear={canPrevYear}
+        canNextYear={canNextYear}
+        onPrevYear={() =>
+          canPrevYear && setCalendarYear(availableYears[calendarYearIdx + 1])
+        }
+        onNextYear={() =>
+          canNextYear && setCalendarYear(availableYears[calendarYearIdx - 1])
+        }
+        availableSet={availableSet}
+        onMonthClick={(month) => onSelect(version, month)}
+      />
+    ) : (
+      <YearGrid
+        {...current}
+        availableYears={availableYears}
+        onYearClick={(year) => onSelect(version, year)}
+      />
+    );
   };
 
   return (
     <PeriodSelectorUI
-      currentVersion={currentVersion}
-      currentPeriod={currentPeriod}
       granularity={granularity}
-      version={version}
-      isLoading={isLoading}
-      isCurrentYearMode={isCurrentYearMode}
-      isCurrentAllMode={isCurrentAllMode}
       onGranularityChange={setGranularity}
-      onVersionChange={handleVersionChange}
-      onAllClick={() => onSelect(version, "all")}
-      calendarYear={calendarYear}
-      canPrevYear={canPrevYear}
-      canNextYear={canNextYear}
-      onPrevYear={() =>
-        canPrevYear && setCalendarYear(availableYears[calendarYearIdx + 1])
-      }
-      onNextYear={() =>
-        canNextYear && setCalendarYear(availableYears[calendarYearIdx - 1])
-      }
-      availableMonths={availableMonths}
-      availableSet={availableSet}
-      onMonthClick={(monthStr) => onSelect(version, monthStr)}
-      availableYears={availableYears}
-      onYearClick={(year) => onSelect(version, year)}
-    />
+      version={version}
+      onVersionChange={setVersion}
+    >
+      {panel()}
+    </PeriodSelectorUI>
   );
 };
 

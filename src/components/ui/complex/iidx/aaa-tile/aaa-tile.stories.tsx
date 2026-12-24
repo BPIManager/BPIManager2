@@ -4,14 +4,15 @@ import AaaTile, {
 } from "@/components/ui/complex/iidx/aaa-tile/aaa-tile";
 
 const meta = {
-  title: "Value/AaaTile",
+  title: "IIDX/AaaTile",
   component: AaaTile,
   args: {
     step: "near",
     title: "冥",
     difficulty: "A",
-    target: { label: "Target", value: "32.10" },
-    mine: { label: "My BPI", value: "29.80" },
+    gap: "-2.30",
+    target: { label: "目標", value: "32.10" },
+    mine: { label: "あなた", value: "29.80" },
   },
 } satisfies Meta<typeof AaaTile>;
 

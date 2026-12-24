@@ -1,6 +1,6 @@
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
-import { parseStatsQuery } from "@/lib/nextRequest/parseStatsQueries";
-import { parseQuery } from "@/lib/nextRequest/parseBody";
+import { parseStatsQueryV2 } from "@/lib/nextRequest/parseStatsQueries";
+import { parseQueryV2 } from "@/lib/nextRequest/parseBody";
 import { scoreRateDistributionParamsSchema } from "@/schemas/stats/scoreRateDistribution";
 import { handleStatsScoreRateDistribution } from "@/lib/subhandlers/stats";
 import {
@@ -12,9 +12,9 @@ import {
 
 export default withUserApiHandler(
   (req, res) => {
-    const q = parseStatsQuery(req.query, res);
+    const q = parseStatsQueryV2(req.query, res);
     if (!q) return null;
-    const body = parseQuery(scoreRateDistributionParamsSchema, req.query, res);
+    const body = parseQueryV2(scoreRateDistributionParamsSchema, req.query, res);
     if (!body) return null;
     return { ...q, ...body };
   },

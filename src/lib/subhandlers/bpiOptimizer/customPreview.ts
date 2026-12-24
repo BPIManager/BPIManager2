@@ -5,6 +5,7 @@ import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { topElementMap } from "@/constants/iidx/radars/topElements";
 import { BpiCalculator } from "@/lib/bpi";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidBody } from "@/middlewares/api/validationError";
 import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { customGoalPreviewBodySchema } from "@/schemas/optimizeMemo/customPreview";
 import { GOAL_SONG_LEVELS, TOTAL_BPI_LEVEL } from "./_shared";
@@ -30,10 +31,7 @@ export async function handleCustomGoalPreview(
   const parsed = customGoalPreviewBodySchema.safeParse(req.body);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid request body",
-      ),
+      result: invalidBody(parsed.error, customGoalPreviewBodySchema),
       targetUserId: userId,
       viewerId,
     };

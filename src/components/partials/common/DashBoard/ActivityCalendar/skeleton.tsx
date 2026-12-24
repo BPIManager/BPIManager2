@@ -1,3 +1,4 @@
+import CardLeadSkeleton from "@/components/ui/complex/layout/card-lead/card-lead-skeleton";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -6,10 +7,8 @@ import Grid from "@/components/ui/complex/layout/box/grid";
 
 const ActivityCalendarSkeleton = () => {
   return (
-    <DashCard gap={4}>
-      <Box asChild h={4} w={24}>
-        <Skeleton />
-      </Box>
+    <DashCard gap={3}>
+      <CardLeadSkeleton />
 
       <Flex align="start" gap={2}>
         <Grid

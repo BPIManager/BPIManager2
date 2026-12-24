@@ -1,24 +1,9 @@
-import { Trash2, Upload, AlertCircle, CheckCircle2 } from "lucide-react";
-import { Textarea } from "@/components/ui/textarea";
-import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { versionsOptions } from "@/constants/iidx/versionTitles";
 import { towerDownloadUrl } from "@/constants/iidx/eamusementUrls";
 import BookmarkletAccordion from "@/components/partials/common/Bookmarklet";
+import { GuideGroup } from "@/components/ui/complex/navigation/guide-accordion/guide-accordion";
+import Grid from "@/components/ui/complex/layout/box/grid";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import StepCard from "../StepCard";
-import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
-import Text from "@/components/ui/complex/layout/box/text";
-import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
+import ImportForm from "../ImportForm";
 
 export interface TowerImportProps {
   csvData: string;
@@ -28,17 +13,19 @@ export interface TowerImportProps {
   isProcessing: boolean;
   processStatus: string;
   onStartImport: () => void;
+  /** モーダルなど幅の狭い場所で、広い画面でも縦に並べる */
+  stacked?: boolean;
 }
 
-function isValidTowerCsv(csv: string): boolean {
-  const lines = csv.trim().split(/\r?\n/);
-  const dataLines = lines[0]?.startsWith("プレー日") ? lines.slice(1) : lines;
-  return dataLines.some((line) => {
+/** プレー日・鍵盤・スクラッチの 3 列が揃った日数 */
+function countTowerDays(csv: string): number {
+  return csv.split(/\r?\n/).filter((line) => {
     const parts = line.split(",");
-    if (parts.length < 3) return false;
-    const dateStr = parts[0].trim().replace(/\//g, "-");
-    return /^\d{4}-\d{2}-\d{2}$/.test(dateStr);
-  });
+    return (
+      parts.length >= 3 &&
+      /^\d{4}-\d{2}-\d{2}$/.test(parts[0].trim().replace(/\//g, "-"))
+    );
+  }).length;
 }
 
 const TowerImportView = ({
@@ -46,144 +33,40 @@ const TowerImportView = ({
   setCsvData,
   selectedVersion,
   setSelectedVersion,
-  isProcessing,
-  processStatus,
-  onStartImport,
+  stacked,
+  ...run
 }: TowerImportProps) => {
   const { t } = useTranslation();
-  const isValid = csvData.trim() ? isValidTowerCsv(csvData) : null;
+  const days = countTowerDays(csvData);
 
   return (
-    <Flex direction="col" gap={6}>
-      <StepCard
-        step={1}
-        title={
-          <Box asChild textStyle="heading" tone="default">
-            <Label htmlFor="tower-csv">
-              {t("import.towerCsv.label")}(
-              <TextLink
-                variant="inline"
-                href={towerDownloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                tone="primary"
-              >
-                {t("import.csv.officialDownload")}
-              </TextLink>
-              )
-            </Label>
-          </Box>
+    <Grid cols={{ base: 1, lg: stacked ? 1 : 2 }} gap={6} align="start">
+      <ImportForm
+        title={t("import.towerCsv.label")}
+        sourceUrl={towerDownloadUrl}
+        placeholder={
+          "プレー日,鍵盤,スクラッチ\n2026/04/20,14419,1296\n2026/04/18,85630,7091"
         }
-      >
-        <Text as="p" textStyle="caption" tone="muted">
-          {t("import.csv.pasteHint")}
-          <br />
-          {t("import.csv.clipboardHint")}
-        </Text>
-        <Box asChild maxH={12.5} pad="lg" textStyle="lead" numeric>
-          <Textarea
-            id="tower-csv"
-            placeholder={
-              "プレー日,鍵盤,スクラッチ\n2026/04/20,14419,1296\n2026/04/18,85630,7091"
-            }
-            value={csvData}
-            onChange={(e) => setCsvData(e.target.value)}
-          />
-        </Box>
-        {csvData.trim() && (
-          <Flex align="center" gap={1.5}>
-            {isValid ? (
-              <Box
-                as={CheckCircle2}
-                h={3.5}
-                w={3.5}
-                shrink={0}
-                tone="success"
-              />
-            ) : (
-              <Box as={AlertCircle} h={3.5} w={3.5} shrink={0} tone="danger" />
-            )}
-            <Text textStyle="bodyStrong" tone={isValid ? "success" : "danger"}>
-              {isValid
-                ? t("import.towerCsv.detected")
-                : t("import.towerCsv.unsupported")}
-            </Text>
-          </Flex>
-        )}
-        <BookmarkletAccordion />
-      </StepCard>
-
-      <StepCard step={2} title={t("import.version.label")}>
-        <Text as="p" textStyle="caption" tone="muted">
-          {t("import.version.desc")}
-        </Text>
-        <Select
-          value={selectedVersion[0]}
-          onValueChange={(value) => setSelectedVersion([value])}
-        >
-          <Box asChild w={{ base: "full", md: 75 }} textStyle="lead">
-            <SelectTrigger>
-              <SelectValue placeholder={t("import.version.placeholder")} />
-            </SelectTrigger>
-          </Box>
-          <Box asChild tone="default">
-            <SelectContent>
-              {versionsOptions.map((v) => (
-                <SelectItem key={v.value} value={v.value} disabled={v.disabled}>
-                  {v.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Box>
-        </Select>
-      </StepCard>
-
-      <StepCard step={3} title={t("import.step.run.title")}>
-        <Flex
-          direction={{ base: "col", sm: "row" }}
-          align="center"
-          justify="between"
-          gap={4}
-        >
-          <Box asChild w={{ base: "full", sm: "auto" }}>
-            <Button
-              variant="ghostDanger"
-              onClick={() => setCsvData("")}
-              disabled={!csvData || isProcessing}
-            >
-              <Box as={Trash2} h={4} w={4} /> {t("import.button.clear")}
-            </Button>
-          </Box>
-          <Box
-            asChild
-            w={{ base: "full", sm: "auto" }}
-            textStyle="strong"
-            tone="onAccent"
-          >
-            <Button
-              size="lg"
-              disabled={
-                isProcessing ||
-                !selectedVersion[0] ||
-                (!!csvData.trim() && !isValid)
+        csvData={csvData}
+        setCsvData={setCsvData}
+        detected={
+          days > 0
+            ? {
+                label: t("import.towerCsv.detected"),
+                count: days,
+                unit: t("import.towerCsv.dayUnit"),
               }
-              onClick={onStartImport}
-            >
-              {isProcessing ? (
-                <>
-                  <InlineSpinner />
-                  {processStatus}
-                </>
-              ) : (
-                <>
-                  <Box as={Upload} h={4} w={4} /> {t("import.button.start")}
-                </>
-              )}
-            </Button>
-          </Box>
-        </Flex>
-      </StepCard>
-    </Flex>
+            : null
+        }
+        version={selectedVersion[0]}
+        setVersion={(v) => setSelectedVersion([v])}
+        blockUnknown
+        {...run}
+      />
+      <GuideGroup title={t("import.registrationMethods.title")}>
+        <BookmarkletAccordion />
+      </GuideGroup>
+    </Grid>
   );
 };
 

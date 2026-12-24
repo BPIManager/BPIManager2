@@ -12,6 +12,7 @@ const ENDPOINTS = [
   "@/pages/api/oauth/consent",
   "@/pages/api/v1/oauthClient",
   "@/pages/api/v2/oauthClient",
+  "@/pages/api/v2/oauthConnections",
 ];
 
 function createRes() {

@@ -26,6 +26,10 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
+import RankBreakdown from "@/components/ui/complex/iidx/rank-breakdown/rank-breakdown";
+import { isGoalAchieved, rankBreakdown } from "@/utils/metrics/rankBreakdown";
 
 interface AAATableContentProps {
   userId: string | undefined;
@@ -38,7 +42,7 @@ const AAATableContent = ({
   defaultVersion = latestVersion,
   isSelf = true,
 }: AAATableContentProps) => {
-  const { t } = useTranslation();
+  const { t, tFormat } = useTranslation();
   const [version, setVersion] = useState(defaultVersion);
   const [level, setLevel] = useState(12);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
@@ -109,12 +113,21 @@ const AAATableContent = ({
     return entries;
   }, [groupedData, goal, showAbove, showBelow, maxDiffFilter, radarCategories]);
 
+  const achieved = useMemo(() => {
+    const items = Object.values(filteredGroupedData).flat();
+    return {
+      total: items.length,
+      done: items.filter((i) => isGoalAchieved(i, goal)).length,
+      ranks: rankBreakdown(items, goal),
+    };
+  }, [filteredGroupedData, goal]);
+
   if (isError) {
     return <FetchErrorState error={isError} />;
   }
 
   const body = (
-    <Flex w="full" direction="col" gap={8}>
+    <Flex w="full" direction="col" gap={4}>
       {!userId && (
         <>
           <Surface
@@ -176,17 +189,38 @@ const AAATableContent = ({
           <SectionLoader size="xl" />
         </Box>
       ) : (
-        <Flex direction="col" gap={8}>
+        <Flex direction="col" gap={6}>
+          {userId && achieved.total > 0 && (
+            <DashCard hue="goal" gap={3}>
+              <CardLead
+                title={t("aaaTable.achieved")}
+                figure={{
+                  value: String(achieved.done),
+                  unit: t("filter.songUnit"),
+                  label: `${((achieved.done / achieved.total) * 100).toFixed(1)}%`,
+                  sub: tFormat("aaaTable.ofTotal", { total: achieved.total }),
+                }}
+              />
+              <RankBreakdown
+                items={achieved.ranks.map((r) => ({
+                  ...r,
+                  label:
+                    r.key === "lower"
+                      ? t("aaaTable.bOrLower")
+                      : r.key === "unplayed"
+                        ? t("aaaTable.unplayed")
+                        : r.key,
+                }))}
+              />
+            </DashCard>
+          )}
           {Object.keys(filteredGroupedData)
             .sort((a, b) => Number(b) - Number(a))
             .map((bpiKey) => (
-              <Flex as="section" key={bpiKey} direction="col" gap={4}>
-                <Box rule="bottom" padB="xs">
-                  <Text as="h3" textStyle="bodyStrong" tone="muted">
-                    BPI {bpiKey} ~ {Number(bpiKey) + 10}
-                  </Text>
-                </Box>
-
+              <Flex as="section" key={bpiKey} direction="col" gap={2}>
+                <Text as="h3" textStyle="bodyStrong" numeric tone="muted">
+                  BPI {bpiKey} ~ {Number(bpiKey) + 10}
+                </Text>
                 <Grid cols={{ base: 2, sm: 3, md: 4, lg: 5 }} gap={2}>
                   {filteredGroupedData[Number(bpiKey)].map((item) => (
                     <AAAGridItem

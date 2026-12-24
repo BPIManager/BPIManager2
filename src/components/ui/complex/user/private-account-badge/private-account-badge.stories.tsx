@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import PrivateAccountBadge from "@/components/ui/complex/user/private-account-badge/private-account-badge";
 
 const meta = {
-  title: "Value/PrivateAccountBadge",
+  title: "User/PrivateAccountBadge",
   component: PrivateAccountBadge,
   decorators: [
     (Story) => (

@@ -22,7 +22,6 @@ import {
 } from "@/components/ui/complex/layout/page-header/page-header";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -67,16 +66,22 @@ const UserRecommendationList = () => {
         description={t("page.search.desc")}
       />
       <PageContainer>
-        <Flex w="full" direction="col" gap={6}>
-          <DashCard gap={3} padding="md">
-            <Box>
-              <VersionSelect
-                version={v}
-                onChange={(value) =>
-                  updateParams({ v: value, p: 1, seed: null })
-                }
+        <Flex w="full" direction="col" gap={4}>
+          <Flex direction="col" gap={2}>
+            <Flex gap={2}>
+              <Box flex={1} minW={0}>
+                <VersionSelect
+                  version={v}
+                  onChange={(value) =>
+                    updateParams({ v: value, p: 1, seed: null })
+                  }
+                />
+              </Box>
+              <SearchInput
+                initialValue={q}
+                onSearch={(val) => updateParams({ q: val, p: 1 })}
               />
-            </Box>
+            </Flex>
             <Flex align="center" gap={2}>
               <Box flex={1} minW={0}>
                 <SortSelector
@@ -116,13 +121,7 @@ const UserRecommendationList = () => {
                 </Button>
               </Box>
             </Flex>
-            <Flex gap={4}>
-              <SearchInput
-                initialValue={q}
-                onSearch={(val) => updateParams({ q: val, p: 1 })}
-              />
-            </Flex>
-          </DashCard>
+          </Flex>
 
           <RangeFilterModal
             isOpen={isFilterModalOpen}

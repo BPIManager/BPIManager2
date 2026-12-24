@@ -37,26 +37,43 @@ interface OptimizerFilterGroup<T> {
   onToggle: (item: T) => void;
 }
 
-interface OptimizerFormProps {
+interface TargetInputProps {
   targetBpiInput: string;
   onTargetBpiChange: (v: string) => void;
   onKeyDown: (e: React.KeyboardEvent) => void;
-  onSubmit: () => void;
   inputError: boolean;
-  isLoading: boolean;
-  strategies: OptimizerFilterGroup<OptimizerStrategy>;
-  radarElements: OptimizerFilterGroup<RadarCategory>;
-  strongRadarCategories: RadarCategory[];
-  weakRadarCategories: RadarCategory[];
-  currentTotalBpi: number | null;
   maxStepsInput: string;
   onMaxStepsChange: (v: string) => void;
+}
+
+interface DatasetProps {
+  datasetVersion: BpiOptimizerDatasetVersion;
+  onDatasetVersionChange: (v: BpiOptimizerDatasetVersion) => void;
+}
+
+interface AlgorithmProps {
   searchMode: "fastest" | "flexible";
   onSearchModeChange: (mode: "fastest" | "flexible") => void;
   considerCurrentTotalBpi: boolean;
   onConsiderCurrentTotalBpiChange: (v: boolean) => void;
-  datasetVersion: BpiOptimizerDatasetVersion;
-  onDatasetVersionChange: (v: BpiOptimizerDatasetVersion) => void;
+}
+
+interface RadarFilterProps {
+  radarElements: OptimizerFilterGroup<RadarCategory>;
+  strongRadarCategories: RadarCategory[];
+  weakRadarCategories: RadarCategory[];
+}
+
+/** 入力はセクションごとにまとめ、そのまま各セクションへ渡す */
+interface OptimizerFormProps {
+  target: TargetInputProps;
+  dataset: DatasetProps;
+  algorithm: AlgorithmProps;
+  strategies: OptimizerFilterGroup<OptimizerStrategy>;
+  radar: RadarFilterProps;
+  currentTotalBpi: number | null;
+  isLoading: boolean;
+  onSubmit: () => void;
 }
 
 const TargetInputSection = ({
@@ -66,14 +83,7 @@ const TargetInputSection = ({
   inputError,
   maxStepsInput,
   onMaxStepsChange,
-}: {
-  targetBpiInput: string;
-  onTargetBpiChange: (v: string) => void;
-  onKeyDown: (e: React.KeyboardEvent) => void;
-  inputError: boolean;
-  maxStepsInput: string;
-  onMaxStepsChange: (v: string) => void;
-}) => {
+}: TargetInputProps) => {
   const { t } = useTranslation();
   return (
     <Grid cols={{ base: 1, md: 2 }} gap={6}>
@@ -113,10 +123,7 @@ const TargetInputSection = ({
 const DatasetSection = ({
   datasetVersion,
   onDatasetVersionChange,
-}: {
-  datasetVersion: BpiOptimizerDatasetVersion;
-  onDatasetVersionChange: (v: BpiOptimizerDatasetVersion) => void;
-}) => {
+}: DatasetProps) => {
   const { t } = useTranslation();
   const [pickerOpen, setPickerOpen] = useState(false);
   const isSelfBest = datasetVersion === "self-best";
@@ -171,12 +178,7 @@ const AlgorithmSection = ({
   onSearchModeChange,
   considerCurrentTotalBpi,
   onConsiderCurrentTotalBpiChange,
-}: {
-  searchMode: "fastest" | "flexible";
-  onSearchModeChange: (mode: "fastest" | "flexible") => void;
-  considerCurrentTotalBpi: boolean;
-  onConsiderCurrentTotalBpiChange: (v: boolean) => void;
-}) => {
+}: AlgorithmProps) => {
   const { t } = useTranslation();
   return (
     <Flex direction="col" gap={3}>
@@ -304,11 +306,7 @@ const RadarFilterSection = ({
   radarElements,
   strongRadarCategories,
   weakRadarCategories,
-}: {
-  radarElements: OptimizerFilterGroup<RadarCategory>;
-  strongRadarCategories: RadarCategory[];
-  weakRadarCategories: RadarCategory[];
-}) => {
+}: RadarFilterProps) => {
   const { t } = useTranslation();
   return (
     <Flex direction="col" gap={3}>
@@ -373,25 +371,14 @@ const RadarFilterSection = ({
 };
 
 const OptimizerForm = ({
-  targetBpiInput,
-  onTargetBpiChange,
-  maxStepsInput,
-  onMaxStepsChange,
-  onKeyDown,
-  onSubmit,
-  inputError,
-  isLoading,
+  target,
+  dataset,
+  algorithm,
   strategies,
+  radar,
   currentTotalBpi,
-  searchMode,
-  onSearchModeChange,
-  considerCurrentTotalBpi,
-  onConsiderCurrentTotalBpiChange,
-  radarElements,
-  strongRadarCategories,
-  weakRadarCategories,
-  datasetVersion,
-  onDatasetVersionChange,
+  isLoading,
+  onSubmit,
 }: OptimizerFormProps) => {
   const { t } = useTranslation();
   return (
@@ -418,35 +405,16 @@ const OptimizerForm = ({
           )}
         </Flex>
 
-        <TargetInputSection
-          targetBpiInput={targetBpiInput}
-          onTargetBpiChange={onTargetBpiChange}
-          onKeyDown={onKeyDown}
-          inputError={inputError}
-          maxStepsInput={maxStepsInput}
-          onMaxStepsChange={onMaxStepsChange}
-        />
+        <TargetInputSection {...target} />
 
-        <DatasetSection
-          datasetVersion={datasetVersion}
-          onDatasetVersionChange={onDatasetVersionChange}
-        />
+        <DatasetSection {...dataset} />
 
         <Grid cols={{ base: 1, md: 2 }} gap={8}>
-          <AlgorithmSection
-            searchMode={searchMode}
-            onSearchModeChange={onSearchModeChange}
-            considerCurrentTotalBpi={considerCurrentTotalBpi}
-            onConsiderCurrentTotalBpiChange={onConsiderCurrentTotalBpiChange}
-          />
+          <AlgorithmSection {...algorithm} />
           <PlayStyleSection strategies={strategies} />
         </Grid>
 
-        <RadarFilterSection
-          radarElements={radarElements}
-          strongRadarCategories={strongRadarCategories}
-          weakRadarCategories={weakRadarCategories}
-        />
+        <RadarFilterSection {...radar} />
 
         <OptimizerGuide />
 
@@ -454,7 +422,10 @@ const OptimizerForm = ({
           <Button
             onClick={onSubmit}
             disabled={
-              isLoading || inputError || !targetBpiInput || !maxStepsInput
+              isLoading ||
+              target.inputError ||
+              !target.targetBpiInput ||
+              !target.maxStepsInput
             }
           >
             {isLoading ? <InlineSpinner /> : t("optimizer.submit")}

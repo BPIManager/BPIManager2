@@ -727,6 +727,7 @@ CREATE TABLE IF NOT EXISTS `oauthAuthorizationCodes` (
   `createdAt` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`code`) USING BTREE,
   KEY `idx_oauthcodes_expiresAt` (`expiresAt`) USING BTREE,
+  KEY `idx_oauthcodes_clientId` (`clientId`),
   CONSTRAINT `fk_oauthcodes_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -738,6 +739,7 @@ CREATE TABLE IF NOT EXISTS `oauthAccessTokens` (
   `createdAt` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`token`) USING BTREE,
   KEY `idx_oauthtokens_userId` (`userId`) USING BTREE,
+  KEY `idx_oauthtokens_clientId` (`clientId`),
   CONSTRAINT `fk_oauthtokens_userId` FOREIGN KEY (`userId`) REFERENCES `users` (`userId`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

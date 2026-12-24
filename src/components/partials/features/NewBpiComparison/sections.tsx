@@ -5,9 +5,9 @@ import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import type { Props } from "./types";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
+import CardFigure from "@/components/ui/complex/data/card-figure/card-figure";
 
 /** 新方式BPIの理論的な説明（Notion）。 */
 const THEORY_URL =
@@ -57,30 +57,23 @@ export const SummaryCards = ({
 }: Pick<Props, "currentTotalBpi" | "newTotalBpi" | "comparableCount">) => {
   const { t } = useTranslation();
   return (
-    <Grid cols={{ base: 1, sm: 3 }} gap={4}>
-      <DashCard gap={1}>
-        <Box textStyle="body" tone="muted">
-          {t("newBpi.summary.currentTotal")}
-        </Box>
-        <Box textStyle="display">
-          {currentTotalBpi !== null ? currentTotalBpi.toFixed(2) : "—"}
-        </Box>
-      </DashCard>
-      <DashCard gap={1}>
-        <Box textStyle="body" tone="muted">
-          {t("newBpi.summary.newTotal")}
-        </Box>
-        <Box textStyle="display">
-          {newTotalBpi !== null ? newTotalBpi.toFixed(2) : "—"}
-        </Box>
-      </DashCard>
-      <DashCard gap={1}>
-        <Box textStyle="body" tone="muted">
-          {t("newBpi.summary.songCount")}
-        </Box>
-        <Box textStyle="display">{comparableCount}</Box>
-      </DashCard>
-    </Grid>
+    <DashCard hue="bpi">
+      <CardFigure
+        tone="primary"
+        value={newTotalBpi !== null ? newTotalBpi.toFixed(2) : "—"}
+        label={t("newBpi.summary.newTotal")}
+        aside={[
+          {
+            label: t("newBpi.summary.currentTotal"),
+            value: currentTotalBpi !== null ? currentTotalBpi.toFixed(2) : "—",
+          },
+          {
+            label: t("newBpi.summary.songCount"),
+            value: String(comparableCount),
+          },
+        ]}
+      />
+    </DashCard>
   );
 };
 

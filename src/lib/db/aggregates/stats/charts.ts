@@ -87,7 +87,7 @@ class StatsChartsRepository {
       )
       .leftJoin(
         () =>
-          currentSongDefSubquery()
+          currentSongDefSubquery(db)
             .select(["songId", "wrScore", "kaidenAvg", "coef", "mu", "sigma", "residualVar"])
             .as("def"),
         (join) => join.onRef("def.songId", "=", "m.songId"),
@@ -142,7 +142,7 @@ class StatsChartsRepository {
       .innerJoin("songs as m", "s.songId", "m.songId")
       .leftJoin(
         () =>
-          currentSongDefSubquery()
+          currentSongDefSubquery(db)
             .select(["songId", "wrScore", "kaidenAvg", "coef"])
             .as("def"),
         (join) => join.onRef("def.songId", "=", "m.songId"),

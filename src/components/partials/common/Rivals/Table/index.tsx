@@ -35,9 +35,6 @@ const TENDENCY_DEFAULT_FILTERS: Parameters<typeof useSongFilter>[1] = {
   levels: [TENDENCY_LEVEL],
   difficulties: ["HYPER", "ANOTHER", "LEGGENDARIA"],
 };
-const TENDENCY_LEVELS = [TENDENCY_LEVEL];
-/** 予想スコアは自分の分しかないので、比較では予想に基づく並べ替えを出さない */
-const TENDENCY_EXCLUDED_SORTS = ["tendencyGain", "tendencyPredictedBpi"];
 
 const SubTabBar = ({
   subTab,
@@ -85,6 +82,7 @@ const RivalSongsTable = ({
   version,
   rivalName,
   tendencies,
+  embedded = false,
 }: {
   myUserId: string | undefined;
   rivalUserId: string | undefined;
@@ -92,6 +90,8 @@ const RivalSongsTable = ({
   rivalName?: string;
   /** 指定すると含まれる曲だけを出し、各曲に要素の強さと自分の予想スコアを表示する（songId → 値） */
   tendencies?: Map<number, SongTendency>;
+  /** モーダルの中に置く。絞り込んだ一覧だけを出し、全体の分析への切り替えは出さない */
+  embedded?: boolean;
 }) => {
   const { fbUser } = useUser();
   const { t } = useTranslation();
@@ -157,18 +157,20 @@ const RivalSongsTable = ({
   }
 
   return (
-    <Flex mx="auto" w="full" minH="svh" direction="col">
-      <SubTabBar subTab={subTab} onTabChange={setSubTab} />
+    <Flex
+      mx="auto"
+      w="full"
+      flex={embedded ? 1 : undefined}
+      minH={embedded ? undefined : "svh"}
+      direction="col"
+    >
+      {!embedded && <SubTabBar subTab={subTab} onTabChange={setSubTab} />}
       <SongFilterBar
-        withRivals="full"
+        preset={tendencies ? "rivalsTendency" : "rivals"}
         params={params}
         onParamsChange={updateParams}
         totalCount={totalCount}
         onOpenAdvancedFilter={() => setIsAdvancedOpen(true)}
-        withTendencySort={!!tendencies}
-        excludeSortKeys={tendencies ? TENDENCY_EXCLUDED_SORTS : undefined}
-        levelItems={tendencies ? TENDENCY_LEVELS : undefined}
-        disableVersionSelect={!!tendencies}
       />
 
       {!isLoading && songs && songs.length === 0 && (
@@ -183,7 +185,7 @@ const RivalSongsTable = ({
         ) : filterError ? (
           <FetchErrorState error={filterError} />
         ) : (
-          <Flex w="full" pad="sm" direction="col">
+          <Flex w="full" pad="sm" direction="col" gap={2}>
             {visibleSongs.map((song) => {
               const s = song as SongWithRival;
               return (

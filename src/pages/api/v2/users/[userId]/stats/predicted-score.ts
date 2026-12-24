@@ -2,7 +2,7 @@ import { accessError, buildMeta, withMeta, writeV2Result, err } from "@/middlewa
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
 import { handleStatsPredictedScore } from "@/lib/subhandlers/stats";
 import { statsPredictedScoreSchema } from "@/schemas/stats/predictedScore";
-import { parseQuery } from "@/lib/nextRequest/parseBody";
+import { parseQueryV2 } from "@/lib/nextRequest/parseBody";
 
 /** 1 曲の予想スコア（☆12） */
 export default withUserApiHandler(
@@ -11,7 +11,7 @@ export default withUserApiHandler(
       writeV2Result(res, err(405, "Method Not Allowed"));
       return null;
     }
-    return parseQuery(statsPredictedScoreSchema, req.query, res);
+    return parseQueryV2(statsPredictedScoreSchema, req.query, res);
   },
   async (req, res, query, access) => {
     writeV2Result(

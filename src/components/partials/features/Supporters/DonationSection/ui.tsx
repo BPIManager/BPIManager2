@@ -1,9 +1,6 @@
 import {
   Heart,
   ExternalLink,
-  Coffee,
-  Fish,
-  Sparkles,
   Gift,
   Bitcoin,
   AlertCircle,
@@ -11,7 +8,7 @@ import {
   Copy,
 } from "lucide-react";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { ROLE_THEME } from "@/constants/theme/roles";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { XIcon } from "@/components/partials/common/Auth/Buttons";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
@@ -27,39 +24,9 @@ import { Button } from "@/components/ui/button";
 const CI_EN_URL = "https://ci-en.net/creator/36005";
 
 const PLANS = [
-  {
-    id: "coffee",
-    icon: Coffee,
-    label: "Coffee",
-    descKey: "support.plan.coffee.desc",
-    price: "100",
-    color: "text-amber-400",
-    border: "border-amber-400/20",
-    bg: "bg-amber-400/5",
-    glow: "shadow-amber-400/5",
-  },
-  {
-    id: "saba",
-    icon: Fish,
-    label: "Saba",
-    descKey: "support.plan.saba.desc",
-    price: "500",
-    color: "text-cyan-400",
-    border: "border-cyan-400/20",
-    bg: "bg-cyan-400/5",
-    glow: "shadow-cyan-400/5",
-  },
-  {
-    id: "iidx",
-    icon: Sparkles,
-    label: "Sparkle",
-    descKey: "support.plan.sparkle.desc",
-    price: "1,000",
-    color: "text-violet-300",
-    border: "border-violet-400/20",
-    bg: "bg-violet-500/5",
-    glow: "shadow-violet-400/5",
-  },
+  { id: "coffee", descKey: "support.plan.coffee.desc", price: "100" },
+  { id: "saba", descKey: "support.plan.saba.desc", price: "500" },
+  { id: "iidx", descKey: "support.plan.sparkle.desc", price: "1,000" },
 ] as const;
 
 type PlanCardProps = Omit<(typeof PLANS)[number], "descKey"> & {
@@ -68,16 +35,8 @@ type PlanCardProps = Omit<(typeof PLANS)[number], "descKey"> & {
 
 const PlanCard = (props: PlanCardProps) => {
   const { t } = useTranslation();
-  const {
-    icon: Icon,
-    label,
-    price,
-    description,
-    color,
-    border,
-    bg,
-    glow,
-  } = props;
+  const { id, price, description } = props;
+  const { icon: Icon, label, text, plan } = ROLE_THEME[id];
   return (
     <Surface
       display="flex"
@@ -86,10 +45,10 @@ const PlanCard = (props: PlanCardProps) => {
       position="relative"
       direction="col"
       gap={4}
-      className={cn(border, bg, glow)}
+      className={plan}
     >
       <Flex align="start" justify="between">
-        <Surface variant="sunken" padding="md" className={color}>
+        <Surface variant="sunken" padding="md" className={text}>
           <Box asChild h={6} w={6}>
             <Icon />
           </Box>

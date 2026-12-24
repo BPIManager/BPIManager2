@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useUser } from "@/contexts/users/UserContext";
 import { useFirestoreDataCheck } from "@/hooks/firestore/checkData";
 import { versionTitles } from "@/constants/iidx/versionTitles";
-import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
+import { transferLegacyScores } from "@/services/swr/scores/transfer";
 import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -36,18 +36,7 @@ export default function TransferUi() {
     if (!fbUser?.uid) return;
     setIsSyncing(true);
     try {
-      const idToken = await fbUser.getIdToken(true);
-      const response = await fetch(
-        `${API_V2_PREFIX}/users/${fbUser.uid}/scores/transfer`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${idToken}`,
-          },
-        },
-      );
-      if (!response.ok) throw new Error("transfer failed");
+      await transferLegacyScores(fbUser);
       toast.success(t("settings.transfer.success"));
       setIsConfirmOpen(false);
     } catch {
@@ -71,9 +60,10 @@ export default function TransferUi() {
         </>
       }
     >
-      <Box asChild w={{ base: "full", md: "auto" }} minW={25} gap={2}>
+      <Box asChild shrink={0}>
         <Button
           variant="outline"
+          size="sm"
           onClick={handleOpenConfirm}
           disabled={isSyncing}
         >

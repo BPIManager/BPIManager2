@@ -103,6 +103,40 @@ describe("handleStatsTotalBpiHistory の計算順", () => {
   });
 });
 
+describe("handleStatsTotalBpiHistory の乖離の原因", () => {
+  const row = (songId: number, d: string, exScore: number) => ({ ...log(exScore), logId: songId * 10000 + exScore, songId, title: `S${songId}`, lastPlayed: new Date(`${d}T12:00:00Z`) });
+  const causesOf = async (userId: string, groupBy: string) => {
+    const res = await handleStatsTotalBpiHistory(q(userId), { query: { groupBy } } as unknown as NextApiRequest);
+    if (!res.ok) throw new Error("unexpected");
+    return (res.body as { gapCauses?: { title: string; loss: number }[] }[]).map((d) => d.gapCauses?.map((c) => [c.title, c.loss]));
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    getSongMasterWithDefMock.mockResolvedValue([1, 2, 3, 4].map((songId) => ({ ...master[0], songId })));
+    getTotalBpiLogsInRangeMock.mockResolvedValue([]);
+    // 1000 未満のスコアは、1曲につき 5 だけ下げる
+    calculateTotalBPIMock.mockImplementation((obs: { exScore: number }[]) => 50 - 5 * obs.filter((o) => o.exScore < 1000).length);
+  });
+
+  it("最新の項目にだけ付け、後の更新で解消した曲は含めない", async () => {
+    getScoreHistoryMock.mockResolvedValue([row(1, "2026-11-01", 1500), row(2, "2026-11-02", 500), row(3, "2026-11-02", 500), row(2, "2026-11-03", 1500)]);
+    expect(await causesOf("gap", "day")).toEqual([undefined, undefined, [["S3[A]", 5]]]);
+    expect(await causesOf("gap", "month")).toEqual([[["S3[A]", 5]]]);
+  });
+
+  it("推定値がベスト値に戻っていれば付けない", async () => {
+    getScoreHistoryMock.mockResolvedValue([row(1, "2026-11-01", 1500), row(2, "2026-11-02", 500), row(2, "2026-11-03", 1500)]);
+    expect(await causesOf("no-gap", "day")).toEqual([undefined, undefined, undefined]);
+  });
+
+  it("記録したベスト値がずっと計算値を上回るときは、記録した日より後の曲を見る", async () => {
+    getTotalBpiLogsInRangeMock.mockResolvedValue([{ createdAt: new Date("2026-11-01T12:00:00Z"), totalBpi: 60 }]);
+    getScoreHistoryMock.mockResolvedValue([row(1, "2026-11-01", 500), row(2, "2026-11-02", 500)]);
+    expect(await causesOf("recorded", "day")).toEqual([undefined, [["S2[A]", 5]]]);
+  });
+});
+
 describe("handleStatsTotalBpiHistory のキャッシュ", () => {
   beforeEach(() => {
     vi.clearAllMocks();

@@ -30,5 +30,3 @@ export const timelineQuerySchema = z.object({
     .catch([])
     .optional(),
 });
-
-export type TimelineQueryOutput = z.output<typeof timelineQuerySchema>;

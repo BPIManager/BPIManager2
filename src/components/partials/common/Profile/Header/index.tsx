@@ -13,7 +13,7 @@ import { useRouter } from "next/router";
 import { useState } from "react";
 import { formatIIDXId } from "@/utils/common/formatIidxId";
 import XMark from "@/components/ui/complex/user/profile-link/x-mark";
-import RoleBadge from "@/components/partials/common/Badge/UserRole";
+import RoleBadge from "@/components/ui/complex/user/role-badge/role-badge";
 import { useStaticProfile } from "@/contexts/profile/ProfileContext";
 import { ExternalLink, NotebookPen, Youtube } from "lucide-react";
 import { TrophyTitle } from "@/components/ui/complex/user/trophy/trophy";

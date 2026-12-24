@@ -58,7 +58,7 @@ export function useSongListFilter() {
     setSortKey(parseSortKey(q.sort));
     setSortDir(parseSortDir(q.dir));
     // router.isReady 後の最初の1回だけURLから初期化する。router は依存に含めず、initializedRef で二重実行も防ぐ。
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router.isReady]);
 
   useEffect(() => {
@@ -73,7 +73,7 @@ export function useSongListFilter() {
     newQuery.dir = sortDir;
     router.replace({ query: newQuery }, undefined, { shallow: true });
     // router・version は依存に含めない（フィルタ状態の変化だけで反映するため）。router を含めると replace 自身の変化で再実行されるループになる。
-     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [committedSearch, difficulties, sortKey, sortDir]);
 
   const { songs, isLoading, isError } = useSongList(version);
@@ -105,17 +105,11 @@ export function useSongListFilter() {
     });
   }, []);
 
-  const handleSortClick = useCallback(
-    (key: SortKey) => {
-      if (sortKey === key) {
-        setSortDir((d) => (d === "asc" ? "desc" : "asc"));
-      } else {
-        setSortKey(key);
-        setSortDir("desc");
-      }
-    },
-    [sortKey],
-  );
+  /** 並び替えの対象を選ぶ。曲名は昇順、数値は大きい順から始める */
+  const changeSortKey = useCallback((key: SortKey) => {
+    setSortKey(key);
+    setSortDir(key === "title" ? "asc" : "desc");
+  }, []);
 
   const filteredSongs = useMemo(
     () =>
@@ -140,7 +134,8 @@ export function useSongListFilter() {
     toggleDifficulty,
     sortKey,
     sortDir,
-    handleSortClick,
+    setSortKey: changeSortKey,
+    setSortDir,
     isLoading,
     isError,
     filteredSongs,

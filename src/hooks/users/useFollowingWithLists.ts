@@ -1,7 +1,7 @@
 import { useUser } from "@/contexts/users/UserContext";
 import { useAuthedSWRV2 } from "@/hooks/common/useAuthedSWRV2";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
-import { authFetch } from "@/utils/common/fetch";
+import { setFollowListMember } from "@/services/swr/follows/followLists";
 import { invalidateFollowListsCache } from "./followListsCache";
 import type { FollowingWithLists } from "@/types/users/followList";
 
@@ -29,24 +29,14 @@ export const useFollowingWithLists = (userId?: string | boolean) => {
 
   const addToList = async (listId: number, followingId: string) => {
     if (!fbUser) return;
-    const res = await authFetch(
-      `${API_V2_PREFIX}/users/${fbUser.uid}/follow-lists/${listId}/members/${followingId}`,
-      "PUT",
-      fbUser,
-    );
-    if (!res.ok) throw new Error("Failed to add to follow list");
+    await setFollowListMember(fbUser, listId, followingId, true);
     // メンバー数(useFollowListsの一覧)側も合わせて再検証する
     await invalidateFollowListsCache(fbUser.uid);
   };
 
   const removeFromList = async (listId: number, followingId: string) => {
     if (!fbUser) return;
-    const res = await authFetch(
-      `${API_V2_PREFIX}/users/${fbUser.uid}/follow-lists/${listId}/members/${followingId}`,
-      "DELETE",
-      fbUser,
-    );
-    if (!res.ok) throw new Error("Failed to remove from follow list");
+    await setFollowListMember(fbUser, listId, followingId, false);
     await invalidateFollowListsCache(fbUser.uid);
   };
 

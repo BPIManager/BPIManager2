@@ -4,7 +4,7 @@ import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/aren
 const CLASSES = ["A1", "A2", "A3", "A4", "A5", "B1", "B2", "B3", "B4", "B5"];
 
 const meta = {
-  title: "Value/ArenaClassBadge",
+  title: "IIDX/ArenaClassBadge",
   component: ArenaClassBadge,
   args: { arenaClass: "A1" },
 } satisfies Meta<typeof ArenaClassBadge>;

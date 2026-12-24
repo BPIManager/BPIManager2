@@ -2,6 +2,7 @@ import type { NextApiRequest } from "next";
 import { rivalPairwiseRepo } from "@/lib/db/aggregates/rivalScores/pairwise";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
+import { invalidQuery } from "@/middlewares/api/validationError";
 import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { rivalScoreDetailQuerySchema } from "@/schemas/rivals/rivalId/scores/query";
 
@@ -12,7 +13,7 @@ export async function handleRivalScoreDetail(
   const parsed = rivalScoreDetailQuerySchema.safeParse(req.query);
   if (!parsed.success) {
     return {
-      result: err(400, "Missing required parameters"),
+      result: invalidQuery(parsed.error, rivalScoreDetailQuerySchema, "Missing required parameters"),
       targetUserId,
       viewerId: null,
     };

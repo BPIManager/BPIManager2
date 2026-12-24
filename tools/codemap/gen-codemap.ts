@@ -77,7 +77,6 @@ function routeUrl(file: string): string {
 
 function normalizeCallUrl(raw: string): string | null {
   const url = raw
-    .replace(/\$\{API_PREFIX\}/g, "/api/v1")
     .replace(/\$\{API_V2_PREFIX\}/g, "/api/v2")
     .replace(/\$\{[^}]*\}/g, "*")
     .split("?")[0]

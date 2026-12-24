@@ -47,7 +47,7 @@ class AllScoresListRepository {
     let query = db
       .selectFrom("allSongs as s")
       .innerJoin(
-        latestLogIdPerSongSubquery({
+        latestLogIdPerSongSubquery(db, {
           table: "allScores",
           userId,
           version,

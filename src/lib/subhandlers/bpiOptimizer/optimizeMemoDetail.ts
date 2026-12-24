@@ -1,6 +1,8 @@
 import type { NextApiRequest } from "next";
-import { bpiOptimizerRepo } from "@/lib/db/domains/bpiOptimizer/memos";
+import { optimizeGoalsRepo } from "@/lib/db/domains/bpiOptimizer/goals";
+import { updateOptimizeGoal } from "@/lib/db/orchestrators/optimizeGoals";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidBody } from "@/middlewares/api/validationError";
 import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import {
   createOptimizeMemoBodySchema,
@@ -14,7 +16,7 @@ export async function handleDeleteOptimizeMemo(
   const uid = authUidOf(req);
   const rid = String(req.query.memoId);
   try {
-    const success = await bpiOptimizerRepo.deleteMemo(uid, rid);
+    const success = await optimizeGoalsRepo.delete(uid, rid);
     if (!success) {
       return {
         result: err(404, "Memo not found"),
@@ -47,16 +49,13 @@ export async function handleUpdateOptimizeMemo(
   const parsed = createOptimizeMemoBodySchema.safeParse(req.body);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid request body",
-      ),
+      result: invalidBody(parsed.error, createOptimizeMemoBodySchema),
       targetUserId: uid,
       viewerId: uid,
     };
   }
   try {
-    const success = await bpiOptimizerRepo.updateMemo(
+    const success = await updateOptimizeGoal(
       uid,
       rid,
       parsed.data.targetBpi,
@@ -93,16 +92,13 @@ export async function handleRenameOptimizeMemo(
   const parsed = renameOptimizeMemoBodySchema.safeParse(req.body);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid request body",
-      ),
+      result: invalidBody(parsed.error, renameOptimizeMemoBodySchema),
       targetUserId: uid,
       viewerId: uid,
     };
   }
   try {
-    const success = await bpiOptimizerRepo.renameMemo(
+    const success = await optimizeGoalsRepo.rename(
       uid,
       rid,
       parsed.data.name,

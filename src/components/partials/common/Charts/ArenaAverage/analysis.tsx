@@ -9,9 +9,10 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import BpiRankingList from "./BpiRankingList";
 import BpiHistogram from "./BpiHistogram";
 import CategoryBpiComparison from "./CategoryBpiComparison";
-import StatTile from "@/components/ui/complex/data/stat-tile/stat-tile";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 
 interface ArenaAnalysisProps {
   data: ArenaAverageData[];
@@ -47,7 +48,7 @@ const ArenaAnalysis = ({
 
   if (songsWithArenaBpi.length === 0) {
     return (
-      <Flex direction="col" gap={6}>
+      <Flex direction="col" gap={4}>
         <RadarCategoryFilter
           selectedCategories={selectedCategories}
           onToggle={onCategoryToggle}
@@ -67,28 +68,32 @@ const ArenaAnalysis = ({
   }
 
   return (
-    <Flex direction="col" gap={6}>
+    <Flex direction="col" gap={4}>
       <RadarCategoryFilter
         selectedCategories={selectedCategories}
         onToggle={onCategoryToggle}
         idPrefix="radar-cat"
       />
 
-      <Grid cols={{ base: 1, sm: 3 }} gap={3}>
-        <StatTile
-          label={t("arenaAnalysis.avgTotalBpi")}
-          value={totalBpi !== null ? totalBpi.toFixed(2) : "-"}
-          tone="primary"
+      <DashCard hue="arena">
+        <CardLead
+          title={t("arenaAnalysis.avgTotalBpi")}
+          figure={{
+            value: totalBpi !== null ? totalBpi.toFixed(2) : "-",
+            label: rank,
+            aside: [
+              {
+                label: t("arenaAnalysis.avgSongBpi"),
+                value: avgBpi !== null ? avgBpi.toFixed(2) : "-",
+              },
+              {
+                label: t("arenaAnalysis.avgScoreRate"),
+                value: avgRate !== null ? `${avgRate.toFixed(1)}%` : "-",
+              },
+            ],
+          }}
         />
-        <StatTile
-          label={t("arenaAnalysis.avgSongBpi")}
-          value={avgBpi !== null ? avgBpi.toFixed(2) : "-"}
-        />
-        <StatTile
-          label={t("arenaAnalysis.avgScoreRate")}
-          value={avgRate !== null ? `${avgRate.toFixed(1)}%` : "-"}
-        />
-      </Grid>
+      </DashCard>
 
       <BpiScatterChart
         rank={rank}
@@ -100,7 +105,7 @@ const ArenaAnalysis = ({
         userLoading={userLoading}
       />
 
-      <Grid cols={{ base: 1, lg: 2 }} gap={6}>
+      <Grid cols={{ base: 1, lg: 2 }} gap={4}>
         <BpiRankingList
           title={t("arenaAnalysis.topSongs")}
           songs={topSongs}

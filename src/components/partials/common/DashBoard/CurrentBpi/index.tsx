@@ -1,5 +1,6 @@
 "use client";
 
+import { MIN_GAP } from "@/lib/bpi/gapCauses";
 import { useState, useMemo } from "react";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import {
@@ -7,6 +8,7 @@ import {
   useActiveDates,
 } from "@/hooks/stats/useCurrentTotalBpi";
 import { useTotalBpiHistory } from "@/hooks/stats/useTotalBPIHistory";
+import { useHeldData } from "@/hooks/common/useHeldData";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
 import {
   resolveTotalBpiScope,
@@ -46,11 +48,16 @@ const CurrentBpiSection = ({ userId }: { userId: string }) => {
   const historicalVersion = compareVersion || version;
 
   const scope = resolveTotalBpiScope(levels, diffs);
-  const { stats: currentStats, isLoading } = useTotalBpiStats(
+  const { stats: latestStats, isLoading } = useTotalBpiStats(
     userId,
     version,
     undefined,
     scope,
+  );
+  const { data: currentStats, isStale } = useHeldData(
+    latestStats,
+    isLoading,
+    userId,
   );
   const { dates: activeDates, isLoading: isActiveDatesLoading } =
     useActiveDates(userId, historicalVersion);
@@ -78,13 +85,28 @@ const CurrentBpiSection = ({ userId }: { userId: string }) => {
       ratchetGroupBy,
     );
 
+  const { history } = useTotalBpiHistory(userId, version, scope);
+  const trail = useMemo(
+    () =>
+      history?.map((d) => ({
+        time: new Date(d.date).getTime(),
+        bpi: d.totalBpi,
+      })),
+    [history],
+  );
+
+  const latest = history?.[history.length - 1];
+  const hasGap = !!latest && latest.totalBpi - latest.rawTotalBpi >= MIN_GAP;
+
   return (
     <CurrentBpiCard
+      trail={trail}
       scopeLabel={totalBpiScopeLabel(scope)}
       currentStats={currentStats}
       activeDates={activeDates}
       isActiveDatesLoading={isActiveDatesLoading}
-      isLoading={isLoading}
+      isLoading={isLoading && !isStale}
+      isStale={isStale}
       selectedDate={selectedDate}
       onDateSelect={setSelectedDate}
       historicalComparison={{
@@ -100,6 +122,7 @@ const CurrentBpiSection = ({ userId }: { userId: string }) => {
         isLoading: isRatchetHistoryLoading,
         groupBy: ratchetGroupBy,
         onGroupByChange: setRatchetGroupBy,
+        hasGap,
       }}
     />
   );

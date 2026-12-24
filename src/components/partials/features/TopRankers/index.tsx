@@ -1,7 +1,6 @@
 "use client";
 
 import { useRouter } from "next/router";
-import { HelpCircle } from "lucide-react";
 import { useMemo, useRef } from "react";
 import {
   Select,
@@ -18,12 +17,6 @@ import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTopRankersSummary } from "@/hooks/topRankers/useTopRankers";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import SummaryTable from "./SummaryTable";
 import TopRankersList from "./List";
@@ -34,7 +27,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
-import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 
 const TopRankersContent = ({
   userId,
@@ -47,7 +40,7 @@ const TopRankersContent = ({
   const { t } = useTranslation();
   const { summary, error, isLoading } = useTopRankersSummary(userId);
 
-  const listRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const rows = useMemo(() => summarizeByArea(summary?.counts ?? []), [summary]);
 
   // 同じバージョンに全国と県別の両方があるため、一覧は選択中の1エリア分だけを出す。
@@ -96,54 +89,35 @@ const TopRankersContent = ({
 
   return (
     <Flex direction="col" gap={4}>
-      <DashCard as="section" padding="lg" gap={3}>
-        <Flex
-          as="h2"
-          align="center"
-          gap={1.5}
-          textStyle="heading"
-          tone="default"
-        >
-          {t("topRankers.summary.title")}
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <TextLink
-                  variant="quiet"
-                  as="button"
-                  type="button"
-                  aria-label={t("topRankers.help.source")}
-                  tone="muted"
-                >
-                  <Box as={HelpCircle} h={4} w={4} />
-                </TextLink>
-              </TooltipTrigger>
-              <Box
-                asChild
-                maxW={72}
-                direction="col"
-                align="start"
-                gap={1.5}
-                textAlign="left"
-              >
-                <TooltipContent side="bottom">
-                  {(
-                    [
-                      "topRankers.help.source",
-                      "topRankers.help.matching",
-                      "topRankers.help.duplicate",
-                      "topRankers.help.notShown",
-                    ] as const
-                  ).map((key) => (
-                    <Text key={key} display="block">
-                      ・{t(key)}
-                    </Text>
-                  ))}
-                </TooltipContent>
-              </Box>
-            </Tooltip>
-          </TooltipProvider>
-        </Flex>
+      <DashCard as="section" hue="rank" gap={3}>
+        <CardLead
+          title={t("topRankers.summary.title")}
+          help={
+            <>
+              {" "}
+              {(
+                [
+                  "topRankers.help.source",
+                  "topRankers.help.matching",
+                  "topRankers.help.duplicate",
+                  "topRankers.help.notShown",
+                ] as const
+              ).map((key) => (
+                <Text key={key} display="block">
+                  ・{t(key)}
+                </Text>
+              ))}
+            </>
+          }
+          figure={
+            rows[0] && {
+              value: String(rows[0].total),
+              unit: t("topRankers.summary.unit"),
+              label: getTopRankerAreaName(rows[0].areaId),
+              sub: getVersionNameFromNumber(rows[0].bestVersion),
+            }
+          }
+        />
         <SummaryTable
           rows={rows}
           currentVersion={version}
@@ -155,7 +129,7 @@ const TopRankersContent = ({
         />
       </DashCard>
 
-      <DashCard as="section" ref={listRef} padding="lg" gap={4}>
+      <Flex as="section" ref={listRef} direction="col" gap={2}>
         <Grid cols={{ base: 1, sm: 2 }} gap={3}>
           <Flex minW={0} direction="col" gap={1}>
             <Text as="label" textStyle="label" tone="muted">
@@ -206,7 +180,7 @@ const TopRankersContent = ({
         ) : (
           <TopRankersList userId={userId} version={version} areaId={areaId} />
         )}
-      </DashCard>
+      </Flex>
     </Flex>
   );
 };

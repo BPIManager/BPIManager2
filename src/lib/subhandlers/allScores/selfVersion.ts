@@ -4,6 +4,7 @@ import { allScoresSelfRivalRepo } from "@/lib/db/aggregates/allScores/selfAndRiv
 import { targetOf } from "@/lib/subhandlers/shared";
 import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidQuery } from "@/middlewares/api/validationError";
 import type { AccessResult } from "@/middlewares/api/withApi";
 import { selfVersionComparisonQuerySchema } from "@/schemas/scores/query";
 
@@ -18,10 +19,7 @@ export async function handleAllScoresSelfVersion(
   const parsed = selfVersionComparisonQuerySchema.safeParse(req.query);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid query parameters",
-      ),
+      result: invalidQuery(parsed.error, selfVersionComparisonQuerySchema),
       targetUserId,
       viewerId,
     };

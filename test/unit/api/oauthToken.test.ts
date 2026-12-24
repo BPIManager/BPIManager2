@@ -82,6 +82,14 @@ describe("POST /api/oauth/token", () => {
     expect(repo.consumeAuthorizationCode).not.toHaveBeenCalled();
   });
 
+  it("認可コードの発行後に削除されたクライアントには発行しないこと", async () => {
+    repo.findClientById.mockResolvedValue(null);
+    const res = await call({ client_id: "c1" });
+    expect(res.statusCode).toBe(401);
+    expect(repo.consumeAuthorizationCode).not.toHaveBeenCalled();
+    expect(repo.createAccessToken).not.toHaveBeenCalled();
+  });
+
   it("PKCE が一致しないとき、認可コードを消費しないこと", async () => {
     const res = await call({ client_id: "c1", code_verifier: "x".repeat(43) });
     expect(res.statusCode).toBe(400);

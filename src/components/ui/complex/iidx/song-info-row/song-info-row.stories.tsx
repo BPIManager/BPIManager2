@@ -6,7 +6,7 @@ import SongInfoRow, {
 } from "@/components/ui/complex/iidx/song-info-row/song-info-row";
 
 const meta = {
-  title: "Value/SongInfoRow",
+  title: "IIDX/SongInfoRow",
   component: SongInfoRow,
   args: {
     title: "Verflucht",
@@ -54,4 +54,9 @@ export const Practice: Story = {
     ),
     trailing: <SongInfoTag>主な要素</SongInfoTag>,
   },
+};
+
+/** 並び替え中の要素を大きく出す */
+export const Figure: Story = {
+  args: { figure: { label: "縦連", value: "42%" } },
 };

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import BpiChip from "@/components/ui/complex/iidx/bpi-chip/bpi-chip";
 
 const meta = {
-  title: "Value/BpiChip",
+  title: "IIDX/BpiChip",
   component: BpiChip,
   args: { bpi: 42.18 },
 } satisfies Meta<typeof BpiChip>;

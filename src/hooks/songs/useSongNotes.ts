@@ -3,9 +3,14 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { User as FirebaseUser } from "firebase/auth";
-import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
-import { authFetch } from "@/utils/common/fetch";
-import { fetcherV2, unwrapApiResponse } from "@/services/swr/fetchV2";
+import { fetcherV2 } from "@/services/swr/fetchV2";
+import {
+  createSongNote,
+  deleteSongNote,
+  setSongNoteUpvote,
+  songNotesUrl,
+  updateSongNote,
+} from "@/services/swr/songs/songNotes";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
 
 export interface SongNote {
@@ -28,7 +33,7 @@ export function useSongNotes(songId: number | null, fbUser: FirebaseUser | null)
   const { t } = useTranslation();
   const [sort, setSort] = useState<SongNoteSort>("latest");
 
-  const base = `${API_V2_PREFIX}/songs/${songId}/notes`;
+  const base = songNotesUrl(songId);
   const url = `${base}?sort=${sort}`;
   // キャッシュキーにはFirebase Userオブジェクト全体でなくuidのみを使う
   const swrKey: [string, string | null] | null = songId === null ? null : [url, fbUser?.uid ?? null];
@@ -43,29 +48,17 @@ export function useSongNotes(songId: number | null, fbUser: FirebaseUser | null)
   );
 
   async function createNote(body: string, spot?: SongNoteSpot): Promise<void> {
-    const res = await authFetch(base, "POST", fbUser, { body, ...spot });
-    if (!res.ok) throw new Error("Failed to create note");
+    await createSongNote(fbUser, songId, body, spot);
     await mutate();
   }
 
   async function updateNote(noteId: number, body: string): Promise<void> {
-    const res = await authFetch(
-      `${base}/${noteId}`,
-      "PATCH",
-      fbUser,
-      { body },
-    );
-    if (!res.ok) throw new Error("Failed to update note");
+    await updateSongNote(fbUser, songId, noteId, body);
     await mutate();
   }
 
   async function deleteNote(noteId: number): Promise<void> {
-    const res = await authFetch(
-      `${base}/${noteId}`,
-      "DELETE",
-      fbUser,
-    );
-    if (!res.ok) throw new Error("Failed to delete note");
+    await deleteSongNote(fbUser, songId, noteId);
     await mutate();
   }
 
@@ -73,19 +66,18 @@ export function useSongNotes(songId: number | null, fbUser: FirebaseUser | null)
     noteId: number,
     currentlyUpvoted: boolean,
   ): Promise<void> {
-    const method = currentlyUpvoted ? "DELETE" : "POST";
-    const res = await authFetch(
-      `${base}/${noteId}/upvote`,
-      method,
-      fbUser,
-    );
-    if (!res.ok) {
+    let upvoteCount: number;
+    try {
+      ({ upvoteCount } = await setSongNoteUpvote(
+        fbUser,
+        songId,
+        noteId,
+        !currentlyUpvoted,
+      ));
+    } catch {
       toast.error(t("songDetail.notes.upvoteFailed"));
       return;
     }
-    const { upvoteCount } = await unwrapApiResponse<{ upvoteCount: number }>(
-      res,
-    );
     const apply = (prev: SongNote[] | undefined) =>
       prev?.map((n) =>
         n.id === noteId ? { ...n, upvoted: !currentlyUpvoted, upvoteCount } : n,

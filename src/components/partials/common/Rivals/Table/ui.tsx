@@ -1,22 +1,18 @@
 "use client";
 
-import { Fragment } from "react";
-
 import { SongWithRival, TargetComparison } from "@/types/songs/score";
-import LampBar from "@/components/ui/complex/iidx/lamp-bar/lamp-bar";
 import DifficultyChip from "@/components/ui/complex/iidx/difficulty-chip/difficulty-chip";
 import { clickableProps } from "@/utils/common/clickableProps";
+import ScoreLine from "@/components/partials/common/Rivals/ScoreLine";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
-import SongTendencyBar from "@/components/partials/common/Songs/SongTendencyBar";
+import SongTendencyBar from "@/components/ui/complex/iidx/song-tendency-bar/song-tendency-bar";
 
-const f = (val: number | null | undefined, p?: number) => {
-  if (val === null || val === undefined || !Number.isFinite(val)) return "---";
-  return p !== undefined ? val.toFixed(p) : val.toString();
-};
+const signed = (v: number, digits = 0) =>
+  `${v > 0 ? "+" : ""}${v.toFixed(digits)}`;
 
 const SongInfo = ({ song }: { song: SongWithRival }) => (
   <Flex direction="col" align="start" gap={1} minW={0} w="full">
@@ -34,160 +30,6 @@ const SongInfo = ({ song }: { song: SongWithRival }) => (
   </Flex>
 );
 
-interface DiffBoxProps {
-  exDiff: number | null;
-  bpiDiff: number | null;
-}
-
-const DiffBox = ({ exDiff, bpiDiff }: DiffBoxProps) => {
-  const hasDiff = exDiff !== null && Number.isFinite(exDiff);
-  return (
-    <Flex
-      direction="col"
-      align="center"
-      justify="center"
-      gap={0}
-      dim={!hasDiff ? "max" : undefined}
-    >
-      <Text textStyle="label" tone="subtle">
-        DIFF
-      </Text>
-      <Text
-        textStyle="bodyStrong"
-        tone={
-          (exDiff ?? 0) > 0 ? "success" : (exDiff ?? 0) < 0 ? "danger" : "muted"
-        }
-      >
-        {(exDiff ?? 0) > 0 ? `+${exDiff}` : (exDiff ?? "---")}
-      </Text>
-      <Text
-        textStyle="label"
-        tone={
-          (bpiDiff ?? 0) > 0
-            ? "success"
-            : (bpiDiff ?? 0) < 0
-              ? "danger"
-              : "subtle"
-        }
-      >
-        {(bpiDiff ?? 0) > 0
-          ? `+${bpiDiff!.toFixed(2)}`
-          : (bpiDiff?.toFixed(2) ?? "---")}
-      </Text>
-    </Flex>
-  );
-};
-
-interface ScoreBoxProps {
-  label: string;
-  ex: number | null;
-  bpi: number | null;
-  clearState: string | null;
-  colorClass?: string;
-  isRival?: boolean;
-}
-
-const ScoreBox = ({
-  label,
-  ex,
-  bpi,
-  clearState,
-  colorClass,
-  isRival,
-}: ScoreBoxProps) => {
-  return (
-    <Surface
-      variant="ghost"
-      shape="square"
-      display="flex"
-      gap={1}
-      position="relative"
-      direction="col"
-      justify="center"
-      padX="lg"
-      align={isRival ? "start" : "end"}
-    >
-      <LampBar
-        clearState={clearState}
-        placement={isRival ? "edgeLeft" : "edgeRight"}
-      />
-
-      <Text textStyle="label" className={colorClass}>
-        {label}
-      </Text>
-      <Flex align="baseline" gap={4} numeric>
-        <Flex direction="col" align={isRival ? "start" : "end"}>
-          <Text textStyle="caption" tone="muted">
-            EX
-          </Text>
-          <Text textStyle="heading" tone="default">
-            {f(ex)}
-          </Text>
-        </Flex>
-        <Flex direction="col" align={isRival ? "start" : "end"}>
-          <Text textStyle="caption" tone="muted">
-            BPI
-          </Text>
-          <Text textStyle="heading" tone="default">
-            {f(bpi, 2)}
-          </Text>
-        </Flex>
-      </Flex>
-    </Surface>
-  );
-};
-
-interface MobileScoreViewProps {
-  label: string;
-  ex: number | null;
-  bpi: number | null;
-  clearState: string | null;
-  align?: string;
-}
-
-const MobileScoreView = ({
-  label,
-  ex,
-  bpi,
-  clearState,
-  align,
-}: MobileScoreViewProps) => {
-  return (
-    <Flex
-      direction="col"
-      gap={1}
-      flex={1}
-      minW={0}
-      align={align === "end" ? "end" : "start"}
-    >
-      <Flex align="center" gap={2}>
-        <LampBar clearState={clearState} placement="inline" />
-        <Text textStyle="label" tone={label === "YOU" ? "primary" : "warning"}>
-          {label}
-        </Text>
-      </Flex>
-      <Flex gap={0.5} direction="col" align={align === "end" ? "end" : "start"}>
-        <Text textStyle="heading" numeric tone="default">
-          {f(ex)}
-        </Text>
-        <Text textStyle="caption" numeric tone="muted">
-          {f(bpi, 1)}
-        </Text>
-      </Flex>
-    </Flex>
-  );
-};
-
-const DESKTOP_YOU_COL = "140px";
-const DESKTOP_TARGET_COLS = "100px 140px";
-const MOBILE_TARGET_COLS = "80px minmax(0,1fr)";
-
-/** ターゲット数に応じた、行の最小幅(px)。これより画面が狭いと呼び出し側で横スクロールさせる */
-export const rivalRowMinWidth = (targetCount: number) => ({
-  desktop: 180 + 140 + 240 * targetCount,
-  mobile: 120 + 120 * targetCount + 80 * targetCount,
-});
-
 const RivalSongItem = ({
   song,
   onClick,
@@ -195,93 +37,67 @@ const RivalSongItem = ({
 }: {
   song: SongWithRival;
   onClick: () => void;
-  /** 複数ターゲット比較時の各ターゲット名（2件以上で RIVAL1, RIVAL2... 表示になる） */
+  /** 複数ターゲット比較時の各ターゲット名。1 件以下なら RIVAL と出す */
   labels?: string[];
 }) => {
   const isMulti = !!labels && labels.length > 1 && !!song.targets;
   const comparisons: TargetComparison[] = isMulti
     ? song.targets!
     : [{ rival: song.rival, exDiff: song.exDiff, bpiDiff: song.bpiDiff }];
-  const labelOf = (i: number) => (isMulti ? `RIVAL${i + 1}` : "RIVAL");
-  const desktopCols = `minmax(180px,1fr) ${DESKTOP_YOU_COL}${comparisons.map(() => ` ${DESKTOP_TARGET_COLS}`).join("")}`;
-  const mobileCols = `minmax(0,1fr)${comparisons.map(() => ` ${MOBILE_TARGET_COLS}`).join("")}`;
 
   return (
     <Surface
       {...clickableProps(onClick)}
-      variant="striped"
+      variant="plain"
       interactive
-      group
-      position="relative"
+      display="flex"
+      direction="col"
+      gap={2}
+      padding="md"
       w="full"
     >
-      <Box
-        display={{ base: "hidden", lg: "grid" }}
-        h={17}
-        align="stretch"
-        style={{ gridTemplateColumns: desktopCols }}
-      >
-        <Flex align="center" padX="lg" minW={0}>
+      <Grid cols={{ base: 1, lg: 2 }} gapX={8} gapY={2} align="center">
+        <Flex align="center" justify="between" gap={3}>
           <SongInfo song={song} />
+          {!isMulti && song.exDiff != null && Number.isFinite(song.exDiff) && (
+            <Flex direction="col" align="end" shrink={0} numeric>
+              <Text
+                textStyle="display"
+                tone={song.exDiff >= 0 ? "primary" : "default"}
+              >
+                {signed(song.exDiff)}
+              </Text>
+              {song.bpiDiff != null && Number.isFinite(song.bpiDiff) && (
+                <Text textStyle="label" tone="muted">
+                  BPI {signed(song.bpiDiff, 2)}
+                </Text>
+              )}
+            </Flex>
+          )}
         </Flex>
-        <ScoreBox
-          label="YOU"
-          ex={song.exScore}
-          bpi={song.bpi ?? null}
-          clearState={song.clearState}
-          colorClass="text-bpim-primary"
-        />
-        {comparisons.map((c, i) => (
-          <Fragment key={i}>
-            <DiffBox exDiff={c.exDiff ?? null} bpiDiff={c.bpiDiff ?? null} />
-            <ScoreBox
-              label={labelOf(i)}
-              ex={c.rival?.exScore ?? null}
-              bpi={c.rival?.bpi ?? null}
-              clearState={c.rival?.clearState ?? null}
-              colorClass="text-bpim-warning"
-              isRival
-            />
-          </Fragment>
-        ))}
-      </Box>
-
-      <Box
-        display={{ base: "flex", lg: "hidden" }}
-        direction="col"
-        gap={0}
-        padX="md"
-        padY="lg"
-      >
-        <Box>
-          <SongInfo song={song} />
-        </Box>
-        <Grid
-          align="center"
-          gap={2}
-          style={{ gridTemplateColumns: mobileCols }}
-        >
-          <MobileScoreView
+        <Flex direction="col" gap={1}>
+          <ScoreLine
             label="YOU"
+            tone="primary"
             ex={song.exScore}
-            bpi={song.bpi ?? null}
+            bpi={song.bpi}
             clearState={song.clearState}
-            align="start"
+            withDiff={isMulti}
           />
           {comparisons.map((c, i) => (
-            <Fragment key={i}>
-              <DiffBox exDiff={c.exDiff ?? null} bpiDiff={c.bpiDiff ?? null} />
-              <MobileScoreView
-                label={labelOf(i)}
-                ex={c.rival?.exScore ?? null}
-                bpi={c.rival?.bpi ?? null}
-                clearState={c.rival?.clearState ?? null}
-                align="end"
-              />
-            </Fragment>
+            <ScoreLine
+              key={i}
+              label={isMulti ? `RIVAL${i + 1} ${labels[i]}` : "RIVAL"}
+              tone="warning"
+              ex={c.rival?.exScore}
+              bpi={c.rival?.bpi}
+              clearState={c.rival?.clearState}
+              withDiff={isMulti}
+              diff={isMulti ? { ex: c.exDiff, bpi: c.bpiDiff } : undefined}
+            />
           ))}
-        </Grid>
-      </Box>
+        </Flex>
+      </Grid>
       {song.tendency && (
         <Box container>
           <SongTendencyBar

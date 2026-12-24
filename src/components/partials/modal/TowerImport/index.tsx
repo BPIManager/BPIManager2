@@ -38,6 +38,7 @@ const TowerImportModal = ({ isOpen, onClose, version, onImported }: Props) => {
       size="xl"
     >
       <TowerImportView
+        stacked
         csvData={csvData}
         setCsvData={setCsvData}
         selectedVersion={selectedVersion}

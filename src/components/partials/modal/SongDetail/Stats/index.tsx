@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/router";
+import { useListQuery } from "@/contexts/songs/ListQueryContext";
 import { useUser } from "@/contexts/users/UserContext";
 import { useArenaAveragesForSong } from "@/hooks/metrics/useArenaAveragesForSong";
 import { useRivalScoresForSong } from "@/hooks/metrics/useRivalScoresForSong";
@@ -23,7 +23,7 @@ interface StatsTabProps {
 
 const StatsTab = ({ song, compare }: StatsTabProps) => {
   const { t, tFormat } = useTranslation();
-  const router = useRouter();
+  const { query } = useListQuery();
   const { user } = useUser();
 
   const [selectedRef, setSelectedRef] = useState<string>(() => {
@@ -74,7 +74,7 @@ const StatsTab = ({ song, compare }: StatsTabProps) => {
     if (effectiveRef === "rival-avg") return rivalAvgScore ?? undefined;
     if (effectiveRef === "rival-top") return rivalTopScore ?? undefined;
     if (effectiveRef === "personal-best")
-      return personalBest?.version !== router.query.version
+      return personalBest?.version !== query.version
         ? (personalBest?.score ?? undefined)
         : undefined;
     if (!arenaAverages) return undefined;
@@ -86,7 +86,7 @@ const StatsTab = ({ song, compare }: StatsTabProps) => {
     rivalAvgScore,
     rivalTopScore,
     personalBest,
-    router.query.version,
+    query.version,
   ]);
 
   const refLabel = useMemo(() => {

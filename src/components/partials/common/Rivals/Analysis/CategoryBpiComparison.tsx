@@ -29,7 +29,8 @@ const CategoryBpiComparison = ({
       <DashCard gap={3}>
         <CardHeader
           title={t("arenaAnalysis.categoryComparison")}
-          description={<>{t("arenaAnalysis.categoryDesc")}</>}
+          inline
+          help={t("arenaAnalysis.categoryDesc")}
         />
         <Flex direction="col" gap={3}>
           {stats.map(({ cat, myTotal, rivalTotal, songCount }) => {
@@ -66,29 +67,16 @@ const CategoryBpiComparison = ({
                       ({songCount}曲)
                     </Text>
                   </Flex>
-                  <Flex align="center" gap={3} textStyle="body" numeric>
-                    <Text tone="muted">
-                      {t("arenaAnalysis.mine")}:{" "}
-                      <Text textStyle="strong" tone="primary">
-                        {myTotal !== null ? myTotal.toFixed(2) : "-"}
-                      </Text>
+                  {diff !== null && (
+                    <Text
+                      textStyle="heading"
+                      numeric
+                      tone={diff >= 0 ? "success" : "danger"}
+                    >
+                      {diff >= 0 ? "+" : ""}
+                      {diff.toFixed(2)}
                     </Text>
-                    <Text tone="muted">
-                      {rivalName ?? t("rivals.analysis.rival")}:{" "}
-                      <Text textStyle="strong" tone="warning">
-                        {rivalTotal !== null ? rivalTotal.toFixed(2) : "-"}
-                      </Text>
-                    </Text>
-                    {diff !== null && (
-                      <Text
-                        textStyle="strong"
-                        tone={diff >= 0 ? "success" : "danger"}
-                      >
-                        {diff >= 0 ? "+" : ""}
-                        {diff.toFixed(2)}
-                      </Text>
-                    )}
-                  </Flex>
+                  )}
                 </Flex>
                 <Swatch
                   display="flex"
@@ -126,33 +114,23 @@ const CategoryBpiComparison = ({
                     shape="bar"
                   />
                 </Swatch>
+                <Flex justify="between" gap={2} textStyle="body" numeric>
+                  <Text tone="muted">
+                    {t("arenaAnalysis.mine")}{" "}
+                    <Text textStyle="strong" tone="default">
+                      {myTotal !== null ? myTotal.toFixed(2) : "-"}
+                    </Text>
+                  </Text>
+                  <Text minW={0} truncate tone="muted">
+                    {rivalName ?? t("rivals.analysis.rival")}{" "}
+                    <Text textStyle="strong" tone="default">
+                      {rivalTotal !== null ? rivalTotal.toFixed(2) : "-"}
+                    </Text>
+                  </Text>
+                </Flex>
               </Flex>
             );
           })}
-        </Flex>
-        <Flex align="center" gap={4} textStyle="caption" tone="muted">
-          <Flex as="span" align="center" gap={1}>
-            <Swatch
-              display="inline-block"
-              h={2}
-              w={4}
-              paint="primary"
-              shape="bar"
-              dim="light"
-            />
-            {t("arenaAnalysis.mine")}
-          </Flex>
-          <Flex as="span" align="center" gap={1}>
-            <Swatch
-              display="inline-block"
-              h={2}
-              w={4}
-              paint="primary"
-              shape="bar"
-              dim="strong"
-            />
-            {rivalName ?? t("rivals.analysis.rival")}
-          </Flex>
         </Flex>
       </DashCard>
     </Flex>

@@ -1,7 +1,6 @@
 import type { User as FirebaseUser } from "firebase/auth";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
-import { authFetch } from "@/utils/common/fetch";
-import { unwrapApiResponse } from "@/services/swr/fetchV2";
+import { mutateV2 } from "@/services/swr/fetchV2";
 import type { AnalyticsTarget } from "@/types/analytics";
 import type { RankingTabSetting } from "@/types/analytics/saved";
 
@@ -15,22 +14,12 @@ export const rankingTabsUrl = (userId: string) =>
 const toPlainTargets = (targets: AnalyticsTarget[]): AnalyticsTarget[] =>
   targets.map(({ kind, param, version, label }) => ({ kind, param, version, label }));
 
-async function send<T>(
-  url: string,
-  method: string,
-  fbUser: FirebaseUser,
-  body?: unknown,
-): Promise<T> {
-  const res = await authFetch(url, method, fbUser, body);
-  return unwrapApiResponse<T>(res);
-}
-
 export const createSavedComparison = (
   fbUser: FirebaseUser,
   name: string,
   targets: AnalyticsTarget[],
 ) =>
-  send<{ id: number }>(savedComparisonsUrl(fbUser.uid), "POST", fbUser, {
+  mutateV2<{ id: number }>(savedComparisonsUrl(fbUser.uid), "POST", fbUser, {
     name,
     targets: toPlainTargets(targets),
   });
@@ -39,12 +28,12 @@ export const renameSavedComparison = (
   fbUser: FirebaseUser,
   id: number,
   name: string,
-) => send(`${savedComparisonsUrl(fbUser.uid)}/${id}`, "PATCH", fbUser, { name });
+) => mutateV2(`${savedComparisonsUrl(fbUser.uid)}/${id}`, "PATCH", fbUser, { name });
 
 export const deleteSavedComparison = (fbUser: FirebaseUser, id: number) =>
-  send(`${savedComparisonsUrl(fbUser.uid)}/${id}`, "DELETE", fbUser);
+  mutateV2(`${savedComparisonsUrl(fbUser.uid)}/${id}`, "DELETE", fbUser);
 
 export const saveRankingTabs = (
   fbUser: FirebaseUser,
   tabs: RankingTabSetting[],
-) => send(rankingTabsUrl(fbUser.uid), "PUT", fbUser, { tabs });
+) => mutateV2(rankingTabsUrl(fbUser.uid), "PUT", fbUser, { tabs });

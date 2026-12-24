@@ -1,4 +1,5 @@
-import { db } from "@/lib/db";
+import type { QueryCreator } from "kysely";
+import type { Database } from "@/types/db";
 
 import { LatestScoreTable } from "@/lib/db/shared/latestScore/types";
 
@@ -8,6 +9,7 @@ import { LatestScoreTable } from "@/lib/db/shared/latestScore/types";
  */
 
 export function baseLatestLogIdPerSongQuery(
+  db: QueryCreator<Database>,
   table: LatestScoreTable,
   userId: string,
   version?: string,
@@ -28,12 +30,15 @@ export function baseLatestLogIdPerSongQuery(
  * 1ユーザー×バージョンの「曲ごとの最新 logId」を集計するサブクエリ（songId・maxLogId の2列）。
  * logId はテーブル内で一意なため、通常は maxLogId のみで結合できる。
  *
+ * @param db - Kysely の接続またはトランザクション
  * @param params.table - 対象テーブル（scores | allScores）
  * @param params.userId - 対象ユーザー ID（固定1人）
  * @param params.version - バージョン番号（省略時はバージョン絞り込みなし）
  * @param params.extra - 追加の絞り込みを差し込むコールバック
  */
-export function latestLogIdPerSongSubquery(params: {
+export function latestLogIdPerSongSubquery(
+  db: QueryCreator<Database>,
+  params: {
   table: LatestScoreTable;
   userId: string;
   version?: string;
@@ -43,7 +48,7 @@ export function latestLogIdPerSongSubquery(params: {
 }) {
   const { table, userId, version, extra } = params;
 
-  let qb = baseLatestLogIdPerSongQuery(table, userId, version);
+  let qb = baseLatestLogIdPerSongQuery(db, table, userId, version);
   if (extra) {
     qb = extra(qb);
   }
@@ -52,6 +57,7 @@ export function latestLogIdPerSongSubquery(params: {
 }
 
 export function baseLatestLogIdPerSongScalarQuery(
+  db: QueryCreator<Database>,
   table: LatestScoreTable,
   userId: string,
   version: string,
@@ -67,12 +73,15 @@ export function baseLatestLogIdPerSongScalarQuery(
  * WHERE logId IN (...) で使う、単一ユーザー×バージョンの「曲ごとの最新 logId」（1列）のサブクエリ。
  * latestLogIdPerSongSubquery の IN 版で、集計内容は同一。
  *
+ * @param db - Kysely の接続またはトランザクション
  * @param params.table - 対象テーブル（scores | allScores）
  * @param params.userId - 対象ユーザー ID（固定1人）
  * @param params.version - バージョン番号
  * @param params.extra - 追加の絞り込みを差し込むコールバック
  */
-export function latestLogIdPerSongScalarSubquery(params: {
+export function latestLogIdPerSongScalarSubquery(
+  db: QueryCreator<Database>,
+  params: {
   table: LatestScoreTable;
   userId: string;
   version: string;
@@ -82,7 +91,7 @@ export function latestLogIdPerSongScalarSubquery(params: {
 }) {
   const { table, userId, version, extra } = params;
 
-  let qb = baseLatestLogIdPerSongScalarQuery(table, userId, version);
+  let qb = baseLatestLogIdPerSongScalarQuery(db, table, userId, version);
   if (extra) {
     qb = extra(qb);
   }

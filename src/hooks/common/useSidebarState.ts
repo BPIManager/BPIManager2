@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { safeGetItem, safeSetItem } from "@/utils/common/safeStorage";
 
 const KEY = "sidebar-pinned";
@@ -37,12 +37,34 @@ export function useSidebarPinned() {
   return [pinned, setPinned] as const;
 }
 
-/** サイドバーにマウスが乗っているか。サイドバーから遷移したときに開いた表示を保つ */
+/**
+ * サイドバーにマウスが乗っているか。遷移で作り直されても開いた表示を保つ
+ *
+ * 要素の mouseleave は、要素が作り直されたりウィンドウの外へ出たりすると届かないため、文書全体で見張る
+ * @returns 乗っているかと、サイドバーの要素に付ける ref
+ */
 export function useSidebarHovered() {
+  const ref = useRef<HTMLDivElement>(null);
   const hovered = useSyncExternalStore(
     hoveredStore.subscribe,
     hoveredStore.get,
     () => false,
   );
-  return [hovered, hoveredStore.set] as const;
+
+  useEffect(() => {
+    const onOver = (e: MouseEvent) =>
+      hoveredStore.set(!!ref.current?.contains(e.target as Node));
+    const close = () => hoveredStore.set(false);
+    const root = document.documentElement;
+    document.addEventListener("mouseover", onOver);
+    root.addEventListener("mouseleave", close);
+    window.addEventListener("blur", close);
+    return () => {
+      document.removeEventListener("mouseover", onOver);
+      root.removeEventListener("mouseleave", close);
+      window.removeEventListener("blur", close);
+    };
+  }, []);
+
+  return [hovered, ref] as const;
 }

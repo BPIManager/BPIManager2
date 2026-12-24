@@ -18,7 +18,7 @@ export default function CountBadge({
   return (
     <span
       className={cn(
-        "absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full px-1 font-mono text-2xs font-bold text-bpim-text ring-2 ring-bpim-bg",
+        "absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full px-1 font-num text-2xs font-bold text-bpim-text ring-2 ring-bpim-bg",
         tone === "danger" ? "bg-bpim-danger" : "bg-bpim-primary",
       )}
     >

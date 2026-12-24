@@ -68,7 +68,7 @@ const CustomPagination = ({
       justify="center"
       padY={isSticky ? undefined : "lg"}
     >
-      <Flex align="center" gap={2}>
+      <Flex align="center" gap={{ base: 0.5, sm: 2 }}>
         {onPageSizeChange && (
           <Box asChild numeric tone="default">
             <NativeSelect

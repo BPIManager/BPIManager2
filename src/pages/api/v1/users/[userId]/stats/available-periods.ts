@@ -3,10 +3,6 @@ import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
 import { handleStatsAvailablePeriods } from "@/lib/subhandlers/stats";
 import { writeV1Result } from "@/middlewares/api/apiResult";
 
-export interface AvailablePeriodsData {
-  months: string[]; // YYYY-MM, desc order
-}
-
 export default withUserApiHandler(
   (req, res) => {
     if (req.method !== "GET") {

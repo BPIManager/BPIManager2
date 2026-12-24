@@ -8,7 +8,3 @@ export const updateFollowListBodySchema = z
   .refine((v) => v.name !== undefined || v.isPublic !== undefined, {
     message: "name or isPublic is required",
   });
-
-export type UpdateFollowListBodyInput = z.output<
-  typeof updateFollowListBodySchema
->;

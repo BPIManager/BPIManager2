@@ -21,7 +21,7 @@ class allScoresRepository {
     return await (trx ?? db)
       .selectFrom("allScores")
       .innerJoin(
-        latestLogIdPerSongSubquery({
+        latestLogIdPerSongSubquery(db, {
           table: "allScores",
           userId,
           version,

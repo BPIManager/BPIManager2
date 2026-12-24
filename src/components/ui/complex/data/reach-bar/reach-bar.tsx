@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 export interface ReachBarProps {
@@ -8,6 +7,8 @@ export interface ReachBarProps {
   color: string;
   /** ライバル等の比べる側を薄く描く */
   faint?: boolean;
+  /** 太さ。行ごとに 1 本だけのときは lg にする */
+  size?: "sm" | "lg";
   /** 伸びはじめを遅らせる（秒）。上から順に伸ばす */
   delay?: number;
 }
@@ -17,9 +18,10 @@ export default function ReachBar({
   percent,
   color,
   faint = false,
+  size = "sm",
   delay = 0,
 }: ReachBarProps) {
-  const style: CSSProperties = {
+  const style = {
     width: `${percent}%`,
     backgroundColor: color,
     animationDelay: `${delay}s`,
@@ -28,7 +30,8 @@ export default function ReachBar({
     <div
       data-capture-no-anim=""
       className={cn(
-        "h-2.5 origin-left animate-[bpimBarInX_0.5s_ease-out_both] rounded-r-sm motion-reduce:animate-none",
+        "origin-left animate-[bpimBarInX_0.5s_ease-out_both] motion-reduce:animate-none",
+        size === "lg" ? "h-4 rounded-sm" : "h-3 rounded-sm",
         faint && "opacity-45",
       )}
       style={style}

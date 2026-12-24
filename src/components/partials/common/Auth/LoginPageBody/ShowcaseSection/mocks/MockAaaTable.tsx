@@ -1,21 +1,26 @@
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
-import { cn } from "@/lib/utils";
+import AaaTile, {
+  type AaaTileStep,
+} from "@/components/ui/complex/iidx/aaa-tile/aaa-tile";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { AAA_TABLE_MOCK } from "../mocks";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
-import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
-import Surface from "@/components/ui/complex/layout/surface/surface";
-import Text from "@/components/ui/complex/layout/box/text";
 
-/** 実際のAAATableカード(src/components/partials/common/Metrics/AAATable/table.tsx)の色分けを踏襲 */
-const getGapColor = (my: number, target: number, maxScore: number) => {
-  if (my === 0) return { bg: "bg-bpim-surface-2", text: "text-bpim-text" };
+/** 見本はスコアだけを持つため、差の段は理論値に対する割合で決める */
+const getStep = (my: number, target: number, maxScore: number): AaaTileStep => {
+  if (my === 0) return "none";
   const gapPct = ((my - target) / maxScore) * 100;
-  if (gapPct < -5) return { bg: "bg-[#FF8C8C]", text: "text-slate-950" };
-  if (gapPct < 0) return { bg: "bg-[#FFE999]", text: "text-slate-950" };
-  if (gapPct <= 5) return { bg: "bg-[#EAEFF9]", text: "text-slate-950" };
-  return { bg: "bg-[#6C9BD2]", text: "text-bpim-text" };
+  if (gapPct < -5) return "behind";
+  if (gapPct < 0) return "near";
+  if (gapPct <= 5) return "even";
+  return "ahead";
+};
+
+const formatGap = (my: number, target: number) => {
+  if (my === 0) return "-";
+  const gap = my - target;
+  return gap > 0 ? `+${gap}` : String(gap);
 };
 
 export const MockAaaTable = () => {
@@ -25,45 +30,17 @@ export const MockAaaTable = () => {
     <DashCard gap={4}>
       <CardHeader title={t("login.showcase.aaa.chartTitle")} />
       <Grid cols={{ base: 2, sm: 3 }} gap={2}>
-        {AAA_TABLE_MOCK.map((item) => {
-          const { bg, text } = getGapColor(item.my, item.target, item.maxScore);
-          return (
-            <Surface
-              display="flex"
-              variant="outline"
-              padding="md"
-              key={item.title}
-              direction="col"
-              gap={2}
-              className={cn(bg, text)}
-            >
-              <Text as="h5" truncate textStyle="label">
-                {item.title}{" "}
-                <Text numeric dim="medium">
-                  [{item.difficulty}]
-                </Text>
-              </Text>
-              <Flex align="end" justify="between">
-                <Flex direction="col" gap={0}>
-                  <Text textStyle="label" dim="medium">
-                    Target
-                  </Text>
-                  <Text textStyle="bodyStrong" numeric>
-                    {item.target}
-                  </Text>
-                </Flex>
-                <Flex direction="col" align="end" gap={0}>
-                  <Text textStyle="label" dim="medium">
-                    My EX
-                  </Text>
-                  <Text textStyle="bodyStrong" numeric>
-                    {item.my > 0 ? item.my : "-"}
-                  </Text>
-                </Flex>
-              </Flex>
-            </Surface>
-          );
-        })}
+        {AAA_TABLE_MOCK.map((item) => (
+          <AaaTile
+            key={item.title}
+            step={getStep(item.my, item.target, item.maxScore)}
+            title={item.title}
+            difficulty={item.difficulty}
+            gap={formatGap(item.my, item.target)}
+            target={{ label: t("aaa.filter.goal"), value: item.target }}
+            mine={{ label: "EX", value: item.my > 0 ? item.my : "-" }}
+          />
+        ))}
       </Grid>
     </DashCard>
   );

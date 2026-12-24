@@ -3,38 +3,35 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "@/components/ui/button";
 import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 
-type Args = Omit<
-  React.ComponentProps<typeof ActionConfirmDialog>,
-  "isOpen" | "onClose" | "onConfirm"
->;
-
-const Demo = (args: Args) => {
-  const [open, setOpen] = useState(true);
-  return (
-    <>
-      <Button variant="outline" onClick={() => setOpen(true)}>
-        開く
-      </Button>
-      <ActionConfirmDialog
-        {...args}
-        isOpen={open}
-        onClose={() => setOpen(false)}
-        onConfirm={() => setOpen(false)}
-      />
-    </>
-  );
-};
-
 const meta = {
-  title: "Dialog/ActionConfirmDialog",
-  component: Demo,
+  title: "Overlay/ActionConfirmDialog",
+  component: ActionConfirmDialog,
   args: {
     title: "この更新ログを削除しますか？",
     description: "削除したスコアは元に戻せません。",
     confirmLabel: "削除する",
     isDestructive: true,
+    isOpen: true,
+    onClose: () => {},
+    onConfirm: () => {},
   },
-} satisfies Meta<typeof Demo>;
+  render: function Render(args) {
+    const [open, setOpen] = useState(args.isOpen);
+    return (
+      <>
+        <Button variant="outline" onClick={() => setOpen(true)}>
+          開く
+        </Button>
+        <ActionConfirmDialog
+          {...args}
+          isOpen={open}
+          onClose={() => setOpen(false)}
+          onConfirm={() => setOpen(false)}
+        />
+      </>
+    );
+  },
+} satisfies Meta<typeof ActionConfirmDialog>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

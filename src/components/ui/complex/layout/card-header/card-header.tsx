@@ -10,6 +10,8 @@ export interface CardHeaderProps {
   actions?: ReactNode;
   /** 見出しの下に置く補足の 1 行 */
   description?: ReactNode;
+  /** 補足を見出しと同じ行に置く。入らない幅では下に折り返す */
+  inline?: boolean;
   as?: "h2" | "h3" | "h4";
   className?: string;
 }
@@ -23,25 +25,34 @@ export default function CardHeader({
   help,
   actions,
   description,
+  inline = false,
   as: Heading = "h3",
   className,
 }: CardHeaderProps) {
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-between gap-x-4 gap-y-2",
+        "flex flex-wrap items-center justify-between gap-y-2",
+        inline ? "gap-x-2" : "gap-x-4",
         className,
       )}
     >
-      <div className="flex min-w-0 flex-col gap-1">
+      <div
+        className={cn(
+          "flex min-w-0",
+          inline ? "flex-wrap items-baseline gap-x-2" : "flex-col gap-1",
+        )}
+      >
         <div className="flex items-center gap-1.5">
-          <Heading className="truncate text-sm font-bold text-bpim-text">
+          <Heading className="truncate text-base font-black text-bpim-text">
             {title}
           </Heading>
           {help && <HelpTooltip>{help}</HelpTooltip>}
         </div>
         {description && (
-          <p className="text-xs text-bpim-muted">{description}</p>
+          <p className={cn("text-bpim-muted", inline ? "text-2xs" : "text-xs")}>
+            {description}
+          </p>
         )}
       </div>
       {actions && (

@@ -1,8 +1,7 @@
 import { useUser } from "@/contexts/users/UserContext";
 import { useAuthedSWRV2 } from "@/hooks/common/useAuthedSWRV2";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
-import { authFetch } from "@/utils/common/fetch";
-import { unwrapApiResponse } from "@/services/swr/fetchV2";
+import { regenerateFollowInvite } from "@/services/swr/follows/followRequests";
 
 /**
  * 非公開ユーザー向けフォローリクエスト受付用の招待URLトークンを
@@ -17,15 +16,7 @@ export const useFollowInvite = () => {
 
   const regenerate = async () => {
     if (!fbUser) return null;
-    const res = await authFetch(
-      `${API_V2_PREFIX}/users/${fbUser.uid}/follow-invite`,
-      "POST",
-      fbUser,
-    );
-    if (!res.ok) {
-      throw new Error("Failed to regenerate invite link");
-    }
-    const token = await unwrapApiResponse<{ token: string }>(res);
+    const token = await regenerateFollowInvite(fbUser);
     mutate(token, { revalidate: false });
     return token.token;
   };

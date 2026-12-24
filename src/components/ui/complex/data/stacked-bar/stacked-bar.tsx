@@ -1,9 +1,24 @@
 import { cn } from "@/lib/utils";
 
 const TONE = {
-  primary: { fill: "bg-bpim-primary", edge: "text-bpim-warning" },
-  neutral: { fill: "bg-bpim-overlay", edge: "text-bpim-muted" },
-  danger: { fill: "bg-bpim-danger", edge: "text-bpim-primary" },
+  /** 自分の側。カードの種類の色 */
+  primary: {
+    fill: "bg-bpim-primary",
+    text: "text-bpim-on-primary",
+    edge: "text-bpim-text",
+  },
+  /** 相手の側 */
+  overlay: {
+    fill: "bg-bpim-overlay",
+    text: "text-bpim-text",
+    edge: "text-bpim-text",
+  },
+  /** どちらでもない分 */
+  neutral: {
+    fill: "bg-bpim-muted",
+    text: "text-bpim-bg",
+    edge: "text-bpim-muted",
+  },
 } as const;
 
 export interface StackedBarSegment {
@@ -15,7 +30,7 @@ export interface StackedBarSegment {
 const INSIDE_MIN = 12;
 
 /**
- * 件数の内訳を 1 本の横棒に積む（勝ち/引き分け/負け等）。
+ * 件数の内訳を 1 本の横棒に積む（増えた曲/減った曲等）。
  * 狭くて中に書けない両端の数は、棒の端に重ねて書く
  */
 export default function StackedBar({
@@ -28,19 +43,28 @@ export default function StackedBar({
   const first = segments[0];
   const last = segments[segments.length - 1];
   return (
-    <div className="relative h-5 w-full overflow-hidden rounded-sm bg-bpim-overlay">
-      <div className="flex h-full w-full">
+    <div className="relative h-6 w-full overflow-hidden rounded-sm">
+      <div className="flex h-full w-full animate-[bpimReveal_0.65s_ease-out_backwards] motion-reduce:animate-none">
         {segments.map((s, i) => (
           <div
             key={i}
             className={cn(
-              "flex h-full items-center justify-center transition-[width] duration-1000 ease-out",
-              TONE[s.tone].fill,
+              "relative flex h-full items-center",
+              i === 0 ? "justify-start" : "justify-end",
             )}
             style={{ width: `${pct[i]}%` }}
           >
+            <span className={cn("absolute inset-0", TONE[s.tone].fill)} />
             {pct[i] > INSIDE_MIN && (
-              <span className="text-2xs font-bold text-white">{s.count}</span>
+              <span
+                className={cn(
+                  "relative flex h-full items-center px-2 font-num text-sm font-extrabold",
+                  TONE[s.tone].fill,
+                  TONE[s.tone].text,
+                )}
+              >
+                {s.count}
+              </span>
             )}
           </div>
         ))}

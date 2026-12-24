@@ -14,7 +14,7 @@ function PracticeSongs() {
   const { songs, isLoading, isError } = usePracticeSongs(element, levels);
 
   return (
-    <Flex direction="col" gap={4}>
+    <Flex direction="col" gap={3}>
       <PracticeFilter
         element={element}
         levels={levels}

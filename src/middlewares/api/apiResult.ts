@@ -114,6 +114,7 @@ export function writeV2Result<T>(
     error: true,
     errorMessage: result.message,
     body: null,
+    ...(result.details ? { errorDetails: result.details } : {}),
   };
   res.status(result.status).json(payload);
 }

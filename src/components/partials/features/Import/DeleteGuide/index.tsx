@@ -20,7 +20,6 @@ const DeleteGuideAccordion = () => {
 
   return (
     <GuideAccordion
-      tone="danger"
       value="delete-guide"
       icon={LifeBuoy}
       title={t("import.deleteGuide.accordionTitle")}

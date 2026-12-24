@@ -19,7 +19,7 @@ const ArenaClassBadge = ({
   contained = false,
 }: {
   arenaClass: string | null | undefined;
-  size?: "sm" | "md";
+  /** 大きめに出し、A1 のきらめきを札の中に収める（プロフィール等） */
   contained?: boolean;
 }) => {
   const c = getArenaClassColor(arenaClass);

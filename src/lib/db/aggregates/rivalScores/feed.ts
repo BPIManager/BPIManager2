@@ -241,7 +241,7 @@ class SocialTimelineRepository {
   ) {
     if (songIds.length === 0) return [];
 
-    const latestLogIds = await latestLogIdPerSongSubquery({
+    const latestLogIds = await latestLogIdPerSongSubquery(db, {
       table: "scores",
       userId: viewerId,
       version,

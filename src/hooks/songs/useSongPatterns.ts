@@ -1,7 +1,7 @@
 ﻿import useSWRInfinite from "swr/infinite";
 import { User as FirebaseUser } from "firebase/auth";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
-import { authFetch } from "@/utils/common/fetch";
+import { voteSongPattern } from "@/services/swr/songs/patternVotes";
 import { fetchSongPatternsPage } from "@/services/swr/songs/songPatterns";
 import type { VoteType } from "@/types/db";
 import type { PatternFocus, PatternsPage, SongPatternItem } from "@/types/songs/patterns";
@@ -44,24 +44,13 @@ export function useSongPatterns(
 
   async function vote(pattern: string, voteType: VoteType): Promise<void> {
     if (!fbUser) return;
-    const res = await authFetch(
-      `${API_V2_PREFIX}/songs/${songId}/patterns/${pattern}/vote`,
-      "POST",
-      fbUser,
-      { voteType },
-    );
-    if (!res.ok) throw new Error("Failed to vote pattern");
+    await voteSongPattern(fbUser, songId, pattern, voteType);
     await mutate();
   }
 
   async function deleteVote(pattern: string): Promise<void> {
     if (!fbUser) return;
-    const res = await authFetch(
-      `${API_V2_PREFIX}/songs/${songId}/patterns/${pattern}/vote`,
-      "DELETE",
-      fbUser,
-    );
-    if (!res.ok) throw new Error("Failed to delete pattern vote");
+    await voteSongPattern(fbUser, songId, pattern, null);
     await mutate();
   }
 

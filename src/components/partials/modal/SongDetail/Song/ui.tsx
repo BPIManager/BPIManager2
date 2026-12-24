@@ -1,7 +1,7 @@
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ReactNode } from "react";
 import PlaySideToggle from "@/components/partials/common/Charts/PlaySideToggle";
-import ElementBars from "@/components/partials/common/Songs/ElementBars";
+import ElementBars from "@/components/ui/complex/iidx/element-bars/element-bars";
 import PlayOptionBars from "@/components/partials/common/Songs/PlayOptionBars";
 import type {
   PlayOption,

@@ -25,14 +25,12 @@ const TopRankersRankingRowComponent = ({
       self={entry.isSelf}
       density="compact"
       sub={
-        entry.arenaClass && (
-          <ArenaClassBadge arenaClass={entry.arenaClass} size="sm" />
-        )
+        entry.arenaClass && <ArenaClassBadge arenaClass={entry.arenaClass} />
       }
       onClick={onClick ? () => onClick(entry.userId) : undefined}
     >
-      <RankValue label={t("ranking.topRankers.holdCount")}>
-        {entry.holdCount.toLocaleString()}
+      <RankValue lead label={t("ranking.topRankers.holdCount")}>
+        {entry.holdCount}
       </RankValue>
     </UserRankRow>
   );

@@ -17,10 +17,12 @@ import { PageLoader } from "@/components/ui/loading-spinner";
 import ThemeSettingsUi from "@/components/partials/features/Settings/ThemeSettings";
 import DataExportUi from "@/components/partials/features/Settings/DataExport";
 import LayoutSettingsUi from "@/components/partials/features/Settings/LayoutSettings";
+import NextTargetSettingsUi from "@/components/partials/features/Settings/NextTargetSettings";
 import LanguageSettingsUi from "@/components/partials/features/Settings/LanguageSettings/ui";
 import RequireAuth from "@/components/partials/shell/RequireAuth";
 import VideoAnalysisStatsUi from "@/components/partials/features/Settings/VideoAnalysisStats";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import { SettingGroup } from "@/components/ui/complex/form/setting-row/setting-row";
 
 export default function SettingsPage() {
   const { isLoading, fbUser } = useUser();
@@ -42,20 +44,30 @@ export default function SettingsPage() {
 
         <PageContainer>
           <Flex direction="col" gap={6}>
-            <AccountSettingsUi />
-            <LinkedAccountsUi />
-            <ViewPermissionsSettingsUi />
-            <LanguageSettingsUi />
-            <TransferUi />
-
-            <ApiKeyUi />
-            <OAuthClientUi />
-
-            <LayoutSettingsUi />
-            <ThemeSettingsUi />
-            <VideoAnalysisStatsUi />
-            <DataExportUi />
-            <AccountDeletionUi />
+            <SettingGroup title={t("settings.group.account")}>
+              <AccountSettingsUi />
+              <LinkedAccountsUi />
+              <ViewPermissionsSettingsUi />
+            </SettingGroup>
+            <SettingGroup
+              title={t("settings.group.display")}
+              note={t("dashLayout.savedOnDevice")}
+            >
+              <LanguageSettingsUi />
+              <ThemeSettingsUi />
+              <LayoutSettingsUi />
+              <NextTargetSettingsUi />
+            </SettingGroup>
+            <SettingGroup title={t("settings.group.connect")}>
+              <ApiKeyUi />
+              <OAuthClientUi />
+            </SettingGroup>
+            <SettingGroup title={t("settings.group.data")}>
+              <DataExportUi />
+              <TransferUi />
+              <VideoAnalysisStatsUi />
+              <AccountDeletionUi />
+            </SettingGroup>
           </Flex>
         </PageContainer>
       </DashboardLayout>

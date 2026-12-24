@@ -57,6 +57,7 @@ function DialogContent({
   placement = "center",
   disableScrollWrapper = false,
   bare = false,
+  overlayClassName,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
@@ -64,10 +65,11 @@ function DialogContent({
   disableScrollWrapper?: boolean;
   /** 中身が自分でカードを描くとき、外側の塗り・枠・余白を消す */
   bare?: boolean;
+  overlayClassName?: string;
 }) {
   return (
     <DialogPortal>
-      <DialogOverlay />
+      <DialogOverlay className={overlayClassName} />
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(

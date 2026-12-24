@@ -5,6 +5,7 @@ import { statsSongTablesRepo } from "@/lib/db/aggregates/stats/songTables";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import { calculateTotalBpi } from "@/lib/logs/calculateTotalBpi";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidQuery } from "@/middlewares/api/validationError";
 import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { batchesQuerySchema } from "@/schemas/batches/query";
 import type { AccessResult } from "@/middlewares/api/withApi";
@@ -20,10 +21,7 @@ export async function handleBatchesList(
   const parsed = batchesQuerySchema.safeParse(req.query);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid query parameters",
-      ),
+      result: invalidQuery(parsed.error, batchesQuerySchema),
       targetUserId,
       viewerId,
     };

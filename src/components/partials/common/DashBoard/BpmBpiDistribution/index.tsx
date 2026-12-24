@@ -1,6 +1,8 @@
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
-import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
+import Flex from "@/components/ui/complex/layout/box/flex";
 import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
+import { SOFLAN_BAND_LABEL } from "@/constants/iidx/bpmBands";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { useBpmBpiDistribution } from "@/hooks/stats/useBpmBpiDistribution";
 import BpmBpiSkeleton from "./skeleton";
@@ -8,10 +10,10 @@ import BpmBpiChart from "./ui";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { useRouter } from "next/router";
+import ScoreListSheet from "@/components/partials/common/DashBoard/ScoreListSheet";
+import { useScoreListSheet } from "@/hooks/dashboard/useScoreListSheet";
 import {
   bpmBandListQuery,
-  scoreListTarget,
   type ScoreListLink,
 } from "@/utils/dashboard/scoreListLink";
 
@@ -34,7 +36,7 @@ const BpmBpiDistributionSection = ({
   showListAction = false,
   listLink,
 }: BpmBpiDistributionSectionProps) => {
-  const router = useRouter();
+  const { openList, sheetProps } = useScoreListSheet();
   const { levels, diffs, version, compareVersion } = useStatsFilter();
   const { t } = useTranslation();
   const effectiveMyName = myName ?? t("dashboard.me");
@@ -72,19 +74,37 @@ const BpmBpiDistributionSection = ({
   }
   if (!myDist || myDist.length === 0) return null;
 
+  const played = [...myDist].sort((a, b) => b.totalBpi - a.totalBpi);
+  const best = played[0];
+  const worst = played[played.length - 1];
+
   return (
-    <DashCard gap={4}>
-      <CardHeader
+    <DashCard hue="bpi" gap={3}>
+      <CardLead
         title={t("dashboard.bpmBpi.title")}
-        actions={
-          effectiveRivalUserId && (
-            <RivalLegend
-              myName={effectiveMyName}
-              rivalName={effectiveRivalName}
-            />
-          )
-        }
+        figure={{
+          value: best.totalBpi.toFixed(1),
+          label: `BPM ${best.label}`,
+          sub: t("dashboard.figure.highest"),
+          aside:
+            played.length > 1
+              ? [
+                  {
+                    label: `${t("dashboard.figure.lowest")} ${worst.label}`,
+                    value: worst.totalBpi.toFixed(1),
+                  },
+                ]
+              : undefined,
+        }}
       />
+      {effectiveRivalUserId && (
+        <Flex justify="end">
+          <RivalLegend
+            myName={effectiveMyName}
+            rivalName={effectiveRivalName}
+          />
+        </Flex>
+      )}
       <BpmBpiChart
         myData={myDist}
         rivalData={effectiveRivalUserId ? rivalDist : undefined}
@@ -92,16 +112,19 @@ const BpmBpiDistributionSection = ({
         onShowList={
           showListAction
             ? (label) =>
-                router.push(
-                  scoreListTarget(listLink, version, {
-                    ...bpmBandListQuery(label),
-                    levels: levels.join(","),
-                    difficulties: diffs.join(","),
-                    page: "1",
-                  }),
+                openList(
+                  label === SOFLAN_BAND_LABEL ? label : `BPM ${label}`,
+                  bpmBandListQuery(label),
                 )
             : undefined
         }
+      />
+      <ScoreListSheet
+        {...sheetProps}
+        userId={myUserId}
+        rivalUserId={rivalUserId}
+        rivalName={rivalName}
+        listLink={listLink}
       />
     </DashCard>
   );

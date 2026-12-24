@@ -1,46 +1,25 @@
 import { useEffect, useState } from "react";
-import { ChevronUp, ChevronDown, ChevronsUpDown } from "lucide-react";
 import { List, type RowComponentProps } from "react-window";
 import Link from "next/link";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import SongListSkeleton from "./skeleton";
-import ElementChips from "@/components/partials/common/Songs/ElementChips";
-import SongInfoRow, {
-  SongInfoTag,
-} from "@/components/ui/complex/iidx/song-info-row/song-info-row";
+import ElementChips from "@/components/ui/complex/iidx/element-chips/element-chips";
+import SongInfoRow from "@/components/ui/complex/iidx/song-info-row/song-info-row";
 import { ELEMENT_SORT_OPTIONS } from "@/constants/iidx/songElements";
 import { sharePercent } from "@/utils/songs/chartElements";
 import { SORT_OPTIONS } from "@/utils/songs/songListFilter";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import type { SongListItem } from "@/types/songs/songInfo";
 import type { SortDir, SortKey } from "@/types/songs/songList";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
-import FilterField from "@/components/ui/complex/form/filter-field/filter-field";
 import { useTranslation } from "@/hooks/common/useTranslation";
-
-// ---- SortIcon ---------------------------------------------------------------
-
-interface SortIconProps {
-  sortKey: SortKey;
-  currentKey: SortKey;
-  dir: SortDir;
-}
-
-export function SortIcon({ sortKey, currentKey, dir }: SortIconProps) {
-  if (sortKey !== currentKey)
-    return <Box as={ChevronsUpDown} h={3} w={3} dim="strong" />;
-  return dir === "asc" ? (
-    <Box as={ChevronUp} h={3} w={3} tone="primary" />
-  ) : (
-    <Box as={ChevronDown} h={3} w={3} tone="primary" />
-  );
-}
+import Grid from "@/components/ui/complex/layout/box/grid";
+import SearchField from "@/components/ui/complex/form/search-field/search-field";
+import {
+  FilterCheckboxGroup,
+  FilterSelect,
+} from "@/components/partials/common/ListControls/FilterControls";
 
 // ---- SongFilterControls -----------------------------------------------------
 
@@ -51,7 +30,10 @@ interface SongFilterControlsProps {
   onToggleDifficulty: (diff: string) => void;
   sortKey: SortKey;
   sortDir: SortDir;
-  onSortClick: (key: SortKey) => void;
+  onSortChange: (key: SortKey) => void;
+  onSortDirChange: (dir: SortDir) => void;
+  /** 絞り込んだ曲数。読み込み中は渡さない */
+  count?: number;
 }
 
 export function SongFilterControls({
@@ -61,70 +43,60 @@ export function SongFilterControls({
   onToggleDifficulty,
   sortKey,
   sortDir,
-  onSortClick,
+  onSortChange,
+  onSortDirChange,
+  count,
 }: SongFilterControlsProps) {
-  const { t } = useTranslation();
+  const { t, tFormat } = useTranslation();
   return (
-    <Flex asChild direction="col" gap={3}>
-      <DashCard padding="md">
-        <Box asChild h={9} textStyle="body" tone="default">
-          <Input
-            aria-label={t("filter.label.search")}
-            placeholder={t("filter.searchPlaceholder")}
+    <Flex direction="col" gap={3}>
+      <Grid cols={2} gap={2}>
+        <FilterSelect
+          label={t("filter.label.sort")}
+          value={sortKey}
+          onValueChange={(v) => onSortChange(v as SortKey)}
+          options={SORT_OPTIONS.map((o) => ({
+            value: o.value,
+            label: tFormat("filter.sortBy", { name: o.label }),
+          }))}
+        />
+        <FilterSelect
+          label={t("filter.label.order")}
+          value={sortDir}
+          onValueChange={(v) => onSortDirChange(v as SortDir)}
+          options={[
+            { value: "asc", label: t("sort.asc") },
+            { value: "desc", label: t("sort.desc") },
+          ]}
+        />
+        <Box colSpan={2}>
+          <SearchField
             value={localSearch}
-            onChange={(e) => onSearchChange(e.target.value)}
+            onChange={onSearchChange}
+            label={t("filter.searchPlaceholder")}
           />
         </Box>
-        <FilterField label={t("filter.label.difficulty")}>
-          <Flex h={9} align="center" wrap="wrap" gapX={4} gapY={2}>
-            {IIDX_DIFFICULTIES.map((diff) => (
-              <Flex key={diff} align="center" gap={2}>
-                <Box asChild h={4} w={4}>
-                  <Checkbox
-                    id={`diff-${diff}`}
-                    checked={difficulties.has(diff)}
-                    onCheckedChange={() => onToggleDifficulty(diff)}
-                  />
-                </Box>
-                <Box
-                  asChild
-                  cursor="pointer"
-                  textStyle="bodyStrong"
-                  tone="default"
-                >
-                  <Label htmlFor={`diff-${diff}`}>{diff.slice(0, 1)}</Label>
-                </Box>
-              </Flex>
-            ))}
+      </Grid>
+      <Flex align="center" justify="between" gap={2}>
+        <FilterCheckboxGroup
+          inline
+          label={t("filter.label.difficulty")}
+          items={[...IIDX_DIFFICULTIES]}
+          selected={[...difficulties] as (typeof IIDX_DIFFICULTIES)[number][]}
+          onToggle={onToggleDifficulty}
+          getLabel={(diff) => diff.charAt(0)}
+        />
+        {count !== undefined && (
+          <Flex align="baseline" gap={1}>
+            <Text textStyle="heading" numeric tone="default">
+              {count}
+            </Text>
+            <Text textStyle="label" tone="muted">
+              {t("filter.songUnit")}
+            </Text>
           </Flex>
-        </FilterField>
-        <FilterField label={t("filter.label.sort")}>
-          <Flex wrap="wrap" gap={1}>
-            {SORT_OPTIONS.map((opt) => (
-              <Surface
-                display="flex"
-                padding="sm"
-                selected={sortKey === opt.value}
-                interactive
-                as="button"
-                key={opt.value}
-                onClick={() => onSortClick(opt.value)}
-                align="center"
-                gap={0.5}
-                textStyle="label"
-                tone={sortKey === opt.value ? "primary" : "muted"}
-              >
-                {opt.label}
-                <SortIcon
-                  sortKey={opt.value}
-                  currentKey={sortKey}
-                  dir={sortDir}
-                />
-              </Surface>
-            ))}
-          </Flex>
-        </FilterField>
-      </DashCard>
+        )}
+      </Flex>
     </Flex>
   );
 }
@@ -150,13 +122,12 @@ export function SongRow({ song, sortKey }: SongRowProps) {
       difficultyLevel={song.difficultyLevel}
       notes={song.notes}
       bpm={song.bpm}
-      meta={
-        sortElement &&
-        share !== undefined && (
-          <SongInfoTag>
-            {sortElement.label} {sharePercent(share)}%
-          </SongInfoTag>
-        )
+      figure={
+        sortElement && share !== undefined
+          ? { label: sortElement.label, value: `${sharePercent(share)}%` }
+          : sortKey === "bpm"
+            ? { label: "BPM", value: song.bpm }
+            : undefined
       }
       footer={<ElementChips elements={song.elements} />}
     />
@@ -165,7 +136,7 @@ export function SongRow({ song, sortKey }: SongRowProps) {
 
 // ---- SongVirtualList --------------------------------------------------------
 
-export const SONG_ROW_HEIGHT = 112;
+export const SONG_ROW_HEIGHT = 96;
 
 interface VirtualRowProps {
   songs: SongListItem[];

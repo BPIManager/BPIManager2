@@ -1,10 +1,10 @@
 "use client";
 
 import ReachBar from "@/components/ui/complex/data/reach-bar/reach-bar";
-import { getBpiColorStyle } from "@/constants/theme/bpiColor";
 import { BPM_CONST } from "@/constants/iidx/bpmBands";
 import type { BpmBandBpiItem } from "@/types/stats/distribution";
 import { clickableProps } from "@/utils/common/clickableProps";
+import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
@@ -22,12 +22,14 @@ const HorizontalBar = ({
   bpi,
   color,
   faint = false,
+  size,
   animDelay = 0,
   scaleMax,
 }: {
   bpi: number;
   color: string;
   faint?: boolean;
+  size: "sm" | "lg";
   animDelay?: number;
   scaleMax: number;
 }) => {
@@ -41,6 +43,7 @@ const HorizontalBar = ({
       percent={widthPct}
       color={color}
       faint={faint}
+      size={size}
       delay={animDelay}
     />
   );
@@ -70,16 +73,13 @@ const BpmBpiChart = ({
     rivalBpi: rivalMap?.get(label) ?? null,
   })).filter((row) => row.myBpi !== null || row.rivalBpi !== null);
 
-  return (
-    <Flex direction="col" gap={2}>
-      {ordered.map((row, i) => {
-        const myColor =
-          row.myBpi !== null ? getBpiColorStyle(row.myBpi).bg : "transparent";
-        const rivalColor =
-          row.rivalBpi !== null
-            ? getBpiColorStyle(row.rivalBpi).bg
-            : "transparent";
+  const barSize = rivalMap ? "sm" : "lg";
+  const axisPct = (bpi: number) =>
+    `${((bpi - BPI_MIN) / (scaleMax - BPI_MIN)) * 100}%`;
 
+  return (
+    <Flex direction="col" gap={1}>
+      {ordered.map((row, i) => {
         return (
           <Surface
             display="flex"
@@ -106,7 +106,8 @@ const BpmBpiChart = ({
               {row.myBpi !== null && (
                 <HorizontalBar
                   bpi={row.myBpi}
-                  color={myColor}
+                  color="hsl(var(--bpim-primary))"
+                  size={barSize}
                   animDelay={i * 0.05}
                   scaleMax={scaleMax}
                 />
@@ -114,7 +115,8 @@ const BpmBpiChart = ({
               {rivalMap && row.rivalBpi !== null && (
                 <HorizontalBar
                   bpi={row.rivalBpi}
-                  color={rivalColor}
+                  color="hsl(var(--bpim-warning))"
+                  size={barSize}
                   faint
                   animDelay={i * 0.05 + 0.02}
                   scaleMax={scaleMax}
@@ -122,18 +124,14 @@ const BpmBpiChart = ({
               )}
             </Flex>
 
-            <Flex w={13} shrink={0} direction="col" gap={0.5}>
+            <Flex w={13} shrink={0} direction="col" align="end" gap={0.5}>
               {row.myBpi !== null && (
-                <Text textStyle="bodyStrong" style={{ color: myColor }}>
+                <Text textStyle="heading" numeric tone="default">
                   {row.myBpi.toFixed(1)}
                 </Text>
               )}
               {rivalMap && row.rivalBpi !== null && (
-                <Text
-                  textStyle="bodyStrong"
-                  dim="medium"
-                  style={{ color: rivalColor }}
-                >
+                <Text textStyle="bodyStrong" tone="warning">
                   {row.rivalBpi.toFixed(1)}
                 </Text>
               )}
@@ -142,16 +140,25 @@ const BpmBpiChart = ({
         );
       })}
 
-      <Flex justify="between" padX="4xl">
-        <Text textStyle="caption" tone="muted">
-          {BPI_MIN}
-        </Text>
-        <Text textStyle="caption" tone="muted">
-          0
-        </Text>
-        <Text textStyle="caption" tone="muted">
-          {scaleMax}
-        </Text>
+      <Flex gap={2} padX="xs" aria-hidden>
+        <Box w={16} shrink={0} />
+        <Box position="relative" flex={1} h={4}>
+          {[BPI_MIN, 0, scaleMax].map((bpi) => (
+            <Text
+              key={bpi}
+              position="absolute"
+              top={0}
+              translateX="-1/2"
+              textStyle="caption"
+              numeric
+              tone="muted"
+              style={{ left: axisPct(bpi) }}
+            >
+              {bpi}
+            </Text>
+          ))}
+        </Box>
+        <Box w={13} shrink={0} />
       </Flex>
     </Flex>
   );

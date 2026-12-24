@@ -3,43 +3,31 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface, {
-  type SurfaceVariant,
+  SURFACE_SHAPES,
+  SURFACE_VARIANTS,
 } from "@/components/ui/complex/layout/surface/surface";
 
 const meta = {
   title: "Layout/Surface",
   component: Surface,
+  args: {
+    variant: "inset",
+    padding: "md",
+    children: <Text textStyle="body">カードの内側の面</Text>,
+  },
 } satisfies Meta<typeof Surface>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const VARIANTS: SurfaceVariant[] = [
-  "inset",
-  "outline",
-  "tint",
-  "sunken",
-  "plain",
-  "raised",
-  "dashed",
-  "floating",
-  "ghost",
-  "listHeader",
-  "divided",
-  "striped",
-  "callout",
-  "media",
-  "accent",
-  "success",
-  "warning",
-  "danger",
-];
+/** 1 枚だけを Controls で変えて確かめる */
+export const Default: Story = {};
 
 /** カードの内側の面。variant で塗りと枠、padding で余白を選ぶ */
 export const Variants: Story = {
   render: () => (
     <DashCard gap={3}>
-      {VARIANTS.map((v) => (
+      {SURFACE_VARIANTS.map((v) => (
         <Surface key={v} variant={v} padding="md">
           <Text textStyle="bodyStrong" tone="default">
             {v}
@@ -50,27 +38,58 @@ export const Variants: Story = {
   ),
 };
 
-/** 余白の段と形 */
-export const PaddingAndShape: Story = {
+/** 余白の段 */
+export const Padding: Story = {
   render: () => (
     <Flex wrap="wrap" align="center" gap={3}>
-      <Surface variant="accent" padding="xs" shape="pill">
-        <Text textStyle="label" tone="primary">
-          xs pill
-        </Text>
-      </Surface>
-      <Surface padding="sm">
-        <Text textStyle="body">sm</Text>
-      </Surface>
-      <Surface padding="md">
-        <Text textStyle="body">md</Text>
-      </Surface>
-      <Surface padding="lg">
-        <Text textStyle="body">lg</Text>
-      </Surface>
-      <Surface padding="xl" interactive>
-        <Text textStyle="body">xl interactive</Text>
-      </Surface>
+      {(["none", "xs", "sm", "md", "lg", "xl"] as const).map((padding) => (
+        <Surface key={padding} padding={padding}>
+          <Text textStyle="body">{padding}</Text>
+        </Surface>
+      ))}
+    </Flex>
+  ),
+};
+
+/** 角の形 */
+export const Shapes: Story = {
+  render: () => (
+    <Flex wrap="wrap" align="center" gap={3}>
+      {SURFACE_SHAPES.map((shape) => (
+        <Surface
+          key={shape}
+          variant="accent"
+          shape={shape}
+          display="flex"
+          align="center"
+          justify="center"
+          h={20}
+          w={20}
+        >
+          <Text textStyle="caption">{shape}</Text>
+        </Surface>
+      ))}
+    </Flex>
+  ),
+};
+
+/** 並んだ選択肢の 1 つを選んでいる状態 */
+export const Selected: Story = {
+  render: () => (
+    <Flex gap={3}>
+      {[true, false].map((selected) => (
+        <Surface
+          key={String(selected)}
+          as="button"
+          type="button"
+          variant="outline"
+          padding="md"
+          interactive
+          selected={selected}
+        >
+          <Text textStyle="body">{selected ? "選択中" : "未選択"}</Text>
+        </Surface>
+      ))}
     </Flex>
   ),
 };

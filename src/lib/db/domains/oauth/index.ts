@@ -1,4 +1,6 @@
 import { db } from "@/lib/db";
+import type { Transaction } from "kysely";
+import type { Database } from "@/types/db";
 import { hashCredential } from "@/utils/common/hashCredential";
 
 interface CreateAuthorizationCodeInput {
@@ -80,10 +82,13 @@ class OAuthRepository {
    * Settings 画面から手動発行される confidential client（client_secret 検証あり）を1ユーザー1件で登録・再発行する。
    * userId の UNIQUE 制約により再発行は既存行を上書きする（apiKeysRepo.upsert と同じ方針）。
    */
-  async upsertUserClient(input: UpsertUserClientInput) {
+  async upsertUserClient(
+    trx: Transaction<Database>,
+    input: UpsertUserClientInput,
+  ) {
     const hashed = hashCredential(input.clientSecret);
     const secretLast4 = input.clientSecret.slice(-4);
-    await db
+    await trx
       .insertInto("oauthClients")
       .values({
         clientId: input.clientId,
@@ -102,11 +107,64 @@ class OAuthRepository {
       .execute();
   }
 
-  async deleteClientByUserId(userId: string) {
-    await db
+  /** 手動発行したクライアントの clientId を、行をロックして取得する */
+  async lockClientIdByUserId(trx: Transaction<Database>, userId: string) {
+    const row = await trx
+      .selectFrom("oauthClients")
+      .select("clientId")
+      .where("userId", "=", userId)
+      .forUpdate()
+      .executeTakeFirst();
+    return row?.clientId ?? null;
+  }
+
+  async deleteClientByUserId(trx: Transaction<Database>, userId: string) {
+    await trx
       .deleteFrom("oauthClients")
       .where("userId", "=", userId)
       .execute();
+  }
+
+  /**
+   * クライアントに発行した認可コードとアクセストークンを消す。
+   * @param userId 指定すると、その利用者の分だけにする
+   */
+  async deleteGrants(
+    trx: Transaction<Database>,
+    clientId: string,
+    userId?: string,
+  ) {
+    for (const table of [
+      "oauthAuthorizationCodes",
+      "oauthAccessTokens",
+    ] as const) {
+      await trx
+        .deleteFrom(table)
+        .where("clientId", "=", clientId)
+        .$if(userId !== undefined, (qb) => qb.where("userId", "=", userId!))
+        .execute();
+    }
+  }
+
+  /** 利用者が連携中（有効なアクセストークンがある）のクライアント。新しく連携した順 */
+  async listConnections(userId: string) {
+    const rows = await db
+      .selectFrom("oauthAccessTokens as t")
+      .innerJoin("oauthClients as c", "c.clientId", "t.clientId")
+      .select(["c.clientId", "c.clientName", "c.redirectUris"])
+      .select((eb) => [
+        eb.fn.max("t.createdAt").as("connectedAt"),
+        eb.fn.max("t.expiresAt").as("expiresAt"),
+      ])
+      .where("t.userId", "=", userId)
+      .where("t.expiresAt", ">", new Date())
+      .groupBy(["c.clientId", "c.clientName", "c.redirectUris"])
+      .orderBy("connectedAt", "desc")
+      .execute();
+    return rows.map((r) => ({
+      ...r,
+      redirectUris: JSON.parse(r.redirectUris) as string[],
+    }));
   }
 
   async createAuthorizationCode(input: CreateAuthorizationCodeInput) {
@@ -178,12 +236,14 @@ class OAuthRepository {
       .execute();
   }
 
+  /** 有効なアクセストークン。発行元のクライアントが消えていれば無効とみなす */
   async findAccessToken(token: string) {
     return db
-      .selectFrom("oauthAccessTokens")
-      .selectAll()
-      .where("token", "=", token)
-      .where("expiresAt", ">", new Date())
+      .selectFrom("oauthAccessTokens as t")
+      .innerJoin("oauthClients as c", "c.clientId", "t.clientId")
+      .selectAll("t")
+      .where("t.token", "=", token)
+      .where("t.expiresAt", ">", new Date())
       .executeTakeFirst();
   }
 }

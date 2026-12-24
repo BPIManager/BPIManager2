@@ -8,10 +8,13 @@ import Swatch, {
 const meta = {
   title: "Data/Swatch",
   component: Swatch,
+  args: { paint: "primary", h: 4, w: 4 },
 } satisfies Meta<typeof Swatch>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
 
 const TONES: SwatchTone[] = [
   "primary",

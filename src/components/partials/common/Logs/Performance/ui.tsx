@@ -8,7 +8,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { ListMusic, TrendingDown, TrendingUp, Upload } from "lucide-react";
+import { ListMusic, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import dayjs from "@/lib/dayjs";
@@ -20,6 +20,10 @@ import {
   type PerformanceMetric,
 } from "@/utils/logs/getPerformanceComparison";
 import type { PerformanceResponse } from "@/types/logs/performance";
+import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
+import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
+import ReachBar from "@/components/ui/complex/data/reach-bar/reach-bar";
+import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -45,40 +49,67 @@ const METRICS: {
     | "logs.perf.metric.keys"
     | "logs.perf.metric.scratches";
   format: (v: number) => string;
-  /** 小数を持つ指標の差分表示桁数 */
-  digits: number;
 }[] = [
   {
     key: "songCount",
     labelKey: "logs.perf.metric.songs",
     format: (v) => String(Math.round(v)),
-    digits: 0,
   },
   {
     key: "playMinutes",
     labelKey: "logs.perf.metric.playTime",
     format: (v) => formatMinutes(v),
-    digits: 0,
   },
   {
     key: "sessionBpi",
     labelKey: "logs.summary.batchBpi",
     format: (v) => v.toFixed(2),
-    digits: 2,
   },
   {
     key: "keyCount",
     labelKey: "logs.perf.metric.keys",
     format: (v) => Math.round(v).toLocaleString(),
-    digits: 0,
   },
   {
     key: "scratchCount",
     labelKey: "logs.perf.metric.scratches",
     format: (v) => Math.round(v).toLocaleString(),
-    digits: 0,
   },
 ];
+
+const formatPercent = (percent: number) =>
+  `${percent > 0 ? "+" : ""}${percent.toFixed(0)}%`;
+
+/** 平均との比。中央の線が平均で、右端は平均の 2 倍 */
+const AverageBar = ({
+  value,
+  average,
+}: {
+  value: number | null;
+  average: number | null;
+}) => {
+  if (value === null || average === null || average <= 0) return null;
+  const percent = Math.min(Math.max(value / average / 2, 0), 1) * 100;
+  return (
+    <Box position="relative">
+      <Swatch paint="track" shape="square" h={3}>
+        {percent > 0 && (
+          <ReachBar percent={percent} color="hsl(var(--bpim-primary))" />
+        )}
+      </Swatch>
+      <Swatch
+        paint="current"
+        shape="square"
+        tone="default"
+        position="absolute"
+        top={0}
+        bottom={0}
+        left="1/2"
+        w={0.5}
+      />
+    </Box>
+  );
+};
 
 interface PerformanceViewProps {
   data: PerformanceResponse;
@@ -127,99 +158,84 @@ const PerformanceView = ({
   }
 
   const showTowerPrompt = !data.hasTowerData && !!onOpenTowerImport;
-  const visibleMetrics = METRICS.filter(
+  const [lead, ...rest] = METRICS.filter(
     (m) =>
       (m.key !== "keyCount" && m.key !== "scratchCount") || data.hasTowerData,
+  ).map((m) => ({
+    ...m,
+    ...compareMetric(data.target, data.past, m.key, pastDays),
+  }));
+  const averageText = (m: typeof lead) =>
+    m.average === null
+      ? t("logs.perf.compare.none")
+      : tFormat("logs.perf.compare.averageOf", { value: m.format(m.average) });
+  const best = data.plays.reduce<(typeof data.plays)[number] | null>(
+    (top, p) => (p.bpi !== null && p.bpi > (top?.bpi ?? -Infinity) ? p : top),
+    null,
   );
 
   return (
     <Flex direction="col" gap={4}>
-      <Flex align="center" justify="between" gap={2}>
-        <Text textStyle="bodyStrong" tone="muted">
-          {tFormat("logs.perf.compare.label", { count: pastDays })}
-        </Text>
-        <Flex align="center" gap={1}>
-          {PAST_DAYS_OPTIONS.map((n) => (
-            <Box asChild key={n} h={7} textStyle="bodyStrong">
-              <Button
-                shape="pill"
-                size="sm"
-                variant={pastDays === n ? "default" : "outline"}
-                onClick={() => setPastDays(n)}
-              >
-                {n}
-              </Button>
-            </Box>
-          ))}
-        </Flex>
-      </Flex>
+      <DashCard hue="activity" gap={4}>
+        <CardLead
+          title={t("logs.detail.tab.performance")}
+          actions={
+            <SegmentedControl
+              size="sm"
+              label={tFormat("logs.perf.compare.label", { count: pastDays })}
+              value={pastDays}
+              onChange={setPastDays}
+              options={PAST_DAYS_OPTIONS.map((n) => ({
+                value: n,
+                label: tFormat("logs.perf.compare.days", { count: n }),
+              }))}
+            />
+          }
+          figure={{
+            value: lead.value === null ? "-" : lead.format(lead.value),
+            unit: t("dashboard.songUnit"),
+            label: t(lead.labelKey),
+            sub: averageText(lead),
+            aside:
+              lead.percent === null
+                ? undefined
+                : [
+                    {
+                      label: t("logs.perf.compare.vsAverage"),
+                      value: formatPercent(lead.percent),
+                    },
+                  ],
+          }}
+        >
+          <AverageBar value={lead.value} average={lead.average} />
+        </CardLead>
 
-      <Grid cols={{ base: 2, md: 3, lg: 5 }} gap={2}>
-        {visibleMetrics.map((m) => {
-          const c = compareMetric(data.target, data.past, m.key, pastDays);
-          const up = c.diff !== null && c.diff > 0;
-          const down = c.diff !== null && c.diff < 0;
-          const Icon = down ? TrendingDown : TrendingUp;
-          return (
-            <Flex
-              asChild
-              key={m.key}
-              direction="col"
-              align="start"
-              justify="center"
-              gap={1}
-            >
-              <DashCard padding="sm">
-                <Text textStyle="heading" tone="default">
+        <Grid cols={{ base: 1, sm: 2 }} gapX={8} gapY={3}>
+          {rest.map((m) => (
+            <Flex key={m.key} direction="col" gap={1}>
+              <Flex align="baseline" justify="between" gap={2}>
+                <Text textStyle="bodyStrong" tone="muted">
                   {t(m.labelKey)}
                 </Text>
-                <Text textStyle="display" numeric tone="default">
-                  {c.value === null ? "-" : m.format(c.value)}
-                </Text>
-                {c.average === null || c.diff === null ? (
-                  <Text textStyle="caption" tone="subtle">
-                    {t("logs.perf.compare.none")}
-                  </Text>
-                ) : (
-                  <Flex direction="col" gap={0.5}>
-                    <Text textStyle="caption" numeric tone="muted">
-                      {t("logs.perf.compare.avg")} {m.format(c.average)}
+                <Flex align="baseline" gap={2} numeric>
+                  {m.percent !== null && (
+                    <Text textStyle="body" tone="muted">
+                      {formatPercent(m.percent)}
                     </Text>
-                    <Flex
-                      as="span"
-                      align="center"
-                      gap={1}
-                      textStyle="bodyStrong"
-                      numeric
-                      tone={
-                        !up && !down
-                          ? "muted"
-                          : down
-                            ? "danger"
-                            : up
-                              ? "primary"
-                              : undefined
-                      }
-                    >
-                      <Box asChild h={3} w={3}>
-                        <Icon />
-                      </Box>
-                      {up ? "+" : ""}
-                      {c.diff.toFixed(m.digits)}
-                      {c.percent !== null && (
-                        <Text>
-                          ({up ? "+" : ""}
-                          {c.percent.toFixed(0)}%)
-                        </Text>
-                      )}
-                    </Flex>
-                  </Flex>
-                )}
-              </DashCard>
+                  )}
+                  <Text textStyle="title" tone="default">
+                    {m.value === null ? "-" : m.format(m.value)}
+                  </Text>
+                </Flex>
+              </Flex>
+              <AverageBar value={m.value} average={m.average} />
+              <Text textStyle="caption" tone="muted">
+                {averageText(m)}
+              </Text>
             </Flex>
-          );
-        })}
-      </Grid>
+          ))}
+        </Grid>
+      </DashCard>
 
       {showTowerPrompt && (
         <Flex
@@ -248,82 +264,87 @@ const PerformanceView = ({
         </Flex>
       )}
 
-      <Flex asChild direction="col" gap={3}>
-        <DashCard padding="md">
-          <Text textStyle="heading" tone="default">
-            {t("logs.perf.chart.title")}
-          </Text>
-          <Box h={64} w="full">
-            <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={chartData}>
-                <CartesianGrid stroke={colors.grid} strokeDasharray="3 3" />
-                <XAxis
-                  dataKey="t"
-                  type="number"
-                  scale="time"
-                  domain={timeDomain}
-                  tickFormatter={formatTime}
-                  tick={{ fill: colors.muted, fontSize: 10 }}
-                />
-                <YAxis
-                  tick={{ fill: colors.muted, fontSize: 10 }}
-                  width={32}
-                  domain={["auto", "auto"]}
-                />
-                <Tooltip
-                  contentStyle={{
-                    background: colors.surface,
-                    border: `1px solid ${colors.grid}`,
-                    fontSize: 11,
-                  }}
-                  labelFormatter={(v) => formatTime(Number(v))}
-                  formatter={(value, name, item) => [
-                    value as number,
-                    name === "bpi"
-                      ? `${t("logs.perf.chart.bpi")} (${(item.payload as { title: string }).title})`
-                      : t("logs.perf.chart.ma"),
-                  ]}
-                />
-                <Line
-                  dataKey="bpi"
-                  stroke={colors.primary}
-                  strokeWidth={1}
-                  dot={{ r: 3, fill: colors.primary }}
-                  connectNulls
-                  isAnimationActive={false}
-                />
-                <Line
-                  dataKey="ma"
-                  stroke={colors.warning}
-                  strokeWidth={2}
-                  strokeDasharray="4 3"
-                  dot={false}
-                  connectNulls
-                  isAnimationActive={false}
-                />
-              </ComposedChart>
-            </ResponsiveContainer>
-          </Box>
-          <Text as="p" textStyle="caption" tone="subtle">
-            {t("logs.perf.note")}
-          </Text>
-        </DashCard>
-      </Flex>
+      <DashCard hue="bpi" gap={3}>
+        <CardLead
+          title={t("logs.perf.chart.title")}
+          figure={
+            best
+              ? {
+                  value: best.bpi!.toFixed(2),
+                  label: best.title,
+                  sub: t("logs.perf.chart.best"),
+                }
+              : undefined
+          }
+        />
+        <Box h={64} w="full">
+          <ResponsiveContainer width="100%" height="100%">
+            <ComposedChart data={chartData}>
+              <CartesianGrid stroke={colors.grid} strokeDasharray="3 3" />
+              <XAxis
+                dataKey="t"
+                type="number"
+                scale="time"
+                domain={timeDomain}
+                tickFormatter={formatTime}
+                tick={{ fill: colors.muted, fontSize: 10 }}
+              />
+              <YAxis
+                tick={{ fill: colors.muted, fontSize: 10 }}
+                width={32}
+                domain={["auto", "auto"]}
+              />
+              <Tooltip
+                contentStyle={{
+                  background: colors.surface,
+                  border: `1px solid ${colors.grid}`,
+                  fontSize: 11,
+                }}
+                labelFormatter={(v) => formatTime(Number(v))}
+                formatter={(value, name, item) => [
+                  value as number,
+                  name === "bpi"
+                    ? `${t("logs.perf.chart.bpi")} (${(item.payload as { title: string }).title})`
+                    : t("logs.perf.chart.ma"),
+                ]}
+              />
+              <Line
+                dataKey="bpi"
+                stroke="hsl(var(--bpim-primary))"
+                strokeWidth={1}
+                dot={{ r: 3, fill: "hsl(var(--bpim-primary))" }}
+                connectNulls
+                isAnimationActive={false}
+              />
+              <Line
+                dataKey="ma"
+                stroke={colors.warning}
+                strokeWidth={2}
+                strokeDasharray="4 3"
+                dot={false}
+                connectNulls
+                isAnimationActive={false}
+              />
+            </ComposedChart>
+          </ResponsiveContainer>
+        </Box>
+        <Text as="p" textStyle="caption" tone="subtle">
+          {t("logs.perf.note")}
+        </Text>
+      </DashCard>
 
-      <Flex asChild align="center">
-        <DashCard padding="md">
-          <Box asChild textStyle="bodyStrong">
-            <Button
-              shape="pill"
-              size="sm"
-              variant="outline"
-              onClick={onOpenSongs}
-            >
-              <Box as={ListMusic} h={3.5} w={3.5} />
-              {t("logs.perf.openSongs")}
-            </Button>
-          </Box>
-        </DashCard>
+      <Flex justify="center">
+        <Box asChild textStyle="bodyStrong">
+          <Button
+            shape="pill"
+            size="sm"
+            variant="outline"
+            onClick={onOpenSongs}
+          >
+            <Box as={ListMusic} h={3.5} w={3.5} />
+            {t("logs.perf.openSongs")}
+          </Button>
+        </Box>
       </Flex>
     </Flex>
   );

@@ -2,13 +2,13 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import StackedBar from "@/components/ui/complex/data/stacked-bar/stacked-bar";
 
 const meta = {
-  title: "Value/StackedBar",
+  title: "Data/StackedBar",
   component: StackedBar,
   args: {
     segments: [
       { count: 120, tone: "primary" },
       { count: 30, tone: "neutral" },
-      { count: 80, tone: "danger" },
+      { count: 80, tone: "overlay" },
     ],
   },
   decorators: [
@@ -29,7 +29,7 @@ export const NarrowEdges: Story = {
     segments: [
       { count: 5, tone: "primary" },
       { count: 200, tone: "neutral" },
-      { count: 4, tone: "danger" },
+      { count: 4, tone: "overlay" },
     ],
   },
 };

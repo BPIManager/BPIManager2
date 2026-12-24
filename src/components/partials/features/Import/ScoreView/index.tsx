@@ -1,36 +1,23 @@
-import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
-import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Trash2, Upload, AlertCircle, CheckCircle2 } from "lucide-react";
-import { versionsOptions } from "@/constants/iidx/versionTitles";
+import { useMemo } from "react";
 import { iidxUrl } from "@/constants/iidx/eamusementUrls";
 import BookmarkletAccordion from "@/components/partials/common/Bookmarklet";
+import ImportForm from "@/components/partials/common/Import/ImportForm";
+import { GuideGroup } from "@/components/ui/complex/navigation/guide-accordion/guide-accordion";
 import AndroidAppAccordion from "../AndroidApp";
 import CameraAppAccordion from "../CameraApp";
 import ManualEntryAccordion from "../ManualEntry";
 import McpEntryAccordion from "../McpEntry";
 import DeleteGuideAccordion from "../DeleteGuide";
-import InstructionSection from "../Instruction";
-import StepCard from "@/components/partials/common/Import/StepCard";
+import InfinitasGuideAccordion from "../InfinitasGuide";
 import {
   type CsvType,
   CSV_TYPE_LABELS,
   validateCsvTypeForVersion,
 } from "@/utils/csv/detect";
+import { countCsvSongs } from "@/utils/csv/countSongs";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import Notice from "@/components/ui/complex/feedback/notice/notice";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Text from "@/components/ui/complex/layout/box/text";
-import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
+import Grid from "@/components/ui/complex/layout/box/grid";
 
 export interface ScoreImportProps {
   csvData: string;
@@ -43,153 +30,59 @@ export interface ScoreImportProps {
   onStartImport: () => void;
 }
 
-const ScoreImportView = (props: ScoreImportProps) => {
-  const { t } = useTranslation();
-  const version = props.selectedVersion[0];
-  const csvVersionError =
-    props.csvData && props.detectedType !== "unknown"
-      ? validateCsvTypeForVersion(props.detectedType, version)
-      : null;
+const ScoreImportView = ({
+  csvData,
+  setCsvData,
+  detectedType,
+  selectedVersion,
+  setSelectedVersion,
+  ...run
+}: ScoreImportProps) => {
+  const { t, tFormat } = useTranslation();
+  const count = useMemo(() => countCsvSongs(csvData), [csvData]);
 
   return (
-    <Flex direction="col" gap={6}>
-      <StepCard
-        step={1}
-        title={
-          <Box asChild textStyle="heading" tone="default">
-            <Label htmlFor="csv-data">
-              {t("import.csv.label")}(
-              <TextLink
-                variant="inline"
-                href={iidxUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                tone="primary"
-              >
-                {t("import.csv.officialDownload")}
-              </TextLink>
-              )
-            </Label>
-          </Box>
+    <Grid cols={{ base: 1, lg: 2 }} gap={6} align="start">
+      <ImportForm
+        title={t("import.csv.label")}
+        sourceUrl={iidxUrl}
+        placeholder={t("import.csv.placeholder")}
+        csvData={csvData}
+        setCsvData={setCsvData}
+        detected={
+          count
+            ? {
+                label: CSV_TYPE_LABELS[detectedType],
+                count: count.songs,
+                unit: t("import.csv.songUnit"),
+                note: tFormat("import.csv.charts", { n: count.charts }),
+              }
+            : null
         }
-      >
-        <Text as="p" textStyle="caption" tone="muted">
-          {t("import.csv.pasteHint")}
-          <br />
-          {t("import.csv.clipboardHint")}
-        </Text>
-        <Box asChild maxH={12.5} pad="lg" textStyle="lead" numeric>
-          <Textarea
-            id="csv-data"
-            placeholder={t("import.csv.placeholder")}
-            value={props.csvData}
-            onChange={(e) => props.setCsvData(e.target.value)}
-          />
-        </Box>
-        {props.csvData && (
-          <Flex align="center" gap={1.5}>
-            {props.detectedType !== "unknown" ? (
-              <Box
-                as={CheckCircle2}
-                h={3.5}
-                w={3.5}
-                shrink={0}
-                tone="success"
-              />
-            ) : (
-              <Box as={AlertCircle} h={3.5} w={3.5} shrink={0} tone="danger" />
-            )}
-            <Text
-              textStyle="bodyStrong"
-              tone={props.detectedType !== "unknown" ? "success" : "danger"}
-            >
-              {props.detectedType !== "unknown"
-                ? `${t("import.csv.detectedPrefix")}${CSV_TYPE_LABELS[props.detectedType]}`
-                : t("import.csv.unsupported")}
-            </Text>
-          </Flex>
-        )}
-      </StepCard>
+        version={selectedVersion[0]}
+        setVersion={(v) => setSelectedVersion([v])}
+        versionError={
+          count
+            ? validateCsvTypeForVersion(detectedType, selectedVersion[0])
+            : null
+        }
+        {...run}
+      />
 
-      <StepCard step={2} title={t("import.version.label")}>
-        <Text as="p" textStyle="caption" tone="muted">
-          {t("import.version.desc")}
-        </Text>
-        <Select
-          value={props.selectedVersion[0]}
-          onValueChange={(value) => props.setSelectedVersion([value])}
-        >
-          <Box asChild w={{ base: "full", md: 75 }} textStyle="lead">
-            <SelectTrigger>
-              <SelectValue placeholder={t("import.version.placeholder")} />
-            </SelectTrigger>
-          </Box>
-          <Box asChild tone="default">
-            <SelectContent>
-              {versionsOptions.map((v) => (
-                <SelectItem key={v.value} value={v.value} disabled={v.disabled}>
-                  {v.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Box>
-        </Select>
-        {csvVersionError && <Notice tone="danger">{csvVersionError}</Notice>}
-      </StepCard>
-
-      <StepCard step={3} title={t("import.step.run.title")}>
-        <Flex
-          direction={{ base: "col", sm: "row" }}
-          align="center"
-          justify="between"
-          gap={4}
-        >
-          <Box asChild w={{ base: "full", sm: "auto" }}>
-            <Button
-              variant="ghostDanger"
-              onClick={() => props.setCsvData("")}
-              disabled={!props.csvData || props.isProcessing}
-            >
-              <Box as={Trash2} h={4} w={4} /> {t("import.button.clear")}
-            </Button>
-          </Box>
-          <Box
-            asChild
-            w={{ base: "full", sm: "auto" }}
-            textStyle="strong"
-            tone="onAccent"
-          >
-            <Button
-              size="lg"
-              disabled={props.isProcessing || !!csvVersionError}
-              onClick={props.onStartImport}
-            >
-              {props.isProcessing ? (
-                <>
-                  <InlineSpinner />
-                  {props.processStatus}
-                </>
-              ) : (
-                <>
-                  <Box as={Upload} h={4} w={4} /> {t("import.button.start")}
-                </>
-              )}
-            </Button>
-          </Box>
-        </Flex>
-      </StepCard>
-
-      <StepCard title={t("import.registrationMethods.title")}>
-        <BookmarkletAccordion />
-        <CameraAppAccordion />
-        <AndroidAppAccordion />
-        <ManualEntryAccordion />
-        <McpEntryAccordion />
-        <DeleteGuideAccordion />
-      </StepCard>
-
-      <InstructionSection />
-    </Flex>
+      <Flex direction="col" gap={6}>
+        <GuideGroup title={t("import.registrationMethods.title")}>
+          <BookmarkletAccordion />
+          <CameraAppAccordion />
+          <AndroidAppAccordion />
+          <McpEntryAccordion />
+          <ManualEntryAccordion />
+        </GuideGroup>
+        <GuideGroup title={t("import.help.title")}>
+          <InfinitasGuideAccordion />
+          <DeleteGuideAccordion />
+        </GuideGroup>
+      </Flex>
+    </Grid>
   );
 };
 

@@ -3,7 +3,9 @@ import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import LoginPage from "@/components/partials/features/LogIn/ui";
 import { DashBoardFilter } from "@/components/partials/common/DashBoard/Filter";
-import ActivitySection from "@/components/partials/common/DashBoard/ActivityCalendar";
+import ActivitySection, {
+  NoActivityNotice,
+} from "@/components/partials/common/DashBoard/ActivityCalendar";
 import CurrentBpiSection from "@/components/partials/common/DashBoard/CurrentBpi";
 import { RankDistributionSection } from "@/components/partials/common/DashBoard/DJRankDistribution";
 import { BpiDistributionSection } from "@/components/partials/common/DashBoard/BPIDistribution";
@@ -21,7 +23,6 @@ import BpiHistorySection from "@/components/partials/common/DashBoard/TotalBPIHi
 import BpiBoxStatsSection from "@/components/partials/common/DashBoard/BpiBoxStats";
 import { PageLoader } from "@/components/ui/loading-spinner";
 import { useState } from "react";
-import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
 import BpiChangeNotice from "@/components/partials/common/DashBoard/BpiChangeNotice";
 import MonthlyReviewNotice from "@/components/partials/common/DashBoard/MonthlyReviewNotice";
 import IidxTowerSection from "@/components/partials/common/DashBoard/IidxTowerCard";
@@ -37,22 +38,17 @@ import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { SITE_URL } from "@/constants/site/url";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Grid from "@/components/ui/complex/layout/box/grid";
+import RiseIn from "@/components/ui/complex/media/rise-in/rise-in";
+import WidgetGrid, {
+  WidgetColumns,
+} from "@/components/ui/complex/layout/widget-grid/widget-grid";
 
-function WidgetRenderer({
-  id,
-  userId,
-  setNodata,
-}: {
-  id: WidgetId;
-  userId: string;
-  setNodata: React.Dispatch<React.SetStateAction<boolean>>;
-}) {
+function WidgetRenderer({ id, userId }: { id: WidgetId; userId: string }) {
   switch (id) {
     case "currentBpi":
       return <CurrentBpiSection userId={userId} />;
     case "activity":
-      return <ActivitySection setNodata={setNodata} userId={userId} />;
+      return <ActivitySection userId={userId} />;
     case "rankDistribution":
       return <RankDistributionSection myUserId={userId} showListAction />;
     case "bpiDistribution":
@@ -86,7 +82,6 @@ function WidgetRenderer({
 
 export default function DashboardPage() {
   const { isLoading: isUserLoading, fbUser } = useUser();
-  const [nodata, setNodata] = useState<boolean>(false);
   const [isLayoutSettingsOpen, setIsLayoutSettingsOpen] = useState(false);
   const { config, updateConfig, hydrated } = useLayoutConfig();
   const { t } = useTranslation();
@@ -115,7 +110,9 @@ export default function DashboardPage() {
   const visibleSidebarWidgets = hydrated
     ? config.widgets.filter((w) => w.section === "sidebar" && w.visible)
     : [];
-  const hasSidebar = visibleSidebarWidgets.length > 0;
+  const showsActivity = [...visibleMainWidgets, ...visibleSidebarWidgets].some(
+    (w) => w.id === "activity",
+  );
 
   return (
     <FilterProvider>
@@ -134,6 +131,7 @@ export default function DashboardPage() {
         <PageHeader
           title={t("page.dashboard.title")}
           description={t("page.dashboard.desc")}
+          inlineAction
           rightElement={
             <Flex asChild align="center" gap={1.5} tone="muted">
               <Button
@@ -149,70 +147,36 @@ export default function DashboardPage() {
         />
 
         <PageContainer>
-          <Flex direction="col" gap={6}>
+          <Flex direction="col" gap={{ base: 3, lg: 6 }}>
             <MonthlyReviewNotice />
             <BpiChangeNotice />
             <DashBoardFilter withCompare />
-            {nodata && <NoDataAlert />}
+            {showsActivity && <NoActivityNotice userId={fbUser.uid} />}
 
-            <Grid
-              cols={{
-                base: 1,
-                lg: hasSidebar ? 2 : undefined,
-                "2xl": hasSidebar ? 3 : undefined,
-              }}
-              align="start"
-              gap={6}
+            <WidgetColumns
+              aside={
+                visibleSidebarWidgets.length > 0 &&
+                visibleSidebarWidgets.map((widget, i) => (
+                  <RiseIn key={widget.id} index={i}>
+                    <WidgetRenderer id={widget.id} userId={fbUser.uid} />
+                  </RiseIn>
+                ))
+              }
             >
-              <Flex
-                direction="col"
-                gap={4}
-                colSpan={{ "2xl": hasSidebar ? 2 : undefined }}
-              >
-                <Grid
-                  gap={4}
-                  cols={{ base: 1, sm: config.mainCols === 2 ? 2 : undefined }}
-                >
-                  {visibleMainWidgets.map((widget) => (
-                    <Box
-                      key={widget.id}
-                      colSpan={{
-                        sm:
-                          config.mainCols === 2 && widget.width === "full"
-                            ? 2
-                            : undefined,
-                      }}
-                    >
-                      <WidgetRenderer
-                        id={widget.id}
-                        userId={fbUser.uid}
-                        setNodata={setNodata}
-                      />
-                    </Box>
-                  ))}
-                </Grid>
-              </Flex>
-
-              {hasSidebar && (
-                <Flex
-                  as="aside"
-                  direction="col"
-                  gap={6}
-                  position={{ lg: "sticky" }}
-                  top={{ lg: 24 }}
-                  h={{ lg: "fit" }}
-                >
-                  {visibleSidebarWidgets.map((widget) => (
-                    <WidgetRenderer
-                      key={widget.id}
-                      id={widget.id}
-                      userId={fbUser.uid}
-                      setNodata={setNodata}
-                    />
-                  ))}
-                </Flex>
-              )}
-            </Grid>
+              <WidgetGrid cols={config.mainCols === 2 ? 2 : 1}>
+                {visibleMainWidgets.map((widget, i) => (
+                  <Box
+                    asChild
+                    key={widget.id}
+                    colSpan={widget.width === "full" ? "full" : undefined}
+                  >
+                    <RiseIn index={i}>
+                      <WidgetRenderer id={widget.id} userId={fbUser.uid} />
+                    </RiseIn>
+                  </Box>
+                ))}
+              </WidgetGrid>
+            </WidgetColumns>
           </Flex>
         </PageContainer>
       </DashboardLayout>

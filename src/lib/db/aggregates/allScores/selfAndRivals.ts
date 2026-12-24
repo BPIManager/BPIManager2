@@ -35,8 +35,8 @@ class AllScoresSelfRivalRepository {
           .onRef("cur.songId", "=", "s.songId")
           .on("cur.userId", "=", userId)
           .on("cur.version", "=", currentVersion)
-          .on("cur.logId", "=", (eb) =>
-            correlatedLatestLogId(eb, {
+          .on("cur.logId", "=", () =>
+            correlatedLatestLogId(db, {
               table: "allScores",
               alias: "c2",
               songIdRef: "s.songId",
@@ -50,8 +50,8 @@ class AllScoresSelfRivalRepository {
           .onRef("prev.songId", "=", "s.songId")
           .on("prev.userId", "=", userId)
           .on("prev.version", "=", targetVersion)
-          .on("prev.logId", "=", (eb) =>
-            correlatedLatestLogId(eb, {
+          .on("prev.logId", "=", () =>
+            correlatedLatestLogId(db, {
               table: "allScores",
               alias: "p2",
               songIdRef: "s.songId",
@@ -163,7 +163,7 @@ class AllScoresSelfRivalRepository {
       .where(
         "s.logId",
         "in",
-        latestLogIdPerUserSongScalarSubquery({
+        latestLogIdPerUserSongScalarSubquery(db, {
           table: "allScores",
           version,
           songIds: [songId],

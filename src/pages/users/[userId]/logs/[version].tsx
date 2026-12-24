@@ -1,7 +1,6 @@
 import { useRouter } from "next/router";
 import { useUser } from "@/contexts/users/UserContext";
 import LogsList from "@/components/partials/common/Logs/LogsList";
-import PublicLogsCard from "@/components/partials/common/Logs/PublicLogsCard";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import {
   PageHeader,
@@ -34,9 +33,7 @@ export default function LogsPage() {
   const logsContent = (
     <Flex direction="col" gap={4}>
       <LogFilterSection version={v} groupedBy={g} granularity={gr} />
-      <PublicLogsCard isOwnProfile={isOwnedByMe}>
-        <LogsList userId={uid} version={v} groupedBy={g} granularity={gr} />
-      </PublicLogsCard>
+      <LogsList userId={uid} version={v} groupedBy={g} granularity={gr} />
     </Flex>
   );
 

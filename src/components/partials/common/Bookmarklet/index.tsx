@@ -76,6 +76,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
       value="bookmarklet"
       icon={Bookmark}
       title={t("import.bookmarklet.accordionTitle")}
+      description={t("import.bookmarklet.summary")}
     >
       <Notice tone="warning">
         <Flex direction="col" gap={2}>

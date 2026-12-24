@@ -30,7 +30,7 @@ function TotalBpiVersionStatsTable({
   const rows = data ?? [];
 
   return (
-    <DashCard gap={3}>
+    <DashCard hue="bpi" gap={3}>
       <CardHeader title={t("siteInfo.versionStats.title")} />
       <Box overflowX="auto">
         <Box asChild w="full" minW="xl" textStyle="body">
