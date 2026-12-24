@@ -20,10 +20,9 @@ export default function LayoutSettingsUi() {
       title={t("settings.layout.title")}
       description={t("settings.layout.desc")}
     >
-      <Box asChild w={{ base: "full", md: "auto" }} gap={2}>
-        <Button variant="outline" onClick={() => setIsOpen(true)}>
-          <Box as={LayoutDashboard} h={4} w={4} />
-          {t("settings.layout.edit")}
+      <Box asChild shrink={0}>
+        <Button variant="outline" size="sm" onClick={() => setIsOpen(true)}>
+          {t("common.edit")}
         </Button>
       </Box>
       <DashboardLayoutSettingsModal

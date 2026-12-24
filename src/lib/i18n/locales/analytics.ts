@@ -1050,12 +1050,6 @@ export const analyticsTranslations = {
     "zh-TW": "對綜合BPI的貢獻 +{value}",
     ko: "종합BPI 기여 +{value}",
   },
-  "optimizer.bpiJourney.songsAchieved": {
-    ja: "{achieved} / {total} 曲で目標達成",
-    en: "{achieved} / {total} songs achieved",
-    "zh-TW": "{achieved} / {total} 首曲達成目標",
-    ko: "{achieved} / {total} 곡 목표 달성",
-  },
   "optimizer.customGoal.currentScore": {
     ja: "現在のスコア {score}（{rate}%）",
     en: "Current: {score} ({rate}%)",
@@ -1496,12 +1490,6 @@ export const analyticsTranslations = {
     "zh-TW": "距目標剩餘",
     ko: "목표까지",
   },
-  "aaa.filter.distToGoal.unit": {
-    ja: "点以内",
-    en: "pts or less",
-    "zh-TW": "分以內",
-    ko: "점 이내",
-  },
   "aaa.filter.cardDisplay": {
     ja: "カード表示",
     en: "Card View",
@@ -1515,12 +1503,6 @@ export const analyticsTranslations = {
     en: "Song Name",
     "zh-TW": "樂曲名稱",
     ko: "악곡명",
-  },
-  "arenaAvg.filter.search": {
-    ja: "検索...",
-    en: "Search...",
-    "zh-TW": "搜尋...",
-    ko: "검색...",
   },
   "arenaAvg.filter.label": {
     ja: "フィルタ",

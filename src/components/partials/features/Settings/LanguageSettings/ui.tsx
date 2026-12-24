@@ -30,7 +30,7 @@ export default function LanguageSettingsUi() {
       description={t("settings.language.desc")}
     >
       <Select value={locale} onValueChange={(v) => setLocale(v as Locale)}>
-        <Box asChild w={48}>
+        <Box asChild w={32} shrink={0}>
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>

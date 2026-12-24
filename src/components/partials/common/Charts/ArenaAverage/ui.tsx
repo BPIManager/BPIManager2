@@ -32,7 +32,7 @@ export const getRankInfo = (rate: number) => {
 };
 
 /** DJ RANK ごとのマスの地色。数字の読みやすさを保つため薄く敷く */
-const RANK_TINT: Partial<Record<string, string>> = {
+export const RANK_TINT: Partial<Record<string, string>> = {
   "MAX-": "rgb(249 115 22 / 0.35)",
   AAA: "rgb(250 204 21 / 0.25)",
   AA: "rgb(74 222 128 / 0.16)",

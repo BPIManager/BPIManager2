@@ -47,6 +47,7 @@ export default function ApiKeyUi() {
 
   return (
     <SettingRow
+      stacked
       icon={Key}
       title={t("settings.apiKey.title")}
       description={t("settings.apiKey.desc")}

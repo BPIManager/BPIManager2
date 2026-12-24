@@ -5,68 +5,68 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { cn } from "@/lib/utils";
-import Surface from "@/components/ui/complex/layout/surface/surface";
-
-const TONE = {
-  default: {
-    box: "border-bpim-border bg-bpim-surface-2/40",
-    hover: "hover:bg-bpim-primary/5",
-    badge: "accent",
-    icon: "text-bpim-primary",
-  },
-  /** 削除・やり直しなど、取り消せない操作の案内 */
-  danger: {
-    box: "border-bpim-danger/40 bg-bpim-danger/5",
-    hover: "hover:bg-bpim-danger/10",
-    badge: "danger",
-    icon: "text-bpim-danger",
-  },
-} as const;
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 
 export interface GuideAccordionProps {
   /** 開閉の状態を区別する値 */
   value: string;
   icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
   title: ReactNode;
+  /** 閉じたままでも選べるように添える一言 */
+  description?: ReactNode;
   /** 開いたときの中身。縦に gap-4 で並ぶ */
   children: ReactNode;
-  tone?: keyof typeof TONE;
 }
 
-/** 取り込み方法・手順の説明を 1 つずつ畳んでおく枠。見出しの左にアイコンを丸く置く */
+/** 取り込み方法・手順の説明を畳んでおく 1 行。GuideGroup の中に並べる */
 export default function GuideAccordion({
   value,
   icon: Icon,
   title,
+  description,
   children,
-  tone = "default",
 }: GuideAccordionProps) {
-  const style = TONE[tone];
   return (
-    <Accordion
-      type="single"
-      collapsible
-      className={cn("overflow-hidden rounded-xl border", style.box)}
-    >
-      <AccordionItem value={value} className="border-none">
-        <AccordionTrigger
-          className={cn(
-            "rounded-none px-4 py-2 text-sm font-bold text-bpim-text hover:no-underline [&>svg]:text-bpim-muted",
-            style.hover,
-          )}
-        >
-          <span className="flex items-center gap-3">
-            <Surface variant={style.badge} padding="xs" shape="pill">
-              <Icon className={cn("h-4 w-4", style.icon)} aria-hidden />
-            </Surface>
-            <span>{title}</span>
+    <Accordion type="single" collapsible>
+      <AccordionItem value={value}>
+        <AccordionTrigger padded>
+          <span className="flex min-w-0 items-center gap-3">
+            <Icon className="h-4 w-4 shrink-0 text-bpim-primary" aria-hidden />
+            <span className="flex min-w-0 flex-col gap-0.5">
+              <span>{title}</span>
+              {description && (
+                <span className="text-xs font-normal text-bpim-muted">
+                  {description}
+                </span>
+              )}
+            </span>
           </span>
         </AccordionTrigger>
-        <AccordionContent className="flex flex-col gap-4 px-4 pb-4">
+        <AccordionContent padded className="flex flex-col gap-4">
           {children}
         </AccordionContent>
       </AccordionItem>
     </Accordion>
+  );
+}
+
+/** 説明のまとまり。1 枚のカードに区切り線で並べる */
+export function GuideGroup({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="flex flex-col gap-2">
+      <h2 className="text-xs font-bold text-bpim-muted">{title}</h2>
+      <DashCard
+        padding="none"
+        className="flex flex-col divide-y divide-bpim-border overflow-hidden"
+      >
+        {children}
+      </DashCard>
+    </section>
   );
 }

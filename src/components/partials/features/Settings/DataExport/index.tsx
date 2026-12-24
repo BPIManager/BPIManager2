@@ -52,10 +52,9 @@ export default function DataExportUi() {
         title={t("settings.export.title")}
         description={t("settings.export.desc")}
       >
-        <Box asChild w={{ base: "full", md: "auto" }} gap={2}>
-          <Button variant="outline" onClick={() => setIsOpen(true)}>
-            <Box as={Download} h={4} w={4} />
-            {t("settings.export.title")}
+        <Box asChild shrink={0}>
+          <Button variant="outline" size="sm" onClick={() => setIsOpen(true)}>
+            {t("common.download")}
           </Button>
         </Box>
       </SettingRow>

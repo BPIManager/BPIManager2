@@ -21,6 +21,7 @@ import LanguageSettingsUi from "@/components/partials/features/Settings/Language
 import RequireAuth from "@/components/partials/shell/RequireAuth";
 import VideoAnalysisStatsUi from "@/components/partials/features/Settings/VideoAnalysisStats";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import { SettingGroup } from "@/components/ui/complex/form/setting-row/setting-row";
 
 export default function SettingsPage() {
   const { isLoading, fbUser } = useUser();
@@ -42,20 +43,26 @@ export default function SettingsPage() {
 
         <PageContainer>
           <Flex direction="col" gap={6}>
-            <AccountSettingsUi />
-            <LinkedAccountsUi />
-            <ViewPermissionsSettingsUi />
-            <LanguageSettingsUi />
-            <TransferUi />
-
-            <ApiKeyUi />
-            <OAuthClientUi />
-
-            <LayoutSettingsUi />
-            <ThemeSettingsUi />
-            <VideoAnalysisStatsUi />
-            <DataExportUi />
-            <AccountDeletionUi />
+            <SettingGroup title={t("settings.group.account")}>
+              <AccountSettingsUi />
+              <LinkedAccountsUi />
+              <ViewPermissionsSettingsUi />
+            </SettingGroup>
+            <SettingGroup title={t("settings.group.display")}>
+              <LanguageSettingsUi />
+              <ThemeSettingsUi />
+              <LayoutSettingsUi />
+            </SettingGroup>
+            <SettingGroup title={t("settings.group.connect")}>
+              <ApiKeyUi />
+              <OAuthClientUi />
+            </SettingGroup>
+            <SettingGroup title={t("settings.group.data")}>
+              <DataExportUi />
+              <TransferUi />
+              <VideoAnalysisStatsUi />
+              <AccountDeletionUi />
+            </SettingGroup>
           </Flex>
         </PageContainer>
       </DashboardLayout>

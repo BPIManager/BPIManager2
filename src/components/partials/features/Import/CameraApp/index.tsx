@@ -39,6 +39,7 @@ const CameraAppAccordion = () => {
       value="camera-app"
       icon={Camera}
       title={t("import.camera.accordionTitle")}
+      description={t("import.camera.summary")}
     >
       <Text as="p" textStyle="lead" prose tone="muted">
         {t("import.camera.desc")}

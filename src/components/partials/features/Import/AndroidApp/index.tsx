@@ -36,6 +36,7 @@ const AndroidAppAccordion = () => {
       value="android-app"
       icon={Smartphone}
       title={t("import.android.accordionTitle")}
+      description={t("import.android.summary")}
     >
       <Notice tone="warning">
         <Flex direction="col" gap={2}>

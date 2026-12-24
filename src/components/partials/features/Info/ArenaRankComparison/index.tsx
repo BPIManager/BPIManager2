@@ -52,7 +52,7 @@ function ArenaRankComparison({
   );
 
   return (
-    <DashCard gap={3}>
+    <DashCard hue="arena" gap={3}>
       <CardHeader
         title={t("siteInfo.arenaRank.title")}
         actions={

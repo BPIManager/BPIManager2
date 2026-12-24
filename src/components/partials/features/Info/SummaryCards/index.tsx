@@ -1,34 +1,30 @@
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import DashCard, {
+  type CardHue,
+} from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
-import Text from "@/components/ui/complex/layout/box/text";
+import CardFigure from "@/components/ui/complex/data/card-figure/card-figure";
 
 export function SummaryCard({
   label,
   total,
   today,
-  color,
+  hue,
 }: {
   label: string;
   total: number;
   today: number;
-  color: string;
+  hue: CardHue;
 }) {
   const { t } = useTranslation();
   return (
-    <DashCard gap={1}>
-      <Text as="p" textStyle="bodyStrong" tone="muted">
-        {label}
-      </Text>
-      <Text as="p" textStyle="hero" className={color}>
-        {total.toLocaleString()}
-      </Text>
-      <Text as="p" textStyle="body" tone="muted">
-        {t("siteInfo.summary.prevDay")}:{" "}
-        <Text textStyle="strong" tone="default">
-          +{today.toLocaleString()}
-        </Text>
-      </Text>
+    <DashCard hue={hue}>
+      <CardFigure
+        tone="primary"
+        value={total.toLocaleString()}
+        label={label}
+        sub={`${t("siteInfo.summary.prevDay")} +${today.toLocaleString()}`}
+      />
     </DashCard>
   );
 }
