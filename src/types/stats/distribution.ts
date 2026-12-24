@@ -4,6 +4,8 @@ export interface RankDistItem {
   label: string;
   /** 該当楽曲数 */
   count: number;
+  /** この区間の曲のうち、指定した BPI 以上の曲数。0 曲の区間と指定がないときは持たない */
+  atLeastCount?: number;
 }
 
 /** BPM帯別一覧に含まれる楽曲エントリ */

@@ -3,6 +3,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ChartData } from "@/types/ui/chart";
 import {
   bandAtLeast,
+  countAtLeast,
   singleBand,
 } from "@/utils/dashboard/distributionHighlight";
 
@@ -22,6 +23,8 @@ interface Params {
   data?: ChartData[];
   /** 比べる側の分布。同じ範囲の曲数を横に出す */
   rival?: { data: ChartData[]; name: string };
+  /** BPI の分布で、自分の総合BPI。指定するとこの値以上の曲を数える */
+  totalBpi?: number;
 }
 
 /** 分布カードの大きな数字（AAA 以上・BPI 0 以上等の曲数）を作る */
@@ -29,23 +32,33 @@ export function useDistributionHeadline({
   type,
   data,
   rival,
+  totalBpi,
 }: Params): DistributionHeadline | undefined {
   const { t, tFormat } = useTranslation();
-  const found = data && bandAtLeast(data, TARGET[type]);
+  const above =
+    data && totalBpi !== undefined ? countAtLeast(data) : undefined;
+  const band = !above && data ? bandAtLeast(data, TARGET[type]) : undefined;
+  const found = above ?? band;
   if (!found) return undefined;
 
-  const rivalCount = rival?.data
-    .filter((d) => found.labels.includes(d.label))
-    .reduce((sum, d) => sum + d.count, 0);
+  const rivalCount = above
+    ? rival && countAtLeast(rival.data).count
+    : rival?.data
+        .filter((d) => found.labels.includes(d.label))
+        .reduce((sum, d) => sum + d.count, 0);
 
   return {
     labels: found.labels,
     value: String(found.count),
     unit: t("dashboard.songUnit"),
-    label: found.from.startsWith("<")
-      ? FROM_LABEL[type](found.from)
-      : tFormat("dashboard.figure.rankAtLeast", {
-          rank: FROM_LABEL[type](found.from),
+    label: band
+      ? band.from.startsWith("<")
+        ? FROM_LABEL[type](band.from)
+        : tFormat("dashboard.figure.rankAtLeast", {
+            rank: FROM_LABEL[type](band.from),
+          })
+      : tFormat("dashboard.figure.totalBpiAtLeast", {
+          bpi: totalBpi!.toFixed(2),
         }),
     sub: tFormat("dashboard.figure.share", {
       total: found.total,

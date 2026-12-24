@@ -19,7 +19,7 @@ const TotalBpiHistorySkeleton = () => {
 
       <Flex
         position="relative"
-        h={{ base: 40, lg: 60 }}
+        h={{ base: 65, lg: 75 }}
         w="full"
         align="end"
         justify="between"

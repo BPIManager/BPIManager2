@@ -27,4 +27,6 @@ export interface ChartColors {
 export interface ChartData {
   label: string;
   count: number;
+  /** この区間の曲のうち、指定した値以上の曲数 */
+  atLeastCount?: number;
 }

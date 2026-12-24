@@ -20,6 +20,8 @@ import { getScoreRateColorFromTheme } from "@/constants/theme/scoreRateColor";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useHeldData } from "@/hooks/common/useHeldData";
 import { useBpiStep } from "@/hooks/common/useBpiStep";
+import { useTotalBpiStats } from "@/hooks/stats/useCurrentTotalBpi";
+import { resolveTotalBpiScope } from "@/utils/stats/totalBpiScope";
 import type { DistributionSectionProps } from "@/types/ui/distribution";
 import { ChartData } from "@/types/ui/chart";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
@@ -80,6 +82,18 @@ const DistributionSection = ({
       effectiveRivalVersion,
     );
 
+  const { stats: totalBpiStats } = useTotalBpiStats(
+    isBpi ? myUserId : undefined,
+    version,
+    undefined,
+    resolveTotalBpiScope(levels, diffs),
+  );
+  // -15 はスコアが無いときの値
+  const totalBpi =
+    totalBpiStats && totalBpiStats.totalBpi > -15
+      ? totalBpiStats.totalBpi
+      : undefined;
+
   const {
     distribution: myBpiDist,
     isLoading: myBpiLoading,
@@ -90,6 +104,7 @@ const DistributionSection = ({
     diffs,
     version,
     bpiStep,
+    totalBpi,
   );
   const { distribution: rivalBpiDist, isLoading: rivalBpiLoading } =
     useBPIDistribution(
@@ -98,6 +113,7 @@ const DistributionSection = ({
       diffs,
       effectiveRivalVersion,
       bpiStep,
+      totalBpi,
     );
 
   const {
@@ -163,6 +179,7 @@ const DistributionSection = ({
   const headline = useDistributionHeadline({
     type,
     data: myDist,
+    totalBpi: isBpi ? totalBpi : undefined,
     rival:
       effectiveRivalUserId && rivalDist
         ? { data: rivalDist, name: effectiveRivalName }
