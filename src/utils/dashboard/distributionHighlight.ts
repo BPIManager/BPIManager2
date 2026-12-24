@@ -44,6 +44,18 @@ export function bandAtLeast(
   return { ...summarize(data, labels), from: data[start].label };
 }
 
+/** 各区間の atLeastCount を合わせる。該当のある区間を濃くする */
+export function countAtLeast(data: ChartData[]): DistributionHighlight {
+  const total = data.reduce((sum, d) => sum + d.count, 0);
+  const count = data.reduce((sum, d) => sum + (d.atLeastCount ?? 0), 0);
+  return {
+    labels: data.filter((d) => d.atLeastCount).map((d) => d.label),
+    count,
+    total,
+    percent: total > 0 ? Math.round((count / total) * 100) : 0,
+  };
+}
+
 /** 指定した 1 区間 */
 export const singleBand = (data: ChartData[], label: string) =>
   summarize(data, [label]);

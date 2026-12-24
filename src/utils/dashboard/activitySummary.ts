@@ -4,10 +4,10 @@ import dayjs from "@/lib/dayjs";
 export const ACTIVITY_WINDOW_DAYS = 30;
 
 export interface ActivitySummary {
-  /** 直近 30 日のうち更新した日数 */
-  days: number;
-  /** 直近 30 日に更新した件数 */
+  /** 直近 30 日に更新した曲数（日ごとののべ） */
   count: number;
+  /** 渡した期間全体で更新した日数 */
+  totalDays: number;
   /** 連続して更新している日数。今日まだ更新していなければ昨日までを数える */
   streak: number;
 }
@@ -39,8 +39,8 @@ export function summarizeActivity(
   while (countAt(start + streak) > 0) streak++;
 
   return {
-    days: recent.filter((c) => c > 0).length,
     count: recent.reduce((sum, c) => sum + c, 0),
+    totalDays: counts.size,
     streak,
   };
 }

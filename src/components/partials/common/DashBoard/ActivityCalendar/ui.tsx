@@ -173,18 +173,18 @@ const ActivityCalendar = ({ data, userId, version }: Props) => {
     <DashCard hue="activity" gap={3}>
       <CardLead
         figure={{
-          value: String(summary.days),
-          unit: tFormat("dashboard.figure.daysOf", {
-            days: ACTIVITY_WINDOW_DAYS,
-          }),
-          label: t("dashboard.figure.activeDays"),
+          value: String(summary.count),
+          unit: t("dashboard.activity.countUnit"),
+          label: t("dashboard.figure.updatedSongs"),
           sub: tFormat("dashboard.figure.activeWindow", {
             days: ACTIVITY_WINDOW_DAYS,
           }),
           aside: [
             {
-              label: t("dashboard.figure.updates"),
-              value: `${summary.count}${t("dashboard.activity.countUnit")}`,
+              label: t("dashboard.figure.totalDays"),
+              value: tFormat("dashboard.figure.days", {
+                count: summary.totalDays,
+              }),
             },
             {
               label: t("dashboard.figure.streak"),

@@ -22,8 +22,8 @@ const VersionSelect = ({
 
   return (
     <Select value={version} onValueChange={onChange}>
-      <Box asChild h={9} w="full" textStyle="body" tone="default">
-        <SelectTrigger>
+      <Box asChild w="full" textStyle="body" tone="default">
+        <SelectTrigger size="lg">
           <SelectValue placeholder={t("rivals.version.label")} />
         </SelectTrigger>
       </Box>

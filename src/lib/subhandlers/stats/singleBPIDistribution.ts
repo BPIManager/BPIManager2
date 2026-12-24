@@ -2,16 +2,17 @@ import { statsLatestScoresRepo } from "@/lib/db/aggregates/stats/latestScores";
 import { ok } from "@/middlewares/api/apiResult";
 import type { HandlerResult } from "@/types/api";
 import type { StepQuery } from "./_shared";
+import type { RankDistItem } from "@/types/stats/distribution";
 
 export async function handleStatsSingleBpiDistribution(
-  q: StepQuery,
+  q: StepQuery & { atLeast?: number },
 ): Promise<HandlerResult<unknown>> {
-  const { userId, version, levels, difficulties, step } = q;
+  const { userId, version, levels, difficulties, step, atLeast } = q;
   const scores = await statsLatestScoresRepo.getLatestScoresWithMusicData(
     userId,
     version,
   );
-  const distribution: { label: string; count: number }[] = [];
+  const distribution: RankDistItem[] = [];
   distribution.push({ label: "<-10", count: 0 });
   for (let v = -10; v < 100; v += step) {
     distribution.push({ label: v.toString(), count: 0 });
@@ -36,7 +37,10 @@ export async function handleStatsSingleBpiDistribution(
     } else {
       idx = Math.floor((bpi - -10) / step) + 1;
     }
-    if (distribution[idx]) distribution[idx].count++;
+    const band = distribution[idx];
+    if (!band) return;
+    band.count++;
+    if (atLeast !== undefined && bpi >= atLeast) band.atLeastCount = (band.atLeastCount ?? 0) + 1;
   });
   return ok(distribution);
 }

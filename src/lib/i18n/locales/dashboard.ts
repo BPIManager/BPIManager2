@@ -70,23 +70,11 @@ export const dashboardTranslations = {
     "zh-TW": "{rank}以上",
     ko: "{rank} 이상",
   },
-  "dashboard.figure.activeDays": {
-    ja: "更新した日",
-    en: "Days updated",
-    "zh-TW": "更新的日子",
-    ko: "갱신한 날",
-  },
   "dashboard.figure.activeWindow": {
     ja: "直近{days}日",
     en: "Last {days} days",
     "zh-TW": "最近{days}天",
     ko: "최근 {days}일",
-  },
-  "dashboard.figure.daysOf": {
-    ja: "/{days}日",
-    en: "/{days} days",
-    "zh-TW": "/{days}天",
-    ko: "/{days}일",
   },
   "dashboard.figure.streak": {
     ja: "連続更新",
@@ -105,6 +93,24 @@ export const dashboardTranslations = {
     en: "Updates",
     "zh-TW": "更新",
     ko: "갱신",
+  },
+  "dashboard.figure.updatedSongs": {
+    ja: "更新した曲",
+    en: "Songs updated",
+    "zh-TW": "更新的樂曲",
+    ko: "업데이트한 곡",
+  },
+  "dashboard.figure.totalDays": {
+    ja: "総更新日数",
+    en: "Total days updated",
+    "zh-TW": "累計更新天數",
+    ko: "총 업데이트 일수",
+  },
+  "dashboard.figure.totalBpiAtLeast": {
+    ja: "総合BPI {bpi}以上",
+    en: "Total BPI {bpi} or better",
+    "zh-TW": "總合BPI {bpi}以上",
+    ko: "종합 BPI {bpi} 이상",
   },
   "dashboard.figure.songs": {
     ja: "{count}曲",

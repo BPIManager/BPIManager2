@@ -14,8 +14,8 @@ describe("summarizeActivity", () => {
       ["2026-11-24", 9],
     );
     expect(summarizeActivity(data, "2026-12-24")).toEqual({
-      days: 4,
       count: 10,
+      totalDays: 5,
       streak: 2,
     });
   });
@@ -25,8 +25,8 @@ describe("summarizeActivity", () => {
   });
   it("更新が無ければすべて 0", () => {
     expect(summarizeActivity([], "2026-12-24")).toEqual({
-      days: 0,
       count: 0,
+      totalDays: 0,
       streak: 0,
     });
   });

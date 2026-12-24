@@ -50,7 +50,7 @@ const AAAGridItem = ({
   const signed = (v: number, digits: number) =>
     `${v > 0 ? "+" : ""}${v.toFixed(digits)}`;
   const gapText = (() => {
-    if (item.user.exScore <= 0) return "-";
+    if (item.user.exScore <= 0) return undefined;
     return cardDisplay === "bpi" ? signed(bpiGap, 2) : signed(target.diff, 0);
   })();
   const diffChar = item.difficulty.slice(0, 1).toUpperCase();

@@ -341,201 +341,199 @@ const TotalBpiHistoryChart = ({
   };
 
   return (
-    <Flex asChild h={{ base: 90, lg: 110 }} direction="col">
-      <DashCard hue="growth" gap={3} stale={isStale}>
-        <CardLead
-          title={TITLE_MAP[groupBy]}
-          figure={{
-            value: growthOf(first?.myBpi, last?.myBpi),
-            label: t("dashboard.figure.growth"),
-            sub: tFormat("dashboard.figure.since", {
-              date: first?.date ?? "",
-            }),
-            aside: rivalData
-              ? [
-                  {
-                    label: tFormat("dashboard.figure.rivalGrowth", {
-                      name: effectiveRivalName,
-                    }),
-                    value: growthOf(first?.rivalBpi, last?.rivalBpi),
-                  },
-                ]
-              : [
-                  {
-                    label: t("dashboard.figure.updates"),
-                    value: tFormat("dashboard.figure.songs", {
-                      count: updates,
-                    }),
-                  },
-                ],
-          }}
-          actions={
-            <>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                title={t("dashboard.currentBpi.ratchetHistory.trigger")}
-                onClick={() => ratchetHistory.onOpenChange(true)}
-              >
-                <Box as={ChartSplineIcon} size={4} />
-              </Button>
-              <SegmentedControl
-                size="sm"
-                label={TITLE_MAP[groupBy]}
-                value={groupBy}
-                onChange={onGroupByChange}
-                options={GROUP_BY_OPTIONS}
-              />
-            </>
-          }
-        />
-        {rivalData && (
-          <Flex justify="end">
-            <RivalLegend
-              marker="line"
-              myName={effectiveMyName}
-              rivalName={effectiveRivalName}
-            />
-          </Flex>
-        )}
-        <Box flex={1} w="full" minH={0}>
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart
-              data={chartData}
-              margin={{ top: 10, right: 10, left: -10, bottom: 0 }}
+    <DashCard hue="growth" gap={3} stale={isStale}>
+      <CardLead
+        title={TITLE_MAP[groupBy]}
+        figure={{
+          value: growthOf(first?.myBpi, last?.myBpi),
+          label: t("dashboard.figure.growth"),
+          sub: tFormat("dashboard.figure.since", {
+            date: first?.date ?? "",
+          }),
+          aside: rivalData
+            ? [
+                {
+                  label: tFormat("dashboard.figure.rivalGrowth", {
+                    name: effectiveRivalName,
+                  }),
+                  value: growthOf(first?.rivalBpi, last?.rivalBpi),
+                },
+              ]
+            : [
+                {
+                  label: t("dashboard.figure.updates"),
+                  value: tFormat("dashboard.figure.songs", {
+                    count: updates,
+                  }),
+                },
+              ],
+        }}
+        actions={
+          <>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              title={t("dashboard.currentBpi.ratchetHistory.trigger")}
+              onClick={() => ratchetHistory.onOpenChange(true)}
             >
-              <CartesianGrid
-                strokeDasharray="3 3"
-                stroke={c.grid}
-                vertical={false}
-              />
-              <XAxis
-                dataKey="date"
-                ticks={ticks}
-                tickFormatter={formatDate}
-                stroke={c.muted}
-                fontSize={10}
-                tickLine={false}
-                axisLine={false}
-                minTickGap={20}
-              />
-              <YAxis
-                domain={["dataMin - 1", "dataMax + 1"]}
-                stroke={c.muted}
-                fontSize={10}
-                tickFormatter={(v) => v.toFixed(1)}
-                axisLine={false}
-                tickLine={false}
-                width={40}
-              />
-              <YAxis yAxisId="right" hide />
+              <Box as={ChartSplineIcon} size={4} />
+            </Button>
+            <SegmentedControl
+              size="sm"
+              label={TITLE_MAP[groupBy]}
+              value={groupBy}
+              onChange={onGroupByChange}
+              options={GROUP_BY_OPTIONS}
+            />
+          </>
+        }
+      />
+      {rivalData && (
+        <Flex justify="end">
+          <RivalLegend
+            marker="line"
+            myName={effectiveMyName}
+            rivalName={effectiveRivalName}
+          />
+        </Flex>
+      )}
+      {/* 見出しが折り返しても、グラフの高さは変えない */}
+      <Box w="full" h={{ base: 65, lg: 75 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <ComposedChart
+            data={chartData}
+            margin={{ top: 10, right: 10, left: -10, bottom: 0 }}
+          >
+            <CartesianGrid
+              strokeDasharray="3 3"
+              stroke={c.grid}
+              vertical={false}
+            />
+            <XAxis
+              dataKey="date"
+              ticks={ticks}
+              tickFormatter={formatDate}
+              stroke={c.muted}
+              fontSize={10}
+              tickLine={false}
+              axisLine={false}
+              minTickGap={20}
+            />
+            <YAxis
+              domain={["dataMin - 1", "dataMax + 1"]}
+              stroke={c.muted}
+              fontSize={10}
+              tickFormatter={(v) => v.toFixed(1)}
+              axisLine={false}
+              tickLine={false}
+              width={40}
+            />
+            <YAxis yAxisId="right" hide />
 
-              <Tooltip
-                content={(props) => (
-                  <HistoryTooltip
-                    active={props.active}
-                    payload={
-                      props.payload as
-                        | ReadonlyArray<{ payload: ChartDataPoint }>
-                        | undefined
-                    }
-                    label={props.label}
-                    myName={effectiveMyName}
-                    rivalName={effectiveRivalName}
-                  />
-                )}
-                cursor={{ stroke: c.grid }}
-              />
-
-              {!rivalData && (
-                <Bar
-                  yAxisId="right"
-                  dataKey="updateCount"
-                  barSize={4}
-                  shape={<UpdateBar primaryColor={c.primary} />}
+            <Tooltip
+              content={(props) => (
+                <HistoryTooltip
+                  active={props.active}
+                  payload={
+                    props.payload as
+                      ReadonlyArray<{ payload: ChartDataPoint }> | undefined
+                  }
+                  label={props.label}
+                  myName={effectiveMyName}
+                  rivalName={effectiveRivalName}
                 />
               )}
+              cursor={{ stroke: c.grid }}
+            />
 
-              {!rivalData && first?.myBpi !== undefined && (
-                <ReferenceLine
-                  y={first.myBpi}
-                  stroke={c.primary}
-                  strokeDasharray="2 4"
-                />
-              )}
-              {!rivalData && first?.myBpi !== undefined && (
-                <Area
-                  type="monotone"
-                  dataKey="myBpi"
-                  baseValue={first.myBpi}
-                  stroke="none"
-                  fill={c.primary}
-                  fillOpacity={0.28}
-                  activeDot={false}
-                  connectNulls
-                  animationDuration={1000}
-                />
-              )}
+            {!rivalData && (
+              <Bar
+                yAxisId="right"
+                dataKey="updateCount"
+                barSize={4}
+                shape={<UpdateBar primaryColor={c.primary} />}
+              />
+            )}
 
-              <Line
+            {!rivalData && first?.myBpi !== undefined && (
+              <ReferenceLine
+                y={first.myBpi}
+                stroke={c.primary}
+                strokeDasharray="2 4"
+              />
+            )}
+            {!rivalData && first?.myBpi !== undefined && (
+              <Area
                 type="monotone"
                 dataKey="myBpi"
-                stroke={c.primary}
-                strokeWidth={3}
-                dot={false}
-                activeDot={{
-                  r: 4,
-                  fill: c.surface,
-                  stroke: c.primary,
-                  strokeWidth: 2,
-                }}
+                baseValue={first.myBpi}
+                stroke="none"
+                fill={c.primary}
+                fillOpacity={0.28}
+                activeDot={false}
                 connectNulls
                 animationDuration={1000}
               />
+            )}
 
-              {rivalData && (
-                <Line
-                  type="monotone"
-                  dataKey="rivalBpi"
-                  stroke={c.warning}
-                  strokeWidth={2}
-                  dot={false}
-                  strokeDasharray="5 5"
-                  connectNulls
-                  animationDuration={1200}
-                />
-              )}
+            <Line
+              type="monotone"
+              dataKey="myBpi"
+              stroke={c.primary}
+              strokeWidth={3}
+              dot={false}
+              activeDot={{
+                r: 4,
+                fill: c.surface,
+                stroke: c.primary,
+                strokeWidth: 2,
+              }}
+              connectNulls
+              animationDuration={1000}
+            />
 
-              <Brush
-                dataKey="date"
-                height={20}
-                stroke={c.grid}
-                fill={c.surface}
-                startIndex={startIndex}
-                tickFormatter={() => ""}
-                onChange={({ startIndex: start, endIndex: end }) =>
-                  setPicked({
-                    data: chartData,
-                    start: start ?? startIndex,
-                    end: end ?? chartData.length - 1,
-                  })
-                }
+            {rivalData && (
+              <Line
+                type="monotone"
+                dataKey="rivalBpi"
+                stroke={c.warning}
+                strokeWidth={2}
+                dot={false}
+                strokeDasharray="5 5"
+                connectNulls
+                animationDuration={1200}
               />
-            </ComposedChart>
-          </ResponsiveContainer>
-        </Box>
+            )}
 
-        <RatchetHistoryDialog
-          scopeLabel={scopeLabel}
-          isOpen={ratchetHistory.isOpen}
-          onOpenChange={ratchetHistory.onOpenChange}
-          data={ratchetHistory.data}
-          isLoading={ratchetHistory.isLoading}
-          groupBy={ratchetHistory.groupBy}
-          onGroupByChange={ratchetHistory.onGroupByChange}
-        />
-      </DashCard>
-    </Flex>
+            <Brush
+              dataKey="date"
+              height={20}
+              stroke={c.grid}
+              fill={c.surface}
+              startIndex={startIndex}
+              tickFormatter={() => ""}
+              onChange={({ startIndex: start, endIndex: end }) =>
+                setPicked({
+                  data: chartData,
+                  start: start ?? startIndex,
+                  end: end ?? chartData.length - 1,
+                })
+              }
+            />
+          </ComposedChart>
+        </ResponsiveContainer>
+      </Box>
+
+      <RatchetHistoryDialog
+        scopeLabel={scopeLabel}
+        isOpen={ratchetHistory.isOpen}
+        onOpenChange={ratchetHistory.onOpenChange}
+        data={ratchetHistory.data}
+        isLoading={ratchetHistory.isLoading}
+        groupBy={ratchetHistory.groupBy}
+        onGroupByChange={ratchetHistory.onGroupByChange}
+      />
+    </DashCard>
   );
 };
 
