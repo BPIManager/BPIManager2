@@ -82,7 +82,7 @@ const DistributionChart = ({
   getAction,
 }: DistributionChartProps) => {
   const c = useChartColors();
-  const { t, tFormat } = useTranslation();
+  const { t } = useTranslation();
   const effectiveMyName = myName ?? t("dashboard.me");
   const effectiveRivalName = rivalComparison?.rivalName ?? t("dashboard.rival");
   const rivalData = rivalComparison?.rivalData;
@@ -133,13 +133,6 @@ const DistributionChart = ({
       <CardLead
         title={title}
         figure={headline}
-        description={
-          chartType === "bar"
-            ? tFormat("dashboard.distribution.perSegment", {
-                count: countPerSegment,
-              })
-            : undefined
-        }
         actions={
           <>
             {displayMode && (

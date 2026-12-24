@@ -161,13 +161,6 @@ const LogsList = ({
                   as="h2"
                   inline
                   title={sectionTitle(section.key)}
-                  description={
-                    total.maxDelta > 0
-                      ? tFormat("logs.list.scale", {
-                          unit: perSegment,
-                        })
-                      : undefined
-                  }
                   actions={
                     <Flex align="baseline" gap={3} numeric>
                       <Text textStyle="heading" tone="default">

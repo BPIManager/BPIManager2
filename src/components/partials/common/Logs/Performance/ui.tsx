@@ -179,9 +179,6 @@ const PerformanceView = ({
       <DashCard hue="activity" gap={4}>
         <CardLead
           title={t("logs.detail.tab.performance")}
-          description={tFormat("logs.perf.compare.midline", {
-            count: pastDays,
-          })}
           actions={
             <SegmentedControl
               size="sm"

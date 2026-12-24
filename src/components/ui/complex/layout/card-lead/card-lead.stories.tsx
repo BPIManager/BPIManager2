@@ -22,7 +22,6 @@ const meta = {
   component: CardLead,
   args: {
     title: "DJRANK 分布",
-    description: "1目盛り 20曲",
     figure: { value: "124", unit: "曲", label: "AAA以上", sub: "415曲中 30%" },
   },
 } satisfies Meta<typeof CardLead>;

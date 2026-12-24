@@ -86,12 +86,6 @@ export const logsTranslations = {
     "zh-TW": "成長的月數",
     ko: "오른 달",
   },
-  "logs.list.scale": {
-    ja: "1目盛り BPI {unit}",
-    en: "1 block = BPI {unit}",
-    "zh-TW": "1格 BPI {unit}",
-    ko: "한 칸 BPI {unit}",
-  },
   "logs.detail.averageBpi": {
     ja: "平均BPI",
     en: "Average BPI",
@@ -103,12 +97,6 @@ export const logsTranslations = {
     en: "Average score rate",
     "zh-TW": "平均得分率",
     ko: "평균 스코어 레이트",
-  },
-  "logs.detail.averageBand": {
-    ja: "濃い棒が平均の位置",
-    en: "Solid bar holds the average",
-    "zh-TW": "深色長條為平均所在",
-    ko: "진한 막대가 평균 위치",
   },
   "logs.list.days": {
     ja: "{count}日分",
@@ -152,12 +140,6 @@ export const logsTranslations = {
     "zh-TW": "查看當日總結",
     ko: "하루 요약 보기",
   },
-  "logs.rank.growth.scale": {
-    ja: "1目盛り BPI 5",
-    en: "5 BPI per segment",
-    "zh-TW": "每格 BPI 5",
-    ko: "1칸 BPI 5",
-  },
   "logs.rank.figure.overtake": {
     ja: "ライバルを抜いた曲",
     en: "Songs where you passed a rival",
@@ -175,12 +157,6 @@ export const logsTranslations = {
     en: "of {total} songs",
     "zh-TW": "{total}首中",
     ko: "{total}곡 중",
-  },
-  "logs.perf.compare.midline": {
-    ja: "中央の線が直近{count}プレイ日の平均",
-    en: "Center line is the average of the last {count} play days",
-    "zh-TW": "中央線為最近{count}個遊玩日的平均",
-    ko: "가운데 선은 최근 {count}플레이일 평균",
   },
   "logs.perf.compare.vsAverage": {
     ja: "平均との差",
@@ -568,12 +544,6 @@ export const logsTranslations = {
     en: "Categories up",
     "zh-TW": "成長項目",
     ko: "오른 항목",
-  },
-  "logs.detail.radarGrowth.scale": {
-    ja: "棒は伸びた分、1目盛り BPI {unit}",
-    en: "Bars show the gain, {unit} BPI per block",
-    "zh-TW": "長條為成長量，1格 BPI {unit}",
-    ko: "막대는 상승분, 한 칸 BPI {unit}",
   },
   "logs.summary.batchBpi": {
     ja: "今日のBPI",

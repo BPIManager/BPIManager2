@@ -58,18 +58,6 @@ export const dashboardTranslations = {
     "zh-TW": "綜合BPI（{scope}）",
     ko: "종합BPI({scope})",
   },
-  "dashboard.distribution.perSegment": {
-    ja: "1目盛り {count}曲",
-    en: "1 block = {count} songs",
-    "zh-TW": "1格 {count}首",
-    ko: "한 칸 {count}곡",
-  },
-  "dashboard.bpmBpi.scale": {
-    ja: "1目盛り BPI 5",
-    en: "1 block = 5 BPI",
-    "zh-TW": "1格 BPI 5",
-    ko: "한 칸 BPI 5",
-  },
   "dashboard.figure.share": {
     ja: "{total}曲中 {percent}%",
     en: "{percent}% of {total} songs",
@@ -178,12 +166,6 @@ export const dashboardTranslations = {
     "zh-TW": "/{total}人",
     ko: "/{total}명",
   },
-  "dashboard.figure.rivalsScale": {
-    ja: "棒の中央の線が勝ち負け同数",
-    en: "Center line marks an even record",
-    "zh-TW": "中央線代表勝負相同",
-    ko: "가운데 선은 승패 동수",
-  },
   "dashboard.figure.winRate": {
     ja: "勝率",
     en: "Win rate",
@@ -237,12 +219,6 @@ export const dashboardTranslations = {
     en: "#{rank} in range",
     "zh-TW": "期間內第{rank}",
     ko: "기간 내 {rank}위",
-  },
-  "dashboard.radar.gaugeScale": {
-    ja: "ゲージはBPI 0から100、1目盛り5",
-    en: "Gauge runs from BPI 0 to 100, 5 per block",
-    "zh-TW": "量表為BPI 0至100，1格5",
-    ko: "게이지는 BPI 0부터 100, 한 칸 5",
   },
   "dashboard.currentBpi.scaleMin": {
     ja: "0 アリーナA帯の平均",

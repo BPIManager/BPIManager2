@@ -35,7 +35,7 @@ export const BatchSummaryCards = ({
   recordCounts?: BatchRecordCounts;
   isSharing: boolean;
 }) => {
-  const { t, tFormat } = useTranslation();
+  const { t } = useTranslation();
   const versionIdx = version
     ? (IIDX_VERSIONS as readonly string[]).indexOf(version)
     : -1;
@@ -68,9 +68,6 @@ export const BatchSummaryCards = ({
     <DashCard hue="activity" gap={3}>
       <CardLead
         title={t("logs.summary.title")}
-        description={tFormat("dashboard.distribution.perSegment", {
-          count: perBlock,
-        })}
         figure={{
           value: String(total),
           unit: t("dashboard.songUnit"),

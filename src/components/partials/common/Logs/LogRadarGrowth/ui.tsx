@@ -32,7 +32,7 @@ const LogRadarGrowthCard = ({
   /** 指定時、行クリックで更新楽曲タブ（カテゴリで絞り込み）へ遷移する */
   onOpenList?: (category: RadarCategory) => void;
 }) => {
-  const { t, tFormat } = useTranslation();
+  const { t } = useTranslation();
   // 相対評価（更新前=1.00）はレーダーの描画だけに適用し、右側の数値は常に絶対値（BPI）を出す
   const [isRelative, setIsRelative] = useState(true);
   const digits = isRelative ? 3 : 2;
@@ -71,9 +71,6 @@ const LogRadarGrowthCard = ({
       <CardLead
         title={t("logs.detail.radarGrowth")}
         help={t("logs.detail.radarGrowth.mode.help")}
-        description={tFormat("logs.detail.radarGrowth.scale", {
-          unit: gainPerBlock,
-        })}
         figure={{
           value: formatDiff(most.diff, 2),
           label: most.category,

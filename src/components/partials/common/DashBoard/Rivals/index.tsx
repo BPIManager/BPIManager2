@@ -56,9 +56,6 @@ const RivalWinLossSummary = ({ userId }: { userId?: string | undefined }) => {
             : undefined
         }
         title={t("dashboard.rivals.title")}
-        description={
-          rivals.length > 0 ? t("dashboard.figure.rivalsScale") : undefined
-        }
       />
 
       {isLoading ? (

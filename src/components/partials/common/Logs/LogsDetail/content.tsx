@@ -190,7 +190,6 @@ const LogsDetailContent = ({
           value: format(average.value, 2),
           unit,
           label,
-          sub: t("logs.detail.averageBand"),
           labels: bandOf(average.value)
             .filter((d) => d.count > 0)
             .map((d) => d.label),

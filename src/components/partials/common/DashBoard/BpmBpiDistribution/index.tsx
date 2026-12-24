@@ -81,7 +81,6 @@ const BpmBpiDistributionSection = ({
     <DashCard hue="bpi" gap={3}>
       <CardLead
         title={t("dashboard.bpmBpi.title")}
-        description={t("dashboard.bpmBpi.scale")}
         figure={{
           value: best.totalBpi.toFixed(1),
           label: `BPM ${best.label}`,

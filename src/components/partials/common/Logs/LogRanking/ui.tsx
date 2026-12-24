@@ -124,9 +124,6 @@ const LogRankView = ({
         <CardLead
           title={config.title}
           help={config.help}
-          description={
-            type === "growth" ? t("logs.rank.growth.scale") : undefined
-          }
           figure={figure}
           actions={
             <>
