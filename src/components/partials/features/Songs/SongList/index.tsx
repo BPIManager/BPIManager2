@@ -4,7 +4,6 @@ import { useSongListFilter } from "@/hooks/songs/useSongListFilter";
 import { SongFilterControls, SongVirtualList } from "./ui";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Text from "@/components/ui/complex/layout/box/text";
 
 function SongListContent() {
   const {
@@ -14,7 +13,8 @@ function SongListContent() {
     toggleDifficulty,
     sortKey,
     sortDir,
-    handleSortClick,
+    setSortKey,
+    setSortDir,
     isLoading,
     isError,
     filteredSongs,
@@ -25,7 +25,7 @@ function SongListContent() {
   }
 
   return (
-    <Flex direction="col" gap={4}>
+    <Flex direction="col" gap={3}>
       <SongFilterControls
         localSearch={localSearch}
         onSearchChange={setLocalSearch}
@@ -33,12 +33,10 @@ function SongListContent() {
         onToggleDifficulty={toggleDifficulty}
         sortKey={sortKey}
         sortDir={sortDir}
-        onSortClick={handleSortClick}
+        onSortChange={setSortKey}
+        onSortDirChange={setSortDir}
+        count={isLoading ? undefined : filteredSongs.length}
       />
-
-      <Text as="p" textStyle="body" tone="muted">
-        {isLoading ? "読み込み中..." : `${filteredSongs.length} 曲`}
-      </Text>
 
       <SongVirtualList
         songs={filteredSongs}

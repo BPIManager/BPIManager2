@@ -58,7 +58,7 @@ function SongNoteCard({
 
   return (
     <Flex asChild direction="col" gap={2}>
-      <DashCard padding="sm">
+      <DashCard padding="md">
         {spot && onSpot && (
           <Box asChild self="start">
             <Badge asChild variant="info">
@@ -117,19 +117,11 @@ function SongNoteCard({
           </Text>
         )}
 
-        <Flex align="center" justify="between" gap={2} padT="xs" rule="top">
+        <Flex align="center" justify="between" gap={2}>
           <Flex align="center" gap={2}>
-            <Surface
-              as="span"
-              variant="tint"
-              padding="sm"
-              shape="pill"
-              textStyle="label"
-              numeric
-              tone="muted"
-            >
+            <Text textStyle="bodyStrong" numeric tone="muted">
               {bpiLabel}
-            </Surface>
+            </Text>
             <Text textStyle="caption" tone="subtle">
               {formatDate(note.updatedAt)}
             </Text>

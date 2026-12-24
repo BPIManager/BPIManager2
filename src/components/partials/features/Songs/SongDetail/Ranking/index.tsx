@@ -11,13 +11,14 @@ import {
   SongRankingTableHeader,
 } from "@/components/partials/common/Songs/SongRankingListRow";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
-import { RankingSelfRankCard, RankingVersionSelector } from "./ui";
+import { RankingVersionSelector } from "./ui";
 import RankingTabSkeleton from "./skeleton";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
 import Box from "@/components/ui/complex/layout/box/box";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Flex from "@/components/ui/complex/layout/box/flex";
+import SelfRankCard from "@/components/partials/common/SelfRank";
 
 interface RankingTabProps {
   songId: number;
@@ -81,12 +82,11 @@ function RankingTab({ songId }: RankingTabProps) {
         </Box>
       ) : !data ? null : (
         <>
-          {data.selfRank > 0 && (
-            <RankingSelfRankCard
-              selfRank={data.selfRank}
-              totalCount={data.totalCount}
-            />
-          )}
+          <SelfRankCard
+            hue="rank"
+            rank={data.selfRank}
+            total={data.totalCount}
+          />
 
           {data.rankings.length === 0 ? (
             <EmptyState
@@ -94,7 +94,7 @@ function RankingTab({ songId }: RankingTabProps) {
               title={<>まだランキングデータがありません</>}
             />
           ) : (
-            <Surface variant="outline" w="full" overflow="hidden">
+            <Surface variant="plain" w="full" overflow="hidden">
               <SongRankingTableHeader showDiff={showDiff} />
               <Box asChild overscroll="contain">
                 <List
