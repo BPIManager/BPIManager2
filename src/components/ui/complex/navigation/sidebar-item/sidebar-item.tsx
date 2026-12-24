@@ -6,8 +6,6 @@ const INDENT = {
   none: "pl-3",
   /** 展開中のサイドバーで一段下げる */
   nested: "pl-8",
-  /** 畳んだサイドバーでは下げず、触れて開いたときだけ下げる */
-  nestedCollapsed: "pl-3 group-hover/sidebar:pl-9",
 } as const;
 
 export interface SidebarItemProps extends Omit<
@@ -21,8 +19,6 @@ export interface SidebarItemProps extends Omit<
   unavailable?: boolean;
   /** 項目のまとまりを開け閉めする見出し（控えめな色、開いても塗らない） */
   section?: boolean;
-  /** 畳んだサイドバーでは隠し、触れて開いたときだけ出す */
-  revealOnHover?: boolean;
 }
 
 /** サイドバーのメニューの 1 行。中身（アイコン・文字）は children、リンクは asChild で渡す */
@@ -31,7 +27,6 @@ export default function SidebarItem({
   indent = "none",
   unavailable = false,
   section = false,
-  revealOnHover = false,
   className,
   ...props
 }: SidebarItemProps) {
@@ -49,7 +44,6 @@ export default function SidebarItem({
           : active
             ? "bg-bpim-overlay/60"
             : "text-bpim-text",
-        revealOnHover && "hidden group-hover/sidebar:flex",
         unavailable && "cursor-not-allowed opacity-50",
         className,
       )}
@@ -57,7 +51,7 @@ export default function SidebarItem({
   );
 }
 
-/** 項目の文字。畳んだサイドバーでは透明にし、触れて開いたときと展開中だけ見せる */
+/** 項目の文字。畳んだサイドバーでは透明にする */
 export function SidebarLabel({
   expanded,
   children,
@@ -69,7 +63,7 @@ export function SidebarLabel({
     <span
       className={cn(
         "flex-1 overflow-hidden text-left whitespace-nowrap transition-opacity duration-150",
-        expanded ? "opacity-100" : "opacity-0 group-hover/sidebar:opacity-100",
+        expanded ? "opacity-100" : "opacity-0",
       )}
     >
       {children}
@@ -77,7 +71,7 @@ export function SidebarLabel({
   );
 }
 
-/** 文字の後ろに付ける札・アイコン。畳んだサイドバーでは隠し、触れて開いたときだけ出す */
+/** 文字の後ろに付ける札・アイコン。畳んだサイドバーでは隠す */
 export function SidebarReveal({
   expanded,
   children,
@@ -85,14 +79,6 @@ export function SidebarReveal({
   expanded: boolean;
   children: ReactNode;
 }) {
-  return (
-    <span
-      className={cn(
-        "shrink-0 items-center",
-        expanded ? "flex" : "hidden group-hover/sidebar:flex",
-      )}
-    >
-      {children}
-    </span>
-  );
+  if (!expanded) return null;
+  return <span className="flex shrink-0 items-center">{children}</span>;
 }

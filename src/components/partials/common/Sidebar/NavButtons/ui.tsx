@@ -85,7 +85,7 @@ export const MenuItemButton = ({
       asChild
       active={isActive}
       unavailable={item.isComingSoon}
-      indent={isNested ? (expanded ? "nested" : "nestedCollapsed") : "none"}
+      indent={isNested && expanded ? "nested" : "none"}
       onClick={item.isComingSoon ? undefined : onClose}
     >
       {item.isComingSoon ? (

@@ -1,20 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { User, ChevronRight, Activity } from "lucide-react";
+import { User } from "lucide-react";
 import { useCallback } from "react";
 import useSWR, { useSWRConfig } from "swr";
 import { useRivalComparison } from "@/hooks/social/useRivalComparison";
+import { useIsDesktop } from "@/hooks/common/useMediaQuery";
 import { useProfile } from "@/hooks/users/useProfile";
 import { useFollow } from "@/hooks/users/useFollow";
 import { useUser } from "@/contexts/users/UserContext";
 import { RivalBodySkeleton, RivalHeaderSkeleton } from "./skeleton";
-import { RivalHeader, SectionTitle } from "./ui";
+import { RivalHeader, RivalRadarCard } from "./ui";
 import { WinLossStats } from "@/components/partials/common/WinLossStats";
-import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { fetcherV2 } from "@/services/swr/fetchV2";
 import type { RadarResponse } from "@/types/stats/radar";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
@@ -22,9 +21,6 @@ import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { toast } from "sonner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
-import Flex from "@/components/ui/complex/layout/box/flex";
-import Surface from "@/components/ui/complex/layout/surface/surface";
-import Text from "@/components/ui/complex/layout/box/text";
 
 const RivalComparisonModal = ({
   rivalId,
@@ -41,6 +37,7 @@ const RivalComparisonModal = ({
 }) => {
   const { t } = useTranslation();
   const { fbUser, user } = useUser();
+  const isDesktop = useIsDesktop();
 
   // ログイン時: compare エンドポイントで profile + 勝敗データを1本で取得
   const {
@@ -151,7 +148,17 @@ const RivalComparisonModal = ({
       hideTitle
       size="xl"
       height="tall"
-      padded={false}
+      sunken
+      footer={
+        <Box asChild w="full" textStyle="strong">
+          <Button asChild>
+            <Link href={`/users/${rivalId}`}>
+              <User aria-hidden />
+              {t("rivalComparison.viewProfile")}
+            </Link>
+          </Button>
+        </Box>
+      }
       headerExtra={
         isLoading ? (
           <RivalHeaderSkeleton />
@@ -164,93 +171,25 @@ const RivalComparisonModal = ({
         )
       }
     >
-      <Box pad="xl" padT="none">
-        {isLoading ? (
-          <RivalBodySkeleton />
-        ) : compare ? (
-          <Flex direction="col" gap={6}>
-            <Separator />
-
-            <WinLossStats
-              winLossData={compare.winLoss ?? []}
-              viewerId={user?.userId}
-              rivalId={rivalId ?? undefined}
-              defaultExpanded={false}
-            />
-
-            <Flex direction="col" gap={3}>
-              <SectionTitle icon={Activity} label="RADAR COMPARISON" />
-              <Surface
-                display="flex"
-                padding="lg"
-                h={{ base: 62.5, md: 75 }}
-                w="full"
-                align="center"
-                justify="center"
-              >
-                <RadarSectionChart
-                  data={viewerRadar}
-                  rivalData={compare.radar ?? undefined}
-                  isMini={false}
-                />
-              </Surface>
-            </Flex>
-
-            <Box asChild h={12.5} w="full" textStyle="strong">
-              <Button asChild>
-                <Link href={`/users/${rivalId}`}>
-                  <Flex align="center" justify="center" gap={2}>
-                    <Box as={User} h={5} w={5} />
-                    <Text textStyle="lead">
-                      {t("rivalComparison.viewProfile")}
-                    </Text>
-                    <Box as={ChevronRight} h={5} w={5} />
-                  </Flex>
-                </Link>
-              </Button>
-            </Box>
-          </Flex>
-        ) : !fbUser && rivalRadarData ? (
-          <Flex direction="col" gap={6}>
-            <Separator />
-
-            <Flex direction="col" gap={3}>
-              <SectionTitle icon={Activity} label="RADAR" />
-              <Surface
-                display="flex"
-                padding="lg"
-                h={{ base: 62.5, md: 75 }}
-                w="full"
-                align="center"
-                justify="center"
-              >
-                <RadarSectionChart
-                  data={{}}
-                  rivalData={rivalRadarData}
-                  rivalOnly
-                  isMini={false}
-                />
-              </Surface>
-            </Flex>
-
-            <Box asChild h={12.5} w="full" textStyle="strong">
-              <Button asChild>
-                <Link href={`/users/${rivalId}`}>
-                  <Flex align="center" justify="center" gap={2}>
-                    <Box as={User} h={5} w={5} />
-                    <Text textStyle="lead">
-                      {t("rivalComparison.viewProfile")}
-                    </Text>
-                    <Box as={ChevronRight} h={5} w={5} />
-                  </Flex>
-                </Link>
-              </Button>
-            </Box>
-          </Flex>
-        ) : !fbUser && isRivalRadarLoading ? (
-          <RivalBodySkeleton />
-        ) : null}
-      </Box>
+      {isLoading || (!fbUser && isRivalRadarLoading) ? (
+        <RivalBodySkeleton />
+      ) : compare ? (
+        <>
+          <WinLossStats
+            winLossData={compare.winLoss ?? []}
+            viewerId={user?.userId}
+            rivalId={rivalId}
+            defaultExpanded={isDesktop}
+          />
+          <RivalRadarCard
+            data={viewerRadar}
+            rivalData={compare.radar ?? undefined}
+          />
+        </>
+      ) : (
+        !fbUser &&
+        rivalRadarData && <RivalRadarCard rivalData={rivalRadarData} />
+      )}
     </ResponsiveSheet>
   );
 };

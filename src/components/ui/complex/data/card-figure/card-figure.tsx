@@ -48,7 +48,7 @@ export default function CardFigure({
         <div className="flex min-w-0 flex-wrap items-end gap-x-2.5 gap-y-1.5">
           <span
             className={cn(
-              "flex items-baseline gap-1 font-num leading-none font-extrabold",
+              "flex items-baseline gap-1 font-num leading-none font-bold",
               TONE[tone],
             )}
           >
@@ -56,13 +56,13 @@ export default function CardFigure({
               className={cn(
                 "-my-[0.1em] tracking-tight",
                 size === "sm"
-                  ? "text-3xl"
-                  : "text-[clamp(2.5rem,16cqi,4.5rem)]",
+                  ? "text-2xl"
+                  : "text-[clamp(2rem,13cqi,2.75rem)] md:text-4xl",
               )}
             >
               <RollingNumber value={value} />
             </span>
-            {unit && <span className="text-base leading-none">{unit}</span>}
+            {unit && <span className="text-sm leading-none">{unit}</span>}
           </span>
           {(label || sub) && (
             <span className="flex min-w-0 flex-col">
@@ -78,7 +78,7 @@ export default function CardFigure({
                 <dt className="text-2xs text-bpim-muted">{item.label}</dt>
                 <dd
                   className={cn(
-                    "font-num text-lg leading-tight font-extrabold tabular-nums",
+                    "font-num text-base leading-tight font-bold tabular-nums",
                     TONE[item.tone ?? "default"],
                   )}
                 >

@@ -3,8 +3,8 @@ import type { TopScore, UpdateLog } from "@/types/logs/batches";
 
 export type LogGranularity = "day" | "week" | "month";
 
-/** 1 行に出す曲の数 */
-const TOP_SCORES = 3;
+/** 1 件に出す曲の数。API にも同じ数を求める */
+export const TOP_SCORES = 12;
 
 export interface LogGroup {
   /** 日は YYYY-MM-DD、週は月曜の YYYY-MM-DD、月は YYYY-MM */
@@ -30,8 +30,6 @@ export interface LogSection {
   bpiDelta: number;
   /** 月・年の終わりの総合BPI */
   totalBpi: number;
-  /** いちばん伸びた行の伸び。棒の右端になる */
-  maxDelta: number;
 }
 
 const keyOf = (createdAt: string, granularity: LogGranularity) => {
@@ -87,7 +85,6 @@ export function sectionTotals(groups: LogGroup[]): Map<string, LogSection> {
       key: g.section,
       bpiDelta: (s?.bpiDelta ?? 0) + g.bpiDelta,
       totalBpi: s?.totalBpi ?? g.totalBpi,
-      maxDelta: Math.max(s?.maxDelta ?? 0, g.bpiDelta),
     });
   }
   return totals;

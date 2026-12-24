@@ -29,6 +29,12 @@ export const soleSortOptions = [
 
 export const scoreRateSortOption = { label: "スコアレート", value: "scoreRate" };
 
+/** 設定で選んだ「次の目標」までの点数（昇順=近い順、降順=遠い順） */
+export const nextTargetSortOption = {
+  label: "次の目標まで",
+  value: "nextTargetGap",
+};
+
 /** 目標の詳細ページの一覧に追加するソート（距離は昇順=近い順、降順=遠い順） */
 export const goalSortOptions: { label: string; value: GoalSortKey }[] = [
   { label: "目標スコアまでの差", value: "goalScoreGap" },

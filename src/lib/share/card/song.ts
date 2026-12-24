@@ -1,9 +1,12 @@
-import type { ShareCardInput, ShareCardShape } from "@/types/share/card";
+import type { ShareCardInput, ShareCardFixedShape } from "@/types/share/card";
 import {
   PAD,
+  diffCells,
   drawBpiGauge,
+  drawColumns,
   drawText,
   lampPaint,
+  rankCells,
   signed,
   type Palette,
 } from "./_shared";
@@ -12,7 +15,7 @@ import {
 export function drawSongCard(
   ctx: CanvasRenderingContext2D,
   input: ShareCardInput,
-  shape: ShareCardShape,
+  shape: ShareCardFixedShape,
   c: Palette,
 ): void {
   const { width, height } = ctx.canvas;
@@ -64,42 +67,32 @@ export function drawSongCard(
     color: c.muted,
     size: wide ? 28 : 38,
   });
-  drawText(ctx, labels.exScore, PAD, wide ? 336 : 440, {
+  drawText(ctx, labels.exScore, PAD, wide ? 324 : 416, {
     color: c.muted,
     size: wide ? 28 : 38,
   });
-  drawText(ctx, String(song.exScore), PAD - 6, wide ? 486 : 646, {
+  drawText(ctx, String(song.exScore), PAD - 6, wide ? 464 : 606, {
     color: c.text,
-    size: wide ? 176 : 262,
+    size: wide ? 168 : 240,
     maxWidth: right - PAD,
     minSize: 80,
   });
-  const isNew = song.exDiff === null;
-  const diffWidth = drawText(
+  const maxWidth = right - PAD;
+  drawColumns(ctx, [rankCells(song, c)], PAD, () => (wide ? 522 : 676), {
+    size: wide ? 34 : 46,
+    maxWidth,
+  });
+  const newRecord =
+    song.exDiff === null
+      ? [[{ text: labels.newRecord, color: c.success }]]
+      : [];
+  drawColumns(
     ctx,
-    isNew ? labels.newRecord : signed(song.exDiff ?? 0),
+    [[...newRecord, ...diffCells(song, labels, c)]],
     PAD,
-    wide ? 570 : 740,
-    {
-      color: isNew || (song.exDiff ?? 0) > 0 ? c.success : c.muted,
-      size: wide ? 58 : 74,
-    },
+    () => (wide ? 598 : 752),
+    { size: wide ? 46 : 56, maxWidth },
   );
-
-  if (song.bestDiff !== null) {
-    const y = wide ? 570 : 740;
-    const size = wide ? 34 : 44;
-    const bestX = PAD + diffWidth + 32;
-    const labelWidth = drawText(ctx, labels.best, bestX, y, {
-      color: c.muted,
-      size,
-    });
-    drawText(ctx, signed(song.bestDiff), bestX + labelWidth + 12, y, {
-      color:
-        song.bestDiff > 0 ? c.success : song.bestDiff < 0 ? c.danger : c.muted,
-      size: size * 1.25,
-    });
-  }
 
   const x = wide ? panelX + 56 : PAD;
   const panelWidth = width - PAD - x;

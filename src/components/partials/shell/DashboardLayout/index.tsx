@@ -19,18 +19,21 @@ import Box from "@/components/ui/complex/layout/box/box";
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const [open, setOpen] = useState(false);
-  const [sidebarHovered, setSidebarHovered] = useSidebarHovered();
+  const [sidebarHovered, sidebarRef] = useSidebarHovered();
   const [sidebarPinned, setSidebarPinned] = useSidebarPinned();
+
+  const sidebarOpen = sidebarPinned || sidebarHovered;
 
   const togglePin = () => setSidebarPinned(!sidebarPinned);
 
   return (
     <AppShell
       sidebarPinned={sidebarPinned}
-      onSidebarHoverChange={setSidebarHovered}
+      sidebarOpen={sidebarOpen}
+      sidebarRef={sidebarRef}
       sidebar={
         <SidebarContent
-          expanded={sidebarPinned || sidebarHovered}
+          expanded={sidebarOpen}
           pinned={sidebarPinned}
           onTogglePin={togglePin}
         />

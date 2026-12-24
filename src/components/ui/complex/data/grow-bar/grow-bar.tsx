@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type CSSProperties } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { animateSpring } from "@/lib/motion";
 
@@ -11,8 +11,6 @@ export interface GrowBarProps {
   edgeColor?: string;
   /** ライバル等の比べる側を薄く描く */
   faint?: boolean;
-  /** 1 目盛りの高さ（親の高さに対する %）。渡すと目盛りで区切り、数を数えられるようにする */
-  segment?: number;
   /** 伸びはじめを遅らせる（左から順に伸ばす） */
   delay?: string;
 }
@@ -23,7 +21,6 @@ export default function GrowBar({
   color,
   edgeColor,
   faint = false,
-  segment,
   delay,
 }: GrowBarProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -45,22 +42,15 @@ export default function GrowBar({
       ref={ref}
       data-capture-no-anim=""
       className={cn(
-        "w-full origin-bottom animate-[bpimBarIn_0.65s_var(--ease-spring)_backwards] motion-reduce:animate-none",
-        segment !== undefined && "segments-y",
+        "w-full origin-bottom rounded-t-sm animate-[bpimBarIn_0.65s_var(--ease-spring)_backwards] motion-reduce:animate-none",
         faint && "opacity-45",
       )}
-      style={
-        {
-          height,
-          backgroundColor: color,
-          borderTop: edgeColor ? `2px solid ${edgeColor}` : undefined,
-          animationDelay: delay,
-          "--segment":
-            segment === undefined
-              ? undefined
-              : `${(segment / parseFloat(height)) * 100}%`,
-        } as CSSProperties
-      }
+      style={{
+        height,
+        backgroundColor: color,
+        borderTop: edgeColor ? `2px solid ${edgeColor}` : undefined,
+        animationDelay: delay,
+      }}
     />
   );
 }

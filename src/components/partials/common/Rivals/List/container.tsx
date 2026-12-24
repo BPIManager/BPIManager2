@@ -26,7 +26,7 @@ const RivalList = ({
 
   if (isLoading) {
     return (
-      <Grid cols={{ base: 1, xl: 2 }} gap={4}>
+      <Grid cols={{ base: 1, lg: 2 }} gap={4}>
         {Array.from({ length: 6 }).map((_, i) => (
           <RivalSummarySkeleton key={i} />
         ))}
@@ -37,7 +37,7 @@ const RivalList = ({
   if (results.length === 0) return <RivalWinLossSummaryNotFound />;
 
   return (
-    <Grid cols={{ base: 1, xl: 2 }} gap={4}>
+    <Grid cols={{ base: 1, lg: 2 }} gap={4}>
       {results.map((rival) => (
         <RivalSummaryCard
           key={rival.userId}

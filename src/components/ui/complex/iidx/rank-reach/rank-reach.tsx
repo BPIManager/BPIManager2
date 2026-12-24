@@ -1,31 +1,55 @@
 import { rankSpan } from "@/utils/songs/rankSpan";
+import type { NextTarget } from "@/utils/songs/nextTarget";
+import { useTranslation } from "@/hooks/common/useTranslation";
 
 export interface RankReachProps {
   exScore: number;
   /** 理論値（ノーツ数の 2 倍） */
   maxScore: number;
+  /** 棒の右端にする次の目標 */
+  target: NextTarget;
 }
 
-/** 今のDJ RANKから次のランクまでのどこにいるか。左に超過分、右に不足分、間の棒が進み具合 */
-export default function RankReach({ exScore, maxScore }: RankReachProps) {
-  const { from, to, ratio } = rankSpan(exScore, maxScore);
+/**
+ * 今のDJ RANKの超過分と理論値・次のランクまでの不足分、次の目標までの進み具合の棒。
+ * 狭いところでは数字だけを 1 行に並べ、棒はその下に敷く
+ */
+export default function RankReach({
+  exScore,
+  maxScore,
+  target,
+}: RankReachProps) {
+  const { tFormat } = useTranslation();
+  const { from, to } = rankSpan(exScore, maxScore);
+  const reached = target.shortage <= 0 && target.ratio === 1;
+  // 「MAX-n」（理論値からの差）と見分けがつくよう、不足分は引き算でなく「〜まで」で書く
+  const [before, after] = reached
+    ? ["", ` +${-target.shortage}`]
+    : tFormat("rankReach.toTarget", { count: target.shortage }).split(
+        "{label}",
+      );
   return (
-    <span className="flex w-full max-w-72 min-w-0 items-center gap-1.5 font-num text-2xs tabular-nums sm:grid sm:grid-cols-[3.25rem_1fr_3.25rem]">
-      <span className="shrink-0 whitespace-nowrap">
+    <span className="grid w-full min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-1 sm:gap-x-1.5 gap-y-0.5 font-num text-2xs whitespace-nowrap tabular-nums max-sm:tracking-tight sm:max-w-md sm:grid-cols-[3.25rem_3.25rem_1fr_5.5rem]">
+      <span>
         <span className="font-bold text-bpim-text">{from.label}</span>
         <span className="text-bpim-muted">+{from.value}</span>
       </span>
+      <span className="truncate text-bpim-muted max-[360px]:hidden">
+        {to.label}-{to.value}
+      </span>
       <span
         aria-hidden
-        className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-bpim-overlay"
+        className="order-last col-span-full h-1 min-w-0 overflow-hidden rounded-full bg-bpim-overlay sm:order-none sm:col-span-1"
       >
         <span
           className="block h-full origin-left bg-bpim-primary"
-          style={{ transform: `scaleX(${ratio})` }}
+          style={{ transform: `scaleX(${target.ratio})` }}
         />
       </span>
-      <span className="shrink-0 whitespace-nowrap text-bpim-muted max-[340px]:hidden">
-        {to.label}-{to.value}
+      <span className="col-start-3 text-right sm:col-start-auto sm:text-left">
+        <span className="text-bpim-muted">{before}</span>
+        <span className="font-bold text-bpim-text">{target.label}</span>
+        <span className="text-bpim-muted">{after}</span>
       </span>
     </span>
   );

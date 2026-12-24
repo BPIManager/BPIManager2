@@ -7,25 +7,29 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 const UserRecommendationCardSkeleton = () => (
   <UserCardFrameSkeleton>
     <Flex align="center" gap={3}>
-      <Box asChild h={{ base: 10, md: 12 }} w={{ base: 10, md: 12 }}>
-        <Skeleton shape="circle" />
-      </Box>
-      <Flex flex={1} direction="col" gap={2}>
-        <Box asChild h={4} w={25}>
-          <Skeleton />
-        </Box>
-        <Box asChild h={3} w={16}>
+      <Flex flex={1} direction="col" gap={4}>
+        <Flex align="center" gap={3}>
+          <Box asChild h={9} w={9}>
+            <Skeleton shape="circle" />
+          </Box>
+          <Flex flex={1} direction="col" gap={2}>
+            <Box asChild h={4} w={25}>
+              <Skeleton />
+            </Box>
+            <Box asChild h={3} w={16}>
+              <Skeleton />
+            </Box>
+          </Flex>
+        </Flex>
+        <Box asChild h={8} w={28}>
           <Skeleton />
         </Box>
       </Flex>
-      <Box asChild h={20} w={20}>
+      <Box asChild h={28} w={28}>
         <Skeleton shape="circle" />
       </Box>
     </Flex>
-    <Box asChild h={8} w={28}>
-      <Skeleton />
-    </Box>
-    <Box asChild h={6} w="full">
+    <Box asChild h={5} w="full">
       <Skeleton />
     </Box>
   </UserCardFrameSkeleton>

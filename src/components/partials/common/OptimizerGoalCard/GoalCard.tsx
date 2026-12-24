@@ -140,16 +140,13 @@ const BpiPoint = ({
   </Flex>
 );
 
-/** 目盛りの上限。自動生成の目標は最大400曲になる */
-const GAUGE_MAX = 40;
-
-/** 曲ごとの達成状況。1目盛り＝1曲（多いときは割合） */
+/** 曲ごとの達成状況。1区切り＝1曲（多いときは割合） */
 export const SongStatusBar = ({ steps }: { steps: GoalSongStep[] }) => {
   if (steps.length === 0) return null;
   return (
     <Text display="block" tone="primary">
       <SegmentGauge
-        segments={Math.min(steps.length, GAUGE_MAX)}
+        segments={steps.length}
         value={countAchievedGoals(steps) / steps.length}
       />
     </Text>

@@ -25,13 +25,16 @@ export default function CardLead({
 }: CardLeadProps) {
   return (
     <div className="flex flex-col gap-3">
-      <CardHeader
-        {...header}
-        inline
-        actions={
-          actions && <div className="contents quiet-controls">{actions}</div>
-        }
-      />
+      {/* 操作の有無で高さを変えず、隣のカードと数字の位置を揃える */}
+      <div className="flex min-h-8.5 flex-col justify-center">
+        <CardHeader
+          {...header}
+          inline
+          actions={
+            actions && <div className="contents quiet-controls">{actions}</div>
+          }
+        />
+      </div>
       {figure && <CardFigure tone="primary" {...figure} />}
       {children}
     </div>

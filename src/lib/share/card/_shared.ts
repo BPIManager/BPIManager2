@@ -1,3 +1,6 @@
+import type { ShareCardLabels, ShareCardSong } from "@/types/share/card";
+import { rankSpan } from "@/utils/songs/rankSpan";
+
 const cssVar = (name: string): string =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
@@ -42,9 +45,9 @@ export function lampPaint(clearState: string | null, c: Palette) {
 export const signed = (value: number, digits = 0): string =>
   `${value > 0 ? "+" : ""}${value.toFixed(digits)}`;
 
-/** 英数字は数値の書体、日本語は本文の書体で出す */
+/** 画面の本文と同じ書体 */
 export const fontFamily = (): string =>
-  `Oxanium, ${getComputedStyle(document.body).fontFamily || "sans-serif"}`;
+  getComputedStyle(document.body).fontFamily || "sans-serif";
 
 export interface TextOptions {
   color: string;
@@ -88,11 +91,94 @@ export function drawText(
   return ctx.measureText(shown).width;
 }
 
+export interface TextPart {
+  text: string;
+  color: string;
+}
+/** 1 列ぶんの文字。色の違う文字を続けて書ける。空ならその列を空けておく */
+export type TextCell = TextPart[];
+
+/** 列の間隔と、同じ列の文字の間隔（文字の大きさに対する割合） */
+const COLUMN_GAP = 0.8;
+const PART_GAP = 0.3;
+
+/**
+ * 複数の行を、桁数が違っても列の位置がそろうように描く。maxWidth を超えるときは、全体を収まる大きさにする
+ *
+ * @param rows - 行ごとの列。どの行も同じ列数にする
+ * @param yOf - 行の位置
+ */
+export function drawColumns(
+  ctx: CanvasRenderingContext2D,
+  rows: readonly TextCell[][],
+  x: number,
+  yOf: (row: number) => number,
+  { size, maxWidth }: { size: number; maxWidth: number },
+): void {
+  ctx.font = `700 ${size}px ${fontFamily()}`;
+  const widthOf = (cell: TextCell) =>
+    cell.reduce(
+      (sum, p, i) =>
+        sum + ctx.measureText(p.text).width + (i > 0 ? PART_GAP * size : 0),
+      0,
+    );
+  const widths = (rows[0] ?? []).map((_, col) =>
+    Math.max(...rows.map((cells) => widthOf(cells[col]))),
+  );
+  const total = widths
+    .filter((w) => w > 0)
+    .reduce((sum, w, i) => sum + w + (i > 0 ? COLUMN_GAP * size : 0), 0);
+  const scale = Math.min(1, maxWidth / total);
+  const px = size * scale;
+
+  rows.forEach((cells, row) => {
+    let left = x;
+    cells.forEach((cell, col) => {
+      let cursor = left;
+      for (const { text, color } of cell)
+        cursor +=
+          drawText(ctx, text, cursor, yOf(row), { color, size: px }) +
+          PART_GAP * px;
+      if (widths[col] > 0) left += widths[col] * scale + COLUMN_GAP * px;
+    });
+  });
+}
+
+export const toneOf = (diff: number, c: Palette): string =>
+  diff > 0 ? c.success : diff < 0 ? c.danger : c.muted;
+
+/** スコアレートと、DJ RANK の超過分・理論値（または次のランク）までの差 */
+export function rankCells(song: ShareCardSong, c: Palette): TextCell[] {
+  const { from, to } = rankSpan(song.exScore, song.maxScore);
+  const rate = (song.exScore / song.maxScore) * 100;
+  return [
+    [{ text: `${rate.toFixed(2)}%`, color: c.text }],
+    [{ text: `${from.label}+${from.value}`, color: c.text }],
+    [{ text: `${to.label}-${to.value}`, color: c.muted }],
+  ];
+}
+
+/** 今作の前の記録との差と、歴代ベストとの差。比べる記録が無い列は空にする */
+export function diffCells(
+  song: ShareCardSong,
+  labels: ShareCardLabels,
+  c: Palette,
+): TextCell[] {
+  const cell = (label: string, diff: number | null): TextCell =>
+    diff === null
+      ? []
+      : [
+          { text: label, color: c.muted },
+          { text: signed(diff), color: toneOf(diff, c) },
+        ];
+  return [cell(labels.current, song.exDiff), cell(labels.best, song.bestDiff)];
+}
+
 /** カードの外側の余白 */
 export const PAD = 56;
 
-/** ゲージの 1 目盛りが表す BPI。0〜100 を 50 目盛りにする */
-const BPI_PER_SEGMENT = 2;
+/** 伸びが細すぎて見えなくならないように、最低でもこの BPI の幅で塗る */
+const MIN_GROWTH_BPI = 2;
 
 /** 0〜100 のゲージを両端の数字つきで描く。from から bpi までを伸びた分として濃く塗る */
 export function drawBpiGauge(
@@ -110,18 +196,13 @@ export function drawBpiGauge(
     w -
     drawText(ctx, "100", x + w, baseline, { ...label, align: "right" }) -
     h * 0.4;
-  const count = 100 / BPI_PER_SEGMENT;
-  const step = (right - left) / count;
+  const minGrowth = ((right - left) * MIN_GROWTH_BPI) / 100;
   const xOf = (value: number) =>
     left + (Math.max(0, Math.min(100, value)) / 100) * (right - left);
 
   ctx.save();
   ctx.beginPath();
-  for (let i = 0; i < count; i++) {
-    // 10 ごとに切れ目を広げて、数えやすくする
-    const gap = i % 5 === 4 ? step * 0.5 : step * 0.24;
-    ctx.rect(left + i * step, y, step - gap, h);
-  }
+  ctx.roundRect(left, y, right - left, h, h / 2);
   ctx.clip();
   ctx.fillStyle = color;
   const fill = (start: number, end: number, alpha: number) => {
@@ -131,8 +212,7 @@ export function drawBpiGauge(
   fill(xOf(bpi), right, 0.2);
   const base = Math.min(from ?? bpi, bpi);
   fill(left, xOf(base), from === null ? 1 : 0.55);
-  // 伸びが細すぎて見えなくならないように、最低でも 1 目盛り分の幅で塗る
   if (from !== null && bpi > from)
-    fill(Math.min(xOf(base), xOf(bpi) - step), xOf(bpi), 1);
+    fill(Math.min(xOf(base), xOf(bpi) - minGrowth), xOf(bpi), 1);
   ctx.restore();
 }

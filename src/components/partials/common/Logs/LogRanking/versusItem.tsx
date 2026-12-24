@@ -4,7 +4,6 @@ import type { BatchDetailItem } from "@/types/logs/batchDetail";
 import { clickableProps } from "@/utils/common/clickableProps";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Grid from "@/components/ui/complex/layout/box/grid";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 import SongHead from "./songHead";
@@ -26,7 +25,7 @@ interface VersusItemProps {
   onClick: () => void;
 }
 
-/** 更新した曲と、比べた相手（ライバル・過去の自分）ごとの差。勝った相手だけカードの色で出す */
+/** 更新した曲と、比べた相手（ライバル・過去の自分）ごとの差。相手は 1 行に 1 人（1 バージョン）ずつ並べる */
 const VersusItem = ({
   item,
   opponents,
@@ -66,32 +65,41 @@ const VersusItem = ({
         </Flex>
       </Flex>
 
-      <Grid
-        cols={{ base: opponents.length > 1 ? 2 : 1, md: 3 }}
-        gapX={6}
-        gapY={1}
+      <Surface
+        variant="callout"
+        display="flex"
+        direction="col"
+        gap={1}
+        padX="md"
+        padY="sm"
       >
         {opponents.map((o) => (
-          <Flex key={o.key} align="center" gap={2} minW={0}>
-            <Text textStyle="body" tone="muted" truncate flex={1} minW={0}>
+          <Flex key={o.key} align="center" gap={3}>
+            <Text
+              textStyle="bodyStrong"
+              tone="default"
+              truncate
+              flex={1}
+              minW={0}
+            >
               {o.name}
             </Text>
             <Text textStyle="body" numeric tone="muted">
               {o.score}
             </Text>
             <Text
-              minW={8}
+              minW={10}
               textAlign="right"
               textStyle="heading"
               numeric
-              tone={o.diff > 0 ? "primary" : "subtle"}
+              tone={o.diff > 0 ? "primary" : o.diff < 0 ? "danger" : "muted"}
             >
               {o.diff > 0 ? "+" : ""}
               {o.diff}
             </Text>
           </Flex>
         ))}
-      </Grid>
+      </Surface>
     </Surface>
   );
 };

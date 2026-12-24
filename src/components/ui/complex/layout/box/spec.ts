@@ -25,7 +25,6 @@ export const STATES = {
   _dark: "dark",
   _ariaDisabled: "aria-disabled",
   _groupOpen: "group-data-[state=open]",
-  _sidebarHover: "group-hover/sidebar",
   _before: "before",
   _svgChild: "[&>svg]",
   _enabledHover: "enabled:hover",

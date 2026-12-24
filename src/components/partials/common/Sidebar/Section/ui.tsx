@@ -14,7 +14,7 @@ interface SidebarSectionProps {
   label: string;
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
-  /** サイドバーが展開表示中かどうか。折りたたみ時はホバーするまでトリガーを隠す */
+  /** サイドバーが展開表示中かどうか。折りたたみ時は見出しを隠す */
   expanded: boolean;
   badge?: ReactNode;
   children: ReactNode;
@@ -34,17 +34,19 @@ const SidebarSection = ({
 }: SidebarSectionProps) => (
   <Box asChild w="full">
     <Collapsible open={isOpen} onOpenChange={onOpenChange}>
-      <CollapsibleTrigger asChild>
-        <SidebarItem section revealOnHover={!expanded}>
-          {isOpen ? (
-            <Box as={ChevronDown} h={5} w={5} shrink={0} />
-          ) : (
-            <Box as={ChevronRight} h={5} w={5} shrink={0} />
-          )}
-          <Text textStyle="bodyStrong">{label}</Text>
-          {badge}
-        </SidebarItem>
-      </CollapsibleTrigger>
+      {expanded && (
+        <CollapsibleTrigger asChild>
+          <SidebarItem section>
+            {isOpen ? (
+              <Box as={ChevronDown} h={5} w={5} shrink={0} />
+            ) : (
+              <Box as={ChevronRight} h={5} w={5} shrink={0} />
+            )}
+            <Text textStyle="bodyStrong">{label}</Text>
+            {badge}
+          </SidebarItem>
+        </CollapsibleTrigger>
+      )}
       <Flex asChild direction="col" gap={1} mt={1}>
         <CollapsibleContent>{children}</CollapsibleContent>
       </Flex>

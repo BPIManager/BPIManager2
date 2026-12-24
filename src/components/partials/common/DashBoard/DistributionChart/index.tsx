@@ -1,15 +1,16 @@
-import { useRouter } from "next/router";
+import ScoreListSheet from "@/components/partials/common/DashBoard/ScoreListSheet";
+import { useScoreListSheet } from "@/hooks/dashboard/useScoreListSheet";
 import {
   bpiListQuery,
   rankListQuery,
   scoreRateListQuery,
-  scoreListTarget,
+  rangeLabel,
 } from "@/utils/dashboard/scoreListLink";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { useDjRankDistribution } from "@/hooks/stats/useDJRankDistribution";
 import { useBPIDistribution } from "@/hooks/stats/useBPIDistribution";
 import { useScoreRateDistribution } from "@/hooks/stats/useScoreRateDistribution";
-import { useRankHeadline } from "@/hooks/dashboard/useDistributionHeadline";
+import { useDistributionHeadline } from "@/hooks/dashboard/useDistributionHeadline";
 import DistributionChart from "./ui";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
@@ -38,7 +39,7 @@ const DistributionSection = ({
   showListAction = false,
   listLink,
 }: DistributionSectionProps) => {
-  const router = useRouter();
+  const { openList, sheetProps } = useScoreListSheet();
   const { levels, diffs, version, compareVersion } = useStatsFilter();
   const { t } = useTranslation();
   const effectiveMyName = myName ?? t("dashboard.me");
@@ -159,8 +160,9 @@ const DistributionSection = ({
   const bpiSkeletonCount = Math.floor(110 / bpiStep) + 2;
   const scoreRateSkeletonCount = Math.floor(100 / scoreRateStep) + 1;
 
-  const headline = useRankHeadline({
-    data: type === "rank" ? myDist : undefined,
+  const headline = useDistributionHeadline({
+    type,
+    data: myDist,
     rival:
       effectiveRivalUserId && rivalDist
         ? { data: rivalDist, name: effectiveRivalName }
@@ -189,7 +191,7 @@ const DistributionSection = ({
 
   const displayMode = mode && onModeChange ? { mode, onModeChange } : undefined;
 
-  // 分布の1区間に該当する譜面だけを絞り込んだスコア一覧(/my/[version])を開く
+  // 分布の1区間に該当する譜面だけを絞り込んだ一覧を開く
   const getAction = showListAction
     ? (label: string) => {
         const filter = isBpi
@@ -197,17 +199,14 @@ const DistributionSection = ({
           : isScoreRate
             ? scoreRateListQuery(label, scoreRateStep)
             : rankListQuery(label);
+        const title = isBpi
+          ? `BPI ${rangeLabel(label, bpiStep)}`
+          : isScoreRate
+            ? `${rangeLabel(label, scoreRateStep)}%`
+            : label;
         return {
           label: t("dashboard.distribution.showList"),
-          onClick: () =>
-            router.push(
-              scoreListTarget(listLink, version, {
-                ...filter,
-                levels: levels.join(","),
-                difficulties: diffs.join(","),
-                page: "1",
-              }),
-            ),
+          onClick: () => openList(title, filter),
         };
       }
     : undefined;
@@ -257,24 +256,33 @@ const DistributionSection = ({
       : undefined;
 
   return (
-    <DistributionChart
-      title={config.title}
-      hue={hue}
-      headline={headline}
-      myData={myDist || []}
-      isLoading={false}
-      isStale={isMyStale || isRivalStale}
-      getColor={config.getColor}
-      myName={effectiveMyName}
-      rivalComparison={
-        effectiveRivalUserId && rivalDist
-          ? { rivalData: rivalDist, rivalName: effectiveRivalName }
-          : undefined
-      }
-      stepControl={stepControl}
-      displayMode={displayMode}
-      getAction={getAction}
-    />
+    <>
+      <DistributionChart
+        title={config.title}
+        hue={hue}
+        headline={headline}
+        myData={myDist || []}
+        isLoading={false}
+        isStale={isMyStale || isRivalStale}
+        getColor={config.getColor}
+        myName={effectiveMyName}
+        rivalComparison={
+          effectiveRivalUserId && rivalDist
+            ? { rivalData: rivalDist, rivalName: effectiveRivalName }
+            : undefined
+        }
+        stepControl={stepControl}
+        displayMode={displayMode}
+        getAction={getAction}
+      />
+      <ScoreListSheet
+        {...sheetProps}
+        userId={myUserId}
+        rivalUserId={rivalUserId}
+        rivalName={rivalName}
+        listLink={listLink}
+      />
+    </>
   );
 };
 

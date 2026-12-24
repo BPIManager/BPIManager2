@@ -1,4 +1,10 @@
-import { useMemo, useState, type RefObject } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useMemo,
+  useState,
+  type RefObject,
+} from "react";
 import { toast } from "sonner";
 import { BpiCalculator } from "@/lib/bpi";
 import { useUser } from "@/contexts/users/UserContext";
@@ -6,15 +12,15 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { useBatchRadarGrowth } from "@/hooks/batches/useBatchRadarGrowth";
 import { useShareCard } from "@/hooks/share/useShareCard";
 import { useShareResult } from "@/hooks/share/useShare";
+import {
+  setShareSettings,
+  useShareSettings,
+} from "@/hooks/share/useShareSettings";
 import { saveImage, shareImage } from "@/hooks/share/shareImage";
 import { bestSongIndex, toShareCardSong } from "@/utils/share/shareCardInput";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
-import type {
-  ShareCardInput,
-  ShareCardOrder,
-  ShareCardShape,
-} from "@/types/share/card";
-import ShareResultModalUI, { type ScreenTarget, type ShareTab } from "./ui";
+import type { ScreenTarget, ShareCardInput } from "@/types/share/card";
+import ShareResultModalUI from "./ui";
 
 interface ShareResultModalProps {
   isOpen: boolean;
@@ -49,16 +55,24 @@ const ShareResultModal = ({
   const { t, tFormat } = useTranslation();
   const { user } = useUser();
   const { share: shareScreen, isSharing: isCapturing } = useShareResult();
-  const [tab, setTab] = useState<ShareTab>("day");
-  const [shape, setShape] = useState<ShareCardShape>("wide");
-  const [order, setOrder] = useState<ShareCardOrder>("top");
-  const [showName, setShowName] = useState(true);
+  const { tab, order, showRadar, showName, target, ...saved } =
+    useShareSettings();
+  // 縦長（20曲）を使えるのはレーダーなしのまとめだけ。ほかでは縦長で描き、選択は残す
+  const canUseLong = tab === "day" && !showRadar;
+  const shape = saved.shape === "long" && !canUseLong ? "tall" : saved.shape;
   const [pickedIndex, setPickedIndex] = useState<number | null>(null);
-  const [target, setTarget] = useState<ScreenTarget>("summary");
   const [isSharingCard, setIsSharingCard] = useState(false);
 
+  // 前回「画面の画像」を選んでいたら、開いた時点で写すタブへ切り替えてもらう
+  const syncScreenTab = useEffectEvent(() => {
+    if (tab === "screen") screen.onTargetChange(target);
+  });
+  useEffect(() => {
+    if (isOpen) syncScreenTab();
+  }, [isOpen]);
+
   const { data: radar } = useBatchRadarGrowth(
-    isOpen ? radarTarget.userId : undefined,
+    isOpen && showRadar ? radarTarget.userId : undefined,
     radarTarget.version,
     radarTarget.periodKey,
     radarTarget.type,
@@ -85,11 +99,12 @@ const ShareResultModal = ({
     songs: cardSongs,
     order,
     songIndex,
-    radar: radar?.categories ?? null,
+    radar: (showRadar && radar?.categories) || null,
     labels: {
       totalBpi: t("logs.totalBpi.cardLabel"),
       rank: t("logs.estimatedRank.label"),
       rankUnit: t("logs.rank.rankUnit"),
+      current: t("share.card.current"),
       best: t("share.card.best"),
       prev: t("share.card.prev"),
       songs: t(`share.order.${order}`),
@@ -156,7 +171,7 @@ const ShareResultModal = ({
       onClose={onClose}
       tab={tab}
       onTabChange={(next) => {
-        setTab(next);
+        setShareSettings({ tab: next });
         if (next === "screen") screen.onTargetChange(target);
       }}
       card={{
@@ -164,11 +179,14 @@ const ShareResultModal = ({
         isRendering: card.isRendering,
         isError: card.isError,
         order,
-        onOrderChange: setOrder,
+        onOrderChange: (next) => setShareSettings({ order: next }),
         shape,
-        onShapeChange: setShape,
+        canUseLong,
+        onShapeChange: (next) => setShareSettings({ shape: next }),
+        showRadar,
+        onShowRadarChange: (next) => setShareSettings({ showRadar: next }),
         showName,
-        onShowNameChange: setShowName,
+        onShowNameChange: (next) => setShareSettings({ showName: next }),
         songs: cardSongs,
         songIndex,
         onSongChange: setPickedIndex,
@@ -178,7 +196,7 @@ const ShareResultModal = ({
       screen={{
         target,
         onTargetChange: (next) => {
-          setTarget(next);
+          setShareSettings({ target: next });
           screen.onTargetChange(next);
         },
       }}

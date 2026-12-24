@@ -9,9 +9,6 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 
-/** 横棒の 1 目盛りが表す BPI */
-const BPI_PER_SEGMENT = 5;
-
 interface BpmBpiChartProps {
   myData: BpmBandBpiItem[];
   rivalData?: BpmBandBpiItem[];
@@ -44,7 +41,6 @@ const HorizontalBar = ({
   return (
     <ReachBar
       percent={widthPct}
-      segment={(BPI_PER_SEGMENT / range) * 100}
       color={color}
       faint={faint}
       size={size}
@@ -130,7 +126,7 @@ const BpmBpiChart = ({
 
             <Flex w={13} shrink={0} direction="col" align="end" gap={0.5}>
               {row.myBpi !== null && (
-                <Text textStyle="title" numeric tone="default">
+                <Text textStyle="heading" numeric tone="default">
                   {row.myBpi.toFixed(1)}
                 </Text>
               )}

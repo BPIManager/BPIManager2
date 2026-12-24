@@ -11,7 +11,6 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
-import { segmentUnit } from "@/utils/chart/segmentUnit";
 import {
   groupLogs,
   sectionTotals,
@@ -20,7 +19,7 @@ import {
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
-import LogsRow, { formatDelta } from "../LogsCard/row";
+import LogsCard, { deltaTone, formatDelta } from "../LogsCard/card";
 import TrendChart from "./trendChart";
 import { LogsListSkeleton } from "../LogsCard/skeleton";
 
@@ -150,58 +149,51 @@ const LogsList = ({
 
       {sections.map((section) => {
         const total = totals.get(section.key)!;
-        // segmentUnit は整数用のため、0.01 刻みの伸びを 100 倍して選ぶ
-        const perSegment =
-          segmentUnit(Math.max(Math.round(total.maxDelta * 100), 1)) / 100;
         return (
-          <Box asChild key={section.key} overflow="hidden">
-            <DashCard as="section" hue="growth" padding="none">
-              <Box padX="lg" padY="md">
-                <CardHeader
-                  as="h2"
-                  inline
-                  title={sectionTitle(section.key)}
-                  actions={
-                    <Flex align="baseline" gap={3} numeric>
-                      <Text textStyle="heading" tone="default">
-                        {formatDelta(total.bpiDelta)}
-                      </Text>
-                      <Text textStyle="body" tone="muted">
-                        {total.totalBpi.toFixed(2)}
-                      </Text>
-                    </Flex>
+          <Flex as="section" key={section.key} direction="col" gap={2}>
+            <Box padX="sm" padT="md">
+              <CardHeader
+                as="h2"
+                inline
+                title={sectionTitle(section.key)}
+                actions={
+                  <Flex align="baseline" gap={3} numeric>
+                    <Text textStyle="title" tone="default">
+                      {total.totalBpi.toFixed(2)}
+                    </Text>
+                    <Text textStyle="heading" tone={deltaTone(total.bpiDelta)}>
+                      {formatDelta(total.bpiDelta)}
+                    </Text>
+                  </Flex>
+                }
+              />
+            </Box>
+            {section.groups.map((group) => {
+              const batchHref = (batchId: string) => ({
+                pathname: `${basePath}/${batchId}`,
+                query: { groupedBy },
+              });
+              const byBatch =
+                granularity === "day" && groupedBy === "createdAt";
+              const single = byBatch && group.logs.length === 1;
+              return (
+                <LogsCard
+                  key={group.key}
+                  group={group}
+                  granularity={granularity}
+                  href={
+                    single
+                      ? batchHref(group.logs[0].batchId)
+                      : {
+                          pathname: `${basePath}/summary/${SUMMARY_PATH[granularity]}${group.representativeDate}`,
+                          query: { groupedBy },
+                        }
                   }
+                  batchHref={byBatch && !single ? batchHref : undefined}
                 />
-              </Box>
-              {section.groups.map((group) => {
-                const batchHref = (batchId: string) => ({
-                  pathname: `${basePath}/${batchId}`,
-                  query: { groupedBy },
-                });
-                const byBatch =
-                  granularity === "day" && groupedBy === "createdAt";
-                const single = byBatch && group.logs.length === 1;
-                return (
-                  <LogsRow
-                    key={group.key}
-                    group={group}
-                    granularity={granularity}
-                    maxDelta={total.maxDelta}
-                    perSegment={perSegment}
-                    href={
-                      single
-                        ? batchHref(group.logs[0].batchId)
-                        : {
-                            pathname: `${basePath}/summary/${SUMMARY_PATH[granularity]}${group.representativeDate}`,
-                            query: { groupedBy },
-                          }
-                    }
-                    batchHref={byBatch && !single ? batchHref : undefined}
-                  />
-                );
-              })}
-            </DashCard>
-          </Box>
+              );
+            })}
+          </Flex>
         );
       })}
 

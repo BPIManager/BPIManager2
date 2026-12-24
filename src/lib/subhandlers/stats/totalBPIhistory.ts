@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import type { NextApiRequest } from "next";
 import dayjs from "@/lib/dayjs";
 import { BpiCalculator } from "@/lib/bpi";
+import { findGapCauses, MIN_GAP } from "@/lib/bpi/gapCauses";
 import { statsSongTablesRepo } from "@/lib/db/aggregates/stats/songTables";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import { userStatusLogsReadRepo } from "@/lib/db/domains/userStatusLogs/read";
@@ -14,6 +15,7 @@ import type { StatsQuery } from "@/types/stats/query";
 import type { HandlerResult } from "@/types/api";
 import type { IBpiScoreObservation } from "@/types/songs/bpi";
 import type { StatsGroupBy } from "@/types/stats/bpiBoxStats";
+import type { BpiHistoryItem } from "@/types/stats/bpiHistory";
 
 // 曲単位の厳密な内訳(rawTotalBpiAfter等)を計算する対象を直近この件数に絞り、履歴が長いユーザーでの計算量爆発を防ぐ
 const DETAIL_WINDOW_SIZE = 300;
@@ -127,7 +129,7 @@ async function buildTotalBpiHistory(
   });
 
   const songNotesById = new Map(fullMaster.map((s) => [s.songId, s.notes]));
-  const trend = [];
+  const trend: BpiHistoryItem[] = [];
   // 表示用の差分レポートはscopedLogsのみ対象。observations(潜在スキル推定)側とは別管理
   const reportBpisBySong = new Map<number, number>();
   const reportExScoresBySong = new Map<number, number>();
@@ -379,9 +381,33 @@ async function buildTotalBpiHistory(
     });
   }
 
+  const latest = trend[trend.length - 1];
+  if (latest.totalBpi - latest.rawTotalBpi >= MIN_GAP) {
+    // 最後に差が無かった日を基準にする。記録がずっと計算値を上回るときは、今のベスト値を記録した日
+    const baseDate = (
+      trend.findLast((d) => d.totalBpi - d.rawTotalBpi < MIN_GAP) ??
+      trend.find((d) => d.totalBpi === latest.totalBpi)!
+    ).date;
+    const isBefore = (log: (typeof scopedLogs)[number]) =>
+      !log.lastPlayed || toJSTDateStr(log.lastPlayed) <= baseDate;
+    const causes = await findGapCauses(
+      scopedLogs.filter(isBefore),
+      scopedLogs.filter((log) => !isBefore(log)),
+      scopedMaster,
+      latest.rawTotalBpi,
+      yieldToOthers,
+    );
+    latest.gapCauses = causes.map(({ log, loss }) => ({
+      title: `${log.title}${DIFFICULTY_LABELS[log.difficulty as string] || ""}`,
+      exScore: log.exScore,
+      bpi: log.bpi ?? -15,
+      loss,
+    }));
+  }
+
   if (groupBy === "day") return trend;
 
-  const grouped = new Map<string, (typeof trend)[number]>();
+  const grouped = new Map<string, BpiHistoryItem>();
   for (const item of trend) {
     const d = dayjs(item.date);
     let key: string;
@@ -401,6 +427,7 @@ async function buildTotalBpiHistory(
         latentSkill: item.latentSkill,
         count: item.count,
         updatedSongs: [...item.updatedSongs],
+        gapCauses: item.gapCauses,
       });
     } else {
       existing.totalBpi = item.totalBpi;
@@ -408,6 +435,7 @@ async function buildTotalBpiHistory(
       existing.latentSkill = item.latentSkill;
       existing.count = item.count;
       existing.updatedSongs.push(...item.updatedSongs);
+      existing.gapCauses = item.gapCauses;
     }
   }
   return Array.from(grouped.values());

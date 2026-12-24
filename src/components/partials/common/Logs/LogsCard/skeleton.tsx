@@ -15,20 +15,22 @@ export const LogsListSkeleton = () => (
         <Skeleton />
       </Box>
     </DashCard>
-    <DashCard gap={4}>
+    <Flex direction="col" gap={2}>
       {Array.from({ length: ROWS }, (_, i) => (
-        <Flex key={i} align="center" gap={3}>
-          <Box asChild h={10} w={8} shrink={0}>
-            <Skeleton />
-          </Box>
-          <Box asChild h={8} flex={1}>
-            <Skeleton />
-          </Box>
-          <Box asChild h={8} w={14} shrink={0}>
-            <Skeleton />
-          </Box>
-        </Flex>
+        <DashCard key={i} padding="md">
+          <Flex align="center" gap={4}>
+            <Box asChild h={10} w={8} shrink={0}>
+              <Skeleton />
+            </Box>
+            <Box asChild h={10} w={25} shrink={0}>
+              <Skeleton />
+            </Box>
+            <Box asChild h={10} flex={1}>
+              <Skeleton />
+            </Box>
+          </Flex>
+        </DashCard>
       ))}
-    </DashCard>
+    </Flex>
   </Flex>
 );

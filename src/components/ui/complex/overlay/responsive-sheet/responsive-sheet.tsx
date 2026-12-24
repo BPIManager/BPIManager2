@@ -47,10 +47,14 @@ export interface ResponsiveSheetProps {
   height?: "auto" | "tall";
   /** 別の面（ドロワー・ダイアログ）の上に重ねて開くとき */
   stacked?: boolean;
+  /** 中からさらに別の面を開くとき。重なりの一段奥に置き、上に開いた面との間を暗くする */
+  behind?: boolean;
   /** 本文の子どうしの間隔 */
   gap?: 0 | 2 | 4 | 6;
   /** false にすると本文の内側の余白をなくす（一覧を端まで広げるとき） */
   padded?: boolean;
+  /** 本文の地をページと同じ色にする（カードを並べるとき） */
+  sunken?: boolean;
   children: ReactNode;
 }
 
@@ -85,8 +89,10 @@ export default function ResponsiveSheet({
   dismissible = true,
   onRequestClose,
   stacked = false,
+  behind = false,
   gap = 4,
   padded = true,
+  sunken = false,
   children,
 }: ResponsiveSheetProps) {
   const isDesktop = useIsDesktop();
@@ -163,6 +169,7 @@ export default function ResponsiveSheet({
         "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain",
         GAP[gap],
         padded && "p-4",
+        sunken && "bg-bpim-bg",
       )}
     >
       {children}
@@ -183,11 +190,13 @@ export default function ResponsiveSheet({
           onInteractOutside={(e) => !dismissible && e.preventDefault()}
           onEscapeKeyDown={(e) => !dismissible && e.preventDefault()}
           className={cn(
-            "flex max-h-[85svh] flex-col gap-0 p-0",
+            "flex max-h-[85svh] flex-col gap-0 overflow-hidden p-0",
             SIZE[size],
             tall && "h-[85svh]",
             stacked && "z-1012",
+            behind && "z-1002",
           )}
+          overlayClassName={behind ? "z-1000" : undefined}
         >
           {header}
           {body}

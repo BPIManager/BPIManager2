@@ -73,7 +73,7 @@ interface FilterCheckboxGroupProps<T> {
   selected: T[] | undefined;
   onToggle: (item: T) => void;
   getLabel?: (item: T) => string | number;
-  /** 見出しを出さず、ほかの項目と同じ行に並べる（チェックの当たり判定が左右 12px 広いため、間隔はこれより詰めない） */
+  /** ほかの項目と同じ行に並べ、見出しは広い画面でだけ前に添える（チェックの当たり判定が左右 12px 広いため、間隔はこれより詰めない） */
   inline?: boolean;
 }
 
@@ -94,6 +94,17 @@ export const FilterCheckboxGroup = <T extends string | number>({
       align="center"
       gap={inline ? 3 : 4}
     >
+      {inline && (
+        <Text
+          aria-hidden
+          display={{ base: "hidden", lg: "inline" }}
+          textStyle="label"
+          tone="muted"
+          whitespace="nowrap"
+        >
+          {label}
+        </Text>
+      )}
       {items.map((item) => {
         const id = `${groupId}-${item}`;
         return (
@@ -121,6 +132,11 @@ export const FilterCheckboxGroup = <T extends string | number>({
   );
   return inline ? boxes : <FilterField label={label}>{boxes}</FilterField>;
 };
+
+/** 1 行に並べた FilterCheckboxGroup の境目に置く縦線 */
+export const FilterDivider = () => (
+  <Box aria-hidden rule="left" h={4} shrink={0} />
+);
 
 export const FilterStickyToggle = ({
   isSticky,

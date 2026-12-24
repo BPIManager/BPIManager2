@@ -1,4 +1,6 @@
 import { useTranslation } from "@/hooks/common/useTranslation";
+import { useBatchesList } from "@/hooks/batches/useBatchesList";
+import { trailUntil } from "@/utils/logs/trail";
 import { useLogsDetail } from "@/hooks/batches/useBatchDetail";
 import { useRouter } from "next/router";
 import SongDistributions from "../SongDistributions";
@@ -6,6 +8,8 @@ import DailyBatchNotice from "../DailyBatchNotice/ui";
 import { BatchSummaryCards } from "../LogSummary/ui";
 import LogRank from "../LogRanking";
 import BatchSongsTable from "../LogTable";
+import LogSongsSheet, { type LogSongsTarget } from "../LogSongsSheet";
+import { useSheetTarget } from "@/hooks/table/useSheetTarget";
 import LogNavigator from "../LogsNav/ui";
 import BatchTotalBpiCard from "../TotalBPI/ui";
 import LogsDetailContentSkeleton from "./skeleton";
@@ -13,7 +17,7 @@ import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/
 import type { LogsDetailViewProps } from "@/types/logs/detail";
 import { Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import BatchDeleteSection from "./BatchDeleteSection";
 import ShareResultModal from "@/components/partials/modal/Share";
 import { formatLogPeriod } from "@/utils/logs/formatLogPeriod";
@@ -109,35 +113,29 @@ const LogsDetailContent = ({
     router.push({ query: nextQuery }, undefined, { shallow: true });
   };
 
-  const handleOpenList = (compareVersion: string) => {
-    const nextQuery = {
-      ...router.query,
-      levels: "11,12",
-      difficulties: "ANOTHER,LEGGENDARIA,HYPER",
-      page: "1",
-      compareVersion,
-      compareResult: "plus",
-    };
-    router.push({ query: nextQuery }, undefined, { shallow: true });
-  };
+  const { open: openSongs, sheetProps } = useSheetTarget<LogSongsTarget>();
 
-  // レーダーのカテゴリで絞り込んだ更新楽曲タブを開く（レーダーは☆12のみが対象）
-  const handleOpenRadarCategory = (category: string) => {
-    const { view: _view, ...rest } = router.query;
-    router.push(
-      {
-        query: {
-          ...rest,
-          levels: "12",
-          difficulties: "ANOTHER,LEGGENDARIA,HYPER",
-          page: "1",
-          radarCategories: category,
-        },
+  const handleOpenList = (title: string, compareVersion: string) =>
+    openSongs({
+      title,
+      query: {
+        levels: "11,12",
+        difficulties: "ANOTHER,LEGGENDARIA,HYPER",
+        compareVersion,
+        compareResult: "plus",
       },
-      undefined,
-      { shallow: true },
-    );
-  };
+    });
+
+  // レーダーは☆12のみが対象
+  const handleOpenRadarCategory = (category: string) =>
+    openSongs({
+      title: category,
+      query: {
+        levels: "12",
+        difficulties: "ANOTHER,LEGGENDARIA,HYPER",
+        radarCategories: category,
+      },
+    });
 
   // パフォーマンスタブはプレイ日(lastPlayed)基準のため、同じ集合になるよう groupedBy も合わせる
   const handleOpenUpdatedSongs = () => {
@@ -158,6 +156,14 @@ const LogsDetailContent = ({
       { shallow: true },
     );
   };
+
+  const { logs } = useBatchesList(
+    version ? userId : undefined,
+    version ?? "",
+    groupedBy,
+  );
+  const until = details?.pagination.current?.createdAt;
+  const trail = useMemo(() => trailUntil(logs, until), [logs, until]);
 
   if (isLoading) return <LogsDetailContentSkeleton />;
   if (isError || !details)
@@ -292,7 +298,10 @@ const LogsDetailContent = ({
                   gap={4}
                   pad={isModalOpen ? "lg" : "none"}
                 >
-                  <BatchTotalBpiCard pagination={details.pagination} />
+                  <BatchTotalBpiCard
+                    pagination={details.pagination}
+                    trail={trail}
+                  />
                   {summary && (
                     <BatchSummaryCards
                       isSharing={isModalOpen}
@@ -302,7 +311,11 @@ const LogsDetailContent = ({
                       onOpenList={handleOpenList}
                     />
                   )}
-                  <SongDistributions songs={details.songs} />
+                  <SongDistributions
+                    songs={details.songs}
+                    session
+                    isSharing={isModalOpen}
+                  />
                   <LogRadarGrowth
                     userId={userId}
                     version={version}
@@ -388,6 +401,14 @@ const LogsDetailContent = ({
           )}
         </Tabs>
       </Box>
+
+      <LogSongsSheet
+        {...sheetProps}
+        songs={details.songs}
+        userId={userId}
+        version={version}
+        onScoreSaved={() => mutate()}
+      />
 
       {!isPublicPage && type === "batch" && (
         <BatchDeleteSection

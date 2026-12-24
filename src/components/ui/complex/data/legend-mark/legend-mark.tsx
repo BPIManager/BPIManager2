@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 
 const TONE = {
+  default: { fill: "bg-bpim-text", line: "border-bpim-text" },
   primary: { fill: "bg-bpim-primary", line: "border-bpim-primary" },
   warning: { fill: "bg-bpim-warning", line: "border-bpim-warning" },
   muted: { fill: "bg-bpim-muted", line: "border-bpim-muted" },
@@ -9,8 +10,8 @@ const TONE = {
 } as const;
 
 export interface LegendMarkProps {
-  /** dot は点、band は幅の帯、dash は破線、dotted は点線 */
-  kind: "dot" | "band" | "dash" | "dotted";
+  /** dot は点、band は幅の帯、line は実線、dash は破線、dotted は点線 */
+  kind: "dot" | "band" | "line" | "dash" | "dotted";
   tone?: keyof typeof TONE;
   /** チャートの系列色をそのまま使うとき（tone より優先） */
   color?: string;
@@ -36,6 +37,7 @@ export default function LegendMark({
         "inline-block shrink-0",
         kind === "dot" && cn("h-2 w-2 rounded-full", TONE[tone].fill),
         kind === "band" && cn("h-2 w-3 rounded-sm opacity-20", TONE[tone].fill),
+        kind === "line" && cn("h-0.5 w-3 rounded-full", TONE[tone].fill),
         kind === "dash" &&
           cn("h-px w-3 border-t border-dashed", TONE[tone].line),
         kind === "dotted" &&

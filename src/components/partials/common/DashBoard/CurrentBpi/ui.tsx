@@ -16,6 +16,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
+import type { BpiTrailPoint } from "@/components/ui/complex/media/bpi-trail/bpi-trail";
 import BpiPoster from "@/components/ui/complex/iidx/bpi-poster/bpi-poster";
 import type { TotalBpiStats } from "@/hooks/stats/useCurrentTotalBpi";
 import { AreaRankBadge } from "@/components/ui/area-rank-badge";
@@ -39,6 +40,8 @@ interface HistoricalComparisonData {
 }
 
 interface CurrentBpiCardProps {
+  /** カードの地に描く総合BPIの推移 */
+  trail?: BpiTrailPoint[];
   /** 総合BPIの母数にした譜面の範囲（例: "☆11+☆12"） */
   scopeLabel: string;
   currentStats?: TotalBpiStats;
@@ -159,6 +162,7 @@ const HistoricalComparison = ({
 };
 
 const CurrentBpiCard = ({
+  trail,
   scopeLabel,
   currentStats,
   activeDates,
@@ -204,10 +208,7 @@ const CurrentBpiCard = ({
         bpi={bpi}
         prevBpi={historicalComparison.stats?.totalBpi}
         stale={isStale}
-        scale={{
-          min: t("dashboard.currentBpi.scaleMin"),
-          max: t("dashboard.currentBpi.scaleMax"),
-        }}
+        trail={trail}
         actions={
           <>
             <Button

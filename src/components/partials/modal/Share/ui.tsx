@@ -11,18 +11,16 @@ import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type {
+  ScreenTarget,
   ShareCardOrder,
   ShareCardShape,
   ShareCardSong,
+  ShareTab,
 } from "@/types/share/card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
-
-/** day・song は描き起こしたカード、screen は今の画面を写した画像 */
-export type ShareTab = "day" | "song" | "screen";
-export type ScreenTarget = "summary" | "ranking" | "list";
 
 interface CardProps {
   url: string | null;
@@ -32,6 +30,10 @@ interface CardProps {
   onOrderChange: (order: ShareCardOrder) => void;
   shape: ShareCardShape;
   onShapeChange: (shape: ShareCardShape) => void;
+  /** 縦長（20曲）を選べるか */
+  canUseLong: boolean;
+  showRadar: boolean;
+  onShowRadarChange: (show: boolean) => void;
   showName: boolean;
   onShowNameChange: (show: boolean) => void;
   songs: ShareCardSong[];
@@ -46,6 +48,13 @@ interface ScreenProps {
   onTargetChange: (target: ScreenTarget) => void;
 }
 
+interface SwitchFieldProps {
+  id: string;
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}
+
 interface ShareResultModalUIProps {
   isOpen: boolean;
   onClose: () => void;
@@ -57,6 +66,15 @@ interface ShareResultModalUIProps {
   isBusy: boolean;
   canShare: boolean;
 }
+
+const SwitchField = ({ id, label, checked, onChange }: SwitchFieldProps) => (
+  <Flex align="center" gap={2}>
+    <Switch id={id} checked={checked} onCheckedChange={onChange} />
+    <Box asChild cursor="pointer" textStyle="body" tone="default">
+      <Label htmlFor={id}>{label}</Label>
+    </Box>
+  </Flex>
+);
 
 const CardSection = ({ card, tab }: { card: CardProps; tab: ShareTab }) => {
   const { t } = useTranslation();
@@ -100,27 +118,35 @@ const CardSection = ({ card, tab }: { card: CardProps; tab: ShareTab }) => {
         />
       )}
 
-      <Flex align="center" justify="between" wrap="wrap" gap={3}>
-        <SegmentedControl
-          size="sm"
-          label={t("share.shape.label")}
-          value={card.shape}
-          onChange={card.onShapeChange}
-          options={[
-            { value: "wide", label: t("share.shape.wide") },
-            { value: "tall", label: t("share.shape.tall") },
-          ]}
-        />
-        <Flex align="center" gap={2}>
-          <Switch
-            id="share-card-name"
-            checked={card.showName}
-            onCheckedChange={card.onShowNameChange}
+      <SegmentedControl
+        fullWidth
+        size="sm"
+        label={t("share.shape.label")}
+        value={card.shape}
+        onChange={card.onShapeChange}
+        options={[
+          { value: "wide", label: t("share.shape.wide") },
+          { value: "tall", label: t("share.shape.tall") },
+          ...(card.canUseLong
+            ? [{ value: "long" as const, label: t("share.shape.long") }]
+            : []),
+        ]}
+      />
+      <Flex align="center" wrap="wrap" gap={4}>
+        {tab === "day" && (
+          <SwitchField
+            id="share-card-radar"
+            label={t("share.card.showRadar")}
+            checked={card.showRadar}
+            onChange={card.onShowRadarChange}
           />
-          <Box asChild cursor="pointer" textStyle="body" tone="default">
-            <Label htmlFor="share-card-name">{t("share.card.showName")}</Label>
-          </Box>
-        </Flex>
+        )}
+        <SwitchField
+          id="share-card-name"
+          label={t("share.card.showName")}
+          checked={card.showName}
+          onChange={card.onShowNameChange}
+        />
       </Flex>
 
       <Flex gap={2}>

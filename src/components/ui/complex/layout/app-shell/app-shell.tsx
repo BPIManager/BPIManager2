@@ -1,13 +1,15 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import { cn } from "@/lib/utils";
 import { BpimLogo } from "@/components/ui/bpim-logo";
 
 export interface AppShellProps {
   /** PC で左に置くサイドバーの中身 */
   sidebar: ReactNode;
-  /** true なら常に開き、false ならホバーした間だけ開く */
+  /** true なら開いた幅の分だけ本文を右へ寄せる。false なら開いても本文の上に重ねる */
   sidebarPinned: boolean;
-  onSidebarHoverChange?: (hovered: boolean) => void;
+  /** サイドバーが開いているか。幅はこの値だけで決め、中身の表示と必ず揃える */
+  sidebarOpen: boolean;
+  sidebarRef?: Ref<HTMLDivElement>;
   header: ReactNode;
   children: ReactNode;
 }
@@ -18,7 +20,8 @@ export interface AppShellProps {
 export default function AppShell({
   sidebar,
   sidebarPinned,
-  onSidebarHoverChange,
+  sidebarOpen,
+  sidebarRef,
   header,
   children,
 }: AppShellProps) {
@@ -31,19 +34,20 @@ export default function AppShell({
         )}
       >
         <div
+          ref={sidebarRef}
           className={cn(
-            "group/sidebar absolute top-0 left-0 z-1000 flex h-full flex-col overflow-hidden border-r border-bpim-border bg-bpim-surface transition-[width] duration-200 ease-in-out motion-reduce:transition-none",
-            sidebarPinned ? "w-70" : "w-14 hover:w-70 hover:shadow-xl",
+            "**:[scrollbar-width:none] absolute top-0 left-0 z-1000 flex h-full flex-col overflow-hidden border-r border-bpim-border bg-bpim-surface transition-[width] duration-200 ease-in-out motion-reduce:transition-none",
+            sidebarOpen ? "w-70" : "w-14",
+            sidebarOpen && !sidebarPinned && "shadow-xl",
           )}
-          onMouseEnter={() => onSidebarHoverChange?.(true)}
-          onMouseLeave={() => onSidebarHoverChange?.(false)}
         >
           {sidebar}
         </div>
       </aside>
       <div className="flex flex-1 flex-col overflow-hidden">
         {header}
-        <div className="flex-1 overflow-y-auto outline-none">
+        {/* relative が無いと、中の sr-only がこの領域の外へ伸びてページ自体もスクロールする */}
+        <div className="relative flex-1 overflow-y-auto outline-none">
           <div className="mx-auto w-full max-w-full">{children}</div>
         </div>
       </div>

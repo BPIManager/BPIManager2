@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import DistributionChart, {
   type DistributionHeadline,
 } from "@/components/partials/common/DashBoard/DistributionChart/ui";
@@ -5,6 +6,7 @@ import type { ChartData } from "@/types/ui/chart";
 import {
   averageBpi,
   averageScoreRate,
+  sessionBpi,
   type SongAverage,
 } from "@/utils/logs/songAverages";
 import {
@@ -17,10 +19,20 @@ import { useBpiStep } from "@/hooks/common/useBpiStep";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import DifficultyAverages from "./difficultyAverages";
+import SessionBpiLabel from "./sessionBpiLabel";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 
-/** 曲のまとまりの BPI・DJ RANK の分布。見出しに平均と難易度別の平均を出す */
-const SongDistributions = ({ songs }: { songs: BatchDetailItem[] }) => {
+/** 曲のまとまりの BPI・DJ RANK の分布。見出しに全体と難易度別の値を出す */
+const SongDistributions = ({
+  songs,
+  session = false,
+  isSharing = false,
+}: {
+  songs: BatchDetailItem[];
+  /** 1 回分の更新。BPI は平均でなく「今日のBPI」を出す */
+  session?: boolean;
+  isSharing?: boolean;
+}) => {
   const { t } = useTranslation();
   const { bpiStep, handleStepFiner, handleStepCoarser } = useBpiStep(5);
 
@@ -28,7 +40,7 @@ const SongDistributions = ({ songs }: { songs: BatchDetailItem[] }) => {
   const rankData = getRankDistribution(songs);
   const headlineOf = (
     average: SongAverage | null,
-    label: string,
+    label: ReactNode,
     unit: string | undefined,
     format: (value: number, digits: number) => string,
     bandOf: (average: number) => ChartData[],
@@ -50,8 +62,12 @@ const SongDistributions = ({ songs }: { songs: BatchDetailItem[] }) => {
         }
       : undefined;
   const bpiHeadline = headlineOf(
-    averageBpi(songs),
-    t("logs.detail.averageBpi"),
+    session ? sessionBpi(songs) : averageBpi(songs),
+    session ? (
+      <SessionBpiLabel withHelp={!isSharing} />
+    ) : (
+      t("logs.detail.averageBpi")
+    ),
     undefined,
     (v, digits) => v.toFixed(digits),
     (v) => getBpiDistribution([{ current: { bpi: v } }], bpiStep),
@@ -69,7 +85,16 @@ const SongDistributions = ({ songs }: { songs: BatchDetailItem[] }) => {
       <DistributionChart
         title={t("logs.detail.bpiDist")}
         hue="bpi"
-        headline={bpiHeadline}
+        headline={
+          bpiHeadline ??
+          (session
+            ? {
+                value: "—",
+                label: <SessionBpiLabel withHelp={!isSharing} />,
+                labels: bpiData.map((d) => d.label),
+              }
+            : undefined)
+        }
         myData={bpiData}
         isLoading={false}
         getColor={getBpiColor}

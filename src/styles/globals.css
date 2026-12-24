@@ -26,6 +26,8 @@
     /* 主色で塗った選択中の上の文字 */
     --bpim-on-primary: 0 0% 100%;
     --bpim-hue-ink: 222 47% 6%;
+    /* on-primary の中でも変わらない、テーマの文字の色。塗った面の地の模様に使う */
+    --bpim-ink: var(--bpim-text);
     /* 更新・打鍵 */
     --bpim-hue-activity: 150 45% 56%;
     /* DJ RANK */
@@ -622,20 +624,7 @@
   --sidebar-ring: hsl(var(--bpim-primary));
 }
 
-@font-face {
-  font-family: "Oxanium";
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("./fonts/oxanium-latin-600-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Oxanium";
-  font-weight: 700 900;
-  font-display: swap;
-  src: url("./fonts/oxanium-latin-800-normal.woff2") format("woff2");
-}
-
-/* 目盛りの切れ目。1 目盛りの長さ --segment（%）は、決まった量を表すように使う側で渡す */
+/* 1 件ごとの切れ目。1 件の長さ --segment（%）は使う側で渡す */
 @utility segments-x {
   mask-image: repeating-linear-gradient(
     to right,
@@ -643,14 +632,6 @@
     #0000 calc(var(--segment) - 1.5px) var(--segment)
   );
 }
-@utility segments-y {
-  mask-image: repeating-linear-gradient(
-    to top,
-    #000 0 calc(var(--segment) - 2px),
-    #0000 calc(var(--segment) - 2px) var(--segment)
-  );
-}
-
 /* テーマの色で塗った面の中では、文字も状態の色もすべて背景色（ink）で描く */
 @utility on-primary {
   --bpim-text: var(--bpim-bg);
@@ -767,7 +748,7 @@
   --text-2xs--line-height: 0.875rem;
   --font-sans: var(--font-sans);
   /* 数値の書体。英数字だけを持つので、日本語は本文の書体で出る */
-  --font-num: "Oxanium", var(--bpim-font-family, ui-sans-serif), sans-serif;
+  --font-num: var(--bpim-font-family, ui-sans-serif), sans-serif;
 
   /* 少し行き過ぎて戻るばね。値は src/lib/motion の SPRING_EASING と同じ式 */
   --ease-spring: linear(
@@ -800,6 +781,7 @@
   --color-bpim-border-dim: hsl(var(--bpim-border-dim));
   --color-bpim-chart-grid: hsl(var(--bpim-chart-grid));
   --color-bpim-text: hsl(var(--bpim-text));
+  --color-bpim-ink: hsl(var(--bpim-ink));
   --color-bpim-muted: hsl(var(--bpim-text-muted));
   --color-bpim-subtle: hsl(var(--bpim-text-subtle));
   --color-bpim-success: hsl(var(--bpim-success));
@@ -942,9 +924,20 @@ body {
   }
 }
 
-@keyframes bpimShine {
+@keyframes bpimPing {
+  from {
+    opacity: 0.5;
+    transform: scale(1);
+  }
   to {
-    transform: translateX(200%);
+    opacity: 0;
+    transform: scale(5);
+  }
+}
+
+@keyframes bpimFadeIn {
+  from {
+    opacity: 0;
   }
 }
 

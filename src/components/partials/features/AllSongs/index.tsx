@@ -34,7 +34,7 @@ const AllSongsTable = ({
     version,
   );
   const list = useScoreListSongs(played, unplayed, includeUnplayed);
-  const filter = useSongFilter(list.songs, DEFAULT_FILTERS);
+  const filter = useSongFilter(list.songs, DEFAULT_FILTERS, "all");
   const compare = useAllScoresCompare(
     userId,
     played.currentVersion,

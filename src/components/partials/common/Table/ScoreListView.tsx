@@ -36,6 +36,8 @@ interface ScoreListViewProps {
   };
   preset: SongFilterPreset;
   metric?: ComponentProps<typeof SongList>["metric"];
+  /** モーダルの中に置く（画面の高さまで広げない） */
+  embedded?: boolean;
   /** 1 ページの件数を選べるようにする */
   pageSizeSelectable?: boolean;
   /** 曲の詳細モーダルへ渡す、一覧ごとの設定 */
@@ -55,6 +57,7 @@ const ScoreListView = ({
   compare,
   preset,
   metric,
+  embedded = false,
   pageSizeSelectable,
   detail,
 }: ScoreListViewProps) => {
@@ -97,7 +100,13 @@ const ScoreListView = ({
     params.compareVersion !== "none";
 
   return (
-    <Flex w="full" minH="svh" direction="col" pad="none">
+    <Flex
+      w="full"
+      flex={embedded ? 1 : undefined}
+      minH={embedded ? undefined : "svh"}
+      direction="col"
+      pad="none"
+    >
       <SongFilterBar
         preset={preset}
         params={params}

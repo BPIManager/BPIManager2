@@ -1,4 +1,4 @@
-import StackedBar from "@/components/ui/complex/data/stacked-bar/stacked-bar";
+import VersusBar from "@/components/ui/complex/data/versus-bar/versus-bar";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import DisclosureChevron from "@/components/ui/complex/navigation/disclosure-chevron/disclosure-chevron";
@@ -316,14 +316,7 @@ const WinLossStats = ({
                 </Button>
               }
             />
-            <StackedBar
-              midline
-              segments={[
-                { count: stats.win, tone: "primary" },
-                { count: stats.draw, tone: "neutral" },
-                { count: stats.lose, tone: "overlay" },
-              ]}
-            />
+            <VersusBar win={stats.win} draw={stats.draw} lose={stats.lose} />
             {isExpanded && (
               <WinLossHistoryChart
                 viewerId={viewerId!}

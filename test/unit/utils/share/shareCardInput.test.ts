@@ -9,6 +9,7 @@ import type { BatchDetailItem } from "@/types/logs/batchDetail";
 const song = (over: Partial<BatchDetailItem> = {}): BatchDetailItem =>
   ({
     title: "quasar",
+    notes: 1500,
     difficulty: "ANOTHER",
     difficultyLevel: 12,
     current: { exScore: 2598, bpi: 40.91, clearState: "HARD CLEAR" },
@@ -22,6 +23,7 @@ describe("toShareCardSong", () => {
       title: "quasar",
       chart: "☆12 ANOTHER",
       exDiff: 27,
+      maxScore: 3000,
       prevBpi: 37.45,
     });
     expect(toShareCardSong(song({ difficulty: "LEGGENDARIA" })).title).toBe(

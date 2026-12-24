@@ -18,6 +18,8 @@ interface SongFilterFeatures {
   /** 詳細フィルターに「プレイ状態」がある（バッジの件数に含める） */
   playState?: boolean;
   scoreRateSort?: boolean;
+  /** 「次の目標まで」のソート */
+  nextTargetSort?: boolean;
   /** 目標までの距離などのソート（一覧の曲に `goal` があるとき） */
   goalSort?: boolean;
   /** 伸びしろ・要素の強さのソート（一覧の曲に `tendency` があるとき） */
@@ -37,6 +39,7 @@ const SCORE_LIST = {
   selfCompare: true,
   playState: true,
   scoreRateSort: true,
+  nextTargetSort: true,
 };
 const RIVALS = { ...BPI_SONGS, versionSelect: true, rivals: true };
 
@@ -44,7 +47,13 @@ const RIVALS = { ...BPI_SONGS, versionSelect: true, rivals: true };
 export const SONG_FILTER_PRESETS = {
   scoreList: SCORE_LIST,
   // 目標の進捗と傾向は最新バージョンのスコアで測るため、表示バージョンは切り替えさせない
-  goal: { ...SCORE_LIST, versionSelect: false, goalSort: true },
+  goal: {
+    ...SCORE_LIST,
+    versionSelect: false,
+    goalSort: true,
+    // 目標スコアまでの差と紛らわしいため出さない
+    nextTargetSort: false,
+  },
   tendency: {
     ...SCORE_LIST,
     versionSelect: false,

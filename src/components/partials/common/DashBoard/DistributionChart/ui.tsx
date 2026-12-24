@@ -10,7 +10,6 @@ import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend"
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import { useSingleOpen } from "@/hooks/common/useSingleOpen";
-import { segmentUnit } from "@/utils/chart/segmentUnit";
 import type { ChartData } from "@/types/ui/chart";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { BarChart2, PieChartIcon, Percent, Medal } from "lucide-react";
@@ -117,8 +116,6 @@ const DistributionChart = ({
     1,
   );
 
-  const countPerSegment = segmentUnit(maxCount);
-
   const unit: "bpi" | "scoreRate" | undefined =
     stepControl === undefined
       ? undefined
@@ -197,7 +194,7 @@ const DistributionChart = ({
             ref={containerRef}
             onMouseLeave={closeBars}
             overflowX="auto"
-            padX="xs"
+            padX={stepControl ? "md" : "xs"}
             align="start"
             gap={myData.length > 30 ? 0 : 1}
             justify={myData.length > 30 ? undefined : "between"}
@@ -210,7 +207,8 @@ const DistributionChart = ({
                 !!formatAxisLabel ||
                 isNaN(numVal) ||
                 item.label === "100+" ||
-                numVal % labelInterval === 0;
+                // 両端の「<-10」「100+」と重なる隣の目盛りは出さない
+                (numVal % labelInterval === 0 && numVal > -10 && numVal < 90);
               const showCount = !stepControl || stepControl.step >= 5;
               return (
                 <ChartBarUnit
@@ -223,7 +221,6 @@ const DistributionChart = ({
                   myCount={item.count}
                   rivalCount={rivalMap?.get(item.label)}
                   maxCount={maxCount}
-                  countPerSegment={countPerSegment}
                   color="hsl(var(--bpim-primary))"
                   outOfFocus={
                     !!focused && !rivalData && !focused.includes(item.label)

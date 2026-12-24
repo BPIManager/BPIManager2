@@ -28,7 +28,7 @@ export interface AaaTileProps extends Omit<ComponentProps<"div">, "title"> {
   active?: boolean;
 }
 
-/** AAA 達成表の 1 曲。目標との差を大きく出し、その段の色を左端と地に敷く */
+/** AAA 達成表の 1 曲。目標との差を大きく出し、その段の色を地に敷く */
 export default function AaaTile({
   step,
   title,
@@ -44,25 +44,25 @@ export default function AaaTile({
   return (
     <div
       className={cn(
-        "flex cursor-help flex-col gap-1 rounded-lg border-l-4 bg-bpim-surface p-2.5 transition-colors duration-150 select-none",
+        "flex cursor-help flex-col gap-1 rounded-lg bg-bpim-surface p-2.5 transition-colors duration-150 select-none",
         active && "ring-2 ring-bpim-primary",
         className,
       )}
       style={{
         touchAction: "manipulation",
-        borderLeftColor: STEP[step],
-        backgroundImage: `linear-gradient(color-mix(in srgb, ${STEP[step]} ${active ? 26 : 14}%, transparent) 0 0)`,
+        backgroundImage: `linear-gradient(color-mix(in srgb, ${STEP[step]} ${active ? 36 : 22}%, transparent) 0 0)`,
         ...style,
       }}
       {...props}
     >
       <h5 className="truncate text-xs font-bold">
-        {title} <span className="font-num text-bpim-muted">[{difficulty}]</span>
+        {title}{" "}
+        <span className="font-num text-bpim-text/75">[{difficulty}]</span>
       </h5>
       <span className="font-num text-xl leading-tight font-extrabold">
         {gap}
       </span>
-      <dl className="flex justify-between gap-2 text-2xs text-bpim-muted">
+      <dl className="flex justify-between gap-2 text-2xs text-bpim-text/75">
         {[target, mine].map((item) => (
           <div key={item.label} className="flex gap-1">
             <dt>{item.label}</dt>

@@ -39,15 +39,11 @@ import { SITE_URL } from "@/constants/site/url";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import RiseIn from "@/components/ui/complex/media/rise-in/rise-in";
-import Grid from "@/components/ui/complex/layout/box/grid";
+import WidgetGrid, {
+  WidgetColumns,
+} from "@/components/ui/complex/layout/widget-grid/widget-grid";
 
-function WidgetRenderer({
-  id,
-  userId,
-}: {
-  id: WidgetId;
-  userId: string;
-}) {
+function WidgetRenderer({ id, userId }: { id: WidgetId; userId: string }) {
   switch (id) {
     case "currentBpi":
       return <CurrentBpiSection userId={userId} />;
@@ -117,7 +113,6 @@ export default function DashboardPage() {
   const showsActivity = [...visibleMainWidgets, ...visibleSidebarWidgets].some(
     (w) => w.id === "activity",
   );
-  const hasSidebar = visibleSidebarWidgets.length > 0;
 
   return (
     <FilterProvider>
@@ -158,60 +153,30 @@ export default function DashboardPage() {
             <DashBoardFilter withCompare />
             {showsActivity && <NoActivityNotice userId={fbUser.uid} />}
 
-            <Grid
-              cols={{
-                base: 1,
-                lg: hasSidebar ? 2 : undefined,
-                "2xl": hasSidebar ? 3 : undefined,
-              }}
-              align="start"
-              gap={{ base: 3, lg: 6 }}
+            <WidgetColumns
+              aside={
+                visibleSidebarWidgets.length > 0 &&
+                visibleSidebarWidgets.map((widget, i) => (
+                  <RiseIn key={widget.id} index={i}>
+                    <WidgetRenderer id={widget.id} userId={fbUser.uid} />
+                  </RiseIn>
+                ))
+              }
             >
-              <Flex
-                direction="col"
-                gap={{ base: 3, lg: 4 }}
-                colSpan={{ "2xl": hasSidebar ? 2 : undefined }}
-              >
-                <Grid
-                  gap={{ base: 3, lg: 4 }}
-                  cols={{ base: 1, sm: config.mainCols === 2 ? 2 : undefined }}
-                >
-                  {visibleMainWidgets.map((widget, i) => (
-                    <Box
-                      asChild
-                      key={widget.id}
-                      colSpan={{
-                        sm:
-                          config.mainCols === 2 && widget.width === "full"
-                            ? 2
-                            : undefined,
-                      }}
-                    >
-                      <RiseIn index={i}>
-                        <WidgetRenderer id={widget.id} userId={fbUser.uid} />
-                      </RiseIn>
-                    </Box>
-                  ))}
-                </Grid>
-              </Flex>
-
-              {hasSidebar && (
-                <Flex
-                  as="aside"
-                  direction="col"
-                  gap={{ base: 3, lg: 6 }}
-                  position={{ lg: "sticky" }}
-                  top={{ lg: 24 }}
-                  h={{ lg: "fit" }}
-                >
-                  {visibleSidebarWidgets.map((widget, i) => (
-                    <RiseIn key={widget.id} index={i}>
+              <WidgetGrid cols={config.mainCols === 2 ? 2 : 1}>
+                {visibleMainWidgets.map((widget, i) => (
+                  <Box
+                    asChild
+                    key={widget.id}
+                    colSpan={widget.width === "full" ? "full" : undefined}
+                  >
+                    <RiseIn index={i}>
                       <WidgetRenderer id={widget.id} userId={fbUser.uid} />
                     </RiseIn>
-                  ))}
-                </Flex>
-              )}
-            </Grid>
+                  </Box>
+                ))}
+              </WidgetGrid>
+            </WidgetColumns>
           </Flex>
         </PageContainer>
       </DashboardLayout>

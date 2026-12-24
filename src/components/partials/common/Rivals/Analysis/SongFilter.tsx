@@ -1,6 +1,9 @@
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
-import { FilterCheckboxGroup } from "@/components/partials/common/ListControls/FilterControls";
+import {
+  FilterCheckboxGroup,
+  FilterDivider,
+} from "@/components/partials/common/ListControls/FilterControls";
 import Flex from "@/components/ui/complex/layout/box/flex";
 
 const LEVELS = [11, 12];
@@ -28,6 +31,7 @@ const SongFilter = ({
         onToggle={onLevelToggle}
         getLabel={(level) => `☆${level}`}
       />
+      <FilterDivider />
       <FilterCheckboxGroup
         inline
         label={t("filter.label.difficulty")}

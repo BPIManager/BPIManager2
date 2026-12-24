@@ -14,7 +14,10 @@ import {
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import { FilterCheckboxGroup } from "@/components/partials/common/ListControls/FilterControls";
+import {
+  FilterCheckboxGroup,
+  FilterDivider,
+} from "@/components/partials/common/ListControls/FilterControls";
 
 const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
   const { t } = useTranslation();
@@ -86,6 +89,7 @@ const DashBoardFilter = ({ withCompare }: { withCompare?: boolean }) => {
           onToggle={toggleLevel}
           getLabel={(l) => `☆${l}`}
         />
+        <FilterDivider />
         <FilterCheckboxGroup
           inline
           label={t("filter.label.difficulty")}

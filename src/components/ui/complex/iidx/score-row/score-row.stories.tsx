@@ -13,6 +13,7 @@ const meta = {
     clearState: "HARD CLEAR",
     exScore: 4220,
     notes: 2222,
+    target: { label: "BPI30", shortage: 1, ratio: 0.99 },
     columns: [
       { label: "EX", value: 4220 },
       { label: "BPI", value: "29.99", lead: true },
@@ -43,6 +44,7 @@ export const Rate: Story = {
     clearState: "FULLCOMBO CLEAR",
     exScore: 520,
     notes: 280,
+    target: { label: "MAX-", shortage: 9, ratio: 0.7 },
     columns: [
       { label: "EX", value: 520 },
       { label: "Rate", value: "92.9%", lead: true },

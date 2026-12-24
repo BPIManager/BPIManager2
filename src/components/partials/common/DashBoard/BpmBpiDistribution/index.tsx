@@ -2,6 +2,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import RivalLegend from "@/components/ui/complex/user/rival-legend/rival-legend";
+import { SOFLAN_BAND_LABEL } from "@/constants/iidx/bpmBands";
 import { useStatsFilter } from "@/contexts/stats/FilterContext";
 import { useBpmBpiDistribution } from "@/hooks/stats/useBpmBpiDistribution";
 import BpmBpiSkeleton from "./skeleton";
@@ -9,10 +10,10 @@ import BpmBpiChart from "./ui";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { useRouter } from "next/router";
+import ScoreListSheet from "@/components/partials/common/DashBoard/ScoreListSheet";
+import { useScoreListSheet } from "@/hooks/dashboard/useScoreListSheet";
 import {
   bpmBandListQuery,
-  scoreListTarget,
   type ScoreListLink,
 } from "@/utils/dashboard/scoreListLink";
 
@@ -35,7 +36,7 @@ const BpmBpiDistributionSection = ({
   showListAction = false,
   listLink,
 }: BpmBpiDistributionSectionProps) => {
-  const router = useRouter();
+  const { openList, sheetProps } = useScoreListSheet();
   const { levels, diffs, version, compareVersion } = useStatsFilter();
   const { t } = useTranslation();
   const effectiveMyName = myName ?? t("dashboard.me");
@@ -111,16 +112,19 @@ const BpmBpiDistributionSection = ({
         onShowList={
           showListAction
             ? (label) =>
-                router.push(
-                  scoreListTarget(listLink, version, {
-                    ...bpmBandListQuery(label),
-                    levels: levels.join(","),
-                    difficulties: diffs.join(","),
-                    page: "1",
-                  }),
+                openList(
+                  label === SOFLAN_BAND_LABEL ? label : `BPM ${label}`,
+                  bpmBandListQuery(label),
                 )
             : undefined
         }
+      />
+      <ScoreListSheet
+        {...sheetProps}
+        userId={myUserId}
+        rivalUserId={rivalUserId}
+        rivalName={rivalName}
+        listLink={listLink}
       />
     </DashCard>
   );

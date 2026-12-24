@@ -1,6 +1,6 @@
 ﻿import { useState, useMemo, useRef, useEffect } from "react";
-import { useRouter } from "next/router";
 import type { ParsedUrlQuery } from "querystring";
+import { useListQuery } from "@/contexts/songs/ListQueryContext";
 import {
   FilterParamsFrontend,
   ScoreFilterCondition,
@@ -12,6 +12,10 @@ import { sortSongs } from "@/utils/songs/sort";
 
 import { filterByPlayOptions } from "@/utils/songs/playOptions";
 import { usePlaySide } from "@/hooks/songs/usePlaySide";
+import {
+  useNextTarget,
+  type NextTargetScope,
+} from "@/hooks/songs/useNextTarget";
 import { useRecommendedPlayOptions } from "@/hooks/songs/useRecommendedPlayOptions";
 import { PLAY_OPTIONS } from "@/types/songs/playOptions";
 
@@ -27,21 +31,26 @@ const toFilterKey = (q: ParsedUrlQuery) => {
 };
 
 /** 共有 URL が途中で切れていても落ちないよう、読めなければ未指定にする */
-function parseScoreFilters(raw: string | undefined): ScoreFilterCondition[] | undefined {
+function parseScoreFilters(
+  raw: string | undefined,
+): ScoreFilterCondition[] | undefined {
   if (!raw) return undefined;
   try {
     const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as ScoreFilterCondition[]) : undefined;
+    return Array.isArray(parsed)
+      ? (parsed as ScoreFilterCondition[])
+      : undefined;
   } catch {
     return undefined;
   }
 }
 
 /**
- * URL クエリパラメータと連動した楽曲フィルター・ソート・ページングを管理するフック。
+ * URL（モーダルの中ではその場の状態）と連動した楽曲フィルター・ソート・ページングを管理するフック。
  * フィルター条件変更時はページを 1 に自動リセットする。
  *
  * @param data - フィルタリング対象の全楽曲スコア配列
+ * @param nextTargetScope - 「次の目標まで」で並べるときに使う設定
  * @returns フィルターパラメータ・更新関数・ページング情報・表示楽曲配列
  */
 export const useSongFilter = (
@@ -56,9 +65,10 @@ export const useSongFilter = (
     | "sortOrder"
     | "compareVersion"
   >,
+  nextTargetScope: NextTargetScope = "bpi",
 ) => {
-  const router = useRouter();
-  const { query, isReady } = router;
+  const nextTarget = useNextTarget(nextTargetScope);
+  const { query, isReady, push, replace } = useListQuery();
 
   // 呼び出し側がインラインのオブジェクトを渡しても、中身が同じなら同一参照にして全曲の再フィルタを避ける
   const defaultsKey = JSON.stringify(defaultsProp ?? null);
@@ -95,10 +105,10 @@ export const useSongFilter = (
       bestVersion: q.bestVersion || undefined,
       levels: q.levels
         ? q.levels.split(",").map(Number)
-        : defaults?.levels ?? [],
+        : (defaults?.levels ?? []),
       difficulties: q.difficulties
         ? q.difficulties.split(",")
-        : defaults?.difficulties ?? [],
+        : (defaults?.difficulties ?? []),
       bpmMin: q.bpmMin ? Number(q.bpmMin) : undefined,
       bpmMax: q.bpmMax ? Number(q.bpmMax) : undefined,
       isSofran: q.isSofran === "true",
@@ -119,9 +129,7 @@ export const useSongFilter = (
       scoreFilterScope: q.scoreFilterScope === "either" ? "either" : undefined,
       missCountMin: q.missCountMin ? Number(q.missCountMin) : undefined,
       missCountMax: q.missCountMax ? Number(q.missCountMax) : undefined,
-      radarCategories: q.radarCategories
-        ? q.radarCategories.split(",")
-        : [],
+      radarCategories: q.radarCategories ? q.radarCategories.split(",") : [],
       playOptions: PLAY_OPTIONS.filter((o) =>
         q.playOptions?.split(",").includes(o),
       ),
@@ -147,11 +155,11 @@ export const useSongFilter = (
     if (prevFilterKey.current !== key && query.page !== undefined) {
       prevFilterKey.current = key;
       const { page: _page, ...rest } = query;
-      router.replace({ query: rest }, undefined, { shallow: true });
+      replace(rest);
     } else {
       prevFilterKey.current = key;
     }
-  }, [isReady, query, router]);
+  }, [isReady, query, replace]);
 
   const page = useMemo(() => Number(query.page) || 1, [query.page]);
 
@@ -159,8 +167,8 @@ export const useSongFilter = (
 
   const setPageSize = (size: number | null) => {
     setPageSizeState(size);
-    const { page: _page, ...rest } = router.query;
-    router.replace({ query: rest }, undefined, { shallow: true });
+    const { page: _page, ...rest } = query;
+    replace(rest);
   };
 
   const displaySongs = useMemo(() => {
@@ -216,8 +224,8 @@ export const useSongFilter = (
           : s.rival?.exScore === null;
       });
     }
-    return sortSongs(filtered, params);
-  }, [data, params, hasPlayOptions, recommendedOptions, side]);
+    return sortSongs(filtered, params, nextTarget);
+  }, [data, params, hasPlayOptions, recommendedOptions, side, nextTarget]);
 
   const totalCount = displaySongs.length;
 
@@ -229,14 +237,12 @@ export const useSongFilter = (
   useEffect(() => {
     if (!isReady || totalCount === 0) return;
     if (page > totalPages) {
-      router.replace({ query: { ...query, page: totalPages } }, undefined, {
-        shallow: true,
-      });
+      replace({ ...query, page: totalPages });
     }
-  }, [totalPages, page, isReady, query, router, totalCount]);
+  }, [totalPages, page, isReady, query, replace, totalCount]);
 
   const updateParams = (newParams: Partial<FilterParamsFrontend>) => {
-    const nextQuery = { ...router.query };
+    const nextQuery = { ...query };
     delete nextQuery.page;
     Object.entries(newParams).forEach(([key, value]) => {
       if (key === "scoreFilters" && Array.isArray(value)) {
@@ -257,13 +263,11 @@ export const useSongFilter = (
       }
     });
 
-    router.push({ query: nextQuery }, undefined, { shallow: true });
+    push(nextQuery);
   };
 
   const setPage = (newPage: number) => {
-    router.push({ query: { ...query, page: newPage } }, undefined, {
-      shallow: true,
-    });
+    push({ ...query, page: newPage });
   };
 
   const visibleSongs = useMemo(() => {

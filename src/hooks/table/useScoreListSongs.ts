@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useRouter } from "next/router";
+import { useListQuery } from "@/contexts/songs/ListQueryContext";
 import type { SongWithScore } from "@/types/songs/score";
 import { needsUnplayedSongs } from "@/utils/songs/playState";
 
@@ -12,7 +12,7 @@ interface ScoreSource<E> {
 
 /** 未プレイ曲も取得して一覧に加えるか。プレイ状態が「未プレイ」「すべて」（既定）のときだけ要る */
 export function useIncludeUnplayed(): boolean {
-  const { query, isReady } = useRouter();
+  const { query, isReady } = useListQuery();
   return isReady && needsUnplayedSongs(query.isMyPlayed);
 }
 

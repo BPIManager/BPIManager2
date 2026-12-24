@@ -5,26 +5,22 @@ import {
   HUE,
   type CardHue,
 } from "@/components/ui/complex/layout/dash-card/dash-card";
-import RoleWatermark from "@/components/ui/complex/user/role-watermark/role-watermark";
 
 export interface UserCardFrameProps {
   onClick: () => void;
   /** カード全体のボタンの読み上げ名（ユーザー名等） */
   label?: string;
-  /** 左端の帯の色（総合BPIの段の色） */
-  stripeColor: string;
-  /** ロールのキー（coffee・iidx 等）。枠と塗りをロールの色にし、右下にアイコンを薄く敷く */
+  /** ロールのキー（coffee・iidx 等）。枠と塗りをロールの色にする */
   role?: string | null;
   /** カードの種類の色 */
   hue?: CardHue;
   children: ReactNode;
 }
 
-/** ユーザー・ライバル一覧の 1 枚。左に BPI の色の帯、ロール持ちはロールの色で縁取る */
+/** ユーザー・ライバル一覧の 1 枚。ロール持ちはロールの色で縁取る */
 export default function UserCardFrame({
   onClick,
   label,
-  stripeColor,
   role,
   hue,
   children,
@@ -44,12 +40,6 @@ export default function UserCardFrame({
         aria-label={label}
         className="absolute inset-0 rounded-xl focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-bpim-primary"
       />
-      <span
-        aria-hidden
-        className="absolute inset-y-0 left-0 w-1 opacity-80"
-        style={{ backgroundColor: stripeColor }}
-      />
-      {theme && <RoleWatermark icon={theme.icon} color={theme.text} />}
       {/* 背面のボタンがカード全体のクリックを受ける。中身の操作部品（ロールのバッジ等）だけクリックを受ける */}
       <div className="pointer-events-none relative flex flex-col gap-3 [&_button]:pointer-events-auto">
         {children}

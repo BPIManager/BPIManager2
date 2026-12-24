@@ -84,8 +84,19 @@ const CurrentBpiSection = ({ userId }: { userId: string }) => {
       ratchetGroupBy,
     );
 
+  const { history } = useTotalBpiHistory(userId, version, scope);
+  const trail = useMemo(
+    () =>
+      history?.map((d) => ({
+        time: new Date(d.date).getTime(),
+        bpi: d.totalBpi,
+      })),
+    [history],
+  );
+
   return (
     <CurrentBpiCard
+      trail={trail}
       scopeLabel={totalBpiScopeLabel(scope)}
       currentStats={currentStats}
       activeDates={activeDates}

@@ -78,14 +78,20 @@ export default function SettingRow({
 /** 設定項目のまとまり。1 枚のカードに項目を区切り線で並べる */
 export function SettingGroup({
   title,
+  note,
   children,
 }: {
   title: string;
+  /** 全項目に当てはまる補足。見出しの横に置く */
+  note?: string;
   children: ReactNode;
 }) {
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="text-xs font-bold text-bpim-muted">{title}</h2>
+      <div className="flex flex-wrap items-baseline gap-x-2">
+        <h2 className="text-xs font-bold text-bpim-muted">{title}</h2>
+        {note && <p className="text-2xs text-bpim-muted">{note}</p>}
+      </div>
       <DashCard className="flex flex-col divide-y divide-bpim-border">
         {children}
       </DashCard>

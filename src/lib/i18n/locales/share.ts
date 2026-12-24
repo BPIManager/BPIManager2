@@ -77,6 +77,12 @@ export const shareTranslations = {
     "zh-TW": "BPI成長曲目",
     ko: "BPI가 오른 곡",
   },
+  "share.card.current": {
+    ja: "今作",
+    en: "This ver.",
+    "zh-TW": "本作",
+    ko: "이번 작",
+  },
   "share.card.best": {
     ja: "歴代",
     en: "All-time",
@@ -90,10 +96,10 @@ export const shareTranslations = {
     ko: "이전",
   },
   "share.card.radar": {
-    ja: "レーダーの伸び（点線が前回）",
-    en: "Radar growth (dashed: previous)",
-    "zh-TW": "雷達成長（虛線為上次）",
-    ko: "레이더 변화 (점선: 이전)",
+    ja: "レーダーの伸び",
+    en: "Radar growth",
+    "zh-TW": "雷達成長",
+    ko: "레이더 변화",
   },
   "share.tab.day": {
     ja: "まとめ",
@@ -142,6 +148,18 @@ export const shareTranslations = {
     en: "Song",
     "zh-TW": "樂曲",
     ko: "곡",
+  },
+  "share.shape.long": {
+    ja: "縦長（20曲）",
+    en: "Portrait (20)",
+    "zh-TW": "直式（20曲）",
+    ko: "세로 (20곡)",
+  },
+  "share.card.showRadar": {
+    ja: "レーダーを入れる",
+    en: "Show radar",
+    "zh-TW": "顯示雷達",
+    ko: "레이더 표시",
   },
   "share.card.showName": {
     ja: "名前を入れる",

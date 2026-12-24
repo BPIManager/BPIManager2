@@ -1,5 +1,6 @@
 import {
   FilterCheckboxGroup,
+  FilterDivider,
   FilterSelect,
 } from "@/components/partials/common/ListControls/FilterControls";
 import {
@@ -78,6 +79,7 @@ const RivalFilter = ({
           onToggle={onToggleLevel}
           getLabel={(l) => `☆${l}`}
         />
+        <FilterDivider />
         <FilterCheckboxGroup
           inline
           label={t("filter.label.difficulty")}

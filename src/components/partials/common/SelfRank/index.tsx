@@ -39,7 +39,7 @@ const SelfRankCard = ({
         }}
       />
       <Text display="block" tone="primary">
-        <SegmentGauge size="sm" segments={50} value={(total - rank) / total} />
+        <SegmentGauge size="sm" value={(total - rank) / total} />
       </Text>
     </DashCard>
   );
