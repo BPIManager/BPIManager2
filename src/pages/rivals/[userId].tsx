@@ -31,19 +31,16 @@ import { WinLossStats } from "@/components/partials/common/WinLossStats";
 import { WinLossStatsSkeleton } from "@/components/partials/common/WinLossStats/skeleton";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ScoreListLink } from "@/utils/dashboard/scoreListLink";
-import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 
 function RivalOverviewTab({
   myUserId,
-  myName,
   rivalUserId,
   rivalName,
 }: {
   myUserId: string;
-  myName?: string;
   rivalUserId: string;
   rivalName?: string;
 }) {
@@ -60,19 +57,13 @@ function RivalOverviewTab({
       <DashBoardFilter />
 
       {isLoading ? (
-        <DashCard padding="md">
-          <WinLossStatsSkeleton />
-        </DashCard>
+        <WinLossStatsSkeleton />
       ) : winLoss && winLoss.length > 0 ? (
-        <DashCard padding="md">
-          <WinLossStats
-            winLossData={winLoss}
-            viewerId={myUserId}
-            rivalId={rivalUserId}
-            myName={myName}
-            rivalName={rivalName}
-          />
-        </DashCard>
+        <WinLossStats
+          winLossData={winLoss}
+          viewerId={myUserId}
+          rivalId={rivalUserId}
+        />
       ) : null}
 
       <Grid cols={{ base: 1, md: 2 }} gap={4}>
@@ -208,7 +199,6 @@ export default function RivalsUserPage({
   }
 
   const myUserId = user.userId;
-  const myName = user.userName;
 
   return (
     <RivalProfileLayout rivalUserId={rivalUserId} currentTab={defaultView}>
@@ -224,23 +214,18 @@ export default function RivalsUserPage({
       <TabsContent value="overview">
         <RivalOverviewTab
           myUserId={myUserId}
-          myName={myName}
           rivalUserId={rivalUserId}
           rivalName={rivalName}
         />
       </TabsContent>
 
       <TabsContent value="scores">
-        <Box asChild overflow="hidden">
-          <DashCard padding="sm">
-            <RivalSongsTable
-              myUserId={myUserId}
-              rivalUserId={rivalUserId}
-              version={version}
-              rivalName={rivalName}
-            />
-          </DashCard>
-        </Box>
+        <RivalSongsTable
+          myUserId={myUserId}
+          rivalUserId={rivalUserId}
+          version={version}
+          rivalName={rivalName}
+        />
       </TabsContent>
 
       <TabsContent value="tendency">

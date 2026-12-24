@@ -1,7 +1,7 @@
 "use client";
 
 import ToggleChip from "@/components/ui/complex/form/toggle-chip/toggle-chip";
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { useSongFilter } from "@/hooks/table/useSongFilter";
 import { PAGE_SIZE } from "@/constants/logic/pagination";
 import { SongWithRival, SongWithScore } from "@/types/songs/score";
@@ -14,9 +14,7 @@ import CustomPagination from "@/components/partials/common/ListControls/Paginati
 import AdvancedFilterModal from "@/components/partials/common/Songs/AdvancedFilter/ui";
 import SongDetailView from "@/components/partials/modal/SongDetail";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
-import RivalSongItem, {
-  rivalRowMinWidth,
-} from "@/components/partials/common/Rivals/Table/ui";
+import RivalSongItem from "@/components/partials/common/Rivals/Table/ui";
 import RivalAnalysis from "@/components/partials/common/Rivals/Analysis";
 import { useUser } from "@/contexts/users/UserContext";
 import { buildComparisonCsv } from "@/utils/analytics/comparisonCsv";
@@ -264,40 +262,22 @@ const AnalyticsComparisonTable = ({
         ) : filterError ? (
           <FetchErrorState error={filterError} />
         ) : (
-          <Box overflowX={isMulti ? "auto" : undefined}>
-            <Flex
-              w="full"
-              pad="sm"
-              direction="col"
-              minW={{
-                base: isMulti ? "(--rival-min-sm)" : undefined,
-                lg: isMulti ? "(--rival-min-lg)" : undefined,
-              }}
-              style={
-                isMulti
-                  ? ({
-                      "--rival-min-sm": `${rivalRowMinWidth(labels!.length).mobile}px`,
-                      "--rival-min-lg": `${rivalRowMinWidth(labels!.length).desktop}px`,
-                    } as CSSProperties)
-                  : undefined
-              }
-            >
-              {visibleSongs.map((song) => {
-                const s = song as SongWithRival;
-                return (
-                  <RivalSongItem
-                    key={`${s.songId}-${s.difficulty}`}
-                    song={s}
-                    labels={labels}
-                    onClick={() => {
-                      setSelectedSong(s);
-                      setIsDetailOpen(true);
-                    }}
-                  />
-                );
-              })}
-            </Flex>
-          </Box>
+          <Flex w="full" pad="sm" direction="col" gap={2}>
+            {visibleSongs.map((song) => {
+              const s = song as SongWithRival;
+              return (
+                <RivalSongItem
+                  key={`${s.songId}-${s.difficulty}`}
+                  song={s}
+                  labels={labels}
+                  onClick={() => {
+                    setSelectedSong(s);
+                    setIsDetailOpen(true);
+                  }}
+                />
+              );
+            })}
+          </Flex>
         )}
       </Box>
 

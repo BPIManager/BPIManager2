@@ -1,5 +1,5 @@
 ﻿import RivalSummaryCard from "./ui";
-import RivalSummarySkeleton from "./skeleton";
+import RivalSummarySkeleton from "@/components/partials/common/UserList/Card/skeleton";
 import RivalWinLossSummaryNotFound from "@/components/partials/common/ErrorStates/RivalWinLossSummaryNotFound";
 import FetchErrorState, {
   type FetchError,

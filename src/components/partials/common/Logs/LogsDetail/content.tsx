@@ -1,18 +1,7 @@
-import type { DistributionHeadline } from "@/components/partials/common/DashBoard/DistributionChart/ui";
-import type { ChartData } from "@/types/ui/chart";
-import {
-  averageBpi,
-  averageScoreRate,
-  type SongAverage,
-} from "@/utils/logs/songAverages";
-import DifficultyAverages from "./difficultyAverages";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useLogsDetail } from "@/hooks/batches/useBatchDetail";
-import {
-  getBpiDistribution,
-  getRankDistribution,
-} from "@/utils/logs/getDistribution";
 import { useRouter } from "next/router";
+import SongDistributions from "../SongDistributions";
 import DailyBatchNotice from "../DailyBatchNotice/ui";
 import { BatchSummaryCards } from "../LogSummary/ui";
 import LogRank from "../LogRanking";
@@ -28,22 +17,17 @@ import { useRef, useState } from "react";
 import BatchDeleteSection from "./BatchDeleteSection";
 import ShareResultModal from "@/components/partials/modal/Share";
 import { formatLogPeriod } from "@/utils/logs/formatLogPeriod";
-import DistributionChart from "@/components/partials/common/DashBoard/DistributionChart/ui";
-import { RANK_COLORS } from "@/constants/theme/djRankColor";
-import { getBpiColor } from "@/constants/theme/bpiColor";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import {
   AppTabsList,
   AppTabsTrigger,
 } from "@/components/ui/complex/navigation/tabs/tabs";
-import { useBpiStep } from "@/hooks/common/useBpiStep";
 import MonthlyReviewBanner from "@/components/partials/common/MonthlyReviewBanner";
 import dayjs from "@/lib/dayjs";
 import PerformanceTab from "../Performance";
 import LogRadarGrowth from "../LogRadarGrowth";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import Grid from "@/components/ui/complex/layout/box/grid";
 
 const LogsDetailContent = ({
   userId,
@@ -55,7 +39,6 @@ const LogsDetailContent = ({
 }: LogsDetailViewProps) => {
   const { t, tFormat } = useTranslation();
   const router = useRouter();
-  const { bpiStep, handleStepFiner, handleStepCoarser } = useBpiStep(5);
 
   const groupedBy = (router.query.groupedBy as string) || "createdAt";
   const apiType =
@@ -175,46 +158,6 @@ const LogsDetailContent = ({
       { shallow: true },
     );
   };
-
-  const bpiData = getBpiDistribution(details?.songs ?? [], bpiStep);
-  const rankData = getRankDistribution(details?.songs ?? []);
-  const headlineOf = (
-    average: SongAverage | null,
-    label: string,
-    unit: string | undefined,
-    format: (value: number, digits: number) => string,
-    bandOf: (average: number) => ChartData[],
-  ): DistributionHeadline | undefined =>
-    average
-      ? {
-          value: format(average.value, 2),
-          unit,
-          label,
-          labels: bandOf(average.value)
-            .filter((d) => d.count > 0)
-            .map((d) => d.label),
-          breakdown: (
-            <DifficultyAverages
-              items={average.byDifficulty}
-              format={(v) => format(v, 1)}
-            />
-          ),
-        }
-      : undefined;
-  const bpiHeadline = headlineOf(
-    averageBpi(details?.songs ?? []),
-    t("logs.detail.averageBpi"),
-    undefined,
-    (v, digits) => v.toFixed(digits),
-    (v) => getBpiDistribution([{ current: { bpi: v } }], bpiStep),
-  );
-  const rankHeadline = headlineOf(
-    averageScoreRate(details?.songs ?? []),
-    t("logs.detail.averageScoreRate"),
-    "%",
-    (v, digits) => (v * 100).toFixed(digits),
-    (v) => getRankDistribution([{ notes: 1, current: { exScore: v * 2 } }]),
-  );
 
   if (isLoading) return <LogsDetailContentSkeleton />;
   if (isError || !details)
@@ -359,31 +302,7 @@ const LogsDetailContent = ({
                       onOpenList={handleOpenList}
                     />
                   )}
-                  <Grid cols={{ base: 1, lg: 2 }} gap={4}>
-                    <DistributionChart
-                      title={t("logs.detail.bpiDist")}
-                      hue="bpi"
-                      headline={bpiHeadline}
-                      myData={bpiData}
-                      isLoading={isLoading}
-                      getColor={getBpiColor}
-                      stepControl={{
-                        step: bpiStep,
-                        onStepFiner: handleStepFiner,
-                        onStepCoarser: handleStepCoarser,
-                        canStepFiner: true,
-                        canStepCoarser: true,
-                      }}
-                    />
-                    <DistributionChart
-                      title={t("logs.detail.rankDist")}
-                      hue="rank"
-                      headline={rankHeadline}
-                      myData={rankData}
-                      isLoading={isLoading}
-                      getColor={(l) => RANK_COLORS[l]}
-                    />
-                  </Grid>
+                  <SongDistributions songs={details.songs} />
                   <LogRadarGrowth
                     userId={userId}
                     version={version}

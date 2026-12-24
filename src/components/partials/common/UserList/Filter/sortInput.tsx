@@ -87,7 +87,7 @@ const SortSelector = ({
 
   return (
     <Select value={`${sort}_${order}`} onValueChange={onChange}>
-      <Box asChild h={9} w="full" tone="default">
+      <Box asChild h={9} w="full" textStyle="body" tone="default">
         <SelectTrigger>
           <SelectValue placeholder={t("rivals.sort.placeholder")} />
         </SelectTrigger>

@@ -25,7 +25,6 @@ import ProfileTrophiesSection from "@/components/partials/common/Profile/Trophie
 import GallerySummary from "@/components/partials/common/Profile/GallerySummary";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 
@@ -125,11 +124,7 @@ export default function UserPage({ defaultView = "overview" }: UserPageProps) {
 
       <TabsContent value="songs">
         {defaultView === "songs" && (
-          <Box asChild overflow="hidden">
-            <DashCard padding="sm">
-              <SongsTable userId={userId} version={version} />
-            </DashCard>
-          </Box>
+          <SongsTable userId={userId} version={version} />
         )}
       </TabsContent>
 

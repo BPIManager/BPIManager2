@@ -20,6 +20,8 @@ import {
 } from "@/components/ui/tooltip";
 import { AreaRankBadge } from "@/components/ui/area-rank-badge";
 import { useStaticProfile } from "@/contexts/profile/ProfileContext";
+import RollingNumber from "@/components/ui/complex/data/rolling-number/rolling-number";
+import SegmentGauge from "@/components/ui/complex/data/segment-gauge/segment-gauge";
 import dayjs from "@/lib/dayjs";
 import { ARENA_RANK_ORDER } from "@/constants/iidx/arenaRanks";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -129,7 +131,19 @@ const ProfileStatsSection = () => {
       main={{
         key: "bpi",
         label: t("profile.sidebar.totalBpi"),
-        value: current?.totalBpi?.toFixed(2) ?? "N/A",
+        value:
+          current?.totalBpi != null ? (
+            <RollingNumber value={current.totalBpi.toFixed(2)} />
+          ) : (
+            "N/A"
+          ),
+        gauge: (
+          <SegmentGauge
+            size="sm"
+            segments={50}
+            value={(current?.totalBpi ?? 0) / 100}
+          />
+        ),
       }}
       stats={stats}
       footer={

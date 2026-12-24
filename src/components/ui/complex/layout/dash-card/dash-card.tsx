@@ -22,7 +22,7 @@ const VARIANT = {
 } as const;
 
 /** カードの種類の色。中の主色（大きな数字・グラフ）がこの色になる */
-const HUE = {
+export const HUE = {
   /** 総合BPIとその推移。テーマの色のまま */
   growth: "",
   /** 更新・打鍵 */

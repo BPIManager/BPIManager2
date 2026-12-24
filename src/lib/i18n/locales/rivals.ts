@@ -212,6 +212,30 @@ export const rivalsTranslations = {
   },
 
   // Rival songs filter (RIVAL_SORT_LABELS)
+  "rivals.card.ahead": {
+    ja: "勝ち越し",
+    en: "Ahead",
+    "zh-TW": "勝多",
+    ko: "앞섬",
+  },
+  "rivals.card.behind": {
+    ja: "負け越し",
+    en: "Behind",
+    "zh-TW": "敗多",
+    ko: "뒤처짐",
+  },
+  "rivals.card.even": {
+    ja: "互角",
+    en: "Even",
+    "zh-TW": "平手",
+    ko: "동률",
+  },
+  "rivals.card.diffFromMe": {
+    ja: "自分との差",
+    en: "vs you",
+    "zh-TW": "與自己的差",
+    ko: "나와의 차이",
+  },
   "rivals.filter.winDesc": {
     ja: "勝ち越しが多い順",
     en: "Most Wins",

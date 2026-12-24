@@ -128,13 +128,14 @@ const RivalComparisonModal = ({
 
   // 未ログイン時にライバルのレーダーを公開エンドポイントで取得
   const v = version ?? latestVersion;
-  const { data: rivalRadarData, isLoading: isRivalRadarLoading } = useSWR<RadarResponse>(
-    !fbUser && rivalId && isOpen
-      ? `${API_V2_PREFIX}/users/${rivalId}/stats/radar?version=${v}`
-      : null,
-    fetcherV2,
-    { revalidateOnFocus: false },
-  );
+  const { data: rivalRadarData, isLoading: isRivalRadarLoading } =
+    useSWR<RadarResponse>(
+      !fbUser && rivalId && isOpen
+        ? `${API_V2_PREFIX}/users/${rivalId}/stats/radar?version=${v}`
+        : null,
+      fetcherV2,
+      { revalidateOnFocus: false },
+    );
 
   if (!rivalId) return null;
 
@@ -174,8 +175,6 @@ const RivalComparisonModal = ({
               winLossData={compare.winLoss ?? []}
               viewerId={user?.userId}
               rivalId={rivalId ?? undefined}
-              myName={user?.userName}
-              rivalName={profile?.userName}
               defaultExpanded={false}
             />
 

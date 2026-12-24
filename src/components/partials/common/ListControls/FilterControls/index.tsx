@@ -197,6 +197,8 @@ interface FilterSelectProps {
   onValueChange: (value: string) => void;
   options: { label: string; value: string; disabled?: boolean }[];
   placeholder?: string;
+  /** 読み上げ名 */
+  label?: string;
   className?: string;
 }
 
@@ -205,12 +207,13 @@ export const FilterSelect = ({
   onValueChange,
   options,
   placeholder,
+  label,
   className,
 }: FilterSelectProps) => {
   return (
     <Select value={value} onValueChange={onValueChange}>
       <Box asChild textStyle="body" w="full">
-        <SelectTrigger size="lg" className={className}>
+        <SelectTrigger size="lg" aria-label={label} className={className}>
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
       </Box>
