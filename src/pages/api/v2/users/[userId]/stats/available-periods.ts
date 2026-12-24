@@ -13,7 +13,7 @@ export default withUserApiHandler(
     const userId = req.query.userId as string;
     const version = req.query.version as string;
     if (!version) {
-      res.status(400).json({ message: "Missing param: version" });
+      writeV2Result(res, err(400, "Missing param: version"));
       return null;
     }
     return { userId, version };

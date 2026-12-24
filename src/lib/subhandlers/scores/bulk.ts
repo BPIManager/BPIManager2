@@ -15,6 +15,7 @@ import { isScoreImproved } from "@/lib/scores/evaluateImprovement";
 import { scoresBulkBodySchema } from "@/schemas/scores/bulk";
 import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidBody } from "@/middlewares/api/validationError";
 import type { AuthenticatedNextApiRequest } from "@/middlewares/api/withAuth";
 import type { NewScore, NewAllScores } from "@/types/db";
 import type { IBpiScoreObservation } from "@/types/songs/bpi";
@@ -27,10 +28,7 @@ export async function handleScoresBulk(
   const parsed = scoresBulkBodySchema.safeParse(req.body);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid request body",
-      ),
+      result: invalidBody(parsed.error, scoresBulkBodySchema),
       ...base,
     };
   }

@@ -1,6 +1,7 @@
 import type { NextApiRequest } from "next";
 import { rivalAggregateRepo } from "@/lib/db/aggregates/rivalScores/aggregate";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidQuery } from "@/middlewares/api/validationError";
 import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { rivalFollowingScoresQuerySchema } from "@/schemas/rivals/following/scores/query";
 
@@ -11,7 +12,7 @@ export async function handleRivalFollowingScoresForSong(
   const parsed = rivalFollowingScoresQuerySchema.safeParse(req.query);
   if (!parsed.success) {
     return {
-      result: err(400, "Missing required parameters"),
+      result: invalidQuery(parsed.error, rivalFollowingScoresQuerySchema, "Missing required parameters"),
       targetUserId,
       viewerId: null,
     };

@@ -5,6 +5,7 @@ import { IIDX_VERSIONS } from "@/constants/iidx/iidxVersions";
 import { socialWinLossRepo } from "@/lib/db/aggregates/rivalScores/winLoss";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
+import { invalidQuery } from "@/middlewares/api/validationError";
 import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 
 const winLossHistoryQuerySchema = z.object({
@@ -37,10 +38,7 @@ export async function handleRivalWinLossHistory(
   const parsed = winLossHistoryQuerySchema.safeParse(req.query);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid query parameters",
-      ),
+      result: invalidQuery(parsed.error, winLossHistoryQuerySchema),
       targetUserId,
       viewerId: null,
     };

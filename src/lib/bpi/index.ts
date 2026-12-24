@@ -1,4 +1,4 @@
-import { BpiV2, V2_DEFAULTS, type ChartV2, type PlayedScoreV2, type PlayerBpiV2 } from "@bpim/bpicalc";
+import { BpiV1, BpiV2, V2_DEFAULTS, type ChartV2, type PlayedScoreV2, type PlayerBpiV2 } from "@bpim/bpicalc";
 import type {
   IBpiBasicSongData,
   IBpiScoreObservation,
@@ -21,6 +21,8 @@ type WeightedSong = IBpiBasicSongData & { songId: number; weight?: number };
  * 単曲BPI・逆算・総合BPI（シフト法）・推定順位を提供する。
  */
 export class BpiCalculator {
+  private static readonly v1 = new BpiV1();
+
   private static readonly v2 = new BpiV2({
     z0: NEW_BPI_Z0,
     zRef: NEW_BPI_Z_REF,
@@ -53,6 +55,17 @@ export class BpiCalculator {
    */
   public static calc(s: number, song: IBpiBasicSongData): number | null {
     return this.v2.chart(this.toChart(song)).bpi(s);
+  }
+
+  /**
+   * 旧モデル（V1: 皆伝平均と WR の 2 アンカー）の単曲 BPI。比較用で、アプリの表示には {@link calc} を使う。
+   *
+   * @returns BPI 値。皆伝平均か WR が無い曲は `null`
+   */
+  public static calcV1(s: number, song: IBpiBasicSongData): number | null {
+    const { notes, kaidenAvg, wrScore, coef } = song;
+    if (!kaidenAvg || !wrScore) return null;
+    return this.v1.chart({ notes, kaidenAvg, wrScore, coef: coef ?? null }).bpi(s);
   }
 
   /**

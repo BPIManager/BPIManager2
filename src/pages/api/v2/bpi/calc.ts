@@ -11,5 +11,5 @@ export default async function handler(
   if (req.method !== "GET") {
     return writeV2Result(res, err(405, "Method not allowed"));
   }
-  writeV2Result(res, await handleBpiCalc(req));
+  writeV2Result(res, await handleBpiCalc(req, { extended: true }));
 }

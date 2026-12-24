@@ -4,14 +4,14 @@ import {
   accessError,
   buildMeta,
   withMeta,
-  writeV2Result,
+  err, writeV2Result,
 } from "@/middlewares/api/apiResult";
 
 export default withUserApiHandler(
   (req, res) => {
     const { userId } = req.query;
     if (!userId || typeof userId !== "string") {
-      res.status(400).json({ message: "Invalid userId" });
+      writeV2Result(res, err(400, "Invalid userId"));
       return null;
     }
     return { userId };

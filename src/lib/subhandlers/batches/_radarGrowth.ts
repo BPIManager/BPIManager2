@@ -6,6 +6,7 @@ import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import { statsSongTablesRepo } from "@/lib/db/aggregates/stats/songTables";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import { accessError, err } from "@/middlewares/api/apiResult";
+import { invalidQuery } from "@/middlewares/api/validationError";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import { buildRadarSongMaster } from "@/lib/radar/calculator";
 import type { IIDXVersion } from "@/types/iidx/version";
@@ -120,7 +121,7 @@ export async function loadRadarGrowthContext<Q extends RadarGrowthQuery>(
   if (!parsed.success) {
     return {
       outcome: {
-        result: err(400, parsed.error.issues[0]?.message ?? "Invalid query parameters"),
+        result: invalidQuery(parsed.error, schema),
         targetUserId: targetOf(req),
         viewerId: null,
       },

@@ -15,19 +15,17 @@ export default withUserApiHandler(
     const start = req.query.start as string;
     const end = req.query.end as string;
     if (!version || !start || !end) {
-      res
-        .status(400)
-        .json({ message: "Missing required params: version, start, end" });
+      writeV2Result(res, err(400, "Missing required params: version, start, end"));
       return null;
     }
     if (!(IIDX_VERSIONS as readonly string[]).includes(version)) {
-      res.status(400).json({ message: "Invalid version param" });
+      writeV2Result(res, err(400, "Invalid version param"));
       return null;
     }
     const startDate = new Date(start);
     const endDate = new Date(end);
     if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
-      res.status(400).json({ message: "Invalid date params" });
+      writeV2Result(res, err(400, "Invalid date params"));
       return null;
     }
     return { userId, version, startDate, endDate };

@@ -1,3 +1,4 @@
+import { correctInfinitasTitle } from "@/utils/csv/correct-title";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
 
 export type CachedSongWithDef = {
@@ -64,6 +65,19 @@ export async function getSongWithDefCached(
 ): Promise<CachedSongWithDef | null> {
   const { data } = await getOrLoadCache();
   return data.get(`${title}::${difficulty}`) ?? null;
+}
+
+/**
+ * INFINITAS 表記の曲名を固定の対応表でアーケード表記に直して探す（あいまい照合はしない）。
+ *
+ * @returns 対応表に無い、または直した先にも曲が無ければ null
+ */
+export async function getSongWithDefByInfinitasTitle(
+  title: string,
+  difficulty: string,
+): Promise<CachedSongWithDef | null> {
+  const corrected = correctInfinitasTitle(title.trim());
+  return corrected === title ? null : getSongWithDefCached(corrected, difficulty);
 }
 
 export function invalidateSongDefsCache(): void {

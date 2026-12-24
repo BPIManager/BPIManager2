@@ -2,6 +2,7 @@ import type { NextApiRequest } from "next";
 import { savedComparisonsRepo } from "@/lib/db/domains/savedComparisons";
 import { dashboardRankingTabsRepo } from "@/lib/db/domains/dashboardRankingTabs";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidBody } from "@/middlewares/api/validationError";
 import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { rankingTabsBodySchema } from "@/schemas/savedComparisons";
 
@@ -33,7 +34,7 @@ export async function handleRankingTabsPut(
   const parsed = rankingTabsBodySchema.safeParse(req.body);
   if (!parsed.success) {
     return {
-      result: err(400, parsed.error.issues[0]?.message ?? "Invalid request body"),
+      result: invalidBody(parsed.error, rankingTabsBodySchema),
       targetUserId: uid,
       viewerId: uid,
     };

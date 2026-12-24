@@ -4,6 +4,7 @@ import { timelineRepo } from "@/lib/db/domains/scores/timeline";
 import { selfVersionComparisonQuerySchema } from "@/schemas/scores/query";
 import { toErrorMessage, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidQuery } from "@/middlewares/api/validationError";
 import type { AccessResult } from "@/middlewares/api/withApi";
 
 export async function handleSelfVersion(
@@ -16,10 +17,7 @@ export async function handleSelfVersion(
   const parsed = selfVersionComparisonQuerySchema.safeParse(req.query);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid query parameters",
-      ),
+      result: invalidQuery(parsed.error, selfVersionComparisonQuerySchema),
       targetUserId,
       viewerId,
     };

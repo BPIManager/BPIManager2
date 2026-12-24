@@ -1,5 +1,5 @@
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
-import { parseStatsQuery } from "@/lib/nextRequest/parseStatsQueries";
+import { parseFilteredStatsQueryV2 } from "@/lib/nextRequest/parseStatsQueries";
 import { handleStatsVersionCountDistribution } from "@/lib/subhandlers/stats";
 import { accessError, buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 
@@ -9,13 +9,7 @@ export default withUserApiHandler(
       writeV2Result(res, err(405, "Method Not Allowed"));
       return null;
     }
-    const q = parseStatsQuery(req.query, res);
-    if (!q) return null;
-    if (q.levels.length === 0 && q.difficulties.length === 0) {
-      res.status(400).json({ message: "Required parameters are missing" });
-      return null;
-    }
-    return q;
+    return parseFilteredStatsQueryV2(req.query, res);
   },
   async (req, res, query, access) => {
     writeV2Result(

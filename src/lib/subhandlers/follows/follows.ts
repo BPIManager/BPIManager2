@@ -6,6 +6,7 @@ import { unfollowAndCleanupLists } from "@/lib/db/orchestrators/unfollow";
 import { authenticateViewer } from "@/middlewares/api/withApi";
 import { checkProfileAccess } from "@/middlewares/api/withApiOnProfile";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
+import { invalidQuery } from "@/middlewares/api/validationError";
 import { toErrorMessage, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { followsQuerySchema } from "@/schemas/follows/query";
 
@@ -32,10 +33,7 @@ export async function handleFollowsList(
     const parsed = followsQuerySchema.safeParse(req.query);
     if (!parsed.success) {
       return {
-        result: err(
-          400,
-          parsed.error.issues[0]?.message ?? "Invalid query parameters",
-        ),
+        result: invalidQuery(parsed.error, followsQuerySchema),
         targetUserId,
         viewerId,
       };

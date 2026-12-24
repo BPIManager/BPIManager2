@@ -1,5 +1,5 @@
 import { withUserApiHandler } from "@/middlewares/api/withUserApiHandler";
-import { parseStatsQuery } from "@/lib/nextRequest/parseStatsQueries";
+import { parseStatsQueryV2 } from "@/lib/nextRequest/parseStatsQueries";
 import { handleStatsRadar } from "@/lib/subhandlers/stats";
 import { accessError, buildMeta, withMeta, writeV2Result, err } from "@/middlewares/api/apiResult";
 
@@ -9,7 +9,7 @@ export default withUserApiHandler(
       writeV2Result(res, err(405, "Method Not Allowed"));
       return null;
     }
-    return parseStatsQuery(req.query, res);
+    return parseStatsQueryV2(req.query, res);
   },
   async (req, res, query, access) => {
     writeV2Result(

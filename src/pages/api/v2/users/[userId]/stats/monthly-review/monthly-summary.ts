@@ -15,11 +15,11 @@ export default withUserApiHandler(
       version,
     );
     if (!userId || typeof userId !== "string") {
-      res.status(400).json({ message: "Invalid userId" });
+      writeV2Result(res, err(400, "Invalid userId"));
       return null;
     }
     if (!version || !isValidVersion) {
-      res.status(400).json({ message: "Missing or invalid params: version" });
+      writeV2Result(res, err(400, "Missing or invalid params: version"));
       return null;
     }
     return { userId, version };

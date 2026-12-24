@@ -3,6 +3,7 @@ import { optimizeGoalsAggregateRepo } from "@/lib/db/aggregates/bpiOptimizer/goa
 import { saveOptimizeGoal } from "@/lib/db/orchestrators/optimizeGoals";
 import { checkUserAccess } from "@/middlewares/api/withApi";
 import { accessError, err, ok } from "@/middlewares/api/apiResult";
+import { invalidBody } from "@/middlewares/api/validationError";
 import { toErrorMessage, authUidOf, targetOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import { createOptimizeMemoBodySchema } from "@/schemas/optimizeMemo/create";
 
@@ -35,10 +36,7 @@ export async function handleCreateOptimizeMemo(
   const parsed = createOptimizeMemoBodySchema.safeParse(req.body);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid request body",
-      ),
+      result: invalidBody(parsed.error, createOptimizeMemoBodySchema),
       targetUserId: uid,
       viewerId: uid,
     };

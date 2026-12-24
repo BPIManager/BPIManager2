@@ -2,6 +2,7 @@ import type { NextApiRequest } from "next";
 import { optimizeGoalsRepo } from "@/lib/db/domains/bpiOptimizer/goals";
 import { updateOptimizeGoal } from "@/lib/db/orchestrators/optimizeGoals";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidBody } from "@/middlewares/api/validationError";
 import { toErrorMessage, authUidOf, type HandleOutcome } from "@/lib/subhandlers/shared";
 import {
   createOptimizeMemoBodySchema,
@@ -48,10 +49,7 @@ export async function handleUpdateOptimizeMemo(
   const parsed = createOptimizeMemoBodySchema.safeParse(req.body);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid request body",
-      ),
+      result: invalidBody(parsed.error, createOptimizeMemoBodySchema),
       targetUserId: uid,
       viewerId: uid,
     };
@@ -94,10 +92,7 @@ export async function handleRenameOptimizeMemo(
   const parsed = renameOptimizeMemoBodySchema.safeParse(req.body);
   if (!parsed.success) {
     return {
-      result: err(
-        400,
-        parsed.error.issues[0]?.message ?? "Invalid request body",
-      ),
+      result: invalidBody(parsed.error, renameOptimizeMemoBodySchema),
       targetUserId: uid,
       viewerId: uid,
     };

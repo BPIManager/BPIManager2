@@ -1,12 +1,16 @@
 import { z } from "zod";
 import { BpiCalculator } from "@/lib/bpi";
 import { getArenaAverages } from "@/lib/cache/arenaAverages";
-import { getSongWithDefCached } from "@/lib/cache/songDefs";
+import {
+  getSongWithDefByInfinitasTitle,
+  getSongWithDefCached,
+} from "@/lib/cache/songDefs";
 import { scoreActivityRepo } from "@/lib/db/domains/scores/activity";
 import { IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 import { IIDX_VERSIONS, latestVersion } from "@/constants/iidx/iidxVersions";
 import { toErrorMessage } from "@/lib/subhandlers/shared";
 import { err, ok } from "@/middlewares/api/apiResult";
+import { invalidQuery } from "@/middlewares/api/validationError";
 import type { HandlerResult } from "@/types/api";
 import type { NextApiRequest } from "next";
 
@@ -28,22 +32,37 @@ const bpiCalcQuerySchema = z.object({
     .transform((v) => v === "true"),
 });
 
+/** v2 は計算モデルも選べる。v1=皆伝平均とWRの2アンカー、v2=分布ベース（アプリの表示値）、both=両方 */
+const bpiCalcV2QuerySchema = bpiCalcQuerySchema.extend({
+  model: z.enum(["v1", "v2", "both"]).default("v2"),
+});
+
 /** 曲の BPI 曲線として返す BPI の目盛り（BPIM2 の曲詳細チャートと同じ） */
 const BPI_CURVE_BASIS = [100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 0] as const;
 
-/** GET /bpi/calc */
+/**
+ * GET /bpi/calc
+ *
+ * @param options.extended - v2 ルート用。計算モデルの指定と、INFINITAS 表記の曲名の補正を有効にする
+ */
 export async function handleBpiCalc(
   req: NextApiRequest,
+  { extended = false }: { extended?: boolean } = {},
 ): Promise<HandlerResult<unknown>> {
-  const parsed = bpiCalcQuerySchema.safeParse(req.query);
+  const schema = extended ? bpiCalcV2QuerySchema : bpiCalcQuerySchema;
+  const parsed = schema.safeParse(req.query);
   if (!parsed.success) {
-    return err(400, "Invalid parameters");
+    return invalidQuery(parsed.error, schema, "Invalid parameters");
   }
 
   const { title, difficulty, exScore, version, includeRank, includeCurve } = parsed.data;
+  const model = "model" in parsed.data ? parsed.data.model : "v2";
 
   try {
-    const song = await getSongWithDefCached(title, difficulty);
+    const exact = await getSongWithDefCached(title, difficulty);
+    const song =
+      exact ??
+      (extended ? await getSongWithDefByInfinitasTitle(title, difficulty) : null);
     if (!song) return err(404, "Song not found");
 
     if (exScore > song.notes * 2) {
@@ -59,7 +78,9 @@ export async function handleBpiCalc(
       sigma: song.sigma ?? null,
       residualVar: song.residualVar ?? null,
     };
-    const bpi = BpiCalculator.calc(exScore, songData);
+    const bpiV2 = BpiCalculator.calc(exScore, songData);
+    const bpiV1 = model === "v2" ? null : BpiCalculator.calcV1(exScore, songData);
+    const bpi = model === "v1" ? bpiV1 : bpiV2;
 
     // BPI 100〜0 に必要な EX スコア。includeCurve=true のときだけ返す。算出できない曲（mu/sigma なし）は空配列
     const curve = includeCurve
@@ -69,8 +90,9 @@ export async function handleBpiCalc(
         })
       : null;
 
+    // 順位の推定は V2 の分布に基づくので、V1 の値からは出さない
     const estimatedRankByFormula =
-      bpi !== null ? BpiCalculator.estimateRank(bpi) : null;
+      model !== "v1" && bpi !== null ? BpiCalculator.estimateRank(bpi) : null;
 
     const { rank: bpimRank, total: bpimTotal } = includeRank
       ? await scoreActivityRepo.getSongBpimRank(song.songId, exScore, version)
@@ -94,8 +116,21 @@ export async function handleBpiCalc(
       },
       bpi,
       ...(curve ? { curve } : {}),
+      ...(model === "both" ? { models: { v1: bpiV1, v2: bpiV2 } } : {}),
+      ...(exact
+        ? {}
+        : {
+            warnings: [
+              {
+                code: "TITLE_CORRECTED",
+                message: `No exact match for "${title}". Calculated as "${song.title}" using the INFINITAS title table.`,
+                requestedTitle: title,
+                resolvedTitle: song.title,
+              },
+            ],
+          }),
       rank: { estimatedRank: estimatedRankByFormula, bpimRank, bpimTotal },
-      metadata: { version, arenaAverages },
+      metadata: { version, arenaAverages, ...(extended ? { model } : {}) },
     });
   } catch (error: unknown) {
     console.error("BPI calc error:", error);
