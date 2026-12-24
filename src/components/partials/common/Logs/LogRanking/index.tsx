@@ -21,7 +21,7 @@ const LogRank = ({
   /** モーダル上でのEXスコア手動保存が成功した際に呼ばれる */
   onScoreSaved?: () => void;
 }) => {
-  const { t } = useTranslation();
+  const { t, tFormat } = useTranslation();
   const [selectedSong, setSelectedSong] = useState<SongWithScore | null>(null);
   const [isDetailOpen, setIsDetailOpen] = useState<boolean>(false);
   const [selectedRivalId, setSelectedRivalId] = useState<string>("");
@@ -86,25 +86,55 @@ const LogRank = ({
     ? selectedTargetVersion
     : "";
 
+  // 比べた相手を絞り、相手の残らない曲は件数にも並びにも入れない
   const filteredDetails = useMemo(() => {
-    if (type === "overtake" && effectiveRivalId) {
-      return details.map((d) => ({
-        ...d,
-        overtaken: (d.overtaken ?? []).filter(
-          (r) => r.rivalUserId === effectiveRivalId,
-        ),
-      }));
+    if (type === "overtake") {
+      return details
+        .map((d) => ({
+          ...d,
+          overtaken: (d.overtaken ?? []).filter(
+            (r) => !effectiveRivalId || r.rivalUserId === effectiveRivalId,
+          ),
+        }))
+        .filter((d) => d.overtaken.length > 0);
     }
-    if (type === "versionOvertake" && effectiveTargetVersion) {
-      return details.map((d) => ({
-        ...d,
-        versionOvertaken: (d.versionOvertaken ?? []).filter(
-          (v) => v.targetVersion === effectiveTargetVersion,
-        ),
-      }));
+    if (type === "versionOvertake") {
+      return details
+        .map((d) => ({
+          ...d,
+          versionOvertaken: (d.versionOvertaken ?? []).filter(
+            (v) =>
+              (!effectiveTargetVersion ||
+                v.targetVersion === effectiveTargetVersion) &&
+              (!newOnly || v.isNewOvertake),
+          ),
+        }))
+        .filter((d) => d.versionOvertaken.length > 0);
     }
     return details;
-  }, [details, type, effectiveRivalId, effectiveTargetVersion]);
+  }, [details, type, effectiveRivalId, effectiveTargetVersion, newOnly]);
+
+  const figure = useMemo(() => {
+    if (type === "overtake")
+      return {
+        value: String(filteredDetails.length),
+        unit: t("dashboard.songUnit"),
+        label: t("logs.rank.figure.overtake"),
+        sub: tFormat("logs.rank.figure.of", { total: details.length }),
+      };
+    if (type === "versionOvertake")
+      return {
+        value: String(
+          filteredDetails.filter((d) =>
+            d.versionOvertaken.every((v) => v.diff > 0),
+          ).length,
+        ),
+        unit: t("dashboard.songUnit"),
+        label: t("logs.rank.figure.selfBest"),
+        sub: tFormat("logs.rank.figure.of", { total: filteredDetails.length }),
+      };
+    return undefined;
+  }, [type, filteredDetails, details.length, t, tFormat]);
 
   const {
     visibleSongs,
@@ -148,6 +178,7 @@ const LogRank = ({
       type={type}
       isSharing={isSharing}
       config={config}
+      figure={figure}
       hideNew={{
         visible: type !== "top" && type !== "versionOvertake" && !isSharing,
         value: hideNewRecords,

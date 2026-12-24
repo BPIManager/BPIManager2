@@ -8,14 +8,15 @@ export interface SegmentGaugeProps {
   value: number;
   /** 前の値（0〜1）。ここから value までを、伸びた分として濃く塗る */
   from?: number;
-  size?: "sm" | "md";
+  /** xs は一覧の行の中に置く細いもの */
+  size?: "xs" | "sm" | "md";
   /** 目盛りの数。1 目盛りがきりのよい量になる数にする（0〜100 を 50 なら 1 目盛り 2） */
   segments: number;
   /** 塗りの色。省くと親の文字色 */
   color?: string;
 }
 
-const SIZE = { sm: "h-2.5", md: "h-4" } as const;
+const SIZE = { xs: "h-1.5", sm: "h-2.5", md: "h-4" } as const;
 
 /** 目盛りの並んだ横のゲージ。点いていない目盛りも薄く見せて、全体のどこにいるかを伝える */
 export default function SegmentGauge({

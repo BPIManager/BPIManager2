@@ -1,5 +1,4 @@
 import LogsSummaryPageShell from "@/components/partials/shell/LogsSummaryPageShell";
-import PublicLogsCard from "@/components/partials/common/Logs/PublicLogsCard";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import UserProfileLayout from "@/components/partials/common/Profile/Layout/layout";
 import ProfileMeta from "@/components/partials/common/Profile/Meta";
@@ -32,13 +31,11 @@ export default function VersionSummaryPage() {
           <ProfileMeta
             title={`${getVersionNameFromNumber(version)}${t("page.versionSummary.titleSuffix")}`}
           />
-          <PublicLogsCard>
-            <VersionCompareContent
-              isPublicPage
-              userId={userId}
-              version={version}
-            />
-          </PublicLogsCard>
+          <VersionCompareContent
+            isPublicPage
+            userId={userId}
+            version={version}
+          />
         </UserProfileLayout>
       )}
     />

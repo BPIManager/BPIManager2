@@ -3,6 +3,8 @@ import { RefObject } from "react";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SongGoalProgress } from "@/components/partials/common/OptimizerGoalCard/SongGoalProgress";
 import SongTendencyBar from "@/components/ui/complex/iidx/song-tendency-bar/song-tendency-bar";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
+import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import ScoreRow, {
@@ -70,6 +72,7 @@ const songColumns = (
       ex,
       {
         label: "Rate",
+        lead: true,
         value:
           song.exScore !== null && song.notes > 0
             ? `${((song.exScore / (song.notes * 2)) * 100).toFixed(1)}%`
@@ -81,6 +84,7 @@ const songColumns = (
     ex,
     {
       label: "BPI",
+      lead: true,
       value: song.bpi != null ? song.bpi.toFixed(2) : "---",
       extra: showCompare ? (
         <PrevValue
@@ -145,18 +149,24 @@ const SongList = ({
   onSongSelect: (s: SongWithScore) => void;
   listRef?: RefObject<HTMLDivElement | null>;
 }) => {
+  if (songs.length === 0) return null;
+
   return (
-    <Flex container w="full" pad="sm" direction="col" gap={2} ref={listRef}>
-      {songs.map((song) => (
-        <SongItem
-          key={`${song.songId}-${song.difficulty}-${song.areaId ?? ""}`}
-          song={song}
-          compareVersion={compareVersion}
-          metric={metric}
-          onClick={() => onSongSelect(song)}
-        />
-      ))}
-    </Flex>
+    <Box container w="full" pad="sm" ref={listRef}>
+      <Box asChild overflow="hidden">
+        <DashCard padding="none">
+          {songs.map((song) => (
+            <SongItem
+              key={`${song.songId}-${song.difficulty}-${song.areaId ?? ""}`}
+              song={song}
+              compareVersion={compareVersion}
+              metric={metric}
+              onClick={() => onSongSelect(song)}
+            />
+          ))}
+        </DashCard>
+      </Box>
+    </Box>
   );
 };
 

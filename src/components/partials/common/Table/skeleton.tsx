@@ -1,6 +1,7 @@
 "use client";
 
 import { Skeleton } from "@/components/ui/skeleton";
+import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -9,7 +10,7 @@ import Swatch from "@/components/ui/complex/data/swatch/swatch";
 
 const SongItemSkeleton = () => {
   return (
-    <Surface variant="plain" position="relative" w="full" overflow="hidden">
+    <Surface variant="divided" position="relative" w="full" overflow="hidden">
       <Swatch
         paint="rule"
         shape="square"
@@ -62,11 +63,15 @@ const SongItemSkeleton = () => {
 
 const SongListSkeleton = () => {
   return (
-    <Flex w="full" pad="sm" direction="col" gap={2}>
-      {Array.from({ length: 15 }).map((_, i) => (
-        <SongItemSkeleton key={i} />
-      ))}
-    </Flex>
+    <Box w="full" pad="sm">
+      <Box asChild overflow="hidden">
+        <DashCard padding="none">
+          {Array.from({ length: 15 }).map((_, i) => (
+            <SongItemSkeleton key={i} />
+          ))}
+        </DashCard>
+      </Box>
+    </Box>
   );
 };
 

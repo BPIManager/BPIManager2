@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { TrendingUp } from "lucide-react";
+import { ListMusic } from "lucide-react";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { Switch } from "@/components/ui/switch";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
@@ -188,7 +188,7 @@ const LogRadarGrowthCard = ({
                       title={t("logs.detail.radarGrowth.openSongs")}
                       tone="muted"
                     >
-                      <Box as={TrendingUp} h={3.5} w={3.5} />
+                      <Box as={ListMusic} h={3.5} w={3.5} />
                     </Surface>
                   )}
                 </Flex>

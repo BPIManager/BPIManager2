@@ -84,33 +84,33 @@ export const FilterCheckboxGroup = <T extends string | number>({
 }: FilterCheckboxGroupProps<T>) => {
   const groupId = useId();
   return (
-  <FilterField label={label}>
-    <Flex direction="row" wrap="wrap" align="center" gap={4}>
-      {items.map((item) => {
-        const id = `${groupId}-${item}`;
-        return (
-          <Flex key={String(item)} align="center" gap={2}>
-            <Box asChild h={4} w={4}>
-              <Checkbox
-                id={id}
-                checked={selected?.includes(item)}
-                onCheckedChange={() => onToggle(item)}
-              />
-            </Box>
-            <Box
-              asChild
-              textStyle="bodyStrong"
-              tone="default"
-              cursor="pointer"
-              select="none"
-            >
-              <Label htmlFor={id}>{getLabel ? getLabel(item) : item}</Label>
-            </Box>
-          </Flex>
-        );
-      })}
-    </Flex>
-  </FilterField>
+    <FilterField label={label}>
+      <Flex direction="row" wrap="wrap" align="center" gap={4}>
+        {items.map((item) => {
+          const id = `${groupId}-${item}`;
+          return (
+            <Flex key={String(item)} align="center" gap={2}>
+              <Box asChild h={4} w={4}>
+                <Checkbox
+                  id={id}
+                  checked={selected?.includes(item)}
+                  onCheckedChange={() => onToggle(item)}
+                />
+              </Box>
+              <Box
+                asChild
+                textStyle="bodyStrong"
+                tone="default"
+                cursor="pointer"
+                select="none"
+              >
+                <Label htmlFor={id}>{getLabel ? getLabel(item) : item}</Label>
+              </Box>
+            </Flex>
+          );
+        })}
+      </Flex>
+    </FilterField>
   );
 };
 
@@ -142,9 +142,12 @@ export const FilterStickyToggle = ({
 export const FilterBarContainer = ({
   totalCount,
   children,
+  toggles,
 }: {
   totalCount: number;
   children: ReactNode;
+  /** 件数と同じ行に並べる、レベル・難易度等の入り切り */
+  toggles?: ReactNode;
 }) => {
   const { t } = useTranslation();
   const [isSticky, setIsSticky] = useState(true);
@@ -153,9 +156,9 @@ export const FilterBarContainer = ({
       variant="toolbar"
       display="flex"
       direction="col"
-      gap={3}
-      padX="lg"
-      padT="lg"
+      gap={2}
+      padX="md"
+      padT="md"
       padB="sm"
       w="full"
       position={isSticky ? "sticky" : "relative"}
@@ -163,12 +166,19 @@ export const FilterBarContainer = ({
       z={isSticky ? 50 : undefined}
     >
       {children}
-      <Flex align="center" justify="between" h={6}>
-        <Text textStyle="bodyStrong" tone="default">
-          {totalCount.toLocaleString()}
-          {t("filter.songUnit")}
-        </Text>
-        <FilterStickyToggle isSticky={isSticky} onToggle={setIsSticky} />
+      <Flex align="center" justify="between" gap={2}>
+        <Flex minW={0} flex={1}>
+          {toggles}
+        </Flex>
+        <Flex shrink={0} align="center" gap={1}>
+          <Text textStyle="title" numeric tone="default">
+            {totalCount}
+          </Text>
+          <Text textStyle="label" tone="muted">
+            {t("filter.songUnit")}
+          </Text>
+          <FilterStickyToggle isSticky={isSticky} onToggle={setIsSticky} />
+        </Flex>
       </Flex>
     </Surface>
   );

@@ -1,5 +1,4 @@
 import LogsSummaryPageShell from "@/components/partials/shell/LogsSummaryPageShell";
-import PublicLogsCard from "@/components/partials/common/Logs/PublicLogsCard";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import LogsDetailContent from "@/components/partials/common/Logs/LogsDetail/content";
 import LogsDetailView from "@/components/partials/common/Logs/LogsDetail";
@@ -37,15 +36,13 @@ export default function BatchLogsPage() {
             <ProfileMeta
               title={`${t("page.batchLog.titlePrefix")}${batchId}`}
             />
-            <PublicLogsCard>
-              <LogsDetailContent
-                isPublicPage
-                type="batch"
-                userId={userId}
-                version={version}
-                batchId={batchId}
-              />
-            </PublicLogsCard>
+            <LogsDetailContent
+              isPublicPage
+              type="batch"
+              userId={userId}
+              version={version}
+              batchId={batchId}
+            />
           </UserProfileLayout>
         );
       }}

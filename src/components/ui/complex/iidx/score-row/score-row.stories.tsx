@@ -15,13 +15,13 @@ const meta = {
     notes: 2222,
     columns: [
       { label: "EX", value: 4220 },
-      { label: "BPI", value: "29.99" },
+      { label: "BPI", value: "29.99", lead: true },
     ],
     onClick: () => {},
   },
   decorators: [
     (Story) => (
-      <div className="w-140">
+      <div className="w-140 overflow-hidden rounded-xl bg-bpim-surface">
         <Story />
       </div>
     ),
@@ -45,7 +45,7 @@ export const Rate: Story = {
     notes: 280,
     columns: [
       { label: "EX", value: 520 },
-      { label: "Rate", value: "92.9%" },
+      { label: "Rate", value: "92.9%", lead: true },
     ],
   },
 };
@@ -67,6 +67,7 @@ export const Compare: Story = {
       {
         label: "BPI",
         value: "29.99",
+        lead: true,
         extra: (
           <>
             <span className="text-2xs text-bpim-muted">前: 30.41</span>
@@ -85,7 +86,7 @@ export const NoPlay: Story = {
     exScore: null,
     columns: [
       { label: "EX", value: "---" },
-      { label: "BPI", value: "---" },
+      { label: "BPI", value: "---", lead: true },
     ],
     dim: "medium",
   },
@@ -107,7 +108,13 @@ export const WithTendency: Story = {
         tendency={{
           label: "皿複合",
           ratio: 0.72,
-          predicted: { exScore: 4251, low: 4200, high: 4300, top: 4350, bpi: 34.1 },
+          predicted: {
+            exScore: 4251,
+            low: 4200,
+            high: 4300,
+            top: 4350,
+            bpi: 34.1,
+          },
         }}
       />
     ),

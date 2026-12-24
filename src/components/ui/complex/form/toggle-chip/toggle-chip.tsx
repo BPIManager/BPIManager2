@@ -46,6 +46,8 @@ export interface ToggleChipProps extends Omit<
 > {
   pressed: boolean;
   appearance?: keyof typeof APPEARANCE;
+  /** sm は、一覧の上に貼り付く絞り込みの帯に並べる小さめのもの（gauge 用） */
+  size?: "sm" | "md";
   /** 入りのときの文字色のクラス（判定色等） */
   color?: string;
 }
@@ -54,6 +56,7 @@ export interface ToggleChipProps extends Omit<
 export default function ToggleChip({
   pressed,
   appearance = "filter",
+  size = "md",
   color,
   className,
   ...props
@@ -67,6 +70,7 @@ export default function ToggleChip({
       className={cn(
         "inline-flex cursor-pointer items-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-bpim-primary",
         a.base,
+        appearance === "gauge" && size === "sm" && "h-8 min-w-8 px-2 text-xs",
         pressed ? a.on : a.off,
         pressed && color,
         className,
