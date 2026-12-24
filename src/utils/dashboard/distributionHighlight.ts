@@ -44,15 +44,6 @@ export function rankAtLeast(
   return { ...summarize(data, labels), from: data[start].label };
 }
 
-/** いちばん曲の多い区間。曲が無い分布なら null */
-export function peakBand(data: ChartData[]): DistributionHighlight | null {
-  const peak = data.reduce<ChartData | null>(
-    (best, d) => (d.count > (best?.count ?? 0) ? d : best),
-    null,
-  );
-  return peak && summarize(data, [peak.label]);
-}
-
 /** 指定した 1 区間 */
 export const singleBand = (data: ChartData[], label: string) =>
   summarize(data, [label]);

@@ -70,12 +70,6 @@ export const dashboardTranslations = {
     "zh-TW": "{rank}以上",
     ko: "{rank} 이상",
   },
-  "dashboard.figure.peakShare": {
-    ja: "最多の帯、全体の{percent}%",
-    en: "Largest band, {percent}%",
-    "zh-TW": "最多的區間，佔{percent}%",
-    ko: "가장 많은 구간, {percent}%",
-  },
   "dashboard.figure.versionBest": {
     ja: "{version}が歴代",
     en: "Best set in {version}",

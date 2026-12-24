@@ -128,7 +128,14 @@ export const BatchSummaryCards = ({
                       </Button>
                     </Box>
                   )}
-                <Text textStyle="title" numeric tone="default">
+                {/* 桁数が違っても行ごとのボタンが揃うよう、4 桁分の幅を取る */}
+                <Text
+                  minW={10}
+                  textAlign="right"
+                  textStyle="title"
+                  numeric
+                  tone="default"
+                >
                   {row.count ?? "-"}
                 </Text>
               </Flex>

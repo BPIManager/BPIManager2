@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   bandLabel,
-  peakBand,
   rankAtLeast,
   singleBand,
 } from "@/utils/dashboard/distributionHighlight";
@@ -40,14 +39,7 @@ describe("rankAtLeast", () => {
   });
 });
 
-describe("peakBand / singleBand", () => {
-  it("いちばん多い区間を返す。同数なら先の区間", () => {
-    expect(peakBand(ranks(7, 7, 1))).toMatchObject({
-      labels: ["AA"],
-      count: 7,
-    });
-    expect(peakBand([{ label: "A", count: 0 }])).toBeNull();
-  });
+describe("singleBand", () => {
   it("分布が空でも割合は 0 になる", () => {
     expect(singleBand([], "34")).toMatchObject({ count: 0, percent: 0 });
   });

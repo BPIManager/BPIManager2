@@ -2,8 +2,6 @@ import type { DistributionHeadline } from "@/components/partials/common/DashBoar
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type { ChartData } from "@/types/ui/chart";
 import {
-  bandLabel,
-  peakBand,
   rankAtLeast,
   singleBand,
 } from "@/utils/dashboard/distributionHighlight";
@@ -12,26 +10,19 @@ import {
 const TARGET_RANK = "AAA";
 
 interface Params {
+  /** ランクの分布 */
   data?: ChartData[];
   /** 比べる側の分布。同じ範囲の曲数を横に出す */
   rival?: { data: ChartData[]; name: string };
-  type: "rank" | "bpi" | "scoreRate";
-  /** 区間の幅。rank では使わない */
-  step?: number;
 }
 
-/** 分布カードの大きな数字を作る。ランクは AAA 以上の曲数、それ以外はいちばん多い帯の曲数 */
-export function useDistributionHeadline({
+/** ランク分布カードの大きな数字（AAA 以上の曲数）を作る */
+export function useRankHeadline({
   data,
   rival,
-  type,
-  step,
 }: Params): DistributionHeadline | undefined {
   const { t, tFormat } = useTranslation();
-  if (!data) return undefined;
-
-  const rank = type === "rank" ? rankAtLeast(data, TARGET_RANK) : null;
-  const found = type === "rank" ? rank : peakBand(data);
+  const found = data && rankAtLeast(data, TARGET_RANK);
   if (!found) return undefined;
 
   const rivalCount = rival?.data
@@ -42,15 +33,11 @@ export function useDistributionHeadline({
     labels: found.labels,
     value: String(found.count),
     unit: t("dashboard.songUnit"),
-    label: rank
-      ? tFormat("dashboard.figure.rankAtLeast", { rank: rank.from })
-      : bandLabel(found.labels[0], step, type === "bpi" ? "bpi" : "scoreRate"),
-    sub: rank
-      ? tFormat("dashboard.figure.share", {
-          total: rank.total,
-          percent: rank.percent,
-        })
-      : tFormat("dashboard.figure.peakShare", { percent: found.percent }),
+    label: tFormat("dashboard.figure.rankAtLeast", { rank: found.from }),
+    sub: tFormat("dashboard.figure.share", {
+      total: found.total,
+      percent: found.percent,
+    }),
     aside:
       rival && rivalCount !== undefined
         ? [
