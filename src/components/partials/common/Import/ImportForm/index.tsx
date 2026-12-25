@@ -1,4 +1,3 @@
-import { useId } from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -31,6 +30,8 @@ export interface DetectedCsv {
 }
 
 interface ImportFormProps {
+  /** 入力欄の id */
+  inputId: string;
   title: string;
   /** CSV を手に入れる公式ページ */
   sourceUrl: string;
@@ -52,6 +53,7 @@ interface ImportFormProps {
 
 /** CSV の取り込み。未入力ならクリップボードから、貼り付け済みならその内容を取り込む */
 const ImportForm = ({
+  inputId,
   title,
   sourceUrl,
   placeholder,
@@ -67,7 +69,6 @@ const ImportForm = ({
   onStartImport,
 }: ImportFormProps) => {
   const { t } = useTranslation();
-  const id = useId();
   const hasInput = !!csvData.trim();
   const unreadable = hasInput && !detected;
 
@@ -121,7 +122,7 @@ const ImportForm = ({
         <Flex direction="col" gap={2}>
           <Box asChild h={28} pad="lg" textStyle="lead" numeric>
             <Textarea
-              id={id}
+              id={inputId}
               aria-label={title}
               aria-invalid={unreadable}
               placeholder={placeholder}

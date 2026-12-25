@@ -42,6 +42,7 @@ const TowerImportView = ({
   return (
     <Grid cols={{ base: 1, lg: stacked ? 1 : 2 }} gap={6} align="start">
       <ImportForm
+        inputId="tower-csv"
         title={t("import.towerCsv.label")}
         sourceUrl={towerDownloadUrl}
         placeholder={

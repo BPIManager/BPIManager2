@@ -44,6 +44,8 @@ const ScoreImportView = ({
   return (
     <Grid cols={{ base: 1, lg: 2 }} gap={6} align="start">
       <ImportForm
+        // BPIM2-Flutter が、この id の入力欄に CSV を入れて「インポートを開始」を押す
+        inputId="csv-data"
         title={t("import.csv.label")}
         sourceUrl={iidxUrl}
         placeholder={t("import.csv.placeholder")}
