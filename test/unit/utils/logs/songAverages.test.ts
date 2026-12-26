@@ -12,7 +12,8 @@ const song = (
   bpi: number | null,
   exScore: number,
   notes = 1000,
-) => ({ difficulty, notes, current: { bpi, exScore } });
+  difficultyLevel = 12,
+) => ({ difficulty, difficultyLevel, notes, current: { bpi, exScore } });
 
 const SONGS = [
   song("LEGGENDARIA", 10, 1600),
@@ -21,16 +22,28 @@ const SONGS = [
 ];
 
 describe("songAverages", () => {
-  it("全体と難易度別の平均を、難易度の順に出す", () => {
+  it("全体と内訳の平均を出す。BPI は難易度別", () => {
     const bpi = averageBpi(SONGS)!;
     expect(bpi.value).toBeCloseTo(70 / 3);
-    expect(bpi.byDifficulty).toEqual([
-      { difficulty: "ANOTHER", count: 2, value: 30 },
-      { difficulty: "LEGGENDARIA", count: 1, value: 10 },
+    expect(bpi.groups).toEqual([
+      { group: "ANOTHER", count: 2, value: 30 },
+      { group: "LEGGENDARIA", count: 1, value: 10 },
     ]);
     const rate = averageScoreRate(SONGS)!;
     expect(rate.value).toBeCloseTo(0.85);
-    expect(rate.byDifficulty[0].value).toBeCloseTo(0.875);
+  });
+
+  it("スコアレートはレベル別に、低いレベルから出す", () => {
+    const rate = averageScoreRate([
+      ...SONGS,
+      song("ANOTHER", 0, 1000, 1000, 11),
+    ])!;
+    expect(rate.groups.map((g) => [g.group, g.count])).toEqual([
+      ["☆11", 1],
+      ["☆12", 3],
+    ]);
+    expect(rate.groups[0].value).toBeCloseTo(0.5);
+    expect(rate.groups[1].value).toBeCloseTo(0.85);
   });
 
   it("値を出せない曲は平均に入れない", () => {
@@ -44,8 +57,7 @@ describe("songAverages", () => {
 
 describe("sessionBpi", () => {
   const played = (difficulty: string, difficultyLevel: number, ex: number) => ({
-    ...song(difficulty, 0, ex, 1500),
-    difficultyLevel,
+    ...song(difficulty, 0, ex, 1500, difficultyLevel),
     kaidenAvg: 2600,
     wrScore: 2950,
     coef: undefined,
@@ -66,11 +78,11 @@ describe("sessionBpi", () => {
       .map((s) => BpiCalculator.calc(s.current.exScore, s as never)!);
     const result = sessionBpi(songs as never)!;
     expect(result.value).toBeCloseTo(calcSessionBpi(bpis)!);
-    expect(result.byDifficulty.map((d) => [d.difficulty, d.count])).toEqual([
+    expect(result.groups.map((g) => [g.group, g.count])).toEqual([
       ["HYPER", 1],
       ["ANOTHER", 2],
     ]);
-    expect(result.byDifficulty[1].value).toBeCloseTo(
+    expect(result.groups[1].value).toBeCloseTo(
       calcSessionBpi(bpis.slice(0, 2))!,
     );
   });

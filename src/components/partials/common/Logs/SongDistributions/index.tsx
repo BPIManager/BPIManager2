@@ -18,11 +18,11 @@ import { getBpiColor } from "@/constants/theme/bpiColor";
 import { useBpiStep } from "@/hooks/common/useBpiStep";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Grid from "@/components/ui/complex/layout/box/grid";
-import DifficultyAverages from "./difficultyAverages";
+import GroupAverages from "./groupAverages";
 import SessionBpiLabel from "./sessionBpiLabel";
 import type { BatchDetailItem } from "@/types/logs/batchDetail";
 
-/** 曲のまとまりの BPI・DJ RANK の分布。見出しに全体と難易度別の値を出す */
+/** 曲のまとまりの BPI・DJ RANK の分布。見出しに全体と内訳（BPIは難易度別、スコアレートはレベル別） */
 const SongDistributions = ({
   songs,
   session = false,
@@ -54,9 +54,10 @@ const SongDistributions = ({
             .filter((d) => d.count > 0)
             .map((d) => d.label),
           breakdown: (
-            <DifficultyAverages
-              items={average.byDifficulty}
+            <GroupAverages
+              items={average.groups}
               format={(v) => format(v, 1)}
+              unit={unit}
             />
           ),
         }

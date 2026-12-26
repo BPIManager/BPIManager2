@@ -1,3 +1,4 @@
+import { BOING_CHART } from "@/lib/motion";
 import {
   BarChart,
   Bar,
@@ -89,6 +90,7 @@ function VersionScoreChart({ data }: { data: VersionScoreDistribution }) {
                 name={t("siteInfo.versionScore.count")}
                 fill={c.primary}
                 radius={[0, 2, 2, 0]}
+                {...BOING_CHART}
               />
             </BarChart>
           </ResponsiveContainer>

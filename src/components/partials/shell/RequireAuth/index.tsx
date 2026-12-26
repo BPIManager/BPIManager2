@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
-import { PageLoading } from "@/components/ui/complex/layout/app-shell/app-shell";
+import { PageLoader } from "@/components/ui/loading-spinner";
 
 interface RequireAuthProps {
   /** trueの間はローディング表示をする。呼び出し側が「何を待つか」(router.isReady等)を判断し渡す */
@@ -27,7 +27,7 @@ const RequireAuth = ({
 }: RequireAuthProps) => {
   if (isLoading) {
     return (
-      <DashboardLayout>{loadingFallback ?? <PageLoading />}</DashboardLayout>
+      <DashboardLayout>{loadingFallback ?? <PageLoader />}</DashboardLayout>
     );
   }
 

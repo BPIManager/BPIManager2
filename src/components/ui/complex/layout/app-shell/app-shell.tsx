@@ -80,16 +80,3 @@ export function AppHeader({ menu, actions }: AppHeaderProps) {
     </header>
   );
 }
-
-/** ページ全体を読み込んでいる間の表示 */
-export function PageLoading() {
-  return (
-    <div
-      className="flex h-[90vh] items-center justify-center"
-      role="status"
-      aria-label="読み込み中"
-    >
-      <div className="h-10 w-10 animate-spin rounded-full border-4 border-bpim-border border-t-bpim-primary motion-reduce:animate-none" />
-    </div>
-  );
-}

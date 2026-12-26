@@ -11,6 +11,7 @@ import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import CardLead from "@/components/ui/complex/layout/card-lead/card-lead";
 import SegmentGauge from "@/components/ui/complex/data/segment-gauge/segment-gauge";
+import RollingNumber from "@/components/ui/complex/data/rolling-number/rolling-number";
 import Text from "@/components/ui/complex/layout/box/text";
 
 export const BatchSummaryCards = ({
@@ -101,7 +102,7 @@ export const BatchSummaryCards = ({
                 </Flex>
                 <Flex align="baseline" gap={0.5}>
                   <Text textStyle="title" numeric tone="default">
-                    {row.count ?? "-"}
+                    <RollingNumber value={String(row.count ?? "-")} />
                   </Text>
                   {row.count != null && (
                     <Text textStyle="label" tone="muted">

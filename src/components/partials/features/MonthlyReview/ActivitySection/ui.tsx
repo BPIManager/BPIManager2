@@ -1,5 +1,6 @@
 "use client";
 
+import { BOING_CHART } from "@/lib/motion";
 import {
   BarChart,
   Bar,
@@ -478,7 +479,7 @@ const ActivitySectionUI = ({
                   }
                   labelFormatter={formatHourLabel}
                 />
-                <Bar dataKey="count" radius={[2, 2, 0, 0]}>
+                <Bar {...BOING_CHART} dataKey="count" radius={[2, 2, 0, 0]}>
                   {hourData.map((d, i) => {
                     const h = d.label === "" ? i : Number(d.label);
                     const color =

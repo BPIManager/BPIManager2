@@ -1,5 +1,6 @@
 import type { ElementType } from "react";
 import { cn } from "@/lib/utils";
+import { playWhenVisible } from "@/lib/motion";
 import Box, { type BoxProps } from "@/components/ui/complex/layout/box/box";
 
 const TONE = {
@@ -31,11 +32,20 @@ const SHAPE = {
   marker: "rounded-full border-2 border-bpim-bg shadow-sm",
 } as const;
 
+/** 画面に入ったら、指定の端から伸びて現れる */
+const GROW = {
+  left: "origin-left animate-[bpimBarInX_0.75s_var(--ease-boing)_backwards] motion-reduce:animate-none",
+  right:
+    "origin-right animate-[bpimBarInX_0.75s_var(--ease-boing)_backwards] motion-reduce:animate-none",
+} as const;
+
 export type SwatchTone = keyof typeof TONE;
 export type SwatchProps<T extends ElementType = "span"> = BoxProps<T> & {
   /** 塗りの色 */
   paint?: SwatchTone;
   shape?: keyof typeof SHAPE;
+  /** 棒として伸ばすときの起点 */
+  growFrom?: keyof typeof GROW;
 };
 
 /**
@@ -45,6 +55,7 @@ export type SwatchProps<T extends ElementType = "span"> = BoxProps<T> & {
 export default function Swatch<T extends ElementType = "span">({
   paint = "primary",
   shape = "round",
+  growFrom,
   className,
   ...props
 }: SwatchProps<T>) {
@@ -53,7 +64,13 @@ export default function Swatch<T extends ElementType = "span">({
       as="span"
       display="block"
       {...(props as BoxProps<T>)}
-      className={cn(TONE[paint], SHAPE[shape], className)}
+      ref={growFrom ? playWhenVisible : (props as BoxProps<T>).ref}
+      className={cn(
+        TONE[paint],
+        SHAPE[shape],
+        growFrom && GROW[growFrom],
+        className,
+      )}
     />
   );
 }

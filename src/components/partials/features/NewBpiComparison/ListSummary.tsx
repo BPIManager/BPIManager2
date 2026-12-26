@@ -1,3 +1,4 @@
+import { BOING_CHART } from "@/lib/motion";
 import { useMemo } from "react";
 import {
   BarChart,
@@ -190,7 +191,7 @@ export default function ListSummary({ rows }: Props) {
                   fontSize: 12,
                 }}
               />
-              <Bar dataKey="count" radius={[4, 4, 0, 0]}>
+              <Bar {...BOING_CHART} dataKey="count" radius={[4, 4, 0, 0]}>
                 {deltaBuckets.map((b, i) => (
                   <Cell
                     key={i}

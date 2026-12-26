@@ -26,9 +26,8 @@ export default function OAuthAuthorizePage() {
   const { fbUser, user, isLoading } = useUser();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [clientIdentity, setClientIdentity] = useState<OAuthClientIdentity | null>(
-    null,
-  );
+  const [clientIdentity, setClientIdentity] =
+    useState<OAuthClientIdentity | null>(null);
   const [clientLookupFailed, setClientLookupFailed] = useState(false);
 
   const clientId = getStringParam(router.query.client_id);
@@ -65,7 +64,7 @@ export default function OAuthAuthorizePage() {
   }, [paramsAreValid, clientId, redirectUri]);
 
   if (isLoading || !router.isReady) {
-    return <PageLoader size="lg" />;
+    return <PageLoader />;
   }
 
   if (!paramsAreValid) {
@@ -113,7 +112,7 @@ export default function OAuthAuthorizePage() {
   }
 
   if (!clientIdentity) {
-    return <PageLoader size="lg" />;
+    return <PageLoader />;
   }
 
   const handleDeny = () => {

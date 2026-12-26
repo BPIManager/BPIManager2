@@ -1,3 +1,5 @@
+import { BOING_CHART } from "@/lib/motion";
+import WhenVisible from "@/components/ui/complex/media/when-visible/when-visible";
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import {
@@ -232,100 +234,106 @@ const IidxTowerCard = ({
 
       {chartData.length > 0 && (
         <Box h={{ base: 40, lg: 48 }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart
-              data={chartData}
-              margin={{ top: 5, right: 15, left: 15, bottom: 0 }}
-              stackOffset="sign"
-            >
-              <CartesianGrid
-                strokeDasharray="3 3"
-                vertical={false}
-                stroke="var(--color-bpim-border)"
-                strokeOpacity={0.4}
-              />
-              <ReferenceLine
-                y={0}
-                stroke="var(--color-bpim-text)"
-                strokeWidth={1}
-                strokeOpacity={0.3}
-              />
-              <XAxis
-                dataKey="date"
-                tick={{ fontSize: 9, fill: "var(--color-bpim-subtle)" }}
-                tickLine={false}
-                axisLine={false}
-              />
-              <YAxis
-                tick={{ fontSize: 9, fill: "var(--color-bpim-subtle)" }}
-                tickLine={false}
-                axisLine={false}
-                width={34}
-                tickFormatter={(v) => {
-                  if (v === 0) return "0";
-                  if (v < 0) {
-                    const unscaled = Math.abs(v) / scratchScale;
-                    if (unscaled >= 1000) {
-                      return `${(unscaled / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+          <WhenVisible>
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={chartData}
+                margin={{ top: 5, right: 15, left: 15, bottom: 0 }}
+                stackOffset="sign"
+              >
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  vertical={false}
+                  stroke="var(--color-bpim-border)"
+                  strokeOpacity={0.4}
+                />
+                <ReferenceLine
+                  y={0}
+                  stroke="var(--color-bpim-text)"
+                  strokeWidth={1}
+                  strokeOpacity={0.3}
+                />
+                <XAxis
+                  dataKey="date"
+                  tick={{ fontSize: 9, fill: "var(--color-bpim-subtle)" }}
+                  tickLine={false}
+                  axisLine={false}
+                />
+                <YAxis
+                  tick={{ fontSize: 9, fill: "var(--color-bpim-subtle)" }}
+                  tickLine={false}
+                  axisLine={false}
+                  width={34}
+                  tickFormatter={(v) => {
+                    if (v === 0) return "0";
+                    if (v < 0) {
+                      const unscaled = Math.abs(v) / scratchScale;
+                      if (unscaled >= 1000) {
+                        return `${(unscaled / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+                      }
+                      return Math.round(unscaled).toString();
                     }
-                    return Math.round(unscaled).toString();
-                  }
-                  return v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v.toString();
-                }}
-              />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: "var(--color-bpim-surface-2)",
-                  border: "1px solid var(--color-bpim-border)",
-                  borderRadius: "8px",
-                  fontSize: "11px",
-                  boxShadow: "0 4px 12px rgba(0,0,0,0.5)",
-                }}
-                labelStyle={{
-                  color: "var(--color-bpim-text)",
-                  fontWeight: "bold",
-                  marginBottom: "4px",
-                }}
-                formatter={
-                  ((v, name, props) => {
-                    const nameStr = String(name);
-                    if (nameStr === scratchLabel) {
-                      const payload = props.payload as { rawScr: number };
+                    return v >= 1000
+                      ? `${(v / 1000).toFixed(0)}k`
+                      : v.toString();
+                  }}
+                />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "var(--color-bpim-surface-2)",
+                    border: "1px solid var(--color-bpim-border)",
+                    borderRadius: "8px",
+                    fontSize: "11px",
+                    boxShadow: "0 4px 12px rgba(0,0,0,0.5)",
+                  }}
+                  labelStyle={{
+                    color: "var(--color-bpim-text)",
+                    fontWeight: "bold",
+                    marginBottom: "4px",
+                  }}
+                  formatter={
+                    ((v, name, props) => {
+                      const nameStr = String(name);
+                      if (nameStr === scratchLabel) {
+                        const payload = props.payload as { rawScr: number };
+                        return [
+                          <Text key="v" textStyle="strong" numeric>
+                            {fmt(payload.rawScr)}
+                          </Text>,
+                          nameStr,
+                        ];
+                      }
                       return [
                         <Text key="v" textStyle="strong" numeric>
-                          {fmt(payload.rawScr)}
+                          {fmt(Number(v))}
                         </Text>,
                         nameStr,
                       ];
-                    }
-                    return [
-                      <Text key="v" textStyle="strong" numeric>
-                        {fmt(Number(v))}
-                      </Text>,
-                      nameStr,
-                    ];
-                  }) as Formatter
-                }
-                cursor={{ fill: "var(--color-bpim-border)", opacity: 0.1 }}
-              />
-              <Bar
-                dataKey="key"
-                name={keyLabel}
-                stackId="a"
-                fill="hsl(var(--bpim-primary))"
-                radius={[2, 2, 0, 0]}
-                barSize={16}
-              />
-              <Bar
-                dataKey="scr"
-                name={scratchLabel}
-                stackId="a"
-                fill="var(--color-bpim-warning)"
-                radius={[0, 0, 2, 2]}
-                barSize={16}
-              />
-            </BarChart>
-          </ResponsiveContainer>
+                    }) as Formatter
+                  }
+                  cursor={{ fill: "var(--color-bpim-border)", opacity: 0.1 }}
+                />
+                <Bar
+                  dataKey="key"
+                  name={keyLabel}
+                  stackId="a"
+                  fill="hsl(var(--bpim-primary))"
+                  radius={[2, 2, 0, 0]}
+                  barSize={16}
+                  {...BOING_CHART}
+                />
+                <Bar
+                  dataKey="scr"
+                  name={scratchLabel}
+                  stackId="a"
+                  fill="var(--color-bpim-warning)"
+                  radius={[0, 0, 2, 2]}
+                  barSize={16}
+                  {...BOING_CHART}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </WhenVisible>
         </Box>
       )}
 

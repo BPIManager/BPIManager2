@@ -1,3 +1,4 @@
+import { BOING_CHART } from "@/lib/motion";
 import { useState } from "react";
 import {
   BarChart,
@@ -93,6 +94,7 @@ function HourlyChart({
                 fill={c.warning}
                 opacity={0.85}
                 radius={[2, 2, 0, 0]}
+                {...BOING_CHART}
               />
               <Bar
                 yAxisId="right"
@@ -101,6 +103,7 @@ function HourlyChart({
                 fill={c.primary}
                 opacity={0.85}
                 radius={[2, 2, 0, 0]}
+                {...BOING_CHART}
               />
             </BarChart>
           </ResponsiveContainer>

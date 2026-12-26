@@ -1,3 +1,4 @@
+import { BOING_CHART } from "@/lib/motion";
 import { useState } from "react";
 import {
   BarChart,
@@ -133,6 +134,7 @@ function TotalBpiHistogramChart({
                 name={t("siteInfo.histogram.users")}
                 fill={c.primary}
                 radius={[2, 2, 0, 0]}
+                {...BOING_CHART}
               />
             </BarChart>
           </ResponsiveContainer>

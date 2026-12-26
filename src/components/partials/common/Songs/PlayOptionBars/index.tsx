@@ -21,17 +21,30 @@ import type { TranslationKey } from "@/lib/i18n/translations";
 
 const percent = (rate: number) => Math.round(rate * 100);
 
-type Format = (key: TranslationKey, params: Record<string, string | number>) => string;
+type Format = (
+  key: TranslationKey,
+  params: Record<string, string | number>,
+) => string;
 
 /** 左から伸びる棒（良さ）と右から伸びる棒（悪さ）の長さ（%）と、右に出す値 */
-function barOf(r: PlayOptionResult, tFormat: Format): { good: number; bad: number; label: string } {
-  if ("tier" in r) return { good: 0, bad: 0, label: tFormat("songDetail.playOption.tier", { tier: r.tier }) };
+function barOf(
+  r: PlayOptionResult,
+  tFormat: Format,
+): { good: number; bad: number; label: string } {
+  if ("tier" in r)
+    return {
+      good: 0,
+      bad: 0,
+      label: tFormat("songDetail.playOption.tier", { tier: r.tier }),
+    };
   // 並びが決まるオプションは、5040 通りの真ん中を 0 として、良いほうか悪いほうへ伸ばす
   if ("topRatio" in r)
     return {
       good: percent(Math.max(0, 1 - 2 * r.topRatio)),
       bad: percent(Math.max(0, 2 * r.topRatio - 1)),
-      label: tFormat("songDetail.playOption.top", { value: formatTopRatio(r.topRatio) }),
+      label: tFormat("songDetail.playOption.top", {
+        value: formatTopRatio(r.topRatio),
+      }),
     };
   return {
     good: percent(r.hitRate),
@@ -100,6 +113,7 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
                   overflow="hidden"
                 >
                   <Swatch
+                    growFrom="left"
                     position="absolute"
                     insetY={0}
                     left={0}
@@ -109,10 +123,9 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
                     dim={isBest ? undefined : "strong"}
                   />
                   {bad > 0 && (
-                    <Surface
-                      as="span"
-                      variant="danger"
-                      shape="pill"
+                    <Swatch
+                      growFrom="right"
+                      paint="danger"
                       position="absolute"
                       insetY={0}
                       right={0}
@@ -133,7 +146,9 @@ function PlayOptionBars({ options, onVote, onSelect }: PlayOptionBarsProps) {
                 disabled={!onVote}
                 onClick={() => onVote?.(side, r.option, !r.myVote)}
                 aria-pressed={r.myVote ?? false}
-                aria-label={tFormat("songDetail.playOption.upvote", { option: r.option })}
+                aria-label={tFormat("songDetail.playOption.upvote", {
+                  option: r.option,
+                })}
               >
                 <ThumbsUp aria-hidden />
                 <Text numeric>{r.upvotes ?? 0}</Text>

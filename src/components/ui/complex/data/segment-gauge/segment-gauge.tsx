@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
+import { playWhenVisible } from "@/lib/motion";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
@@ -32,7 +33,7 @@ export default function SegmentGauge({
   const to = clamp(value) * 100;
   const base = from === undefined ? to : Math.min(clamp(from) * 100, to);
   const layer =
-    "absolute inset-0 bg-current transition-[clip-path] duration-650 ease-spring motion-reduce:transition-none";
+    "absolute inset-0 animate-[bpimReveal_0.75s_var(--ease-boing)_backwards] bg-current transition-[clip-path] duration-750 ease-boing motion-reduce:animate-none motion-reduce:transition-none";
   const divided = segments !== undefined && segments <= MAX_SEGMENTS;
   return (
     <div
@@ -51,10 +52,12 @@ export default function SegmentGauge({
     >
       <div className="absolute inset-0 bg-current opacity-20" />
       <div
+        ref={playWhenVisible}
         className={cn(layer, from !== undefined && "opacity-55")}
         style={{ clipPath: `inset(0 ${100 - base}% 0 0)` }}
       />
       <div
+        ref={playWhenVisible}
         className={layer}
         style={{ clipPath: `inset(0 ${100 - to}% 0 ${base}%)` }}
       />

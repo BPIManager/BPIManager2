@@ -1,3 +1,4 @@
+import WhenVisible from "@/components/ui/complex/media/when-visible/when-visible";
 import {
   Radar,
   RadarChart,
@@ -314,63 +315,65 @@ const RadarSectionChart = ({
         primaryColor="hsl(var(--bpim-primary))"
         warningColor={c.warning}
       />
-      <ResponsiveContainer width="100%" height="100%">
-        <RadarChart cx="50%" cy="50%" outerRadius="80%" data={chartData}>
-          <PolarGrid stroke={`${c.grid}`} />
-          {!isMini && (
-            <PolarAngleAxis
-              dataKey="category"
-              tick={{ fill: c.muted, fontSize: 11, fontWeight: "bold" }}
-            />
-          )}
-          <PolarRadiusAxis domain={domain} tick={false} axisLine={false} />
+      <WhenVisible>
+        <ResponsiveContainer width="100%" height="100%">
+          <RadarChart cx="50%" cy="50%" outerRadius="80%" data={chartData}>
+            <PolarGrid stroke={`${c.grid}`} />
+            {!isMini && (
+              <PolarAngleAxis
+                dataKey="category"
+                tick={{ fill: c.muted, fontSize: 11, fontWeight: "bold" }}
+              />
+            )}
+            <PolarRadiusAxis domain={domain} tick={false} axisLine={false} />
 
-          {(!isMini || showTooltip) && (
-            <Tooltip
-              content={<RadarCustomTooltip labels={labels} />}
-              cursor={false}
-            />
-          )}
+            {(!isMini || showTooltip) && (
+              <Tooltip
+                content={<RadarCustomTooltip labels={labels} />}
+                cursor={false}
+              />
+            )}
 
-          {!rivalOnly && (
-            <Radar
-              name={labels?.me ?? "YOU"}
-              dataKey="value"
-              stroke="hsl(var(--bpim-primary))"
-              strokeWidth={2.5}
-              fill={`url(#${idPrefix}-radarMeGradient)`}
-              fillOpacity={1}
-              dot={
-                <CustomDot
-                  idPrefix={idPrefix}
-                  primaryColor="hsl(var(--bpim-primary))"
-                  warningColor={c.warning}
-                />
-              }
-              isAnimationActive={!isMini}
-            />
-          )}
+            {!rivalOnly && (
+              <Radar
+                name={labels?.me ?? "YOU"}
+                dataKey="value"
+                stroke="hsl(var(--bpim-primary))"
+                strokeWidth={2.5}
+                fill={`url(#${idPrefix}-radarMeGradient)`}
+                fillOpacity={1}
+                dot={
+                  <CustomDot
+                    idPrefix={idPrefix}
+                    primaryColor="hsl(var(--bpim-primary))"
+                    warningColor={c.warning}
+                  />
+                }
+                isAnimationActive={!isMini}
+              />
+            )}
 
-          {rivalData && (
-            <Radar
-              name={labels?.rival ?? "RIVAL"}
-              dataKey="rivalValue"
-              stroke={c.warning}
-              strokeWidth={1.5}
-              fill={`url(#${idPrefix}-radarRivalGradient)`}
-              fillOpacity={0.6}
-              dot={
-                <CustomDot
-                  idPrefix={idPrefix}
-                  primaryColor="hsl(var(--bpim-primary))"
-                  warningColor={c.warning}
-                />
-              }
-              isAnimationActive={!isMini}
-            />
-          )}
-        </RadarChart>
-      </ResponsiveContainer>
+            {rivalData && (
+              <Radar
+                name={labels?.rival ?? "RIVAL"}
+                dataKey="rivalValue"
+                stroke={c.warning}
+                strokeWidth={1.5}
+                fill={`url(#${idPrefix}-radarRivalGradient)`}
+                fillOpacity={0.6}
+                dot={
+                  <CustomDot
+                    idPrefix={idPrefix}
+                    primaryColor="hsl(var(--bpim-primary))"
+                    warningColor={c.warning}
+                  />
+                }
+                isAnimationActive={!isMini}
+              />
+            )}
+          </RadarChart>
+        </ResponsiveContainer>
+      </WhenVisible>
     </Box>
   );
 };

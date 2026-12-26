@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
+import { playWhenVisible } from "@/lib/motion";
 
 export interface BpiTrailPoint {
   /** 時刻（ミリ秒） */
@@ -48,6 +49,7 @@ export default function BpiTrail({ points }: BpiTrailProps) {
       className="pointer-events-none absolute inset-0 -z-10 text-bpim-ink"
     >
       <svg
+        ref={playWhenVisible}
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
         className="absolute inset-0 h-full w-full animate-[bpimReveal_1.8s_cubic-bezier(0.3,0.7,0.2,1)_both] motion-reduce:animate-none"
@@ -73,6 +75,7 @@ export default function BpiTrail({ points }: BpiTrailProps) {
       ].map((motion) => (
         <span
           key={motion}
+          ref={playWhenVisible}
           style={dot}
           className={cn(
             "absolute -mt-1.25 -ml-1.25 h-2.5 w-2.5 rounded-full bg-current",
