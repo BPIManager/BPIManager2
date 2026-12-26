@@ -257,6 +257,12 @@ export const shareTranslations = {
     "zh-TW": "圖片顏色",
     ko: "이미지 색상",
   },
+  "share.privateLink": {
+    ja: "プロフィールが非公開のため、閲覧を許可した人以外はリンク先を開けません。",
+    en: "Your profile is private, so only people you have approved can open the link.",
+    "zh-TW": "你的個人檔案為非公開，只有獲得你核准的人才能開啟連結。",
+    ko: "프로필이 비공개이므로 열람을 허용한 사람만 링크를 열 수 있습니다.",
+  },
   "share.text": {
     ja: "投稿文",
     en: "Post text",

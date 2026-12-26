@@ -89,6 +89,7 @@ const ShareSheet = ({
       onShowNameChange={(showName) => setShareSettings({ showName })}
       text={text}
       onTextChange={setEdited}
+      isLinkPrivate={user?.isPublic === 0 && text.includes(share.profileUrl)}
       onSave={() => share.blob && saveImage(share.blob)}
       onCopy={handleCopy}
       onShare={handleShare}

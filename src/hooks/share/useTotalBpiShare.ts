@@ -137,6 +137,7 @@ export function useTotalBpiShare({
       : null;
   const image = useRenderedImage(input, renderTotalBpiImage);
 
+  const profileUrl = `${SITE_URL}/users/${userId}`;
   const text = [
     t("dashboard.hero.total"),
     ...levels.flatMap((level) => {
@@ -149,11 +150,12 @@ export function useTotalBpiShare({
       return `${totalBpiScopeLabel(level.scope)} ${level.stats.totalBpi.toFixed(2)}${versus}`;
     }),
     "#BPIM2 #IIDX",
-    `${SITE_URL}/users/${userId}`,
+    profileUrl,
   ].join("\n");
 
   return {
     text,
+    profileUrl,
     url: image.url,
     blob: image.blob,
     isRendering: isLoading || image.isRendering,

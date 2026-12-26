@@ -30,6 +30,8 @@ interface ShareSheetUIProps {
   onShowNameChange: (show: boolean) => void;
   text: string;
   onTextChange: (text: string) => void;
+  /** 投稿文に、非公開のプロフィールへのリンクが入っているか */
+  isLinkPrivate: boolean;
   onSave: () => void;
   onCopy: () => void;
   onShare: () => void;
@@ -49,6 +51,7 @@ const ShareSheetUI = ({
   onShowNameChange,
   text,
   onTextChange,
+  isLinkPrivate,
   onSave,
   onCopy,
   onShare,
@@ -121,6 +124,9 @@ const ShareSheetUI = ({
             </Label>
           </Box>
         </Flex>
+        {isLinkPrivate && (
+          <Notice tone="warning">{t("share.privateLink")}</Notice>
+        )}
         <FilterField label={t("share.text")} htmlFor="total-bpi-share-text">
           <Textarea
             id="total-bpi-share-text"
