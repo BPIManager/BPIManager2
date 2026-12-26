@@ -3,8 +3,8 @@ import { Bell, Home, Menu, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AppShell, {
   AppHeader,
-  PageLoading,
 } from "@/components/ui/complex/layout/app-shell/app-shell";
+import { PageLoader } from "@/components/ui/loading-spinner";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 
@@ -70,4 +70,4 @@ export const Open: Story = { args: { sidebarOpen: true } };
 export const Pinned: Story = {
   args: { sidebarPinned: true, sidebarOpen: true },
 };
-export const Loading: Story = { args: { children: <PageLoading /> } };
+export const Loading: Story = { args: { children: <PageLoader /> } };

@@ -1,3 +1,4 @@
+import { playWhenVisible } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const TONE = {
@@ -44,7 +45,10 @@ export default function StackedBar({
   const last = segments[segments.length - 1];
   return (
     <div className="relative h-6 w-full overflow-hidden rounded-sm">
-      <div className="flex h-full w-full animate-[bpimReveal_0.65s_ease-out_backwards] motion-reduce:animate-none">
+      <div
+        ref={playWhenVisible}
+        className="flex h-full w-full animate-[bpimReveal_0.65s_ease-out_backwards] motion-reduce:animate-none"
+      >
         {segments.map((s, i) => (
           <div
             key={i}

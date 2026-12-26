@@ -1,3 +1,4 @@
+import { playWhenVisible } from "@/lib/motion";
 import { rankSpan } from "@/utils/songs/rankSpan";
 import type { NextTarget } from "@/utils/songs/nextTarget";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -12,7 +13,7 @@ export interface RankReachProps {
 
 /**
  * 今のDJ RANKの超過分と理論値・次のランクまでの不足分、次の目標までの進み具合の棒。
- * 狭いところでは数字だけを 1 行に並べ、棒はその下に敷く
+ * 狭いところでは数字だけを 1 行に並べ、棒はその下に敷く。棒は画面に入ったときに左から伸びる
  */
 export default function RankReach({
   exScore,
@@ -42,7 +43,10 @@ export default function RankReach({
         className="order-last col-span-full h-1 min-w-0 overflow-hidden rounded-full bg-bpim-overlay sm:order-none sm:col-span-1"
       >
         <span
-          className="block h-full origin-left bg-bpim-primary"
+          // 続きを読み足す一覧でも伸びるところが見えるよう、画面に入ってから動かす
+          ref={playWhenVisible}
+          data-capture-no-anim="keep"
+          className="block h-full origin-left animate-[bpimBarInX_0.75s_var(--ease-boing)_backwards] bg-bpim-primary transition-transform duration-750 ease-boing motion-reduce:animate-none motion-reduce:transition-none"
           style={{ transform: `scaleX(${target.ratio})` }}
         />
       </span>

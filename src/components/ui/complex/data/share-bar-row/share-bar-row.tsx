@@ -1,5 +1,6 @@
 import type { ElementType } from "react";
 import { cn } from "@/lib/utils";
+import { playWhenVisible } from "@/lib/motion";
 import Box, { type BoxProps } from "@/components/ui/complex/layout/box/box";
 
 export type ShareBarRowProps<T extends ElementType = "button"> = Omit<
@@ -37,8 +38,9 @@ export default function ShareBarRow<T extends ElementType = "button">({
       </span>
       <span className="h-2 overflow-hidden rounded-full bg-bpim-overlay">
         <span
+          ref={playWhenVisible}
           className={cn(
-            "block h-full rounded-full",
+            "block h-full origin-left animate-[bpimBarInX_0.75s_var(--ease-boing)_backwards] rounded-full motion-reduce:animate-none",
             emphasis ? "bg-bpim-primary" : "bg-bpim-primary/20",
           )}
           style={{ width: `${percent}%` }}

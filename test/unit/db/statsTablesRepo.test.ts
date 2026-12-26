@@ -79,6 +79,14 @@ describe("statsSongTablesRepo.getSongRanking", () => {
 });
 
 describe("statsSongTablesRepo.getScoreHistory", () => {
+  it("ログ一覧のランプに使うclearStateを取得すること", async () => {
+    dbHolder.current = createDbSpy([]);
+    await statsSongTablesRepo.getScoreHistory("user-1", "33", [], []);
+    expect(callsFor(dbHolder.current.calls, "select")[0].args[0]).toContain(
+      "s.clearState",
+    );
+  });
+
   it("levels/difficultiesが空でない場合、絞り込みが追加されること", async () => {
     dbHolder.current = createDbSpy([]);
     await statsSongTablesRepo.getScoreHistory("user-1", "33", [12], ["ANOTHER"]);

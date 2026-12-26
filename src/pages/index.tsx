@@ -96,7 +96,7 @@ export default function DashboardPage() {
           description={t("login.subTitle")}
           ogImage={`${SITE_URL}${API_V2_PREFIX}/site/ogp-sample`}
         />
-        <PageLoader size="lg" />
+        <PageLoader />
       </>
     );
   }

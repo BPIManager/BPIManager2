@@ -1,9 +1,12 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render } from "@testing-library/react";
 import RankReach from "@/components/ui/complex/iidx/rank-reach/rank-reach";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 const text = (label: string, shortage: number, ratio: number) =>
   render(
@@ -25,5 +28,32 @@ describe("RankReach", () => {
 
   it("理論値に届いているときも、引き算の表記にならない", () => {
     expect(text("MAX", 0, 1)).toMatch(/MAX \+0$/);
+  });
+
+  it("棒は画面に入るまで動きを止めておき、入ったら伸ばす", () => {
+    let enter: (visible: boolean) => void = () => {};
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(cb: (entries: { isIntersecting: boolean }[]) => void) {
+          enter = (isIntersecting) => cb([{ isIntersecting }]);
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const { container } = render(
+      <RankReach
+        exScore={3175}
+        maxScore={3474}
+        target={{ label: "BPI70", shortage: 10, ratio: 0.4 }}
+      />,
+    );
+    const bar = container.querySelector<HTMLElement>("[data-capture-no-anim]")!;
+    expect(bar.style.transform).toBe("scaleX(0.4)");
+    enter(false);
+    expect(bar.style.animationPlayState).toBe("paused");
+    enter(true);
+    expect(bar.style.animationPlayState).toBe("");
   });
 });

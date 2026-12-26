@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import dayjs from "@/lib/dayjs";
+import BpiText from "@/components/ui/complex/iidx/bpi-text/bpi-text";
 import LampBar from "@/components/ui/complex/iidx/lamp-bar/lamp-bar";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -59,8 +60,8 @@ const TopSong = ({ score }: { score: TopScore }) => (
     <Text textStyle="body" tone="default" truncate flex={1}>
       {score.title}
     </Text>
-    <Text textStyle="bodyStrong" numeric tone="default">
-      {score.bpi.toFixed(1)}
+    <Text textStyle="bodyStrong" numeric>
+      <BpiText bpi={score.bpi} digits={1} />
     </Text>
   </Flex>
 );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useEffect, useState } from "react";
+import { useMemo } from "react";
 import { AAA_RATIO, MAX_MINUS_RATIO } from "@/constants/iidx/rankBorders";
 import {
   BarChart,
@@ -50,7 +50,6 @@ interface CustomBarProps {
   index?: number;
   payload?: ChartDataItem;
   c: ReturnType<typeof useChartColors>;
-  animate?: boolean;
 }
 
 interface CustomLabelProps {
@@ -97,7 +96,7 @@ const AxisTick = ({ x, y, payload, chartData, mutedColor }: AxisTickProps) => {
 };
 
 const CustomBarShape = (props: CustomBarProps) => {
-  const { x, y, index, payload, c, animate } = props;
+  const { x, y, index, payload, c } = props;
   if (!payload || x === undefined || y === undefined) return null;
 
   const isYou = payload.kind === "you";
@@ -109,15 +108,11 @@ const CustomBarShape = (props: CustomBarProps) => {
       fill={isYou ? c.warning : isTarget ? payload.color : c.primary}
       fillOpacity={isYou || isTarget ? 1 : 0.5}
       radius={[4, 4, 0, 0]}
-      style={
-        animate
-          ? {
-              transformBox: "fill-box",
-              transformOrigin: "bottom",
-              animation: `bpimBarIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) ${(index ?? 0) * 20}ms both`,
-            }
-          : undefined
-      }
+      style={{
+        transformBox: "fill-box",
+        transformOrigin: "bottom",
+        animation: `bpimBarIn 0.75s var(--ease-boing) ${(index ?? 0) * 30}ms backwards`,
+      }}
     />
   );
 };
@@ -243,18 +238,7 @@ export const BPIChart = ({
 }: BPIAnimatedChartProps) => {
   const c = useChartColors();
 
-  const [hasAnimated, setHasAnimated] = useState(false);
-  const animate = !hasAnimated;
-  useEffect(() => {
-    // 初回マウント時のみアニメーションさせ、以降の再描画では止める
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setHasAnimated(true);
-  }, []);
-
-  const barShape = useMemo(
-    () => <CustomBarShape c={c} animate={animate} />,
-    [c, animate],
-  );
+  const barShape = useMemo(() => <CustomBarShape c={c} />, [c]);
 
   const chartData = useMemo(() => {
     return [...data].sort((a, b) => {

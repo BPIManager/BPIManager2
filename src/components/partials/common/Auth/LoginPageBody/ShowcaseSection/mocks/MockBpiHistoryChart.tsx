@@ -1,3 +1,4 @@
+import { BOING_CHART } from "@/lib/motion";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import { useChartColors } from "@/hooks/common/useChartColors";
 import {
@@ -56,6 +57,7 @@ export const MockBpiHistoryChart = () => {
                 fill={c.primary}
                 opacity={0.2}
                 radius={[2, 2, 0, 0]}
+                {...BOING_CHART}
               />
               <Line
                 type="monotone"

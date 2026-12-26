@@ -1,3 +1,4 @@
+import { BOING_CHART } from "@/lib/motion";
 import {
   BarChart,
   Bar,
@@ -64,6 +65,7 @@ function ArenaRankChart({ data }: { data: { rank: string; count: number }[] }) {
                 name={t("siteInfo.arenaRank.registered")}
                 fill={c.primary}
                 radius={[0, 2, 2, 0]}
+                {...BOING_CHART}
               />
             </BarChart>
           </ResponsiveContainer>

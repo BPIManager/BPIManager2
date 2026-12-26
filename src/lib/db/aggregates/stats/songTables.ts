@@ -78,6 +78,7 @@ class StatsSongTablesRepository {
         "s.exScore",
         "s.lastPlayed",
         "s.batchId",
+        "s.clearState",
         "m.title",
         "m.notes",
         "m.difficulty",

@@ -135,6 +135,7 @@ const BarLogo = ({ size, className }: Required<BpimLogoProps>) => (
     {bars.map(({ h, you }, i) => (
       <rect
         key={i}
+        data-logo-bar
         x={startX + i * (BAR_W + BAR_GAP)}
         y={BAR_BOT - h}
         width={BAR_W}

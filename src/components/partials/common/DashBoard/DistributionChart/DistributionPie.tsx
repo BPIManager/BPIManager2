@@ -1,3 +1,4 @@
+import WhenVisible from "@/components/ui/complex/media/when-visible/when-visible";
 import {
   PieChart,
   Pie,
@@ -82,28 +83,32 @@ const DistributionPie = ({
     }));
   return (
     <Flex flex={1} direction="col" align="center" gap={1}>
-      <ResponsiveContainer width="100%" height={150}>
-        <PieChart>
-          <Pie
-            data={filtered}
-            dataKey="count"
-            nameKey="label"
-            cx="50%"
-            cy="50%"
-            innerRadius="40%"
-            outerRadius="100%"
-            paddingAngle={2}
-            startAngle={90}
-            endAngle={-270}
-          />
-          <RechartsTooltip
-            content={<PieTooltipContent total={total} getAction={getAction} />}
-            // 操作ボタンはクリックで押せるよう、ボタンがある場合はクリックで開く
-            trigger={getAction ? "click" : "hover"}
-            wrapperStyle={getAction ? { pointerEvents: "auto" } : undefined}
-          />
-        </PieChart>
-      </ResponsiveContainer>
+      <WhenVisible height={150}>
+        <ResponsiveContainer width="100%" height={150}>
+          <PieChart>
+            <Pie
+              data={filtered}
+              dataKey="count"
+              nameKey="label"
+              cx="50%"
+              cy="50%"
+              innerRadius="40%"
+              outerRadius="100%"
+              paddingAngle={2}
+              startAngle={90}
+              endAngle={-270}
+            />
+            <RechartsTooltip
+              content={
+                <PieTooltipContent total={total} getAction={getAction} />
+              }
+              // 操作ボタンはクリックで押せるよう、ボタンがある場合はクリックで開く
+              trigger={getAction ? "click" : "hover"}
+              wrapperStyle={getAction ? { pointerEvents: "auto" } : undefined}
+            />
+          </PieChart>
+        </ResponsiveContainer>
+      </WhenVisible>
       <Text textStyle="bodyStrong" style={{ color: labelColor }}>
         {label}
       </Text>

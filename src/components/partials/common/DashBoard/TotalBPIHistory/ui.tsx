@@ -1,3 +1,5 @@
+import { BOING_CHART } from "@/lib/motion";
+import WhenVisible from "@/components/ui/complex/media/when-visible/when-visible";
 import { useMemo, useState } from "react";
 import {
   ComposedChart,
@@ -399,129 +401,133 @@ const TotalBpiHistoryChart = ({
       )}
       {/* 見出しが折り返しても、グラフの高さは変えない */}
       <Box w="full" h={{ base: 65, lg: 75 }}>
-        <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart
-            data={chartData}
-            margin={{ top: 10, right: 10, left: -10, bottom: 0 }}
-          >
-            <CartesianGrid
-              strokeDasharray="3 3"
-              stroke={c.grid}
-              vertical={false}
-            />
-            <XAxis
-              dataKey="date"
-              ticks={ticks}
-              tickFormatter={formatDate}
-              stroke={c.muted}
-              fontSize={10}
-              tickLine={false}
-              axisLine={false}
-              minTickGap={20}
-            />
-            <YAxis
-              domain={["dataMin - 1", "dataMax + 1"]}
-              stroke={c.muted}
-              fontSize={10}
-              tickFormatter={(v) => v.toFixed(1)}
-              axisLine={false}
-              tickLine={false}
-              width={40}
-            />
-            <YAxis yAxisId="right" hide />
+        <WhenVisible>
+          <ResponsiveContainer width="100%" height="100%">
+            <ComposedChart
+              data={chartData}
+              margin={{ top: 10, right: 10, left: -10, bottom: 0 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke={c.grid}
+                vertical={false}
+              />
+              <XAxis
+                dataKey="date"
+                ticks={ticks}
+                tickFormatter={formatDate}
+                stroke={c.muted}
+                fontSize={10}
+                tickLine={false}
+                axisLine={false}
+                minTickGap={20}
+              />
+              <YAxis
+                domain={["dataMin - 1", "dataMax + 1"]}
+                stroke={c.muted}
+                fontSize={10}
+                tickFormatter={(v) => v.toFixed(1)}
+                axisLine={false}
+                tickLine={false}
+                width={40}
+              />
+              <YAxis yAxisId="right" hide />
 
-            <Tooltip
-              content={(props) => (
-                <HistoryTooltip
-                  active={props.active}
-                  payload={
-                    props.payload as
-                      ReadonlyArray<{ payload: ChartDataPoint }> | undefined
-                  }
-                  label={props.label}
-                  myName={effectiveMyName}
-                  rivalName={effectiveRivalName}
+              <Tooltip
+                content={(props) => (
+                  <HistoryTooltip
+                    active={props.active}
+                    payload={
+                      props.payload as
+                        | ReadonlyArray<{ payload: ChartDataPoint }>
+                        | undefined
+                    }
+                    label={props.label}
+                    myName={effectiveMyName}
+                    rivalName={effectiveRivalName}
+                  />
+                )}
+                cursor={{ stroke: c.grid }}
+              />
+
+              {!rivalData && (
+                <Bar
+                  yAxisId="right"
+                  dataKey="updateCount"
+                  barSize={4}
+                  shape={<UpdateBar primaryColor={c.primary} />}
+                  {...BOING_CHART}
                 />
               )}
-              cursor={{ stroke: c.grid }}
-            />
 
-            {!rivalData && (
-              <Bar
-                yAxisId="right"
-                dataKey="updateCount"
-                barSize={4}
-                shape={<UpdateBar primaryColor={c.primary} />}
-              />
-            )}
+              {!rivalData && first?.myBpi !== undefined && (
+                <ReferenceLine
+                  y={first.myBpi}
+                  stroke={c.primary}
+                  strokeDasharray="2 4"
+                />
+              )}
+              {!rivalData && first?.myBpi !== undefined && (
+                <Area
+                  type="monotone"
+                  dataKey="myBpi"
+                  baseValue={first.myBpi}
+                  stroke="none"
+                  fill={c.primary}
+                  fillOpacity={0.28}
+                  activeDot={false}
+                  connectNulls
+                  animationDuration={1000}
+                />
+              )}
 
-            {!rivalData && first?.myBpi !== undefined && (
-              <ReferenceLine
-                y={first.myBpi}
-                stroke={c.primary}
-                strokeDasharray="2 4"
-              />
-            )}
-            {!rivalData && first?.myBpi !== undefined && (
-              <Area
+              <Line
                 type="monotone"
                 dataKey="myBpi"
-                baseValue={first.myBpi}
-                stroke="none"
-                fill={c.primary}
-                fillOpacity={0.28}
-                activeDot={false}
+                stroke={c.primary}
+                strokeWidth={3}
+                dot={false}
+                activeDot={{
+                  r: 4,
+                  fill: c.surface,
+                  stroke: c.primary,
+                  strokeWidth: 2,
+                }}
                 connectNulls
                 animationDuration={1000}
               />
-            )}
 
-            <Line
-              type="monotone"
-              dataKey="myBpi"
-              stroke={c.primary}
-              strokeWidth={3}
-              dot={false}
-              activeDot={{
-                r: 4,
-                fill: c.surface,
-                stroke: c.primary,
-                strokeWidth: 2,
-              }}
-              connectNulls
-              animationDuration={1000}
-            />
+              {rivalData && (
+                <Line
+                  type="monotone"
+                  dataKey="rivalBpi"
+                  stroke={c.warning}
+                  strokeWidth={2}
+                  dot={false}
+                  strokeDasharray="5 5"
+                  connectNulls
+                  animationDuration={1200}
+                />
+              )}
 
-            {rivalData && (
-              <Line
-                type="monotone"
-                dataKey="rivalBpi"
-                stroke={c.warning}
-                strokeWidth={2}
-                dot={false}
-                strokeDasharray="5 5"
-                connectNulls
-                animationDuration={1200}
+              <Brush
+                dataKey="date"
+                height={20}
+                stroke={c.grid}
+                fill={c.surface}
+                startIndex={startIndex}
+                tickFormatter={() => ""}
+                onChange={({ startIndex: start, endIndex: end }) =>
+                  setPicked({
+                    data: chartData,
+                    start: start ?? startIndex,
+                    end: end ?? chartData.length - 1,
+                  })
+                }
               />
-            )}
-
-            <Brush
-              dataKey="date"
-              height={20}
-              stroke={c.grid}
-              fill={c.surface}
-              startIndex={startIndex}
-              tickFormatter={() => ""}
-              onChange={({ startIndex: start, endIndex: end }) =>
-                setPicked({
-                  data: chartData,
-                  start: start ?? startIndex,
-                  end: end ?? chartData.length - 1,
-                })
-              }
-            />
-          </ComposedChart>
-        </ResponsiveContainer>
+            </ComposedChart>
+          </ResponsiveContainer>
+        </WhenVisible>
       </Box>
 
       <RatchetHistoryDialog

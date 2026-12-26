@@ -1,3 +1,5 @@
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
+import { useTranslation } from "@/hooks/common/useTranslation";
 import { cn } from "@/lib/utils";
 
 const sizeMap = {
@@ -40,10 +42,12 @@ export function SectionLoader({
   );
 }
 
-export function PageLoader({ size = "xl" }: Pick<LoadingSpinnerProps, "size">) {
+/** ページ全体を読み込んでいる間の表示 */
+export function PageLoader() {
+  const { t } = useTranslation();
   return (
     <div className="flex h-[90vh] w-full items-center justify-center">
-      <LoadingSpinner size={size} className="text-bpim-text" />
+      <TileLoader label={t("common.loading")} />
     </div>
   );
 }

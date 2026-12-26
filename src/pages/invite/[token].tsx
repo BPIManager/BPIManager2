@@ -63,7 +63,7 @@ export default function InvitePage() {
 
   const content = () => {
     if (!router.isReady || isLoading) {
-      return <PageLoader size="lg" />;
+      return <PageLoader />;
     }
 
     if (lookupError) {
@@ -91,7 +91,7 @@ export default function InvitePage() {
     }
 
     if (!preview) {
-      return <PageLoader size="lg" />;
+      return <PageLoader />;
     }
 
     switch (preview.type) {

@@ -1,6 +1,6 @@
-import { useLayoutEffect, useRef } from "react";
+import { useCallback, useLayoutEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
-import { animateSpring } from "@/lib/motion";
+import { animateSpring, BOING_MS, boing, playWhenVisible } from "@/lib/motion";
 
 export interface GrowBarProps {
   /** 高さ（親の高さに対する割合。`"70%"` 等） */
@@ -25,24 +25,32 @@ export default function GrowBar({
 }: GrowBarProps) {
   const ref = useRef<HTMLDivElement>(null);
   const lastHeight = useRef<number | null>(null);
+  const attach = useCallback((el: HTMLDivElement | null) => {
+    ref.current = el;
+    return playWhenVisible(el);
+  }, []);
 
   useLayoutEffect(() => {
     const next = parseFloat(height);
     const from = lastHeight.current;
     lastHeight.current = next;
     if (from === null || from === next || !(next > 0)) return;
-    animateSpring(ref.current, [
-      { transform: `scaleY(${from / next})` },
-      { transform: "none" },
-    ]);
+    const frames = Array.from({ length: 33 }, (_, i) => {
+      const scale = from / next + (1 - from / next) * boing(i / 32);
+      return { transform: `scaleY(${scale})` };
+    });
+    animateSpring(ref.current, frames, {
+      duration: BOING_MS,
+      easing: "linear",
+    });
   }, [height]);
 
   return (
     <div
-      ref={ref}
+      ref={attach}
       data-capture-no-anim=""
       className={cn(
-        "w-full origin-bottom rounded-t-sm animate-[bpimBarIn_0.65s_var(--ease-spring)_backwards] motion-reduce:animate-none",
+        "w-full origin-bottom rounded-t-sm animate-[bpimBarIn_0.75s_var(--ease-boing)_backwards] motion-reduce:animate-none",
         faint && "opacity-45",
       )}
       style={{

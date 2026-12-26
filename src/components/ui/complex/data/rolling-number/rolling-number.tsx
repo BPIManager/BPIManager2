@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { playWhenVisible } from "@/lib/motion";
 
 const DIGITS = "0123456789";
 
@@ -9,7 +10,7 @@ export interface RollingNumberProps {
 }
 
 /**
- * 値が変わると桁ごとに回る数値。出たときは 0 から回る。
+ * 値が変わると桁ごとに回る数値。画面に入ったときに 0 から回る。
  * 動きを減らす設定では、すぐに新しい値になる。
  */
 export default function RollingNumber({
@@ -38,6 +39,7 @@ export default function RollingNumber({
           >
             <span className="invisible">{char}</span>
             <span
+              ref={playWhenVisible}
               data-capture-no-anim="keep"
               className="absolute inset-x-0 top-0 flex animate-[bpimRollIn_0.65s_var(--ease-spring)_backwards] flex-col items-center transition-transform duration-650 ease-spring motion-reduce:animate-none motion-reduce:transition-none"
               style={{

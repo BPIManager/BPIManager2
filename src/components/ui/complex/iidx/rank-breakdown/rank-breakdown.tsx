@@ -1,3 +1,4 @@
+import { playWhenVisible } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export interface RankBreakdownItem {
@@ -34,6 +35,7 @@ export default function RankBreakdown({
     <div className="flex w-full flex-col gap-2">
       <div
         aria-hidden
+        ref={playWhenVisible}
         className="flex h-6 w-full animate-[bpimReveal_0.65s_ease-out_backwards] gap-0.5 overflow-hidden rounded-sm motion-reduce:animate-none"
       >
         {painted.map((item, i) => (

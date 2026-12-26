@@ -1,3 +1,4 @@
+import { playWhenVisible } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
@@ -51,6 +52,7 @@ export default function VersusBar({ win, draw, lose }: VersusBarProps) {
       </div>
       <div
         aria-hidden
+        ref={playWhenVisible}
         className="flex h-2 w-full animate-[bpimReveal_0.65s_ease-out_backwards] gap-0.5 overflow-hidden rounded-full motion-reduce:animate-none"
       >
         {items.map(

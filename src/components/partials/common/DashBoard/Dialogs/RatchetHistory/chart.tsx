@@ -1,3 +1,4 @@
+import { BOING_CHART } from "@/lib/motion";
 import {
   Area,
   Bar,
@@ -135,6 +136,7 @@ export const RatchetChart = ({
                 dataKey={metric === "skill" ? "skillDelta" : "rawDelta"}
               />
             }
+            {...BOING_CHART}
           />
           {metric === "bpi" && (
             <Area

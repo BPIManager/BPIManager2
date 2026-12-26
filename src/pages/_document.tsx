@@ -60,6 +60,9 @@ export default function Document() {
   return (
     <Html lang="ja" suppressHydrationWarning>
       <Head>
+        <noscript>
+          <style>{"[data-splash-root]{display:none}"}</style>
+        </noscript>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

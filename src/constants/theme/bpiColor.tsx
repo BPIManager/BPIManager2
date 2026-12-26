@@ -44,12 +44,27 @@ const readableTextColor = (bgHex: string): string => {
   return whiteContrast >= blackContrast ? "white" : "#1a202c";
 };
 
+const toRgb = (hex: string) =>
+  [0, 2, 4].map((i) => parseInt(hex.slice(1 + i, 3 + i), 16));
+
+const toHex = (rgb: number[]) =>
+  `#${rgb.map((c) => Math.round(c).toString(16).padStart(2, "0")).join("")}`;
+
+/** 段の色の間を BPI に応じて混ぜる。100 以上と負の値は混ぜない */
+const gradientColor = (bpi: number) => {
+  if (bpi >= 100) return "#ff00ff";
+  if (!(bpi >= 0)) return "#718096";
+  const i = BPI_STEP_COLORS.findIndex(([threshold]) => bpi >= threshold);
+  const [low, lowColor] = BPI_STEP_COLORS[i];
+  const [high, highColor] = BPI_STEP_COLORS[i - 1];
+  const ratio = (bpi - low) / (high - low);
+  const to = toRgb(highColor);
+  return toHex(
+    toRgb(lowColor).map((c, channel) => c + (to[channel] - c) * ratio),
+  );
+};
+
 export const getBpiColorStyle = (bpi: number) => {
-  const bg =
-    bpi >= 100
-      ? "#ff00ff"
-      : bpi < 0
-        ? "#718096"
-        : (BPI_STEP_COLORS.find(([threshold]) => bpi >= threshold)?.[1] ?? "#63B3ED");
+  const bg = gradientColor(bpi);
   return { bg, color: readableTextColor(bg) };
 };

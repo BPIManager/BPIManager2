@@ -1,3 +1,4 @@
+import WhenVisible from "@/components/ui/complex/media/when-visible/when-visible";
 import { useMemo, useState } from "react";
 import {
   ComposedChart,
@@ -286,149 +287,151 @@ const BpiBoxStatsChart = ({
         </Flex>
 
         <Box flex={1} w="full" minH={0}>
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart
-              data={chartData}
-              margin={{ top: 10, right: -10, left: -10, bottom: 0 }}
-            >
-              <CartesianGrid
-                strokeDasharray="3 3"
-                stroke={c.grid}
-                vertical={false}
-              />
-              <XAxis
-                dataKey="date"
-                ticks={ticks}
-                tickFormatter={(v) => v.split("-").slice(1).join("/")}
-                stroke={c.muted}
-                fontSize={10}
-                tickLine={false}
-                axisLine={false}
-              />
-
-              <YAxis
-                yAxisId="left"
-                domain={["auto", "auto"]}
-                stroke={c.muted}
-                fontSize={10}
-                tickFormatter={(v) => v.toFixed(0)}
-                axisLine={false}
-                tickLine={false}
-                width={35}
-              />
-
-              <YAxis
-                yAxisId="right"
-                orientation="right"
-                domain={[0, 100]}
-                stroke={c.warning}
-                fontSize={9}
-                tickFormatter={(v) => `${v}%`}
-                axisLine={false}
-                tickLine={false}
-                hide={!efficiencyVisible}
-                width={40}
-              />
-
-              <Tooltip
-                content={<BpiBoxTooltip />}
-                cursor={{ stroke: c.grid }}
-              />
-
-              {efficiencyVisible && (
-                <Line
-                  yAxisId="right"
-                  type="monotone"
-                  dataKey="efficiency"
-                  stroke={c.warning}
-                  strokeWidth={1.5}
+          <WhenVisible>
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart
+                data={chartData}
+                margin={{ top: 10, right: -10, left: -10, bottom: 0 }}
+              >
+                <CartesianGrid
                   strokeDasharray="3 3"
-                  dot={{ r: 2, fill: c.warning }}
-                  connectNulls
-                  animationDuration={1000}
+                  stroke={c.grid}
+                  vertical={false}
                 />
-              )}
-
-              {visible.band && (
-                <Area
-                  yAxisId="left"
-                  type="monotone"
-                  dataKey="totalBpiBandBase"
-                  fill="transparent"
-                  stroke="none"
-                  stackId="band"
-                  connectNulls
-                  isAnimationActive={false}
-                />
-              )}
-              {visible.band && (
-                <Area
-                  yAxisId="left"
-                  type="monotone"
-                  dataKey="totalBpiBandHeight"
-                  fill={c.primary}
-                  fillOpacity={0.28}
-                  stroke="none"
-                  stackId="band"
-                  connectNulls
-                />
-              )}
-
-              {visible.minMax && (
-                <Line
-                  yAxisId="left"
-                  type="monotone"
-                  dataKey="max"
+                <XAxis
+                  dataKey="date"
+                  ticks={ticks}
+                  tickFormatter={(v) => v.split("-").slice(1).join("/")}
                   stroke={c.muted}
-                  strokeWidth={1.5}
-                  strokeDasharray="5 5"
-                  dot={false}
-                  connectNulls
+                  fontSize={10}
+                  tickLine={false}
+                  axisLine={false}
                 />
-              )}
-              {visible.minMax && (
-                <Line
+
+                <YAxis
                   yAxisId="left"
-                  type="monotone"
-                  dataKey="min"
+                  domain={["auto", "auto"]}
                   stroke={c.muted}
-                  strokeWidth={1.5}
-                  strokeDasharray="5 5"
-                  dot={false}
-                  connectNulls
+                  fontSize={10}
+                  tickFormatter={(v) => v.toFixed(0)}
+                  axisLine={false}
+                  tickLine={false}
+                  width={35}
                 />
-              )}
 
-              {visible.median && (
-                <Line
-                  yAxisId="left"
-                  type="monotone"
-                  dataKey="totalBpi"
-                  stroke={c.primary}
-                  strokeWidth={3}
-                  dot={false}
-                  activeDot={{ r: 4, strokeWidth: 0 }}
-                  connectNulls
+                <YAxis
+                  yAxisId="right"
+                  orientation="right"
+                  domain={[0, 100]}
+                  stroke={c.warning}
+                  fontSize={9}
+                  tickFormatter={(v) => `${v}%`}
+                  axisLine={false}
+                  tickLine={false}
+                  hide={!efficiencyVisible}
+                  width={40}
                 />
-              )}
 
-              <Brush
-                dataKey="date"
-                height={20}
-                stroke={c.grid}
-                fill={c.surface}
-                startIndex={startIndex}
-                tickFormatter={() => ""}
-                onChange={({ startIndex: start, endIndex: end }) =>
-                  setPicked({
-                    data: chartData,
-                    start: start ?? startIndex,
-                    end: end ?? chartData.length - 1,
-                  })
-                }
-              />
-            </ComposedChart>
-          </ResponsiveContainer>
+                <Tooltip
+                  content={<BpiBoxTooltip />}
+                  cursor={{ stroke: c.grid }}
+                />
+
+                {efficiencyVisible && (
+                  <Line
+                    yAxisId="right"
+                    type="monotone"
+                    dataKey="efficiency"
+                    stroke={c.warning}
+                    strokeWidth={1.5}
+                    strokeDasharray="3 3"
+                    dot={{ r: 2, fill: c.warning }}
+                    connectNulls
+                    animationDuration={1000}
+                  />
+                )}
+
+                {visible.band && (
+                  <Area
+                    yAxisId="left"
+                    type="monotone"
+                    dataKey="totalBpiBandBase"
+                    fill="transparent"
+                    stroke="none"
+                    stackId="band"
+                    connectNulls
+                    isAnimationActive={false}
+                  />
+                )}
+                {visible.band && (
+                  <Area
+                    yAxisId="left"
+                    type="monotone"
+                    dataKey="totalBpiBandHeight"
+                    fill={c.primary}
+                    fillOpacity={0.28}
+                    stroke="none"
+                    stackId="band"
+                    connectNulls
+                  />
+                )}
+
+                {visible.minMax && (
+                  <Line
+                    yAxisId="left"
+                    type="monotone"
+                    dataKey="max"
+                    stroke={c.muted}
+                    strokeWidth={1.5}
+                    strokeDasharray="5 5"
+                    dot={false}
+                    connectNulls
+                  />
+                )}
+                {visible.minMax && (
+                  <Line
+                    yAxisId="left"
+                    type="monotone"
+                    dataKey="min"
+                    stroke={c.muted}
+                    strokeWidth={1.5}
+                    strokeDasharray="5 5"
+                    dot={false}
+                    connectNulls
+                  />
+                )}
+
+                {visible.median && (
+                  <Line
+                    yAxisId="left"
+                    type="monotone"
+                    dataKey="totalBpi"
+                    stroke={c.primary}
+                    strokeWidth={3}
+                    dot={false}
+                    activeDot={{ r: 4, strokeWidth: 0 }}
+                    connectNulls
+                  />
+                )}
+
+                <Brush
+                  dataKey="date"
+                  height={20}
+                  stroke={c.grid}
+                  fill={c.surface}
+                  startIndex={startIndex}
+                  tickFormatter={() => ""}
+                  onChange={({ startIndex: start, endIndex: end }) =>
+                    setPicked({
+                      data: chartData,
+                      start: start ?? startIndex,
+                      end: end ?? chartData.length - 1,
+                    })
+                  }
+                />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </WhenVisible>
         </Box>
       </DashCard>
     </Flex>

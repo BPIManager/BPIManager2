@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { playWhenVisible } from "@/lib/motion";
 
 export interface ReachBarProps {
   /** 長さ（0〜100 の %） */
@@ -28,9 +29,10 @@ export default function ReachBar({
   };
   return (
     <div
+      ref={playWhenVisible}
       data-capture-no-anim=""
       className={cn(
-        "origin-left animate-[bpimBarInX_0.5s_ease-out_both] motion-reduce:animate-none",
+        "origin-left animate-[bpimBarInX_0.75s_var(--ease-boing)_both] motion-reduce:animate-none",
         size === "lg" ? "h-4 rounded-sm" : "h-3 rounded-sm",
         faint && "opacity-45",
       )}
