@@ -9,6 +9,7 @@ const DEFAULTS = {
   shape: "wide",
   showRadar: true,
   showName: true,
+  topPeriod: "month",
   target: "summary",
 };
 const load = async () => {

@@ -1,12 +1,15 @@
 import type { ShareCardLabels, ShareCardSong } from "@/types/share/card";
 import { rankSpan } from "@/utils/songs/rankSpan";
 
-const cssVar = (name: string): string =>
-  getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-
-/** 今のテーマの色 */
-export function readPalette() {
-  const color = (name: string) => `hsl(${cssVar(`--bpim-${name}`)})`;
+/**
+ * テーマの色
+ *
+ * @param scope - 色を読む要素。省略すると今のテーマ
+ */
+export function readPalette(scope: Element = document.documentElement) {
+  const style = getComputedStyle(scope);
+  const color = (name: string) =>
+    `hsl(${style.getPropertyValue(`--bpim-${name}`).trim()})`;
   return {
     bg: color("bg"),
     surface: color("surface"),
@@ -48,6 +51,22 @@ export const signed = (value: number, digits = 0): string =>
 /** 画面の本文と同じ書体 */
 export const fontFamily = (): string =>
   getComputedStyle(document.body).fontFamily || "sans-serif";
+
+const FONT_TIMEOUT_MS = 2500;
+
+/** 使う文字のフォントを読み込む。遅いときは待たずに手元のフォントで描く */
+export async function loadFonts(text: string): Promise<void> {
+  const family = fontFamily();
+  const load = Promise.all(
+    [600, 700, 800].map((w) =>
+      document.fonts.load(`${w} 40px ${family}`, text),
+    ),
+  ).catch(() => []);
+  await Promise.race([
+    load,
+    new Promise((resolve) => setTimeout(resolve, FONT_TIMEOUT_MS)),
+  ]);
+}
 
 export interface TextOptions {
   color: string;

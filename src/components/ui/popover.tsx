@@ -18,8 +18,13 @@ function PopoverContent({
   className,
   align = "center",
   sideOffset = 4,
+  arrow = false,
+  children,
   ...props
-}: React.ComponentProps<typeof PopoverPrimitive.Content>) {
+}: React.ComponentProps<typeof PopoverPrimitive.Content> & {
+  /** 開いた元を指す矢印を付ける */
+  arrow?: boolean;
+}) {
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
@@ -38,7 +43,16 @@ function PopoverContent({
           className,
         )}
         {...props}
-      />
+      >
+        {children}
+        {arrow && (
+          <PopoverPrimitive.Arrow
+            width={16}
+            height={8}
+            className="fill-bpim-surface-2"
+          />
+        )}
+      </PopoverPrimitive.Content>
     </PopoverPrimitive.Portal>
   );
 }

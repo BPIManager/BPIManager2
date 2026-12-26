@@ -36,7 +36,13 @@ const TowerImportSuccessModal = ({ result, onClose }: Props) => {
       actions={
         <>
           <Box asChild w="full" textStyle="strong" tone="default">
-            <Button size="lg" onClick={() => router.push("/")}>
+            <Button
+              size="lg"
+              onClick={() => {
+                onClose();
+                void router.push("/");
+              }}
+            >
               {t("import.towerSuccess.backToDashboard")}
             </Button>
           </Box>

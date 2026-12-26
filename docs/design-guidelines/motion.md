@@ -21,5 +21,5 @@
 - サイトを開いた最初の1回は `SplashScreen`（もやの背景とタイル）。開いたあと、ヘッダーのロゴを左のバーから立ち上げる。動きを減らす設定では出さない
 - グラフは画面に入ってから動かす。CSS の動きは `playWhenVisible` を ref に渡し、recharts は `WhenVisible` で包む
 - 使う部品: 主役の数値は `RollingNumber`、選択中の背景は `SegmentedControl`（自動で滑る）、棒は `GrowBar`、一覧の行の棒は `RankReach`（`playWhenVisible` で、画面に入ってから伸びる）、カードの登場は `RiseIn`
-- 塗った面の地で動かすのは `BpiTrail`（総合BPIの推移）だけ。左から一度描いたあとは最後の点だけが脈打つ。飾りだけの動きは足さない
+- 塗った面の地で動かすのは `BpiTrail`・`LiveTrail`（総合BPIの推移）だけ。左から一度描いたあとは最後の点だけが脈打つ。飾りだけの動きは足さない
 - 画像に写す要素（`useShareResult`）の中で transform を使って値を見せる部品には `data-capture-no-anim="keep"` を付け、写す間は動きだけを止める

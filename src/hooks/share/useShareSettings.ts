@@ -9,12 +9,14 @@ const DEFAULTS: ShareSettings = {
   shape: "wide",
   showRadar: true,
   showName: true,
+  topPeriod: "month",
   target: "summary",
 };
 const CHOICES = {
   tab: ["day", "song", "screen"],
   order: ["top", "growth"],
   shape: ["wide", "tall", "long"],
+  topPeriod: ["version", "month", "week"],
   target: ["summary", "ranking", "list"],
 } as const;
 
@@ -44,6 +46,7 @@ const read = (): ShareSettings => {
     shape: choice(raw?.shape, CHOICES.shape, DEFAULTS.shape),
     showRadar: flag("showRadar"),
     showName: flag("showName"),
+    topPeriod: choice(raw?.topPeriod, CHOICES.topPeriod, DEFAULTS.topPeriod),
     target: choice(raw?.target, CHOICES.target, DEFAULTS.target),
   };
 };
@@ -63,6 +66,6 @@ export const setShareSettings = (patch: Partial<ShareSettings>) => {
   listeners.forEach((l) => l());
 };
 
-/** 更新ログをシェアするときの選択。localStorage に保存し、次に開いたときも同じ選択から始める */
+/** シェアするときの選択。localStorage に保存し、次に開いたときも同じ選択から始める */
 export const useShareSettings = (): ShareSettings =>
   useSyncExternalStore(subscribe, getSnapshot, () => DEFAULTS);

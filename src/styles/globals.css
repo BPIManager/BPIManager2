@@ -58,6 +58,14 @@
     --bpim-hue-goal: 330 58% 46%;
     --bpim-hue-arena: 22 80% 39%;
   }
+  /* 総合BPIの面で、テーマの色から離した色の明るさの差（bpi-hero-color） */
+  :root,
+  [data-theme^="dark-"] {
+    --bpi-hero-lift: 0.06;
+  }
+  [data-theme^="light-"] {
+    --bpi-hero-lift: -0.07;
+  }
   :root,
   [data-theme="dark-blue"] {
     --bpim-bg: 222 47% 4%;
@@ -646,6 +654,26 @@
   --bpim-surface-2: var(--bpim-bg) / 0.12;
   --bpim-overlay: var(--bpim-bg) / 0.16;
   color: hsl(var(--bpim-bg));
+}
+
+/* 総合BPIの面の色 --bpi-hero。☆12 はテーマの色、☆11 はその補色、両方は色相の中間。
+   色相を回すと明るさの見え方が変わるので、文字が読めるよう明るさも少し動かす */
+@utility bpi-hero-color {
+  --bpi-hero: hsl(var(--bpim-primary));
+  @supports (color: oklch(from red l c h)) {
+    &[data-tone="complement"] {
+      --bpi-hero: oklch(
+        from hsl(var(--bpim-primary)) calc(l + var(--bpi-hero-lift)) c
+          calc(h + 180)
+      );
+    }
+    &[data-tone="between"] {
+      --bpi-hero: oklch(
+        from hsl(var(--bpim-primary)) calc(l + var(--bpi-hero-lift)) c
+          calc(h - 90)
+      );
+    }
+  }
 }
 
 /* カードの中だけ、主色をそのカードの種類の色に差し替える */

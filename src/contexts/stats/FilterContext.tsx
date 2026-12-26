@@ -13,6 +13,8 @@ interface FilterContextType {
   compareVersion: string;
   toggleLevel: (val: string) => void;
   toggleDiff: (val: string) => void;
+  /** レベルをまとめて入れ替える */
+  setLevels: (val: readonly BPI_CALCABLE_LEVELS[]) => void;
   setVersion: (val: string) => void;
   setCompareVersion: (val: string) => void;
 }
@@ -45,6 +47,7 @@ export const FilterProvider = ({ children }: { children: ReactNode }) => {
     toggleLevel: (val: string) => toggle(val as BPI_CALCABLE_LEVELS, setLevels),
     toggleDiff: (val: string) =>
       toggle(val as BPI_CALCABLE_DIFFICULTIES, setDiffs),
+    setLevels: (val: readonly BPI_CALCABLE_LEVELS[]) => setLevels([...val]),
     setVersion,
     setCompareVersion,
     }),
@@ -54,6 +57,17 @@ export const FilterProvider = ({ children }: { children: ReactNode }) => {
   return (
     <FilterContext.Provider value={value}>{children}</FilterContext.Provider>
   );
+};
+
+/**
+ * hold の間、中の部品に見せる絞り込みを今のまま止める。画面の外のカードが、絞り込みを変えるたびに取り直すのを防ぐ
+ */
+export const FilterHold = ({ hold, children }: { hold: boolean; children: ReactNode }) => {
+  const live = useStatsFilter();
+  const [shown, setShown] = useState(live);
+  if (!hold && shown !== live) setShown(live);
+
+  return <FilterContext.Provider value={hold ? shown : live}>{children}</FilterContext.Provider>;
 };
 
 export const useStatsFilter = () => {

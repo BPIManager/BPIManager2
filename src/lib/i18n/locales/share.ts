@@ -245,6 +245,78 @@ export const shareTranslations = {
     "zh-TW": "單曲BPI",
     ko: "곡별 BPI",
   },
+  "share.totalBpi.title": {
+    ja: "総合BPIをシェア",
+    en: "Share total BPI",
+    "zh-TW": "分享綜合BPI",
+    ko: "종합BPI 공유",
+  },
+  "share.theme": {
+    ja: "画像の色",
+    en: "Image color",
+    "zh-TW": "圖片顏色",
+    ko: "이미지 색상",
+  },
+  "share.privateLink": {
+    ja: "プロフィールが非公開のため、閲覧を許可した人以外はリンク先を開けません。",
+    en: "Your profile is private, so only people you have approved can open the link.",
+    "zh-TW": "你的個人檔案為非公開，只有獲得你核准的人才能開啟連結。",
+    ko: "프로필이 비공개이므로 열람을 허용한 사람만 링크를 열 수 있습니다.",
+  },
+  "share.text": {
+    ja: "投稿文",
+    en: "Post text",
+    "zh-TW": "貼文內容",
+    ko: "게시글",
+  },
+  "share.top.label": {
+    ja: "載せる曲の期間",
+    en: "Songs from",
+    "zh-TW": "收錄曲目的期間",
+    ko: "표시할 곡의 기간",
+  },
+  "share.top.version": {
+    ja: "今作のTOP3",
+    en: "Top 3: version",
+    "zh-TW": "本作TOP3",
+    ko: "이번 작품 TOP3",
+  },
+  "share.top.month": {
+    ja: "今月のTOP3",
+    en: "Top 3: month",
+    "zh-TW": "本月TOP3",
+    ko: "이번 달 TOP3",
+  },
+  "share.top.week": {
+    ja: "今週のTOP3",
+    en: "Top 3: week",
+    "zh-TW": "本週TOP3",
+    ko: "이번 주 TOP3",
+  },
+  "share.top.empty": {
+    ja: "更新なし",
+    en: "No updates",
+    "zh-TW": "沒有更新",
+    ko: "업데이트 없음",
+  },
+  "share.versus.version": {
+    ja: "前作最終比",
+    en: "vs. last ver. ",
+    "zh-TW": "與前作最終相比",
+    ko: "전작 최종 대비 ",
+  },
+  "share.versus.month": {
+    ja: "先月比",
+    en: "vs. last month ",
+    "zh-TW": "與上月相比",
+    ko: "지난달 대비 ",
+  },
+  "share.versus.week": {
+    ja: "先週比",
+    en: "vs. last week ",
+    "zh-TW": "與上週相比",
+    ko: "지난주 대비 ",
+  },
   // Tweet text parts
   "share.tweet.header": {
     ja: "BPIM2に新しいスコアを記録しました!",

@@ -1,63 +1,15 @@
 import type { WidgetId } from "@/types/dashboard/layout";
-import { P, M, S, MiniPreview, ACTIVITY_GRID, ACT_OPACITY } from "./shared";
+import { P, M, MiniPreview, ACTIVITY_GRID, ACT_OPACITY } from "./shared";
 import Box from "@/components/ui/complex/layout/box/box";
 
 export const basicPreviews: Pick<
   Record<WidgetId, React.ReactNode>,
-  | "currentBpi"
   | "activity"
   | "rankDistribution"
   | "bpiDistribution"
   | "versionCountDistribution"
   | "bpmBpiDistribution"
 > = {
-  currentBpi: (
-    <MiniPreview>
-      <Box asChild w="full" h="full">
-        <svg viewBox="0 0 56 36">
-          <text
-            x="28"
-            y="15"
-            textAnchor="middle"
-            fontSize="12"
-            fontWeight="700"
-            fill={P}
-          >
-            84.52
-          </text>
-          <text x="28" y="22" textAnchor="middle" fontSize="4" fill={M}>
-            総合BPI
-          </text>
-          <rect
-            x="5"
-            y="27"
-            width="46"
-            height="3"
-            rx="1.5"
-            fill={P}
-            fillOpacity={0.15}
-          />
-          <rect
-            x="5"
-            y="27"
-            width="32"
-            height="3"
-            rx="1.5"
-            fill={P}
-            fillOpacity={0.65}
-          />
-          <path
-            d="M46,20 L49,16 L52,20"
-            fill="none"
-            stroke={S}
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </Box>
-    </MiniPreview>
-  ),
   activity: (
     <MiniPreview>
       <Box asChild w="full" h="full">

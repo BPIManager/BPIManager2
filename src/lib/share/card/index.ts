@@ -4,7 +4,7 @@ import type {
   ShareCardKind,
   ShareCardShape,
 } from "@/types/share/card";
-import { fontFamily, readPalette } from "./_shared";
+import { loadFonts, readPalette } from "./_shared";
 import { drawDayCard, longCardHeight } from "./day";
 import { drawSongCard } from "./song";
 
@@ -17,28 +17,15 @@ const SHARE_CARD_SIZE: Record<
   tall: { width: 1080, height: 1350 },
 };
 
-const FONT_TIMEOUT_MS = 2500;
-
-/** 使う文字のフォントを読み込む。遅いときは待たずに手元のフォントで描く */
-async function loadFonts(input: ShareCardInput): Promise<void> {
-  const text = [
+/** カードに出る文字をすべてつなげたもの */
+const textOf = (input: ShareCardInput): string =>
+  [
     "BPIM2 CLEAR HARD EASY ASSIST FAILED FULLCOMBO NOTES CHORD PEAK CHARGE SCRATCH SOFLAN ABCDEFMX 0123456789+-.%…",
     input.period,
     input.userName ?? "",
     ...Object.values(input.labels),
     ...input.songs.map((s) => s.title + s.chart),
   ].join("");
-  const family = fontFamily();
-  const load = Promise.all(
-    [600, 700, 800].map((w) =>
-      document.fonts.load(`${w} 40px ${family}`, text),
-    ),
-  ).catch(() => []);
-  await Promise.race([
-    load,
-    new Promise((resolve) => setTimeout(resolve, FONT_TIMEOUT_MS)),
-  ]);
-}
 
 /**
  * 更新ログのシェアカードを、今のテーマの色で PNG にする。
@@ -49,7 +36,7 @@ export async function renderShareCard(
   kind: ShareCardKind,
   shape: ShareCardShape,
 ): Promise<Blob | null> {
-  await loadFonts(input);
+  await loadFonts(textOf(input));
   const canvas = document.createElement("canvas");
   // 1 曲のカードに long は無いので、縦長で描く
   const songShape = shape === "long" ? "tall" : shape;

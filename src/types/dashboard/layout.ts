@@ -1,7 +1,7 @@
 import type { TranslationKey } from "@/lib/i18n/translations";
 
+/** 並べ替えられるカード。総合BPIは常に一番上なので入れない */
 export const ALL_WIDGET_IDS = [
-  "currentBpi",
   "activity",
   "rankDistribution",
   "bpiDistribution",
@@ -27,11 +27,6 @@ export const WIDGET_META: Record<
     defaultSection: "main" | "sidebar";
   }
 > = {
-  currentBpi: {
-    label: "widget.currentBpi",
-    defaultWidth: "half",
-    defaultSection: "main",
-  },
   activity: {
     label: "widget.activity",
     defaultWidth: "half",

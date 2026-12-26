@@ -177,3 +177,7 @@ export const ConfirmBeforeClose: Story = {
     );
   },
 };
+/** 下に払って閉じられることを、つまみで示す（狭い画面だけ） */
+export const Grabber: Story = {
+  args: { grabber: true },
+};

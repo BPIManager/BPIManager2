@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect } from "react";
 import {
   DashboardLayoutConfig,
   DEFAULT_LAYOUT_CONFIG,
+  WIDGET_META,
 } from "@/types/dashboard/layout";
 
 const STORAGE_KEY = "bpim2_dashboard_layout_v2";
@@ -12,8 +13,13 @@ function loadConfig(): DashboardLayoutConfig {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_LAYOUT_CONFIG;
-    const parsed = JSON.parse(raw) as DashboardLayoutConfig;
-    if (parsed.version !== 2) return DEFAULT_LAYOUT_CONFIG;
+    const saved = JSON.parse(raw) as DashboardLayoutConfig;
+    if (saved.version !== 2) return DEFAULT_LAYOUT_CONFIG;
+    // 今は無いカードが保存されていることがある
+    const parsed = {
+      ...saved,
+      widgets: saved.widgets.filter((w) => w.id in WIDGET_META),
+    };
     // 新ウィジェットが保存済みconfigに存在しない場合はデフォルト設定で末尾に追加
     const existingIds = new Set(parsed.widgets.map((w) => w.id));
     const defaults = DEFAULT_LAYOUT_CONFIG.widgets;
