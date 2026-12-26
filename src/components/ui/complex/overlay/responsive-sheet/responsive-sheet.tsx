@@ -14,6 +14,7 @@ import {
   Drawer,
   DrawerContent,
   DrawerDescription,
+  DrawerHandle,
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
@@ -55,6 +56,8 @@ export interface ResponsiveSheetProps {
   padded?: boolean;
   /** 本文の地をページと同じ色にする（カードを並べるとき） */
   sunken?: boolean;
+  /** スマホで、つまみと閉じるボタンを出す（引いて開く面のように、閉じ方も手で示すとき） */
+  grabber?: boolean;
   children: ReactNode;
 }
 
@@ -93,6 +96,7 @@ export default function ResponsiveSheet({
   gap = 4,
   padded = true,
   sunken = false,
+  grabber = false,
   children,
 }: ResponsiveSheetProps) {
   const isDesktop = useIsDesktop();
@@ -100,7 +104,8 @@ export default function ResponsiveSheet({
   const Title = isDesktop ? DialogTitle : DrawerTitle;
   const Description = isDesktop ? DialogDescription : DrawerDescription;
   // Drawer は閉じるボタンを持たないので、確認してから閉じる面にだけ自前で出す
-  const showOwnClose = !isDesktop && !!onRequestClose && dismissible;
+  const showOwnClose =
+    !isDesktop && dismissible && (!!onRequestClose || grabber);
 
   const handleOpenChange = (next: boolean) => {
     if (!next && onRequestClose) onRequestClose();
@@ -153,7 +158,7 @@ export default function ResponsiveSheet({
           <Button
             variant="ghost"
             size="icon-sm"
-            onClick={onRequestClose}
+            onClick={() => handleOpenChange(false)}
             aria-label="閉じる"
           >
             <XIcon />
@@ -215,9 +220,13 @@ export default function ResponsiveSheet({
       {trigger && <DrawerTrigger asChild>{trigger}</DrawerTrigger>}
       <DrawerContent
         tall={tall}
-        className={cn(stacked && "z-1012")}
+        className={cn(
+          stacked && "z-1012",
+          grabber && "data-[vaul-drawer-direction=bottom]:rounded-t-3xl",
+        )}
         overlayClassName={stacked ? "z-1010" : undefined}
       >
+        {grabber && <DrawerHandle />}
         {header}
         {body}
         {foot}

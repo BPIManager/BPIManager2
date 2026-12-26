@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, render } from "@testing-library/react";
-import ScoreImportView from "@/components/partials/features/Import/ScoreView";
+import ScoreImportView from "@/components/partials/common/Import/ScoreView";
 import { detectCsvType } from "@/utils/csv/detect";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 

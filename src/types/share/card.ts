@@ -1,4 +1,5 @@
 import type { RadarGrowthCategoryEntry } from "@/types/logs/radarGrowth";
+import type { TopPeriod } from "@/types/share/totalBpi";
 
 /** シェアカードに描く 1 曲 */
 export interface ShareCardSong {
@@ -35,6 +36,8 @@ export interface ShareSettings {
   shape: ShareCardShape;
   showRadar: boolean;
   showName: boolean;
+  /** 総合BPIの画像に載せる曲の期間 */
+  topPeriod: TopPeriod;
   target: ScreenTarget;
 }
 

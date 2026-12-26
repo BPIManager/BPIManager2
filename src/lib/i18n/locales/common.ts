@@ -5,12 +5,6 @@ export const commonTranslations = {
     "zh-TW": "取消",
     ko: "취소",
   },
-  "common.openCalendar": {
-    ja: "カレンダーを開く",
-    en: "Open calendar",
-    "zh-TW": "開啟日曆",
-    ko: "달력 열기",
-  },
   "common.moreActions": {
     ja: "その他の操作",
     en: "More actions",

@@ -5,12 +5,6 @@ export const pagesTranslations = {
     "zh-TW": "儀表板",
     ko: "대시보드",
   },
-  "page.dashboard.desc": {
-    ja: "おかえりなさい！成長の軌跡を確認しましょう。",
-    en: "Welcome back! Let's see how far you've come.",
-    "zh-TW": "歡迎回來！來看看您的成長軌跡吧。",
-    ko: "어서오세요! 지금까지의 성장을 확인해봐요.",
-  },
   "page.dashboard.editLayout": {
     ja: "レイアウトを変更",
     en: "Edit Layout",

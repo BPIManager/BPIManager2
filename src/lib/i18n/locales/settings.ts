@@ -1159,12 +1159,6 @@ export const settingsTranslations = {
     ko: "기본값으로 초기화",
   },
 
-  "widget.currentBpi": {
-    ja: "現在のBPI",
-    en: "Current BPI",
-    "zh-TW": "目前BPI",
-    ko: "현재 BPI",
-  },
   "widget.activity": {
     ja: "アクティビティ",
     en: "Activity",

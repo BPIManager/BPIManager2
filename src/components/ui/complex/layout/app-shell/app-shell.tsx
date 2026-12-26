@@ -47,7 +47,10 @@ export default function AppShell({
       <div className="flex flex-1 flex-col overflow-hidden">
         {header}
         {/* relative が無いと、中の sr-only がこの領域の外へ伸びてページ自体もスクロールする */}
-        <div className="relative flex-1 overflow-y-auto outline-none">
+        <div
+          data-slot="app-scroll"
+          className="relative flex-1 overflow-y-auto outline-none"
+        >
           <div className="mx-auto w-full max-w-full">{children}</div>
         </div>
       </div>

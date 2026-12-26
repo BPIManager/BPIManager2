@@ -17,7 +17,7 @@ function buildConfig(): DashboardLayoutConfig {
     version: 2,
     mainCols: 2,
     widgets: [
-      { id: "currentBpi", visible: true, section: "main", width: "half" },
+      { id: "rankDistribution", visible: true, section: "main", width: "half" },
       { id: "activity", visible: true, section: "main", width: "half" },
       { id: "radar", visible: true, section: "sidebar", width: "full" },
     ],
@@ -39,7 +39,7 @@ describe("useDashboardLayoutEditor", () => {
 
     expect(result.current.draft).toEqual(config);
     expect(result.current.mainWidgets.map((w) => w.id)).toEqual([
-      "currentBpi",
+      "rankDistribution",
       "activity",
     ]);
     expect(result.current.sidebarWidgets.map((w) => w.id)).toEqual(["radar"]);
@@ -50,10 +50,10 @@ describe("useDashboardLayoutEditor", () => {
   it("toggleVisibleで対象ウィジェットのvisibleのみ反転すること", () => {
     const { result } = setup();
 
-    act(() => result.current.toggleVisible("currentBpi"));
+    act(() => result.current.toggleVisible("rankDistribution"));
 
     const target = result.current.draft.widgets.find(
-      (w) => w.id === "currentBpi",
+      (w) => w.id === "rankDistribution",
     );
     const other = result.current.draft.widgets.find(
       (w) => w.id === "activity",
@@ -65,14 +65,14 @@ describe("useDashboardLayoutEditor", () => {
   it("toggleWidthでfull/halfが反転すること", () => {
     const { result } = setup();
 
-    act(() => result.current.toggleWidth("currentBpi"));
+    act(() => result.current.toggleWidth("rankDistribution"));
     expect(
-      result.current.draft.widgets.find((w) => w.id === "currentBpi")?.width,
+      result.current.draft.widgets.find((w) => w.id === "rankDistribution")?.width,
     ).toBe("full");
 
-    act(() => result.current.toggleWidth("currentBpi"));
+    act(() => result.current.toggleWidth("rankDistribution"));
     expect(
-      result.current.draft.widgets.find((w) => w.id === "currentBpi")?.width,
+      result.current.draft.widgets.find((w) => w.id === "rankDistribution")?.width,
     ).toBe("half");
   });
 
@@ -87,7 +87,7 @@ describe("useDashboardLayoutEditor", () => {
   it("handleSaveでonSaveにdraftを渡しonCloseも呼ばれること", () => {
     const { result, onSave, onClose } = setup();
 
-    act(() => result.current.toggleVisible("currentBpi"));
+    act(() => result.current.toggleVisible("rankDistribution"));
     const draftBeforeSave = result.current.draft;
     act(() => result.current.handleSave());
 
@@ -106,7 +106,7 @@ describe("useDashboardLayoutEditor", () => {
   it("handleOpenChange(true)で変更中のdraftが元のconfigに巻き戻ること", () => {
     const { result, config } = setup();
 
-    act(() => result.current.toggleVisible("currentBpi"));
+    act(() => result.current.toggleVisible("rankDistribution"));
     expect(result.current.draft).not.toEqual(config);
 
     act(() => result.current.handleOpenChange(true));
@@ -158,7 +158,7 @@ describe("useDashboardLayoutEditor", () => {
     act(() =>
       result.current.handleDragOver({
         active: { id: "radar" },
-        over: { id: "currentBpi" },
+        over: { id: "rankDistribution" },
       } as unknown as DragOverEvent),
     );
 
@@ -189,14 +189,14 @@ describe("useDashboardLayoutEditor", () => {
 
     act(() =>
       result.current.handleDragEnd({
-        active: { id: "currentBpi" },
+        active: { id: "rankDistribution" },
         over: { id: "activity" },
       } as unknown as DragEndEvent),
     );
 
     expect(result.current.mainWidgets.map((w) => w.id)).toEqual([
       "activity",
-      "currentBpi",
+      "rankDistribution",
     ]);
     expect(result.current.activeId).toBeNull();
     expect(result.current.dragOverSection).toBeNull();
@@ -207,7 +207,7 @@ describe("useDashboardLayoutEditor", () => {
 
     act(() =>
       result.current.handleDragEnd({
-        active: { id: "currentBpi" },
+        active: { id: "rankDistribution" },
         over: null,
       } as unknown as DragEndEvent),
     );
@@ -215,7 +215,7 @@ describe("useDashboardLayoutEditor", () => {
     expect(result.current.activeId).toBeNull();
     expect(result.current.dragOverSection).toBeNull();
     expect(result.current.mainWidgets.map((w) => w.id)).toEqual([
-      "currentBpi",
+      "rankDistribution",
       "activity",
     ]);
   });
