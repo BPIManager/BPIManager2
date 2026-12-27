@@ -6,8 +6,8 @@ const KEY = "bpim2-share-settings";
 const DEFAULTS = {
   tab: "day",
   order: "top",
-  shape: "wide",
-  showRadar: true,
+  shape: "long",
+  showRadar: false,
   showName: true,
   topPeriod: "month",
   target: "summary",
@@ -24,9 +24,9 @@ describe("useShareSettings", () => {
     const { useShareSettings, setShareSettings } = await load();
     const { result } = renderHook(() => useShareSettings());
     expect(result.current).toEqual(DEFAULTS);
-    act(() => setShareSettings({ showRadar: false }));
-    act(() => setShareSettings({ shape: "long" }));
-    const expected = { ...DEFAULTS, showRadar: false, shape: "long" };
+    act(() => setShareSettings({ showRadar: true }));
+    act(() => setShareSettings({ shape: "wide" }));
+    const expected = { ...DEFAULTS, showRadar: true, shape: "wide" };
     expect(result.current).toEqual(expected);
 
     const again = await load();
