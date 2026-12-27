@@ -2,6 +2,7 @@ import {
   PageContainer,
   PageHeader,
 } from "@/components/ui/complex/layout/page-header/page-header";
+import { Meta } from "@/components/partials/common/PageChrome/Head";
 import dayjs from "@/lib/dayjs";
 import LogsDetailContent from "./content";
 import type { LogsDetailViewProps } from "@/types/logs/detail";
@@ -49,6 +50,14 @@ const LogsDetailView = (props: LogsDetailViewProps) => {
 
   return (
     <Flex direction="col" w="full" minH="screen">
+      <Meta
+        title={
+          props.type === "batch"
+            ? `${t("page.batchLog.titlePrefix")}${props.batchId}`
+            : pageTitle
+        }
+        noIndex
+      />
       <PageHeader title={pageTitle} description={pageDescription} />
 
       <PageContainer>

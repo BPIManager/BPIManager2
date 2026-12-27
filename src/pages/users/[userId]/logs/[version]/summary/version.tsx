@@ -1,6 +1,7 @@
 import LogsSummaryPageShell from "@/components/partials/shell/LogsSummaryPageShell";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import UserProfileLayout from "@/components/partials/common/Profile/Layout/layout";
+import { Meta } from "@/components/partials/common/PageChrome/Head";
 import ProfileMeta from "@/components/partials/common/Profile/Meta";
 import {
   PageHeader,
@@ -17,6 +18,10 @@ export default function VersionSummaryPage() {
     <LogsSummaryPageShell
       ownProfile={({ userId, version }) => (
         <DashboardLayout>
+          <Meta
+            title={`${getVersionNameFromNumber(version)}${t("page.versionSummary.titleSuffix")}`}
+            noIndex
+          />
           <PageHeader
             title={`${getVersionNameFromNumber(version)}${t("page.versionSummary.titleSuffix")}`}
             description={t("page.versionSummary.desc")}
