@@ -1,14 +1,4 @@
-# ユーザーページは検索エンジンに巡回させない
 User-agent: *
-Disallow: /users/
-Disallow: /user/
+Allow: /
 
-# 共有リンクのカード表示に必要な取得は許可する
-User-agent: Twitterbot
-User-agent: facebookexternalhit
-User-agent: Discordbot
-User-agent: Slackbot
-User-agent: Slackbot-LinkExpanding
-User-agent: LinkedInBot
-User-agent: TelegramBot
-Disallow:
+Sitemap: https://bpi2.poyashi.me/data/sitemaps/users.xml

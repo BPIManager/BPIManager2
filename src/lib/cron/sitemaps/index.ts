@@ -6,7 +6,7 @@ const OUTPUT_DIR = path.join(process.cwd(), "public/data/sitemaps");
 const BASE_URL = process.env.BASEURL + "users";
 
 /**
- * 全ユーザープロフィールの XML サイトマップを public/data/sitemaps/users.xml へ書き出す。
+ * 公開ユーザーのプロフィールの XML サイトマップを public/data/sitemaps/users.xml へ書き出す。
  * エラーは握りつぶさず throw し、cron 実行ラッパー（runCronJob）に委ねる。
  *
  * @throws ファイル書き出しや DB アクセスに失敗した場合
@@ -14,7 +14,7 @@ const BASE_URL = process.env.BASEURL + "users";
 export async function generateUserSitemap() {
   console.log("Starting sitemap generation for users...");
 
-  const users = await usersRepo.getAllUserIds();
+  const users = await usersRepo.getPublicUserIds();
   console.log(`Found ${users.length} users.`);
 
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
