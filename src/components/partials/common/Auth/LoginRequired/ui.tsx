@@ -1,5 +1,5 @@
 import RoleWatermark from "@/components/ui/complex/user/role-watermark/role-watermark";
-import LoginPageBody from "@/components/partials/common/Auth/LoginPageBody";
+import Link from "next/link";
 import { LockIcon } from "lucide-react";
 import { LoginButtons } from "@/components/partials/common/Auth/Buttons";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -7,97 +7,92 @@ import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
+import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
-export const LoginRequiredCard = ({
+type LoginRequiredCardProps = {
+  className?: string;
+  /** ダイアログの中に出す。外側の枠が幅を決めるので、カードは広がるだけにする */
+  isModal?: boolean;
+  variant?: "loginRequired" | "addAccount";
+  /** サインイン成功時に呼び出す */
+  onSuccess?: () => void;
+};
+
+const TEXT = {
+  loginRequired: {
+    title: "auth.loginRequiredTitle",
+    desc: "auth.loginRequiredModal",
+  },
+  addAccount: { title: "auth.addAccountTitle", desc: "auth.addAccountDesc" },
+} as const;
+
+const LoginCard = ({
   className,
   isModal,
   variant = "loginRequired",
   onSuccess,
-}: {
-  className?: string;
-  isModal?: boolean;
-  variant?: "loginRequired" | "addAccount";
-  /** サインイン成功時に呼び出す（isModalのときのみ意味を持つ） */
-  onSuccess?: () => void;
-}) => {
+}: LoginRequiredCardProps) => {
   const { t } = useTranslation();
-  if (isModal) {
-    const titleKey =
-      variant === "addAccount"
-        ? "auth.addAccountTitle"
-        : "auth.loginRequiredTitle";
-    const descKey =
-      variant === "addAccount"
-        ? "auth.addAccountDesc"
-        : "auth.loginRequiredModal";
-    return (
-      <Surface
-        display="flex"
-        variant="sunken"
-        padding="xl"
-        position="relative"
-        direction="col"
-        align="center"
-        overflow="hidden"
-        textAlign="center"
-        className={className}
-      >
-        <RoleWatermark icon={LockIcon} color="text-bpim-subtle" size="tilted" />
-
-        <Flex position="relative" z={10} direction="col" align="center" gap={6}>
-          <Surface
-            display="flex"
-            variant="accent"
-            shape="pill"
-            h={16}
-            w={16}
-            align="center"
-            justify="center"
-            tone="primary"
-          >
-            <LockIcon size={32} />
-          </Surface>
-
-          <Flex direction="col" gap={1}>
-            <Text as="h3" textStyle="title" tone="default">
-              {t(titleKey)}
-            </Text>
-            <Text as="p" maxW={70} textStyle="lead" tone="muted">
-              {t(descKey)}
-            </Text>
-          </Flex>
-
-          <Box w="full" minW={70}>
-            <LoginButtons onSuccess={onSuccess} />
-          </Box>
-        </Flex>
-      </Surface>
-    );
-  }
+  const text = TEXT[variant];
   return (
     <Surface
       display="flex"
-      variant="floating"
+      variant="sunken"
       padding="xl"
+      position="relative"
       direction="col"
-      gap={4}
+      align="center"
+      overflow="hidden"
+      textAlign="center"
       className={className}
     >
-      <Surface
-        display="flex"
-        variant="accent"
-        padding="lg"
-        align="start"
-        gap={3}
-        tone="primary"
-      >
-        <Box as={LockIcon} mt={0.5} h={4} w={4} shrink={0} />
-        <Text textStyle="heading">{t("auth.loginRequired")}</Text>
-      </Surface>
-      <LoginPageBody />
+      <RoleWatermark icon={LockIcon} color="text-bpim-subtle" size="tilted" />
+
+      <Flex position="relative" z={10} direction="col" align="center" gap={6}>
+        <Surface
+          display="flex"
+          variant="accent"
+          shape="pill"
+          h={16}
+          w={16}
+          align="center"
+          justify="center"
+          tone="primary"
+        >
+          <LockIcon size={32} />
+        </Surface>
+
+        <Flex direction="col" gap={1}>
+          <Text as="h3" textStyle="title" tone="default">
+            {t(text.title)}
+          </Text>
+          <Text as="p" maxW={70} textStyle="lead" tone="muted">
+            {t(text.desc)}
+          </Text>
+        </Flex>
+
+        <Box w="full" minW={70}>
+          <LoginButtons onSuccess={onSuccess} />
+        </Box>
+
+        {!isModal && (
+          <TextLink asChild>
+            <Link href="/">{t("login.toFeatures")}</Link>
+          </TextLink>
+        )}
+      </Flex>
     </Surface>
   );
 };
+
+export const LoginRequiredCard = (props: LoginRequiredCardProps) =>
+  props.isModal ? (
+    <LoginCard {...props} />
+  ) : (
+    <Box mx="auto" w="full" maxW="md">
+      <LoginCard {...props} />
+    </Box>
+  );
 
 export const LoginRequiredBox = () => {
   return (

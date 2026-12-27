@@ -1,10 +1,6 @@
+/** 見出しの「|」は改行してよい位置、改行文字は必ず改行する位置 */
 export const loginPageTranslations = {
-  "login.title": {
-    ja: "BPIM2",
-    en: "BPIM2",
-    "zh-TW": "BPIM2",
-    ko: "BPIM2",
-  },
+  "login.title": { ja: "BPIM2", en: "BPIM2", "zh-TW": "BPIM2", ko: "BPIM2" },
   "login.subTitle": {
     ja: "beatmania IIDX プレイヤーのためのスコア管理ツール",
     en: "Score management tool for beatmania IIDX players",
@@ -17,529 +13,818 @@ export const loginPageTranslations = {
     "zh-TW": "使用 Google 帳戶登入",
     ko: "Google로 로그인",
   },
-  "login.or": {
-    ja: "または",
-    en: "OR",
-    "zh-TW": "或",
-    ko: "또는",
-  },
-  "login.policyNote": {
-    ja: "続行することで、利用規約・プライバシーポリシー・データポリシーに同意したものとみなされます。",
-    en: "By continuing, you agree to our Terms of Service, Privacy Policy, and Data Policy.",
-    "zh-TW": "繼續進行即表示您同意本站的 使用條款、隱私權政策 及 資料政策。",
-    ko: "계속 진행함으로써 이용약관·개인정보 처리방침·데이터 정책에 동의한 것으로 간주됩니다.",
-  },
-  "login.policyLinkText": {
-    ja: "利用規約・プライバシーポリシー・データポリシー",
-    en: "Terms of Service, Privacy Policy, and Data Policy",
-    "zh-TW": "使用條款、隱私權政策 及 資料政策",
-    ko: "이용약관·개인정보 처리방침·데이터 정책",
+  "login.toFeatures": {
+    ja: "BPIM2でできること",
+    en: "What BPIM2 can do",
+    "zh-TW": "BPIM2 的功能介紹",
+    ko: "BPIM2로 할 수 있는 것",
   },
 
-  // BPI Explain Section
-  "login.bpi.visualize": {
-    ja: "Visualize your skills with BPI",
-    en: "",
-    "zh-TW": "Visualize your skills with BPI",
-    ko: "Visualize your skills with BPI",
+  // ページ内の移動
+  "login.nav.label": {
+    ja: "ページ内の移動",
+    en: "On this page",
+    "zh-TW": "頁面內導覽",
+    ko: "페이지 내 이동",
   },
-  "login.bpi.title": {
-    ja: "BPIで実力を可視化する",
-    en: "Visualize Your Skills with BPI",
-    "zh-TW": "使用 BPI 可視化您的實力",
-    ko: "BPI로 실력을 시각화하기",
+  "login.nav.menu": { ja: "目次", en: "Contents", "zh-TW": "目錄", ko: "목차" },
+  "login.nav.top": { ja: "トップ", en: "Top", "zh-TW": "頂部", ko: "맨 위" },
+  "login.nav.dashboard": {
+    ja: "ダッシュボード",
+    en: "Dashboard",
+    "zh-TW": "儀表板",
+    ko: "대시보드",
   },
-  "login.bpi.milestone.kaiden": {
-    ja: "皆伝平均(約3000位)",
-    en: "Kaiden Avg (~Top 3000)",
-    "zh-TW": "皆傳平均 (約3000名)",
-    ko: "개전 평균 (약 3000위)",
+  "login.nav.tendency": {
+    ja: "得意と苦手",
+    en: "Strengths",
+    "zh-TW": "擅長與不擅長",
+    ko: "강점과 약점",
   },
-  "login.bpi.milestone.top50": {
-    ja: "約50位",
-    en: "~Top 50",
-    "zh-TW": "約50名",
-    ko: "약 50위",
-  },
-  "login.bpi.milestone.wr": {
-    ja: "歴代全一",
-    en: "All-Time WR",
-    "zh-TW": "歷史全一",
-    ko: "역대 전일",
-  },
-  "login.bpi.landmark.kaiden": {
-    ja: "皆伝平均",
-    en: "Kaiden Avg",
-    "zh-TW": "皆傳平均",
-    ko: "개전 평균",
-  },
-  "login.bpi.desc.title": {
-    ja: "AA (SPA) を例に",
-    en: "Example: AA (SPA)",
-    "zh-TW": "以 AA (SPA) 為例",
-    ko: "AA (SPA)를 예시로",
-  },
-  "login.bpi.desc.sub": {
-    ja: "BPI と必要 EX スコアの関係（係数 1.0）",
-    en: "BPI vs. Required EX Score (Coefficient 1.0)",
-    "zh-TW": "BPI 与所需 EX 分數的關係（係數 1.0）",
-    ko: "BPI와 요구 EX 점수의 관계 (계수 1.0)",
-  },
-  "login.bpi.chart.kaiden": {
-    ja: "皆伝平均 3240",
-    en: "Kaiden Avg: 3240",
-    "zh-TW": "皆傳平均 3240",
-    ko: "개전 평균 3240",
-  },
-  "login.bpi.chart.wr": {
-    ja: "全一 3660",
-    en: "WR: 3660",
-    "zh-TW": "全一 3660",
-    ko: "전일 3660",
-  },
-  "login.bpi.diff.low": {
-    ja: "BPI 0→10",
-    en: "BPI 0→10",
-    "zh-TW": "BPI 0→10",
-    ko: "BPI 0→10",
-  },
-  "login.bpi.diff.high": {
-    ja: "BPI 90→100",
-    en: "BPI 90→100",
-    "zh-TW": "BPI 90→100",
-    ko: "BPI 90→100",
-  },
-  "login.bpi.exponential": {
-    ja: "高BPIほど指数関数的に希少",
-    en: "Higher BPI is exponentially rarer",
-    "zh-TW": "高 BPI 愈呈指數級稀有",
-    ko: "고 BPI일수록 기하급수적으로 희소함",
-  },
-  "login.bpi.explain.p1": {
-    ja: "BPIとは、 beatmania IIDX の腕前を統計的に数値化するための指標です。 BPI 0 = 皆伝平均・BPI 100 = 歴代全一 となるよう設計されており、自分が上位プレイヤー層の中でどの水準にいるかが数値として一目で可視化されます。",
-    en: "BPI (Beat Power Indicator) is a statistical metric to quantify your skill in beatmania IIDX. Designed where BPI 0 is the Kaiden average and BPI 100 is the all-time world record, it lets you see at a glance where you stand among top-tier players.",
-    "zh-TW":
-      "BPI 是將 beatmania IIDX 的實力進行統計化數字顯示的指標。設計為 BPI 0 = 皆傳平均、BPI 100 = 歷史全一，能讓您一目瞭然地確認自己在高階玩家群中所處的水準。",
-    ko: "BPI란 beatmania IIDX의 실력을 통계적으로 수치화하기 위한 지표입니다. BPI 0 = 개전 평균, BPI 100 = 역대 전일이 되도록 설계되어 있어, 자신이 상위 유저층 중에서 어느 정도의 수준에 위치하는지 수치로 한눈에 확인할 수 있습니다.",
-  },
-  "login.bpi.explain.p2": {
-    ja: "EXスコアと BPI の関係は非線形です。高 BPI 帯ではBPIを1上げるために必要なスコア増分は小さくなりますが、理論値付近を要求されるため、実際の難易度は指数関数的に増加します。",
-    en: "The relationship between EX score and BPI is non-linear. In high BPI ranges, the score increment needed to increase BPI by 1 becomes smaller, but because it demands near-theoretical maximums, the actual difficulty rises exponentially.",
-    "zh-TW":
-      "EX 分數與 BPI 的關係是非線性的。在高 BPI 區間中，每提升 1 BPI 所需的分數增量雖然變小，但由於被要求接近理論值，實際難易度呈指數級增加。",
-    ko: "EX 점수와 BPI의 관계는 비선형입니다. 고 BPI 구간에서는 BPI를 1 올리기 위해 필요한 점수 증가 폭은 작아지지만, 이론값에 가까운 점수를 요구하기 때문에 실제 난이도는 기하급수적으로 증가합니다.",
-  },
-
-  // Showcase Section 1: Growth
-  "login.showcase.growth.tag": {
-    ja: "TRACK YOUR GROWTH",
-    en: "TRACK YOUR GROWTH",
-    "zh-TW": "TRACK YOUR GROWTH",
-    ko: "TRACK YOUR GROWTH",
-  },
-  "login.showcase.growth.title": {
-    ja: "成長の軌跡を辿る",
-    en: "Track Your Growth",
-    "zh-TW": "追蹤成長的軌跡",
-    ko: "성장의 궤적을 따라가다",
-  },
-  "login.showcase.growth.chartTitle": {
-    ja: "総合BPI推移",
-    en: "Total BPI History",
-    "zh-TW": "總合 BPI 推移",
-    ko: "종합 BPI 추이",
-  },
-  "login.showcase.growth.cardTitle": {
-    ja: "総合BPI（☆12のみ）",
-    en: "Total BPI (★12 Only)",
-    "zh-TW": "總合 BPI（僅 限☆12）",
-    ko: "종합 BPI (☆12 한정)",
-  },
-  "login.showcase.growth.rankLabel": {
-    ja: "推定順位",
-    en: "Est. Rank",
-    "zh-TW": "推定排名",
-    ko: "추정 순위",
-  },
-  "login.showcase.growth.rankUnit": {
-    ja: "位",
-    en: "",
-    "zh-TW": "名",
-    ko: "위",
-  },
-  "login.showcase.growth.desc1": {
-    ja: "BPIM2では☆11・☆12全楽曲のスコア更新及び、☆12に基づく総合BPIが記録されます。いつ・どれだけ成長したか、過去に遡って振り返ることも可能です。",
-    en: "BPIM2 tracks your score updates for all ★11 and ★12 songs, alongside your overall Total BPI based on ★12 charts. Look back anytime to see exactly when and how much you've improved.",
-    "zh-TW":
-      "BPIM2 可記錄所有 ☆11、☆12 樂曲的成績更新，以及基於 ☆12 計算的總合 BPI。您可以隨時追溯過去，回顧自己何時以及成長了多少。",
-    ko: "BPIM2에서는 ☆11·☆12 모든 악곡의 점수 업데이트 및 ☆12 기반의 종합 BPI가 기록됩니다. 언제 얼마나 성장했는지 과거로 거슬러 올라가 확인하는 것도 가능합니다.",
-  },
-  "login.showcase.growth.desc2": {
-    ja: "また、総合BPIに基づき、今自分が全プレイヤーの中でどの水準にいるか、推定順位を確認することもできます。",
-    en: "You can also check your estimated global rank to see exactly where you stand among all registered players based on your Total BPI.",
-    "zh-TW":
-      "此外，還能根據總合 BPI，確認目前自己在全體玩家當中所處的推定排名水準。",
-    ko: "또한 종합 BPI를 기반으로 현재 자신이 전체 플레이어 중에서 어느 정도의 수준에 있는지 추정 순위를 확인할 수도 있습니다.",
-  },
-
-  // Showcase Section 2: Weakness
-  "login.showcase.weakness.tag": {
-    ja: "ANALYZE YOUR WEAKNESS",
-    en: "ANALYZE YOUR WEAKNESS",
-    "zh-TW": "ANALYZE YOUR WEAKNESS",
-    ko: "ANALYZE YOUR WEAKNESS",
-  },
-  "login.showcase.weakness.title": {
-    ja: "自分の得意分野を分析する",
-    en: "Analyze Your Weaknesses",
-    "zh-TW": "分析自己的擅長領域",
-    ko: "자신의 특기 분야를 분석하다",
-  },
-  "login.showcase.weakness.radarTitle": {
-    ja: "BPIレーダー",
-    en: "BPI Radar",
-    "zh-TW": "BPI 雷達圖",
-    ko: "BPI 레이더",
-  },
-  "login.showcase.weakness.me": {
-    ja: "自分",
-    en: "You",
-    "zh-TW": "自己",
-    ko: "나",
-  },
-  "login.showcase.weakness.rival": {
-    ja: "ライバル",
-    en: "Rival",
-    "zh-TW": "對手",
-    ko: "라이벌",
-  },
-  "login.showcase.weakness.bpmTitle": {
-    ja: "BPM帯域別BPI",
-    en: "BPI by BPM Range",
-    "zh-TW": "各 BPM 區間 BPI",
-    ko: "BPM 대역별 BPI",
-  },
-  "login.showcase.weakness.desc1": {
-    ja: "NOTES・CHORD・PEAK・CHARGE・SCRATCH・SOFLANの6属性それぞれのBPIをレーダーチャートで可視化。自分の得意・苦手な譜面傾向が明らかになります。",
-    en: "Visualize your metrics across 6 chart attributes: NOTES, CHORD, PEAK, CHARGE, SCRATCH, and SOFLAN. Uncover your true strengths and specific chart type tendencies instantly.",
-    "zh-TW":
-      "透過雷達圖將 NOTES、CHORD、PEAK、CHARGE、SCRATCH、SOFLAN 六種屬性的 BPI 可視化，明確展現您所擅長與不擅長的譜面傾向。",
-    ko: "NOTES·CHORD·PEAK·CHARGE·SCRATCH·SOFLAN의 6가지 속성 각각의 BPI를 레이더 차트로 시각화. 자신의 특기·약점인 채보 성향이 명확해집니다.",
-  },
-  "login.showcase.weakness.desc2": {
-    ja: "BPM帯域別のBPI分布も確認可能。高速・中速・低速・ソフランなど、ピンポイントで強化すべき領域がわかります。",
-    en: "BPI ranges grouped by BPM help you pinpoint exactly where to practice—whether it's high-speed, mid-tempo, low-speed, or complex speed changes (Soflan).",
-    "zh-TW":
-      "同時還能確認各 BPM 區間的 BPI 分布。不論是高速、中速、低速或變速（Soflan），都能精準掌握需要補強的領域。",
-    ko: "BPM 대역별 BPI 분포도 확인 가능. 고속·중속·저속·소프란 등 정밀하게 강화해야 할 영역을 알 수 있습니다.",
-  },
-  "login.showcase.weakness.desc3": {
-    ja: "フォロー中のライバルと得意分野のチャートを重ねて、強み・弱みを比較することもできます。",
-    en: "Overlay your radar charts with followed rivals to compare your strengths and weaknesses side-by-side.",
-    "zh-TW":
-      "您也可以將擅長領域的圖表與追蹤中的對手進行重疊對比，比較彼此的優勢與劣勢。",
-    ko: "팔로우 중인 라이벌과 특기 분야 차트를 겹쳐보며 강점과 약점을 비교할 수도 있습니다.",
-  },
-
-  // Showcase Section 3: Distribution
-  "login.showcase.dist.tag": {
-    ja: "SCORE DISTRIBUTION",
-    en: "SCORE DISTRIBUTION",
-    "zh-TW": "SCORE DISTRIBUTION",
-    ko: "SCORE DISTRIBUTION",
-  },
-  "login.showcase.dist.title": {
-    ja: "スコア / BPI分布",
-    en: "Score & BPI Distribution",
-    "zh-TW": "分數 / BPI 分布",
-    ko: "점수 / BPI 분포",
-  },
-  "login.showcase.dist.chartTitle": {
-    ja: "BPI分布",
-    en: "BPI Distribution",
-    "zh-TW": "BPI 分布",
-    ko: "BPI 분포",
-  },
-  "login.showcase.dist.calendarTitle": {
-    ja: "最近の更新",
-    en: "Recent Updates",
-    "zh-TW": "最近更新",
-    ko: "최근 업데이트",
-  },
-  "login.showcase.dist.desc1": {
-    ja: "BPIやDJランクの分布を分かりやすく視覚化します。「BPI 20〜30 の曲が最も多い」「0以下がまだ残っている」など、現在の実力分布が直感的にわかります。",
-    en: "Clearly visualizes your BPI and DJ Rank spread. Get an intuitive grasp of your current skill distribution—instantly see where most of your songs lie or if you still have charts below BPI 0.",
-    "zh-TW":
-      "清晰視覺化您的 BPI 與 DJ 階級分布。能直觀掌握目前的身手分布，例如「BPI 20~30 的歌曲最多」、「還有低於 0 的曲目殘留」等。",
-    ko: "BPI나 DJ 랭크의 분포를 알기 쉽게 시각화합니다. 'BPI 20~30인 곡이 가장 많다', '0 이하가 아직 남아있다' 등 현재의 실력 분포를 직관적으로 알 수 있습니다.",
-  },
-  "login.showcase.dist.desc2": {
-    ja: "プレーの活動カレンダーも記録され、日別の記録を振り返ることができます。",
-    en: "An integrated play activity calendar records your history, allowing you to easily review your daily active grinds.",
-    "zh-TW": "同時還會記錄遊玩活動日曆，讓您方便地回顧每日的遊玩紀錄。",
-    ko: "플레이 활동 캘린더도 기록되어 일별 기록을 되돌아볼 수 있습니다.",
-  },
-
-  // Showcase Section 4: Rivals
-  "login.showcase.rivals.tag": {
-    ja: "RIVAL TRACKING",
-    en: "RIVAL TRACKING",
-    "zh-TW": "RIVAL TRACKING",
-    ko: "RIVAL TRACKING",
-  },
-  "login.showcase.rivals.title": {
-    ja: "コーナーで差をつけろ",
-    en: "Outpace the Competition",
-    "zh-TW": "在關鍵之處拉開差距",
-    ko: "라이벌과 격차를 벌려라",
-  },
-  "login.showcase.rivals.chartTitle": {
+  "login.nav.rivals": {
     ja: "ライバル比較",
-    en: "Rival Comparison",
+    en: "Rivals",
     "zh-TW": "對手比較",
     ko: "라이벌 비교",
   },
-  "login.showcase.rivals.compareUnit": {
-    ja: "曲比較",
-    en: "songs compared",
-    "zh-TW": "首樂曲比較",
-    ko: "곡 비교",
-  },
-  "login.showcase.rivals.desc1": {
-    ja: "実力が近いプレイヤーを見つけて、無制限にフォローすることができます。",
-    en: "Find players with a similar skill profile and follow them with absolutely no restrictions.",
-    "zh-TW": "尋找實力相近的玩家，並且可以無限制地進行追蹤。",
-    ko: "실력이 비슷한 플레이어를 찾아 무제한으로 팔로우할 수 있습니다.",
-  },
-  "login.showcase.rivals.desc2": {
-    ja: "フォローしたライバルから日々のスコア更新の通知を受け取って切磋琢磨できるほか、 スコアの比較や、追いつき・引き離しも一目で把握できます。",
-    en: "Stay motivated by receiving updates on their daily score grinds. Track chart stand-offs and see exactly where you are catching up or pulling ahead at a glance.",
-    "zh-TW":
-      "除了能接收所追蹤對手的每日成績更新通知以互相激勵外，還能一目瞭然地掌握分數對比、追分或拉開差距的現況。",
-    ko: "팔로우한 라이벌로부터 매일의 점수 업데이트 알림을 받아 서로 자극을 받을 수 있을 뿐만 아니라, 점수 비교 및 역전·격차 벌리기도 한눈에 파악할 수 있습니다.",
-  },
-
-  // Showcase Section 5: Arena Average
-  "login.showcase.arena.tag": {
-    ja: "ARENA AVERAGE",
-    en: "ARENA AVERAGE",
-    "zh-TW": "ARENA AVERAGE",
-    ko: "ARENA AVERAGE",
-  },
-  "login.showcase.arena.title": {
-    ja: "全プレイヤー平均と比較する",
-    en: "Compare Against the Arena Average",
-    "zh-TW": "與全體玩家平均比較",
-    ko: "전체 플레이어 평균과 비교하다",
-  },
-  "login.showcase.arena.chartTitle": {
-    ja: "アリーナ平均比較",
-    en: "Arena Average Comparison",
-    "zh-TW": "競技場平均比較",
-    ko: "아레나 평균 비교",
-  },
-  "login.showcase.arena.myScore": {
-    ja: "自分のスコア",
-    en: "Your Score",
-    "zh-TW": "自己的成績",
-    ko: "내 점수",
-  },
-  "login.showcase.arena.avgScore": {
+  "login.nav.arena": {
     ja: "アリーナ平均",
-    en: "Arena Average",
+    en: "Arena average",
     "zh-TW": "競技場平均",
     ko: "아레나 평균",
   },
-  "login.showcase.arena.desc1": {
-    ja: "各楽曲・難易度ごとに、全ユーザーのスコアから算出したアリーナ平均と自分のスコアを比較できます。今の自分が平均より上か下か、一目で把握できます。",
-    en: "Compare your score on every song and difficulty against the arena average, calculated from all registered users' scores. See at a glance whether you're above or below the curve.",
-    "zh-TW":
-      "可將自己在各樂曲、難易度上的成績，與根據全體用戶成績計算出的競技場平均進行比較。一眼掌握目前的自己是高於還是低於平均水準。",
-    ko: "각 악곡・난이도별로 전체 유저의 점수로 산출한 아레나 평균과 자신의 점수를 비교할 수 있습니다. 지금의 자신이 평균보다 위인지 아래인지 한눈에 파악할 수 있습니다.",
+  "login.nav.logs": {
+    ja: "更新ログ",
+    en: "Score log",
+    "zh-TW": "更新紀錄",
+    ko: "갱신 로그",
   },
-  "login.showcase.arena.desc2": {
-    ja: "アリーナランク（A1〜A9等）別の平均も参照できるため、自分と同じ実力帯のプレイヤーと比べてどうかという、より精度の高い比較が可能です。",
-    en: "Averages are also available broken down by Arena Rank (A1–A9, etc.), enabling a more precise comparison against players in your own skill bracket.",
-    "zh-TW":
-      "還可依競技場階級（A1~A9等）分別查看平均值，因此能與同實力層級的玩家進行更精準的比較。",
-    ko: "아레나 랭크(A1~A9 등)별 평균도 참조할 수 있어, 자신과 비슷한 실력대의 플레이어와 비교하는 더 정밀한 비교가 가능합니다.",
+  "login.nav.bpi": {
+    ja: "BPIとは？",
+    en: "What is BPI?",
+    "zh-TW": "什麼是 BPI？",
+    ko: "BPI란?",
   },
-
-  // Showcase Section 6: AAA Difficulty Table
-  "login.showcase.aaa.tag": {
-    ja: "AAA DIFFICULTY TABLE",
-    en: "AAA DIFFICULTY TABLE",
-    "zh-TW": "AAA DIFFICULTY TABLE",
-    ko: "AAA DIFFICULTY TABLE",
+  "login.nav.features": {
+    ja: "そのほかの機能",
+    en: "More features",
+    "zh-TW": "其他功能",
+    ko: "그 밖의 기능",
   },
-  "login.showcase.aaa.title": {
-    ja: "AAA達成難易度表で次の目標を見つける",
-    en: "Find Your Next Goal with the AAA Difficulty Table",
-    "zh-TW": "透過 AAA 達成難易度表尋找下一個目標",
-    ko: "AAA 달성 난이도표로 다음 목표를 찾다",
+  "login.nav.sharing": {
+    ja: "公開範囲とAPI",
+    en: "Privacy and API",
+    "zh-TW": "公開範圍與 API",
+    ko: "공개 범위와 API",
   },
-  "login.showcase.aaa.chartTitle": {
-    ja: "AAA達成難易度表",
-    en: "AAA Difficulty Table",
-    "zh-TW": "AAA 達成難易度表",
-    ko: "AAA 달성 난이도표",
-  },
-  "login.showcase.aaa.desc1": {
-    ja: "AAAやMAX-の達成に必要なBPI帯ごとに楽曲がグループ化された難易度表です。自分の実力に対してどの曲を狙えばよいか、次の目標が一目でわかります。",
-    en: "Songs are grouped by the BPI range required to achieve AAA or MAX−. Instantly see which songs to target next based on your current skill level.",
-    "zh-TW":
-      "這是一張依達成 AAA 或 MAX- 所需 BPI 區間將樂曲分組的難易度表。能一目瞭然地知道以自己目前的實力該挑戰哪首曲子作為下一個目標。",
-    ko: "AAA나 MAX- 달성에 필요한 BPI 구간별로 악곡이 그룹화된 난이도표입니다. 자신의 실력에 맞춰 어떤 곡을 노려야 할지 다음 목표를 한눈에 알 수 있습니다.",
-  },
-  "login.showcase.aaa.desc2": {
-    ja: "ログインすると自分のスコアが反映され、達成済みの楽曲と未達成の楽曲が色分けされます。目標までのスコア差分もすぐに確認できます。",
-    en: "Sign in to see your own scores reflected, with cleared and uncleared songs color-coded. Instantly check the score gap to your next goal.",
-    "zh-TW":
-      "登入後會反映自己的成績，已達成與未達成的樂曲會以顏色區分。也能立即確認距離目標所需的分數差。",
-    ko: "로그인하면 자신의 점수가 반영되어 달성한 악곡과 미달성 악곡이 색으로 구분됩니다. 목표까지의 점수 차이도 바로 확인할 수 있습니다.",
+  "login.nav.ai": { ja: "AI連携", en: "AI", "zh-TW": "AI 連動", ko: "AI 연동" },
+  "login.nav.login": {
+    ja: "ログイン",
+    en: "Sign in",
+    "zh-TW": "登入",
+    ko: "로그인",
   },
 
-  // Accessible Section
-  "login.accessible.tag": {
-    ja: "NOT JUST FOR EXPERTS",
-    en: "NOT JUST FOR EXPERTS",
-    "zh-TW": "NOT JUST FOR EXPERTS",
-    ko: "NOT JUST FOR EXPERTS",
+  // スクロールで進む場面
+  "login.hero.title": {
+    ja: "自己ベストの|その先へ",
+    en: "Go beyond your personal best",
+    "zh-TW": "超越自己的|最佳紀錄",
+    ko: "자기 베스트,\n그 너머로",
   },
-  "login.accessible.title": {
-    ja: "上級者でなくても使えます",
-    en: "Built for Every Skill Level",
-    "zh-TW": "並非只有高手才能使用",
-    ko: "상급자가 아니어도 사용할 수 있습니다",
+  "login.hero.features": {
+    ja: "主な機能",
+    en: "Main features",
+    "zh-TW": "主要功能",
+    ko: "주요 기능",
   },
-  "login.accessible.desc": {
-    ja: "BPIM2は皆伝・上級者向けの機能だけではありません。☆12に挑戦し始めたばかりの方や、スコア狙いに少し興味を持ち始めた方にも役立つ機能を用意しています。",
-    en: "BPIM2 isn't just for Kaiden-level players. It's just as useful if you've only just started tackling ★12s, or are only beginning to get interested in chasing scores.",
+  "login.scene.dashboard.title": {
+    ja: "いまの実力が、|ひと目で",
+    en: "Your skill, at a glance",
+    "zh-TW": "現在的實力，|一目瞭然",
+    ko: "지금 실력을 한눈에",
+  },
+  "login.scene.dashboard.desc": {
+    ja: "総合BPIと推定順位、伸びの推移、ランクの分布、ライバルとの勝敗。ダッシュボードを開けば全部そろっています。",
+    en: "Total BPI and estimated rank, your progress, DJ level breakdown, and results against rivals. It is all on the dashboard.",
     "zh-TW":
-      "BPIM2 並非僅限皆傳、高手專用的功能。對於剛開始挑戰 ☆12 的玩家，或剛開始對追分產生興趣的玩家，也同樣實用。",
-    ko: "BPIM2는 개전·상급자만을 위한 기능이 아닙니다. ☆12에 막 도전하기 시작한 분이나, 스코어 경신에 조금씩 흥미를 갖기 시작한 분에게도 유용한 기능을 갖추고 있습니다.",
+      "總合 BPI 與推定排名、成長走勢、DJ LEVEL 分布、與對手的勝負。打開儀表板就全部看得到。",
+    ko: "종합 BPI와 추정 순위, 성장 추이, 랭크 분포, 라이벌과의 승패. 대시보드를 열면 모두 볼 수 있습니다.",
   },
-  "login.accessible.feature1.title": {
-    ja: "ライバルとスコアを競う",
-    en: "Compete with Rivals",
-    "zh-TW": "與對手較量成績",
-    ko: "라이벌과 점수를 겨루다",
+  "login.scene.dashboard.alt": {
+    ja: "総合BPIや伸びのグラフ、レーダーが並ぶダッシュボードの画面",
+    en: "Dashboard with total BPI, a progress chart and a radar",
+    "zh-TW": "顯示總合 BPI、成長圖表與雷達圖的儀表板",
+    ko: "종합 BPI, 성장 그래프, 레이더가 있는 대시보드 화면",
   },
-  "login.accessible.feature1.desc": {
-    ja: "累計10,000ユーザー以上のBPIM2登録ユーザーから新しいライバルを見つけましょう。実力を問わず、フォローしたライバルとスコアを比較して切磋琢磨できます。",
-    en: "Find new rivals among BPIM2's 10,000+ registered users. Follow rivals at any skill level and compare scores to push each other forward.",
+  "login.scene.tendency.title": {
+    ja: "得意な譜面、\n苦手な譜面、|丸裸。",
+    en: "Your strengths and weaknesses, laid bare.",
+    "zh-TW": "擅長的譜面、\n不擅長的譜面，|無所遁形。",
+    ko: "잘하는 채보,\n못하는 채보,\n낱낱이.",
+  },
+  "login.scene.tendency.desc": {
+    ja: "縦連、ガチ押し、ズレハネなど、公式のノーツレーダーでは見えないところまで、あなたの得意な譜面傾向を丸裸にします。",
+    en: "Jacks, dense chords, off-beat swing notes: see which patterns suit you, in detail the official Notes Radar does not show.",
     "zh-TW":
-      "從累計超過 10,000 名的 BPIM2 註冊用戶中尋找新的對手。無論實力高低，都能與追蹤的對手比較成績、互相切磋。",
-    ko: "누적 10,000명 이상의 BPIM2 등록 유저 중에서 새로운 라이벌을 찾아보세요. 실력에 상관없이 팔로우한 라이벌과 점수를 비교하며 서로 자극을 주고받을 수 있습니다.",
+      "縱連、ガチ押し（大量同時押）、ズレハネ（錯位跳拍）等，連官方 NOTES RADAR 看不到的地方，都能徹底掌握你擅長的譜面傾向。",
+    ko: "연타(縦連), 고밀도 동시치기(ガチ押し), 엇박 스윙(ズレハネ) 등 공식 노트 레이더로는 보이지 않는 부분까지 당신이 잘하는 채보 경향을 낱낱이 보여줍니다.",
   },
-  "login.accessible.feature2.title": {
-    ja: "スコア・クリアランプ管理",
-    en: "Score & Clear Lamp Tracking",
-    "zh-TW": "成績・通關燈號管理",
-    ko: "점수・클리어 램프 관리",
+  "login.scene.tendency.alt": {
+    ja: "配置ごとの得意と苦手が並ぶ譜面傾向別実力分析の画面",
+    en: "Analysis of strengths and weaknesses by chart pattern",
+    "zh-TW": "依譜面配置列出擅長與不擅長的分析畫面",
+    ko: "배치별 강점과 약점을 보여주는 채보 경향 분석 화면",
   },
-  "login.accessible.feature2.desc": {
-    ja: "☆11・☆12だけでなく、☆10以下を含む全難易度のスコア・クリアランプを記録・管理できます。1バージョン内での短期的な成長も、バージョンをまたいだ長期的な成長も、BPIM2ひとつで管理が完結します。",
-    en: "Track and manage scores and clear lamps across every difficulty, not just ★11 and ★12 — including ★10 and below. Whether it's short-term growth within a single version or long-term growth across versions, BPIM2 has you covered.",
+  "login.scene.rivals.title": {
+    ja: "ライバルと|競える",
+    en: "Compete with rivals",
+    "zh-TW": "與對手|一較高下",
+    ko: "라이벌과 겨루기",
+  },
+  "login.scene.rivals.desc": {
+    ja: "全国のビートマニアプレイヤーから、実力が拮抗している人を見つけましょう。何曲勝っているかも、得意な譜面の違いも、ひと目でわかります。",
+    en: "Find beatmania players who are neck and neck with you. See at a glance how many songs you win and how your strengths differ.",
     "zh-TW":
-      "不僅限於 ☆11、☆12，☆10 以下等所有難易度的成績・通關燈號也能記錄與管理。無論是單一版本內的短期成長，還是跨版本的長期成長，BPIM2 都能一站式管理。",
-    ko: "☆11・☆12뿐만 아니라 ☆10 이하를 포함한 모든 난이도의 점수・클리어 램프를 기록・관리할 수 있습니다. 한 버전 내의 단기적인 성장도, 버전을 넘나드는 장기적인 성장도 BPIM2 하나로 관리가 완결됩니다.",
+      "從各地的 beatmania 玩家中，找出與你實力相當的人。贏了幾首、擅長的譜面有何不同，一眼就能看出來。",
+    ko: "전국의 비트매니아 플레이어 중에서 실력이 팽팽한 상대를 찾아보세요. 몇 곡을 이기고 있는지, 잘하는 채보가 어떻게 다른지 한눈에 알 수 있습니다.",
   },
-  "login.accessible.feature3.title": {
-    ja: "ランダムレーンチケット当たり検索",
-    en: "Random Lane Ticket Finder",
-    "zh-TW": "隨機路線票券中獎搜尋",
-    ko: "랜덤 레인 티켓 당첨 검색",
+  "login.scene.rivals.alt": {
+    ja: "ライバルとの勝敗が並ぶ画面",
+    en: "List of wins and losses against rivals",
+    "zh-TW": "列出與對手勝負的畫面",
+    ko: "라이벌과의 승패 목록 화면",
   },
-  "login.accessible.feature3.desc": {
-    ja: "所持しているランダムレーンチケットが最も活きる譜面を検索し、クリアランプ更新を狙えます。",
-    en: "Find the chart where your Random Lane Ticket pattern works best, and aim for a new clear lamp.",
+  "login.scene.compare.title": {
+    ja: "コーナーで|差をつけろ",
+    en: "Pull ahead in the corners",
+    "zh-TW": "在彎道|拉開差距",
+    ko: "코너에서\n차이를 벌려라",
+  },
+  "login.scene.compare.desc": {
+    ja: "比較画面では、勝っている曲と負けている曲、レーダーごとの差まで並びます。過去の自分とも比べられます。",
+    en: "The comparison screen lists the songs you win and lose, and the gap on each radar category. You can also compare with your past self.",
     "zh-TW":
-      "搜尋最能活用您持有隨機路線票券的譜面，瞄準更新通關燈號。",
-    ko: "보유한 랜덤 레인 티켓이 가장 잘 통하는 채보를 검색하여 클리어 램프 갱신을 노릴 수 있습니다.",
+      "比較畫面會列出領先與落後的樂曲，以及各雷達分類的差距。也能與過去的自己比較。",
+    ko: "비교 화면에는 이긴 곡과 진 곡, 레이더별 차이까지 나옵니다. 과거의 자신과도 비교할 수 있습니다.",
+  },
+  "login.scene.compare.alt": {
+    ja: "ライバルとの勝敗と曲ごとの差が並ぶ比較画面",
+    en: "Comparison with a rival, song by song",
+    "zh-TW": "與對手逐曲比較勝負與差距的畫面",
+    ko: "라이벌과의 승패와 곡별 차이를 보여주는 비교 화면",
+  },
+  "login.scene.arena.title": {
+    ja: "アリーナで勝つには|何点出せばいい？",
+    en: "What score wins in Arena?",
+    "zh-TW": "想在競技場獲勝，|要打幾分？",
+    ko: "아레나에서 이기려면 몇 점이 필요할까?",
+  },
+  "login.scene.arena.desc": {
+    ja: "BPIM2ユーザーのデータをもとに、アリーナランクごとの平均値を確認できます。",
+    en: "Check the average score for each Arena rank, based on data from BPIM2 users.",
+    "zh-TW": "根據 BPIM2 用戶的資料，確認各競技場階級的平均分數。",
+    ko: "BPIM2 사용자 데이터를 바탕으로 아레나 랭크별 평균을 확인할 수 있습니다.",
+  },
+  "login.scene.arena.share": {
+    ja: "アリーナA1〜A2の\nBPIM2利用率",
+    en: "of Arena A1 to A2\nplayers use BPIM2",
+    "zh-TW": "競技場 A1〜A2 的\nBPIM2 使用率",
+    ko: "아레나 A1~A2의\nBPIM2 이용률",
+  },
+  "login.scene.arena.alt": {
+    ja: "アリーナランク別の平均スコアの表",
+    en: "Table of average scores by Arena rank",
+    "zh-TW": "各競技場階級的平均分數表",
+    ko: "아레나 랭크별 평균 점수 표",
+  },
+  "login.scene.logs.title": {
+    ja: "あの日の脳汁は|全部ここに",
+    en: "Every rush, right here",
+    "zh-TW": "那天的熱血沸騰|全都在這裡",
+    ko: "그날의 짜릿함이\n전부 여기에",
+  },
+  "login.scene.logs.desc": {
+    ja: "いつ、どの曲を伸ばしたか。全ての過去作をまたいでさかのぼれます。",
+    en: "When you improved, and on which song. Look back across every past version.",
+    "zh-TW": "何時、在哪首曲子進步了。可以橫跨所有過去的作品回顧。",
+    ko: "언제 어떤 곡의 점수를 올렸는지. 모든 과거작을 넘나들며 돌아볼 수 있습니다.",
+  },
+  "login.scene.logs.alt": {
+    ja: "日ごとの更新曲が並ぶ更新ログの画面",
+    en: "Score log listing improved songs by day",
+    "zh-TW": "依日期列出更新樂曲的紀錄畫面",
+    ko: "날짜별 갱신 곡이 나오는 로그 화면",
   },
 
-  // API Section
-  "login.api.tag": {
-    ja: "Developer API",
-    en: "Developer API",
-    "zh-TW": "Developer API",
-    ko: "Developer API",
+  // BPIとは？
+  "login.bpi.lead": {
+    ja: "そのEXスコアが、プレイヤー全体の中でどれくらいの実力なのかを表す数値です。",
+    en: "A number that tells you how good an EX SCORE is among all players.",
+    "zh-TW": "表示該 EX SCORE 在全體玩家中屬於何種實力的數值。",
+    ko: "그 EX 스코어가 전체 플레이어 중 어느 정도의 실력인지를 나타내는 수치입니다.",
   },
-  "login.api.title": {
-    ja: "APIへのフルアクセス",
-    en: "Full Developer API Access",
-    "zh-TW": "API 完整存取權限",
-    ko: "API 풀 액세스",
+  "login.bpi.canvas": {
+    ja: "スコアとBPIの関係を4段階で見せるアニメーション",
+    en: "Animation showing how scores relate to BPI in four steps",
+    "zh-TW": "以四個階段說明分數與 BPI 關係的動畫",
+    ko: "점수와 BPI의 관계를 4단계로 보여주는 애니메이션",
   },
-  "login.api.desc": {
-    ja: "BPIM2 はREST APIを一般公開しています。自身のスコアデータはもちろん、公開設定になっているライバルの統計データなどをGoogle Apps Scriptや自作ツールから自由に取得・分析することが可能です。",
-    en: "BPIM2 features a publicly available REST API. Fetch and analyze your own score data, or grab aggregate metrics from public rivals directly through Google Apps Script or your own custom-built tools.",
+  "login.bpi.step1.title": {
+    ja: "基準はふたつ",
+    en: "Two reference points",
+    "zh-TW": "兩個基準",
+    ko: "기준은 두 가지",
+  },
+  "login.bpi.step1.desc": {
+    ja: "皆伝平均を0、歴代全一を100として、自分のスコアがどこにいるかを表します。",
+    en: "The Kaiden average is 0 and the all-time top score is 100. BPI shows where your score sits between them.",
+    "zh-TW": "以皆傳平均為 0、歷代全一為 100，表示自己的分數位於何處。",
+    ko: "개전 평균을 0, 역대 전국 1위를 100으로 두고 내 점수가 어디쯤인지 나타냅니다.",
+  },
+  "login.bpi.step2.title": {
+    ja: "曲が違っても比べられる",
+    en: "Compare across songs",
+    "zh-TW": "不同樂曲也能比較",
+    ko: "곡이 달라도 비교 가능",
+  },
+  "login.bpi.step2.desc": {
+    ja: "BPIは実順位に基づいているので、違う曲どうしでも「お上手ライン」がわかります。冥の3698点、AAの3610点、灼熱の3020点は、どれも推定52位でBPI 50。点数だけでは気づけない得意曲が見つかります。",
+    en: "BPI is based on actual rankings, so it shows what counts as a good score on any song. 3698 on 冥, 3610 on AA and 3020 on 灼熱 all come to about 52nd place and BPI 50. Find strong songs you would miss by score alone.",
     "zh-TW":
-      "BPIM2 開放了公開的 REST API。不論是您自己的成績資料，或是設為不公開以外的對手統計數據，皆可透過 Google Apps Script 或自製工具自由取得並進行分析。",
-    ko: "BPIM2는 REST API를 일반 공개하고 있습니다. 자신의 점수 데이터는 물론, 공개 설정된 라이벌의 통계 데이터 등을 Google Apps Script나 자체 제작 도구에서 자유롭게 가져와 분석할 수 있습니다.",
+      "BPI 以實際排名為基礎，因此不同樂曲之間也能看出「高手線」。冥的 3698 分、AA 的 3610 分、灼熱的 3020 分，都是推定第 52 名、BPI 50。能找出光看分數不會發現的擅長曲。",
+    ko: "BPI는 실제 순위를 바탕으로 하므로 서로 다른 곡에서도 ‘잘하는 기준선’을 알 수 있습니다. 冥 3698점, AA 3610점, 灼熱 3020점은 모두 추정 52위로 BPI 50입니다. 점수만으로는 몰랐던 특기곡을 찾을 수 있습니다.",
   },
-  "login.api.note": {
-    ja: "※公開設定のユーザーデータは、特別な認証なしにこのエンドポイントから直接取得可能です。",
-    en: "*Public user profiles can be queried straight from this endpoint without requiring special authorization headers.",
-    "zh-TW": "※設為公開的用戶資料，無需特殊驗證即可直接自此端點取得。",
-    ko: "*공개 설정된 유저 데이터는 특별한 인증 없이 이 엔드포인트에서 직접 가져올 수 있습니다.",
+  "login.bpi.step3.title": {
+    ja: "1点の重さが変わっていく",
+    en: "Each point weighs more",
+    "zh-TW": "每一分的重量會改變",
+    ko: "1점의 무게가 달라진다",
   },
-  "login.api.btn": {
-    ja: "APIリファレンス",
-    en: "API Reference",
-    "zh-TW": "API 參考文件",
-    ko: "API 레퍼런스",
+  "login.bpi.step3.desc": {
+    ja: "BPIを10上げるのに、下のほうでは188点、いちばん上では3点。歴代全一に近いほど、1点が重くなります。",
+    en: "Raising BPI by 10 takes 188 points near the bottom, but only 3 at the very top. The closer to the top score, the more each point counts.",
+    "zh-TW":
+      "同樣提升 10 BPI，下方需要 188 分，最上方只要 3 分。越接近歷代全一，每一分就越重。",
+    ko: "BPI를 10 올리는 데 아래쪽에서는 188점, 맨 위에서는 3점. 역대 1위에 가까울수록 1점이 무거워집니다.",
+  },
+  "login.bpi.step4.title": {
+    ja: "集めると総合BPI",
+    en: "Together, your total BPI",
+    "zh-TW": "彙整成總合 BPI",
+    ko: "모으면 종합 BPI",
+  },
+  "login.bpi.step4.desc": {
+    ja: "☆12の曲ごとのBPIを集めて、いまの実力をひとつの値にします。",
+    en: "Your BPI on every ☆12 chart is combined into one number for your current skill.",
+    "zh-TW": "彙整 ☆12 各曲的 BPI，將現在的實力化為一個數值。",
+    ko: "☆12 곡별 BPI를 모아 지금의 실력을 하나의 값으로 만듭니다.",
+  },
+  "login.bpi.label.aaScore": {
+    ja: "AAのEXスコア",
+    en: "EX SCORE on AA",
+    "zh-TW": "AA 的 EX SCORE",
+    ko: "AA의 EX 스코어",
+  },
+  "login.bpi.label.rank": {
+    ja: "推定順位",
+    en: "Estimated rank",
+    "zh-TW": "推定排名",
+    ko: "추정 순위",
+  },
+  "login.bpi.label.place": {
+    ja: "{n}位",
+    en: "#{n}",
+    "zh-TW": "{n}名",
+    ko: "{n}위",
+  },
+  "login.bpi.label.played": {
+    ja: "プレー済みの☆12",
+    en: "☆12 played",
+    "zh-TW": "已遊玩的 ☆12",
+    ko: "플레이한 ☆12",
+  },
+  "login.bpi.label.songs": {
+    ja: "{n}曲",
+    en: "{n}",
+    "zh-TW": "{n}首",
+    ko: "{n}곡",
+  },
+  "login.bpi.label.totalBpi": {
+    ja: "総合BPI",
+    en: "Total BPI",
+    "zh-TW": "總合 BPI",
+    ko: "종합 BPI",
+  },
+  "login.bpi.label.average": {
+    ja: "皆伝平均",
+    en: "Kaiden avg.",
+    "zh-TW": "皆傳平均",
+    ko: "개전 평균",
+  },
+  "login.bpi.label.around50": {
+    ja: "約50位",
+    en: "About #50",
+    "zh-TW": "約第 50 名",
+    ko: "약 50위",
+  },
+  "login.bpi.label.best": {
+    ja: "歴代全一",
+    en: "All-time top",
+    "zh-TW": "歷代全一",
+    ko: "역대 1위",
+  },
+  "login.bpi.label.mine": {
+    ja: "あなたのスコア",
+    en: "Your score",
+    "zh-TW": "你的分數",
+    ko: "당신의 점수",
+  },
+  "login.bpi.label.points": {
+    ja: "{n}点",
+    en: "{n}",
+    "zh-TW": "{n}分",
+    ko: "{n}점",
+  },
+  "login.bpi.label.onePoint": {
+    ja: "1点",
+    en: "1 pt",
+    "zh-TW": "1分",
+    ko: "1점",
+  },
+  "login.bpi.label.perPoint": {
+    ja: "この1点で",
+    en: "This point adds",
+    "zh-TW": "這 1 分可得",
+    ko: "이 1점으로",
   },
 
-  // Privacy Section
-  "login.privacy.tag": {
-    ja: "Privacy Control",
-    en: "Privacy Control",
-    "zh-TW": "Privacy Control",
-    ko: "Privacy Control",
+  // そのほかの機能
+  "login.more.title": {
+    ja: "それ以外にも、|上達に役立つ機能が|盛り沢山",
+    en: "And plenty more to help you improve",
+    "zh-TW": "還有更多|幫助你進步的功能",
+    ko: "그 밖에도 실력 향상에\n도움이 되는 기능이 가득",
   },
-  "login.privacy.title": {
-    ja: "プライバシー制御",
-    en: "Granular Privacy Control",
-    "zh-TW": "隱私控制權",
-    ko: "개인정보 제어",
+  "login.more.ticket.title": {
+    ja: "ランダムレーンチケットの当たり探し",
+    en: "Get the most from Random Lane Tickets",
+    "zh-TW": "尋找隨機軌道票券的好配置",
+    ko: "랜덤 레인 티켓 당첨 찾기",
   },
-  "login.privacy.desc": {
-    ja: "スコアデータの公開範囲は、いつでも自由に変更可能です。非公開設定にすると、ライバル検索やAPI経由の取得対象から即座に除外され、あなたのデータは保護されます。",
-    en: "You hold absolute control over your profile visibility at all times. Setting your profile to Private instantly hides you from rival searches and blocks incoming third-party API queries to protect your records.",
+  "login.more.ticket.desc": {
+    ja: "ランダムの取りうる全配置を、当たり度合いで順位付け。余らせているランダムレーンチケットを有効活用できる曲を提案します。",
+    en: "Every possible random layout is ranked by how good it is, so we can suggest songs that make use of the tickets you have left over.",
     "zh-TW":
-      "您可以隨時自由變更成績資料的公開範圍。一旦設為非公開，便會立即從對手搜尋與 API 取得對象中移除，完善保護您的隱私。",
-    ko: "점수 데이터의 공개 범위는 언제든지 자유롭게 변경할 수 있습니다. 비공개로 설정하면 라이벌 검색이나 API를 통한 데이터 수집 대상에서 즉시 제외되어 안전하게 보호됩니다.",
+      "將隨機可能出現的所有配置依好壞排名，推薦能有效活用手邊剩餘隨機軌道票券的樂曲。",
+    ko: "랜덤으로 나올 수 있는 모든 배치를 좋은 정도에 따라 순위를 매겨, 남아 있는 랜덤 레인 티켓을 잘 활용할 수 있는 곡을 제안합니다.",
   },
-  "login.privacy.states": {
-    ja: "Visibility States",
-    en: "Visibility States",
-    "zh-TW": "Visibility States",
-    ko: "Visibility States",
+  "login.more.ticket.alt": {
+    ja: "チケットの配置が上位1.4%に入る譜面の一覧",
+    en: "Charts where the ticket layout is in the top 1.4%",
+    "zh-TW": "票券配置進入前 1.4% 的譜面一覽",
+    ko: "티켓 배치가 상위 1.4%에 드는 채보 목록",
   },
-  "login.privacy.public.label": {
+  "login.more.video.title": {
+    ja: "プレー動画の分析",
+    en: "Play video analysis",
+    "zh-TW": "遊玩影片分析",
+    ko: "플레이 영상 분석",
+  },
+  "login.more.video.desc": {
+    ja: "動画から判定を読み取って、FAST・SLOWの傾きや、点を落とした小節を見つけます。",
+    en: "Reads the judgments from your video to find your FAST/SLOW bias and the measures where you dropped points.",
+    "zh-TW": "從影片讀取判定，找出 FAST・SLOW 的傾向，以及失分的小節。",
+    ko: "영상에서 판정을 읽어 FAST·SLOW 치우침과 점수를 놓친 마디를 찾아냅니다.",
+  },
+  "login.more.video.alt": {
+    ja: "プレー動画から判定の内訳とタイミングを集計している様子",
+    en: "Judgment counts and timing being collected from a play video",
+    "zh-TW": "從遊玩影片統計判定明細與時機的樣子",
+    ko: "플레이 영상에서 판정 내역과 타이밍을 집계하는 모습",
+  },
+  "login.more.goal.title": {
+    ja: "目標の自動作成",
+    en: "Automatic goals",
+    "zh-TW": "自動建立目標",
+    ko: "목표 자동 생성",
+  },
+  "login.more.goal.desc": {
+    ja: "目指す総合BPIを入れるだけ。どの曲をあと何点伸ばせば届くかを、効率のよい順に並べます。",
+    en: "Just enter the total BPI you want. We list which songs to improve, and by how many points, most efficient first.",
+    "zh-TW":
+      "只要輸入目標總合 BPI，就會依效率列出哪首曲子還要再提升幾分才能達成。",
+    ko: "목표 종합 BPI만 입력하세요. 어떤 곡에서 몇 점을 더 올리면 되는지 효율이 좋은 순서로 보여줍니다.",
+  },
+  "login.more.goal.alt": {
+    ja: "総合BPIを36.5から37.5に上げるための曲と目標スコアの一覧",
+    en: "Songs and target scores for raising total BPI from 36.5 to 37.5",
+    "zh-TW": "將總合 BPI 從 36.5 提升到 37.5 所需的樂曲與目標分數",
+    ko: "종합 BPI를 36.5에서 37.5로 올리기 위한 곡과 목표 점수 목록",
+  },
+  "login.more.option.title": {
+    ja: "推奨オプションで曲を探す",
+    en: "Search by recommended option",
+    "zh-TW": "以推薦選項搜尋樂曲",
+    ko: "추천 옵션으로 곡 찾기",
+  },
+  "login.more.option.desc": {
+    ja: "MIRROR、RANDOM、R-RANDOMなど、1P・2Pそれぞれで向いているオプションから譜面を絞り込めます。",
+    en: "Filter charts by the option that suits them on 1P or 2P, such as MIRROR, RANDOM or R-RANDOM.",
+    "zh-TW":
+      "可依 1P・2P 各自適合的選項（MIRROR、RANDOM、R-RANDOM 等）篩選譜面。",
+    ko: "MIRROR, RANDOM, R-RANDOM 등 1P·2P 각각에 맞는 옵션으로 채보를 좁힐 수 있습니다.",
+  },
+  "login.more.option.alt": {
+    ja: "推奨オプションの絞り込みでR-RANDOMを選び、譜面を絞り込んだところ",
+    en: "Charts filtered by R-RANDOM as the recommended option",
+    "zh-TW": "以推薦選項 R-RANDOM 篩選譜面的畫面",
+    ko: "추천 옵션에서 R-RANDOM을 골라 채보를 좁힌 화면",
+  },
+  "login.more.others.title": {
+    ja: "ほかにも",
+    en: "Also",
+    "zh-TW": "還有",
+    ko: "그 외에도",
+  },
+  "login.more.others.lamp": {
+    ja: "クリアランプの管理",
+    en: "Clear lamp tracking",
+    "zh-TW": "通關燈號管理",
+    ko: "클리어 램프 관리",
+  },
+  "login.more.others.allScores": {
+    ja: "全難易度のスコア管理",
+    en: "Scores for all difficulties",
+    "zh-TW": "全難易度的成績管理",
+    ko: "전 난이도 점수 관리",
+  },
+  "login.more.others.similar": {
+    ja: "似ている譜面の検索",
+    en: "Similar chart search",
+    "zh-TW": "搜尋相似譜面",
+    ko: "비슷한 채보 검색",
+  },
+  "login.more.others.monthly": {
+    ja: "月ごとの振り返り",
+    en: "Monthly review",
+    "zh-TW": "每月回顧",
+    ko: "월간 돌아보기",
+  },
+  "login.more.others.tower": {
+    ja: "IIDXタワーの記録",
+    en: "IIDX Tower records",
+    "zh-TW": "IIDX Tower 紀錄",
+    ko: "IIDX 타워 기록",
+  },
+
+  // 公開範囲と API
+  "login.sharing.title": {
+    ja: "公開範囲は自分で決める",
+    en: "You decide who can see it",
+    "zh-TW": "公開範圍由你決定",
+    ko: "공개 범위는 스스로 결정",
+  },
+  "login.sharing.desc": {
+    ja: "公開と非公開は、いつでも切り替えられます。|非公開のまま、|チームメンバーなど決めた相手にだけ見せることもできます。",
+    en: "Switch between public and private at any time. You can stay private and still share with people you choose, such as teammates.",
+    "zh-TW":
+      "公開與不公開可以隨時切換。也可以維持不公開，只讓隊友等指定的對象看到。",
+    ko: "공개와 비공개는 언제든 바꿀 수 있습니다. 비공개로 둔 채 팀원 등 정한 상대에게만 보여줄 수도 있습니다.",
+  },
+  "login.sharing.privateNote": {
+    ja: "非公開なら、サイト、API、MCPのどこからも、承認していない相手にデータを覗かれることはありません。",
+    en: "While private, nobody you have not approved can see your data, whether through the site, the API or MCP.",
+    "zh-TW":
+      "設為不公開時，無論從網站、API 或 MCP，未經你核准的人都無法窺看你的資料。",
+    ko: "비공개라면 사이트, API, MCP 어디에서도 승인하지 않은 상대가 데이터를 볼 수 없습니다.",
+  },
+  "login.sharing.rankingNote": {
+    ja: "ランキングでも名前は伏せられます。",
+    en: "Your name is hidden in rankings too.",
+    "zh-TW": "在排行榜上也會隱藏名稱。",
+    ko: "랭킹에서도 이름이 가려집니다.",
+  },
+  "login.sharing.public": {
     ja: "公開",
     en: "Public",
     "zh-TW": "公開",
     ko: "공개",
   },
-  "login.privacy.public.desc": {
+  "login.sharing.public.desc": {
     ja: "ライバルから検索・閲覧が可能",
-    en: "Searchable and viewable by other players.",
-    "zh-TW": "可被對手搜尋與瀏覽",
-    ko: "라이벌이 검색 및 열람 가능",
+    en: "Rivals can find and view you",
+    "zh-TW": "對手可以搜尋與瀏覽",
+    ko: "라이벌이 검색·열람 가능",
   },
-  "login.privacy.private.label": {
+  "login.sharing.private": {
     ja: "非公開",
     en: "Private",
-    "zh-TW": "非公開",
+    "zh-TW": "不公開",
     ko: "비공개",
   },
-  "login.privacy.private.desc": {
-    ja: "自分のみが閲覧可能な状態",
-    en: "Only accessible and viewable by you.",
-    "zh-TW": "僅限自己可以瀏覽的狀態",
-    ko: "나만 열람할 수 있는 상태",
+  "login.sharing.private.desc": {
+    ja: "自分と、承認した相手だけが閲覧可能",
+    en: "Only you and people you approve",
+    "zh-TW": "僅自己與核准的對象可瀏覽",
+    ko: "본인과 승인한 상대만 열람 가능",
+  },
+  "login.sharing.public.who": {
+    ja: "誰でも見られます",
+    en: "Anyone can see it",
+    "zh-TW": "任何人都能看到",
+    ko: "누구나 볼 수 있습니다",
+  },
+  "login.sharing.private.who": {
+    ja: "承認した相手だけが見られます",
+    en: "Only people you approve can see it",
+    "zh-TW": "只有核准的對象能看到",
+    ko: "승인한 상대만 볼 수 있습니다",
+  },
+  "login.sharing.state.visible": {
+    ja: "閲覧できる",
+    en: "Can view",
+    "zh-TW": "可瀏覽",
+    ko: "열람 가능",
+  },
+  "login.sharing.state.approved": {
+    ja: "承認済み",
+    en: "Approved",
+    "zh-TW": "已核准",
+    ko: "승인됨",
+  },
+  "login.sharing.state.approve": {
+    ja: "承認する",
+    en: "Approve",
+    "zh-TW": "核准",
+    ko: "승인하기",
+  },
+  "login.sharing.state.hidden": {
+    ja: "見られない",
+    en: "Cannot view",
+    "zh-TW": "無法瀏覽",
+    ko: "볼 수 없음",
+  },
+  "login.api.title": {
+    ja: "APIで自由に使う",
+    en: "Use it freely through the API",
+    "zh-TW": "透過 API 自由運用",
+    ko: "API로 자유롭게 활용",
+  },
+  "login.api.desc": {
+    ja: "スコアや統計を、Google Apps Scriptや自作ツールから取得できます。公開設定のユーザーデータなら、特別な認証はいりません。",
+    en: "Fetch scores and statistics from Google Apps Script or your own tools. Data of public users needs no special authentication.",
+    "zh-TW":
+      "可從 Google Apps Script 或自製工具取得成績與統計。設為公開的用戶資料不需要特別認證。",
+    ko: "점수와 통계를 Google Apps Script나 직접 만든 도구에서 가져올 수 있습니다. 공개 설정된 사용자 데이터라면 별도 인증이 필요 없습니다.",
+  },
+  "login.api.btn": {
+    ja: "APIリファレンス",
+    en: "API reference",
+    "zh-TW": "API 文件",
+    ko: "API 레퍼런스",
+  },
+
+  // AI との連携
+  "login.ai.title": {
+    ja: "聞くだけで、|AIが分析",
+    en: "Just ask, and AI analyzes",
+    "zh-TW": "只要發問，|AI 就幫你分析",
+    ko: "물어보기만 하면\nAI가 분석",
+  },
+  "login.ai.desc": {
+    ja: "ClaudeなどのMCP対応AIにBPIM2をつなぐと、チャットで聞くだけで、自分のデータをもとにした答えが返ってきます。",
+    en: "Connect BPIM2 to an AI that supports MCP, such as Claude, and ask in chat to get answers based on your own data.",
+    "zh-TW":
+      "將 BPIM2 連接到 Claude 等支援 MCP 的 AI，只要在聊天中發問，就能得到根據自己資料的回答。",
+    ko: "Claude 등 MCP를 지원하는 AI에 BPIM2를 연결하면 채팅으로 묻기만 해도 내 데이터를 바탕으로 한 답이 돌아옵니다.",
+  },
+  "login.ai.screenshot": {
+    ja: "リザルト画面のスクリーンショットを渡して、スコアを登録してもらうこともできます。",
+    en: "You can also hand over a screenshot of your results and have the score registered.",
+    "zh-TW": "也可以提供結果畫面的截圖，請 AI 登錄成績。",
+    ko: "결과 화면 스크린샷을 건네 점수를 등록하게 할 수도 있습니다.",
+  },
+  "login.ai.btn": {
+    ja: "MCP連携のはじめ方",
+    en: "Get started with MCP",
+    "zh-TW": "開始使用 MCP 連動",
+    ko: "MCP 연동 시작하기",
+  },
+  "login.ai.placeholder": {
+    ja: "BPIM2のデータについて聞く",
+    en: "Ask about your BPIM2 data",
+    "zh-TW": "詢問 BPIM2 的資料",
+    ko: "BPIM2 데이터에 대해 물어보기",
+  },
+  "login.ai.song.tab": {
+    ja: "1曲の分析",
+    en: "One song",
+    "zh-TW": "單曲分析",
+    ko: "한 곡 분석",
+  },
+  "login.ai.song.question": {
+    ja: "灼熱Beach Side Bunnyを分析して。ライバルとも比べて",
+    en: "Analyze 灼熱Beach Side Bunny and compare me with my rivals",
+    "zh-TW": "幫我分析灼熱Beach Side Bunny，也跟對手比較",
+    ko: "灼熱Beach Side Bunny를 분석해 줘. 라이벌과도 비교해 줘",
+  },
+  "login.ai.song.tool1": {
+    ja: "楽曲を検索",
+    en: "Search songs",
+    "zh-TW": "搜尋樂曲",
+    ko: "곡 검색",
+  },
+  "login.ai.song.tool2": {
+    ja: "ライバルと比較",
+    en: "Compare rivals",
+    "zh-TW": "與對手比較",
+    ko: "라이벌과 비교",
+  },
+  "login.ai.song.tool3": {
+    ja: "譜面の要素を取得",
+    en: "Get chart patterns",
+    "zh-TW": "取得譜面要素",
+    ko: "채보 요소 가져오기",
+  },
+  "login.ai.song.tool4": {
+    ja: "練習曲を取得",
+    en: "Get practice songs",
+    "zh-TW": "取得練習曲",
+    ko: "연습곡 가져오기",
+  },
+  "login.ai.song.answer": {
+    ja: "自己ベストは**2343点（BPI 2.54）**。SAMPLE.Kとは**568点差**です。",
+    en: "Your best is **2343 (BPI 2.54)**. SAMPLE.K is **568 points ahead**.",
+    "zh-TW":
+      "自己最佳為 **2343 分（BPI 2.54）**，與 SAMPLE.K 相差 **568 分**。",
+    ko: "자기 베스트는 **2343점(BPI 2.54)**. SAMPLE.K와는 **568점 차이**입니다.",
+  },
+  "login.ai.song.chart": {
+    ja: "灼熱Beach Side Bunny（A）☆12",
+    en: "灼熱Beach Side Bunny (A) ☆12",
+    "zh-TW": "灼熱Beach Side Bunny（A）☆12",
+    ko: "灼熱Beach Side Bunny(A) ☆12",
+  },
+  "login.ai.song.elements": {
+    ja: "譜面傾向（☆12全体での強さ）",
+    en: "Chart patterns (strength among all ☆12)",
+    "zh-TW": "譜面傾向（在全部 ☆12 中的強度）",
+    ko: "채보 경향(☆12 전체에서의 강도)",
+  },
+  "login.ai.song.advice": {
+    ja: "ほぼ全編が**皿**で、29小節目からは苦手な**皿複合**も重なります。練習は、同じ曲のHYPER（☆10）から始めて、灼熱 Pt.2 Long Train Running（H）☆11に進むのがおすすめです。",
+    en: "Almost the whole chart is **scratches**, and from measure 29 your weak spot, **scratch combos**, joins in. Start with the HYPER of the same song (☆10), then move on to 灼熱 Pt.2 Long Train Running (H) ☆11.",
+    "zh-TW":
+      "幾乎整首都是**皿**，從第 29 小節起還會加上你不擅長的**皿複合**。建議先從同曲的 HYPER（☆10）開始練習，再挑戰灼熱 Pt.2 Long Train Running（H）☆11。",
+    ko: "거의 곡 전체가 **스크래치**이고, 29마디부터는 약점인 **스크래치 복합**도 겹칩니다. 같은 곡의 HYPER(☆10)로 시작해 灼熱 Pt.2 Long Train Running(H) ☆11로 넘어가는 연습을 추천합니다.",
+  },
+  "login.ai.stats.tab": {
+    ja: "自分の統計",
+    en: "My stats",
+    "zh-TW": "自己的統計",
+    ko: "내 통계",
+  },
+  "login.ai.stats.question": {
+    ja: "最近の調子はどう？伸ばすなら何から？",
+    en: "How am I doing lately? What should I work on first?",
+    "zh-TW": "最近狀況如何？想進步該從哪裡開始？",
+    ko: "요즘 상태는 어때? 실력을 올리려면 뭐부터 해야 해?",
+  },
+  "login.ai.stats.tool1": {
+    ja: "ダッシュボードを取得",
+    en: "Get dashboard",
+    "zh-TW": "取得儀表板",
+    ko: "대시보드 가져오기",
+  },
+  "login.ai.stats.tool2": {
+    ja: "得意・苦手を取得",
+    en: "Get strengths",
+    "zh-TW": "取得擅長與不擅長",
+    ko: "강점·약점 가져오기",
+  },
+  "login.ai.stats.answer": {
+    ja: "総合BPIは**36.47**、推定順位は**162位**です。今月は**+1.96**伸びました。",
+    en: "Your total BPI is **36.47**, an estimated rank of **#162**. You gained **+1.96** this month.",
+    "zh-TW":
+      "總合 BPI 為 **36.47**，推定排名為**第 162 名**。本月提升了 **+1.96**。",
+    ko: "종합 BPI는 **36.47**, 추정 순위는 **162위**입니다. 이번 달에는 **+1.96** 올랐습니다.",
+  },
+  "login.ai.stats.history": {
+    ja: "総合BPIの推移（11/30〜12/27）",
+    en: "Total BPI (11/30 to 12/27)",
+    "zh-TW": "總合 BPI 走勢（11/30〜12/27）",
+    ko: "종합 BPI 추이(11/30~12/27)",
+  },
+  "login.ai.stats.history.alt": {
+    ja: "34.51から36.47まで上がる折れ線",
+    en: "Line rising from 34.51 to 36.47",
+    "zh-TW": "從 34.51 上升到 36.47 的折線",
+    ko: "34.51에서 36.47까지 오르는 꺾은선",
+  },
+  "login.ai.stats.gaps": {
+    ja: "傾向ごとのBPI差",
+    en: "BPI gap by pattern",
+    "zh-TW": "各傾向的 BPI 差",
+    ko: "경향별 BPI 차이",
+  },
+  "login.ai.stats.advice": {
+    ja: "階段と同時押しは得意です。差がいちばん大きいのは**皿複合**なので、ここから取り組むのがおすすめです。",
+    en: "You are strong at stairs and chords. The biggest gap is in **scratch combos**, so that is the place to start.",
+    "zh-TW": "你擅長階梯與同時押。差距最大的是**皿複合**，建議從這裡開始加強。",
+    ko: "계단과 동시치기는 강점입니다. 차이가 가장 큰 것은 **스크래치 복합**이니 여기부터 시작하는 것을 추천합니다.",
+  },
+  "login.ai.you": { ja: "あなた", en: "You", "zh-TW": "你", ko: "나" },
+  "login.ai.top": {
+    ja: "上位{n}%",
+    en: "Top {n}%",
+    "zh-TW": "前 {n}%",
+    ko: "상위 {n}%",
+  },
+  "login.ai.element.scratch": {
+    ja: "皿",
+    en: "Scratch",
+    "zh-TW": "皿",
+    ko: "스크래치",
+  },
+  "login.ai.element.scratchCombo": {
+    ja: "皿複合",
+    en: "Scratch combo",
+    "zh-TW": "皿複合",
+    ko: "스크래치 복합",
+  },
+  "login.ai.element.trill": {
+    ja: "トリル",
+    en: "Trill",
+    "zh-TW": "交互",
+    ko: "트릴",
+  },
+  "login.ai.element.stairs": {
+    ja: "階段",
+    en: "Stairs",
+    "zh-TW": "階梯",
+    ko: "계단",
+  },
+  "login.ai.element.chord": {
+    ja: "同時押し",
+    en: "Chords",
+    "zh-TW": "同時押",
+    ko: "동시치기",
+  },
+
+  // 終わりのログインとフッター
+  "login.closing.title": {
+    ja: "自分のBPIを|見てみる",
+    en: "See your own BPI",
+    "zh-TW": "看看自己的 BPI",
+    ko: "내 BPI 확인하기",
+  },
+  "login.closing.sampleNote": {
+    ja: "画面のプレイヤー名とスコアは見本です。曲名、難易度、ノーツ数、アリーナ平均、譜面傾向は実際のデータを使っています。",
+    en: "Player names and scores on this page are samples. Song titles, difficulties, note counts, Arena averages and chart patterns are real data.",
+    "zh-TW":
+      "畫面中的玩家名稱與分數為範例。曲名、難易度、音符數、競技場平均與譜面傾向使用實際資料。",
+    ko: "화면의 플레이어 이름과 점수는 예시입니다. 곡명, 난이도, 노트 수, 아레나 평균, 채보 경향은 실제 데이터입니다.",
+  },
+  "login.footer.nav": {
+    ja: "ログインせずに見られるページ",
+    en: "Pages you can view without signing in",
+    "zh-TW": "無需登入即可瀏覽的頁面",
+    ko: "로그인 없이 볼 수 있는 페이지",
+  },
+  "login.footer.trademark": {
+    ja: "beatmaniaおよびbeatmania IIDXは、株式会社コナミデジタルエンタテインメントの登録商標です。",
+    en: "beatmania and beatmania IIDX are registered trademarks of Konami Digital Entertainment Co., Ltd.",
+    "zh-TW":
+      "beatmania 及 beatmania IIDX 為 Konami Digital Entertainment Co., Ltd. 的註冊商標。",
+    ko: "beatmania 및 beatmania IIDX는 Konami Digital Entertainment Co., Ltd.의 등록 상표입니다.",
+  },
+  "login.footer.unofficial": {
+    ja: "BPIM2は、個人が制作、運営している非公式のファンメイドツールです。コナミグループ各社とは一切関係がなく、許諾や後援なども受けていません。",
+    en: "BPIM2 is an unofficial fan-made tool built and run by an individual. It is not affiliated with, licensed by or endorsed by any Konami Group company.",
+    "zh-TW":
+      "BPIM2 是由個人製作與營運的非官方同好工具，與 Konami 集團各公司無任何關係，亦未獲其授權或贊助。",
+    ko: "BPIM2는 개인이 제작·운영하는 비공식 팬메이드 도구입니다. 코나미 그룹 각사와는 아무런 관계가 없으며 허가나 후원도 받지 않았습니다.",
+  },
+  "login.footer.bpi": {
+    ja: "BPIは、norimiso氏らが考案した指標です。詳細は[norimiso氏のウェブサイト](norimiso)をご確認ください。",
+    en: "BPI was devised by norimiso and others. See [norimiso's website](norimiso) for details.",
+    "zh-TW":
+      "BPI 是由 norimiso 等人所構想的指標。詳情請參閱 [norimiso 的網站](norimiso)。",
+    ko: "BPI는 norimiso 님 등이 고안한 지표입니다. 자세한 내용은 [norimiso 님의 웹사이트](norimiso)를 확인하세요.",
+  },
+  "login.footer.definition": {
+    ja: "BPIM2では、オリジナルの定義に独自の改変を加えたものを使用しています。使用している定義は[GitHub](github)をご確認ください。",
+    en: "BPIM2 uses its own modified version of the original definition. See [GitHub](github) for the definition in use.",
+    "zh-TW":
+      "BPIM2 使用在原始定義上加以修改的版本。所使用的定義請參閱 [GitHub](github)。",
+    ko: "BPIM2는 원래 정의를 독자적으로 수정하여 사용합니다. 사용 중인 정의는 [GitHub](github)에서 확인하세요.",
+  },
+  "login.footer.bpicl": {
+    ja: "BPIManagerおよびBPIM2は、ZUBU氏（[@zubububu](zubu)）が制作された[BPICL](bpicl)にインスパイアを受けて制作されました。",
+    en: "BPIManager and BPIM2 were inspired by [BPICL](bpicl), made by ZUBU ([@zubububu](zubu)).",
+    "zh-TW":
+      "BPIManager 與 BPIM2 的製作，受到 ZUBU（[@zubububu](zubu)）所製作的 [BPICL](bpicl) 啟發。",
+    ko: "BPIManager와 BPIM2는 ZUBU 님([@zubububu](zubu))이 제작한 [BPICL](bpicl)에서 영감을 받아 제작되었습니다.",
   },
 };

@@ -1,0 +1,169 @@
+/* ログイン前のページ共通。テーマに関わらず同じ配色で見せるため、色はここで決める */
+.root {
+  --bg: #090f1c;
+  --ink: #f1f3f7;
+  --mute: #b9c3d6;
+  --line: #33415f;
+  --blue: #3c83f6;
+  --sky: #8ab8ff;
+  --panel: rgba(7, 12, 24, 0.72);
+  --gutter: max(5vw, 16px);
+  --font-body: Inter, "Noto Sans JP", system-ui, sans-serif;
+  --font-heading: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: dark;
+  font: 16px/1.75 var(--font-body);
+}
+.root:lang(en) {
+  --font-heading: Inter, sans-serif;
+}
+.root:lang(zh-TW) {
+  --font-body: Inter, "Noto Sans TC", system-ui, sans-serif;
+  --font-heading: "Noto Sans TC", sans-serif;
+}
+.root:lang(ko) {
+  --font-body: Inter, "Noto Sans KR", system-ui, sans-serif;
+  --font-heading: "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+}
+.root :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.backdrop {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3.4vw, 46px);
+  font-weight: 900;
+  line-height: 1.22;
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+.phrase {
+  display: inline-block;
+}
+.sub {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.text {
+  color: var(--mute);
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+.root:lang(ko) :is(.text, .title, .terms) {
+  word-break: keep-all;
+}
+.section {
+  max-width: 1240px;
+  margin: auto;
+  padding: clamp(72px, 11vw, 150px) var(--gutter);
+}
+
+.button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #111a2b;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.button:hover {
+  border-color: #4a5b7d;
+}
+.button svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #0a1120;
+  font-weight: 700;
+}
+.link:hover {
+  background: #fff;
+}
+.link svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ログインのボタン一式 */
+.login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  max-width: 380px;
+  margin-top: 8px;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.google {
+  min-height: 52px;
+  border-color: #fff;
+  background: #fff;
+  color: #1b2230;
+}
+.terms {
+  grid-column: 1 / -1;
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.6;
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+.terms a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding: 60px 20px;
+  }
+  .section .title {
+    font-size: min(7.6vw, 32px);
+  }
+  .section .text {
+    font-size: 15px;
+    word-break: normal;
+  }
+  .root:lang(ko) .section .text {
+    word-break: keep-all;
+  }
+  .login {
+    max-width: 420px;
+  }
+  .terms {
+    text-align: center;
+  }
+}
