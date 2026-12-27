@@ -9,7 +9,7 @@ import { PagesProgressBar as ProgressBar } from "next-nprogress-bar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import Splash from "@/components/partials/shell/Splash";
-import LocaleDetectionModal from "@/components/partials/common/LocaleDetectionModal";
+import LocaleBar from "@/components/partials/common/LocaleBar";
 import AccountSettings from "@/components/partials/modal/AccountSettings";
 import { updateFavicon } from "@/components/ui/bpim-logo";
 import V34Background from "@/components/partials/shell/V34Background";
@@ -47,7 +47,7 @@ export default function App({ Component, pageProps }: AppProps) {
             <FeedbackProvider>
               <Splash />
               <Toaster />
-              <LocaleDetectionModal />
+              <LocaleBar />
               <AccountSettings />
               <Component {...pageProps} />
             </FeedbackProvider>
