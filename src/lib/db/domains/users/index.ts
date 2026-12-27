@@ -196,7 +196,31 @@ class UsersRepository {
   }
 
   /**
-   * 全ユーザーIDの一覧を取得する（sitemap生成・cronバッチ処理用）。
+   * 検索エンジンや共有カードに見せるプロフィールの情報を取得する。
+   *
+   * @param userId - ユーザー ID
+   */
+  async getHeadInfo(userId: string) {
+    return await db
+      .selectFrom("users")
+      .select(["userName", "iidxId", "profileText", "profileImage", "isPublic"])
+      .where("userId", "=", userId)
+      .executeTakeFirst();
+  }
+
+  /**
+   * 公開ユーザーの ID の一覧を取得する（sitemap 生成用）。
+   */
+  async getPublicUserIds() {
+    return await db
+      .selectFrom("users")
+      .select("userId")
+      .where("isPublic", "=", 1)
+      .execute();
+  }
+
+  /**
+   * 全ユーザーIDの一覧を取得する（cronバッチ処理用）。
    */
   async getAllUserIds() {
     return await db.selectFrom("users").select("userId").execute();

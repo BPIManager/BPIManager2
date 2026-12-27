@@ -15,7 +15,10 @@ permissions:
   contents: read
 
 jobs:
+  # master への push では走らせない。必須チェックなので PR で通っており、
+  # 型エラーとビルドの失敗は deploy ジョブのビルドで止まる。
   verify:
+    if: github.ref != 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       # CI では push しないため GITHUB_TOKEN を .git/config に残さない
@@ -35,8 +38,6 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm exec tsc --noEmit
-
       - run: pnpm lint
 
       # integration テストはローカル dev サーバー + DB 前提のため CI では回さない
@@ -45,14 +46,13 @@ jobs:
       # story のバンドルが壊れていないことを確かめる
       - run: pnpm build-storybook
 
+      # 型チェックを含む（テストや tools/ も対象）
       - run: pnpm build
 
-  # 本番 VPS へのデプロイ。master への push で verify 通過後にのみ実行する。
+  # 本番 VPS へのデプロイ。master への push でのみ実行する。
   # リポジトリ変数 DEPLOY_ENABLED=true と 3 つの Secret が揃うまでは skip される
-  # （このジョブが無効な間も verify だけは通常どおり動く）。
   # 手順の全体は DEPLOY.md を参照。
   deploy:
-    needs: verify
     if: >-
       github.event_name == 'push' &&
       github.ref == 'refs/heads/master' &&

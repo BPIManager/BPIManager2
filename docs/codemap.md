@@ -837,10 +837,12 @@
     - `.deleteByUser` ← `lib/db/orchestrators/userDeletion.ts`
     - `.getAccessInfo` ← `lib/db/orchestrators/followRequestSubmission.ts`, `lib/mcp/auth.ts`, `lib/subhandlers/auth/linkedAccounts.ts`, `lib/subhandlers/savedComparisons/_shared.ts`, `middlewares/api/withApi.ts`, `middlewares/api/withApiOnProfile.ts`
     - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
-    - `.getAllUserIds` ← `lib/cron/radar/index.ts`, `lib/cron/sitemaps/index.ts`, `lib/cron/songBpiOffsets/index.ts`
+    - `.getAllUserIds` ← `lib/cron/radar/index.ts`, `lib/cron/songBpiOffsets/index.ts`
     - `.getCount` ← `lib/db/aggregates/siteStats/overview.ts`
     - `.getDisplayInfo` ← `lib/elementTendency/ranking.ts`, `lib/subhandlers/auth/invite.ts`, `lib/subhandlers/stats/monthlyReviewV2/ogp.tsx`
+    - `.getHeadInfo` ← `pages/users/[userId].tsx`
     - `.getIidxId` ← `lib/subhandlers/stats/areaRank.ts`, `lib/subhandlers/stats/totalBpi.ts`, `lib/subhandlers/topRankers/list.ts`, `lib/subhandlers/topRankers/summary.ts`
+    - `.getPublicUserIds` ← `lib/cron/sitemaps/index.ts`
     - `.getUserName` ← `lib/subhandlers/profile/account.ts`
     - `.getUsersWithIidxId` ← `lib/cron/arena/distribution.ts`
     - `.upsertUserProfile` ← `lib/db/orchestrators/userProfileUpsert.ts`

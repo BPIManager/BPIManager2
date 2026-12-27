@@ -18,7 +18,6 @@ const OPEN_PAGES: { labelKey: TranslationKey; href: string }[] = [
   { labelKey: "nav.aaaChart", href: "/metrics/AAADifficultyTable" },
   { labelKey: "nav.tickets", href: "/tickets" },
   { labelKey: "nav.statistics", href: "/info/stats" },
-  { labelKey: "nav.support", href: "/support" },
 ];
 
 const LINKS = {

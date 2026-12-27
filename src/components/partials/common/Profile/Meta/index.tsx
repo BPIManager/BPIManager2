@@ -2,6 +2,7 @@ import { useStaticProfile } from "@/contexts/profile/ProfileContext";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import { formatIIDXId } from "@/utils/common/formatIidxId";
 import { useTranslation } from "@/hooks/common/useTranslation";
+import type { UserProfileData } from "@/types/users/profile";
 
 interface ProfileMetaProps {
   title: string;
@@ -9,8 +10,18 @@ interface ProfileMetaProps {
   noIndex?: boolean;
 }
 
-const ProfileMeta = ({ title, description, noIndex }: ProfileMetaProps) => {
-  const { profile } = useStaticProfile();
+export type ProfileHeadInfo = Pick<
+  UserProfileData,
+  "userName" | "iidxId" | "profileText" | "profileImage"
+>;
+
+/** プロフィールの読み込みを待たずに、渡された情報だけで描く。サーバーの HTML に載せるときに使う */
+export const ProfileHead = ({
+  profile,
+  title,
+  description,
+  noIndex,
+}: ProfileMetaProps & { profile: ProfileHeadInfo }) => {
   const { t } = useTranslation();
 
   // 画像が無いときは Meta の既定OGP画像を使う
@@ -47,6 +58,11 @@ const ProfileMeta = ({ title, description, noIndex }: ProfileMetaProps) => {
       noIndex={noIndex}
     />
   );
+};
+
+const ProfileMeta = (props: ProfileMetaProps) => {
+  const { profile } = useStaticProfile();
+  return <ProfileHead profile={profile} {...props} />;
 };
 
 export default ProfileMeta;
