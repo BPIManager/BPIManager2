@@ -21,10 +21,14 @@ export async function handleRivalScoreDetail(
   const { userId, rivalId, songId, version } = parsed.data;
 
   try {
-    const rivalAccess = await checkProfileAccess(req, String(rivalId));
-    const viewerId = rivalAccess.viewerId ?? null;
-    const denied = accessError(rivalAccess);
+    const access = await checkProfileAccess(req, String(userId));
+    const viewerId = access.viewerId ?? null;
+    const denied = accessError(access);
     if (denied) return { result: denied, targetUserId, viewerId };
+
+    const rivalAccess = await checkProfileAccess(req, String(rivalId));
+    const rivalDenied = accessError(rivalAccess);
+    if (rivalDenied) return { result: rivalDenied, targetUserId, viewerId };
 
     const result = await rivalPairwiseRepo.getRivalComparisonScores({
       viewerId: String(userId),
