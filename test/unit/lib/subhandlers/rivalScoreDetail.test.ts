@@ -8,9 +8,8 @@ vi.mock("@/lib/db/aggregates/rivalScores/pairwise", () => ({
   rivalPairwiseRepo: { getRivalComparisonScores },
 }));
 
-const { handleRivalScoreDetail } = await import(
-  "@/lib/subhandlers/rivals/rivalScoreDetail"
-);
+const { handleRivalScoreDetail } =
+  await import("@/lib/subhandlers/rivals/rivalScoreDetail");
 
 const req = {
   query: {
