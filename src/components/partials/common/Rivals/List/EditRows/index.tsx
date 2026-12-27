@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Info } from "lucide-react";
 import { useFollowingWithLists } from "@/hooks/users/useFollowingWithLists";
 import { useFollowLists } from "@/hooks/users/useFollowLists";
-import { SectionLoader } from "@/components/ui/loading-spinner";
+import { SectionLoader } from "@/components/ui/loaders";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import RivalListEditRow from "./ui";

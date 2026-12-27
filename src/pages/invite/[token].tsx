@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { useUser } from "@/contexts/users/UserContext";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
-import { PageLoader } from "@/components/ui/loading-spinner";
+import { PageLoader } from "@/components/ui/loaders";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { fetcherV2, type FetchError } from "@/services/swr/fetchV2";

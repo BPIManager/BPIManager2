@@ -16,7 +16,7 @@ import {
   SelectContent,
   SelectItem,
 } from "@/components/ui/select";
-import { SectionLoader } from "@/components/ui/loading-spinner";
+import { SectionLoader } from "@/components/ui/loaders";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import {
   usePlayersList,

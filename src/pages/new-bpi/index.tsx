@@ -1,7 +1,7 @@
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
-import { PageLoader } from "@/components/ui/loading-spinner";
+import { PageLoader } from "@/components/ui/loaders";
 import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import NewBpiComparison from "@/components/partials/features/NewBpiComparison";

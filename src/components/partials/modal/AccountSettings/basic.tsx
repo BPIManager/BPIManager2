@@ -2,7 +2,7 @@
 
 import type React from "react";
 import { Check, X } from "lucide-react";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -72,9 +72,7 @@ const BasicTab = ({
             </Box>
             <Box position="absolute" right={3} top="1/2" translateY="-1/2">
               {nameStatus.isChecking ? (
-                <Box asChild tone="muted">
-                  <LoadingSpinner size="sm" />
-                </Box>
+                <TileLoader size="md" tone="muted" />
               ) : formData.userName && !nameStatus.error ? (
                 <Box as={Check} h={4} w={4} tone="success" />
               ) : nameStatus.error ? (

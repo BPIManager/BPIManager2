@@ -3,14 +3,21 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 
-const { replace, useUser } = vi.hoisted(() => ({ replace: vi.fn(), useUser: vi.fn() }));
+const { replace, useUser } = vi.hoisted(() => ({
+  replace: vi.fn(),
+  useUser: vi.fn(),
+}));
 
-vi.mock("next/router", () => ({ useRouter: () => ({ isReady: true, replace }) }));
+vi.mock("next/router", () => ({
+  useRouter: () => ({ isReady: true, replace }),
+}));
 vi.mock("@/contexts/users/UserContext", () => ({ useUser }));
 vi.mock("@/components/partials/common/Auth/LoginRequired/ui", () => ({
   LoginRequiredCard: () => <div>login</div>,
 }));
-vi.mock("@/components/ui/loading-spinner", () => ({ PageLoader: () => <div>loading</div> }));
+vi.mock("@/components/ui/loaders", () => ({
+  PageLoader: () => <div>loading</div>,
+}));
 
 import TendencyShare from "@/components/partials/common/ElementTendency/Share";
 

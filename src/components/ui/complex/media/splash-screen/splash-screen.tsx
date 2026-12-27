@@ -125,7 +125,7 @@ export default function SplashScreen({
         className="absolute inset-0 h-full w-full"
       />
       <div className="relative">
-        <TileLoader label={label} />
+        <TileLoader size="xl" tone="primary" label={label} />
       </div>
     </div>
   );

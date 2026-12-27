@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import AppShell, {
   AppHeader,
 } from "@/components/ui/complex/layout/app-shell/app-shell";
-import { PageLoader } from "@/components/ui/loading-spinner";
+import { PageLoader } from "@/components/ui/loaders";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 

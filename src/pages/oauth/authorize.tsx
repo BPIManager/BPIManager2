@@ -4,7 +4,7 @@ import { useUser } from "@/contexts/users/UserContext";
 import { LoginButtons } from "@/components/partials/common/Auth/Buttons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { PageLoader } from "@/components/ui/loading-spinner";
+import { PageLoader } from "@/components/ui/loaders";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import {
   fetchOAuthClientIdentity,

@@ -1,10 +1,10 @@
 import { useState } from "react";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import TowerImportModal from "@/components/partials/modal/TowerImport";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import { SectionLoader } from "@/components/ui/loaders";
 import { usePerformance } from "@/hooks/batches/usePerformance";
 import PerformanceView from "./ui";
-import Flex from "@/components/ui/complex/layout/box/flex";
+import Box from "@/components/ui/complex/layout/box/box";
 
 interface Props {
   userId?: string;
@@ -36,9 +36,9 @@ const PerformanceTab = ({
 
   if (isLoading || (!data && !isError)) {
     return (
-      <Flex justify="center" padY="3xl">
-        <LoadingSpinner />
-      </Flex>
+      <Box asChild padY="3xl">
+        <SectionLoader />
+      </Box>
     );
   }
   if (isError || !data) {

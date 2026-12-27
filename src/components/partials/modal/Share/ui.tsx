@@ -8,7 +8,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import type {
   ScreenTarget,
@@ -264,7 +264,7 @@ const ShareResultModalUI = ({
           </Box>
           <Box asChild flex={{ sm: 1 }} textStyle="strong">
             <Button disabled={isBusy || !canShare} onClick={onShare}>
-              {isBusy ? <LoadingSpinner size="sm" /> : null}
+              {isBusy ? <TileLoader /> : null}
               {isBusy ? t("share.processing") : t("share.share")}
             </Button>
           </Box>

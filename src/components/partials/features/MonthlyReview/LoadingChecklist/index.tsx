@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, Loader2, X } from "lucide-react";
+import { Check, X } from "lucide-react";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 
 export type LoadingChecklistItemStatus = "loading" | "done" | "error";
 
@@ -21,12 +22,7 @@ const iconFor = (status: LoadingChecklistItemStatus) => {
   if (status === "error") {
     return <X className="h-3.5 w-3.5" style={{ color: "#f87171" }} />;
   }
-  return (
-    <Loader2
-      className="h-3.5 w-3.5 animate-spin"
-      style={{ color: "rgba(255,255,255,0.4)" }}
-    />
-  );
+  return <TileLoader size="sm" style={{ color: "rgba(255,255,255,0.4)" }} />;
 };
 
 const LoadingChecklist = ({ items }: Props) => (

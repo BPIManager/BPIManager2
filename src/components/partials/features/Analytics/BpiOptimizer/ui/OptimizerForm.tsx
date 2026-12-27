@@ -16,7 +16,7 @@ import { RADAR_LABELS } from "./shared";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
-import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
@@ -428,7 +428,7 @@ const OptimizerForm = ({
               !target.maxStepsInput
             }
           >
-            {isLoading ? <InlineSpinner /> : t("optimizer.submit")}
+            {isLoading ? <TileLoader /> : t("optimizer.submit")}
           </Button>
         </Box>
       </DashCard>

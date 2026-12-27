@@ -22,7 +22,7 @@ import PatternTab from "@/components/partials/common/Songs/Pattern";
 import SongMetaCard from "./ui";
 import SongDetailSkeleton from "./skeleton";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
-import { SectionLoader } from "@/components/ui/loading-spinner";
+import { SectionLoader } from "@/components/ui/loaders";
 import SimilarSongs from "@/components/partials/common/Songs/SimilarSongs";
 import SongPractice from "@/components/partials/common/Songs/SongPractice";
 import Box from "@/components/ui/complex/layout/box/box";

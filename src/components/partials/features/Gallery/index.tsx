@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Images } from "lucide-react";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import { SectionLoader } from "@/components/ui/loaders";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
@@ -76,9 +76,9 @@ const GallerySection = ({ userId }: { userId: string }) => {
       )}
 
       {gallery.isLoading ? (
-        <Flex justify="center" padY="xl">
-          <LoadingSpinner />
-        </Flex>
+        <Box asChild padY="xl">
+          <SectionLoader />
+        </Box>
       ) : items.length === 0 ? (
         <EmptyState icon={Images} title={t("gallery.empty")} size="compact" />
       ) : (

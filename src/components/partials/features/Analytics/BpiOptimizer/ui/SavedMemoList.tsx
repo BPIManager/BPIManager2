@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { useRouter } from "next/router";
 import {
-  CircleDashed,
   Trash2,
   Pencil,
   ChevronRight,
@@ -31,7 +30,7 @@ import SegmentedControl from "@/components/ui/complex/navigation/segmented-contr
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
-import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 
@@ -134,7 +133,7 @@ const SavedMemoList = ({
                     disabled={isEditLoadingId === memo.reportId}
                   >
                     {isEditLoadingId === memo.reportId ? (
-                      <InlineSpinner icon={CircleDashed} size="sm" />
+                      <TileLoader size="sm" />
                     ) : (
                       <Box as={Pencil} h={3.5} w={3.5} />
                     )}
@@ -152,7 +151,7 @@ const SavedMemoList = ({
                     disabled={isDeletingId === memo.reportId}
                   >
                     {isDeletingId === memo.reportId ? (
-                      <InlineSpinner icon={CircleDashed} size="sm" />
+                      <TileLoader size="sm" />
                     ) : (
                       <Box as={Trash2} h={3.5} w={3.5} />
                     )}

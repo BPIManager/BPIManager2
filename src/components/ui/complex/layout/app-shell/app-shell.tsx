@@ -26,7 +26,7 @@ export default function AppShell({
   children,
 }: AppShellProps) {
   return (
-    <div className="flex h-svh w-full overflow-hidden">
+    <div className="flex h-[calc(100svh-var(--locale-bar,0px))] w-full overflow-hidden">
       <aside
         className={cn(
           "relative hidden shrink-0 md:block",

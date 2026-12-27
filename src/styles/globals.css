@@ -877,7 +877,13 @@
 html,
 body {
   max-width: 100vw;
+}
+html {
   overflow-x: hidden;
+}
+/* hidden だと body 自体がスクロール領域になり、中の sticky が画面に留まらない */
+body {
+  overflow-x: clip;
 }
 
 html {
@@ -951,15 +957,31 @@ body {
   top: 15px;
   right: 15px;
 }
-.nprogress .spinner-icon {
-  width: 18px;
-  height: 18px;
-  box-sizing: border-box;
-  border: solid 2px transparent;
-  border-top-color: hsl(var(--bpim-primary));
-  border-left-color: hsl(var(--bpim-primary));
-  border-radius: 50%;
-  animation: nprogress-spinner 400ms linear infinite;
+/* ページ移動中の右上の印。TileLoader の md と同じ形 */
+.progress-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 7px);
+  gap: 2px;
+}
+.progress-tiles i {
+  height: 7px;
+  border-radius: 1px;
+  background: hsl(var(--bpim-primary));
+  animation: bpimTile 0.55s linear infinite;
+}
+.progress-tiles i:nth-child(2) {
+  animation-delay: -0.1375s;
+}
+.progress-tiles i:nth-child(3) {
+  animation-delay: -0.4125s;
+}
+.progress-tiles i:nth-child(4) {
+  animation-delay: -0.275s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-tiles i {
+    animation: none;
+  }
 }
 .nprogress-custom-parent {
   overflow: hidden;
@@ -968,15 +990,6 @@ body {
 .nprogress-custom-parent .nprogress .spinner,
 .nprogress-custom-parent .nprogress .bar {
   position: absolute;
-}
-
-@keyframes nprogress-spinner {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
 }
 
 @keyframes bpimBarIn {
@@ -994,11 +1007,10 @@ body {
     transform: rotateY(0) scale(1);
     opacity: 1;
   }
-  25% {
+  50% {
     transform: rotateY(90deg) scale(0.8);
     opacity: 0.35;
   }
-  50%,
   100% {
     transform: rotateY(180deg) scale(1);
     opacity: 1;
@@ -1248,13 +1260,12 @@ html[data-splash] *:not([data-splash-root], [data-splash-root] *) {
   background-size: 28px 49px;
 }
 
-/* V20: 角丸を無効化する。円形が本来の形のアバター・スイッチ・ラジオ・スピナーは除外 */
+/* V20: 角丸を無効化する。円形が本来の形のアバター・スイッチ・ラジオは除外 */
 [data-theme="light-v20"]
   *:not(
     [data-slot^="avatar"],
     [data-slot^="switch"],
-    [data-slot^="radio-group"],
-    .animate-spin
+    [data-slot^="radio-group"]
   ) {
   border-radius: 0;
 }

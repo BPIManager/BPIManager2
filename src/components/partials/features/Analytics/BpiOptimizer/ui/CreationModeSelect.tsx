@@ -6,7 +6,6 @@ import {
   Target,
   TrendingUp,
   ShieldCheck,
-  CircleDashed,
   type LucideIcon,
 } from "lucide-react";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -14,7 +13,7 @@ import type { TranslationKey } from "@/lib/i18n/translations";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
-import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 
 const MODE_CARDS: {
@@ -127,7 +126,7 @@ const CreationModeSelect = ({
                 display="flex"
               >
                 {isLoading ? (
-                  <InlineSpinner icon={CircleDashed} />
+                  <TileLoader />
                 ) : (
                   <Box asChild h={4} w={4}>
                     <card.icon />

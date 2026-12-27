@@ -6,8 +6,8 @@ const STORAGE_KEY = "bpim2-share-settings";
 const DEFAULTS: ShareSettings = {
   tab: "day",
   order: "top",
-  shape: "wide",
-  showRadar: true,
+  shape: "long",
+  showRadar: false,
   showName: true,
   topPeriod: "month",
   target: "summary",

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, Plus, Settings2 } from "lucide-react";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { useUser } from "@/contexts/users/UserContext";
 import { useIsOwnProfile } from "@/hooks/users/useIsOwnProfile";
 import { Button } from "@/components/ui/button";
@@ -61,7 +61,7 @@ const FollowSection = ({
   const renderButtonContent = () => (
     <>
       {isUpdating ? (
-        <LoadingSpinner size="sm" />
+        <TileLoader />
       ) : relationship.isFollowing ? (
         <Box as={Check} h={4} w={4} />
       ) : (

@@ -1,4 +1,3 @@
-import { CircleDashed } from "lucide-react";
 import type { SongRow } from "@/components/partials/features/Analytics/BpiOptimizer/ui/CustomGoal/SongTargetModal/types";
 
 import { Button } from "@/components/ui/button";
@@ -25,7 +24,7 @@ import SegmentedControl from "@/components/ui/complex/navigation/segmented-contr
 import SearchField from "@/components/ui/complex/form/search-field/search-field";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
-import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 
 export interface SongSearchStepProps {
@@ -162,7 +161,7 @@ export const SongSearchStep = ({
       >
         {isLoading && (
           <Flex align="center" justify="center" padY="2xl">
-            <InlineSpinner icon={CircleDashed} tone="muted" />
+            <TileLoader tone="muted" />
           </Flex>
         )}
         {!isLoading && hasBrowseSelection && displaySongRows.length === 0 && (

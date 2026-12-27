@@ -1,0 +1,174 @@
+/* 長さは lib/landing/scene.ts が px で決め直す。この値は動き出す前の仮の長さ */
+.track {
+  position: relative;
+  height: 740svh;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.say {
+  position: absolute;
+  top: 50%;
+  left: var(--gutter);
+  z-index: 3;
+  display: grid;
+  width: min(40vw, 520px);
+  gap: 16px;
+  will-change: transform, opacity;
+}
+.centered {
+  top: 84px;
+  left: 50%;
+  width: min(31vw, 470px);
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  translate: -50% 0;
+}
+.say h1 {
+  font-size: clamp(34px, 4.3vw, 58px);
+}
+.centered h2 {
+  font-size: clamp(28px, 3vw, 42px);
+}
+.jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.jump {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 0 18px;
+  border-radius: 21px;
+  background: rgba(150, 175, 225, 0.13);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.jump:hover {
+  background: rgba(150, 175, 225, 0.24);
+}
+.jump svg {
+  width: 15px;
+  height: 15px;
+  color: var(--sky);
+}
+.share {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--mute);
+}
+.share b {
+  color: var(--ink);
+  font-size: clamp(32px, 3.4vw, 46px);
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.share span {
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+/* --u は、390px 幅の画面の 1px が実際に何 px か */
+.camera {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  perspective: 1600px;
+}
+.phone {
+  position: absolute;
+  padding: calc(9 * var(--u));
+  border-radius: calc(46 * var(--u));
+  background: #1c2537;
+  box-shadow:
+    inset 0 0 0 calc(1.5 * var(--u)) #46536d,
+    0 calc(30 * var(--u)) calc(70 * var(--u)) rgba(0, 3, 12, 0.6);
+}
+.screen {
+  position: relative;
+  width: calc(390 * var(--u));
+  height: calc(800 * var(--u));
+  overflow: hidden;
+  border-radius: calc(38 * var(--u));
+  background: #05080f;
+}
+.screen img,
+.card img {
+  position: absolute;
+  left: 0;
+  width: calc(390 * var(--u));
+  max-width: none;
+  height: auto;
+}
+.appHeader {
+  top: 0;
+  z-index: 2;
+}
+.view {
+  position: absolute;
+  inset: calc(64 * var(--u)) 0 0;
+  overflow: hidden;
+}
+.pane {
+  position: absolute;
+  inset: 0;
+}
+.card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: calc(12 * var(--u));
+  transform-origin: 0 0;
+  visibility: hidden;
+}
+.behind {
+  z-index: 0;
+}
+
+@media (max-width: 760px) {
+  .say {
+    top: 76px;
+    right: 20px;
+    left: 20px;
+    width: auto;
+    justify-items: center;
+    gap: 10px;
+    text-align: center;
+    translate: 0 0;
+  }
+  .say h1 {
+    font-size: min(8.7vw, 38px);
+  }
+  .say h2 {
+    font-size: min(7.4vw, 32px);
+  }
+  .say p {
+    font-size: 15px;
+    line-height: 1.65;
+    text-wrap: balance;
+  }
+  .jumps {
+    justify-content: center;
+  }
+  .share {
+    gap: 12px;
+    text-align: left;
+  }
+}

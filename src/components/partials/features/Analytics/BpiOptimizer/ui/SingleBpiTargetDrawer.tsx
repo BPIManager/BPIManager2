@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { CircleDashed } from "lucide-react";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Text from "@/components/ui/complex/layout/box/text";
-import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 
 const SingleBpiTargetDrawer = ({
   open,
@@ -47,7 +46,7 @@ const SingleBpiTargetDrawer = ({
       title={t("optimizer.singleBpiTarget.drawerTitle")}
       footer={
         <Button onClick={handleSubmit} disabled={!isValid || isLoading}>
-          {isLoading && <InlineSpinner icon={CircleDashed} />}
+          {isLoading && <TileLoader />}
           {t("optimizer.singleBpiTarget.submit")}
         </Button>
       }

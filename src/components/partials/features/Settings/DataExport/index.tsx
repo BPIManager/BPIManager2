@@ -7,7 +7,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Download, FileArchive } from "lucide-react";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { IIDX_VERSIONS } from "@/constants/iidx/iidxVersions";
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import {
@@ -92,7 +92,7 @@ export default function DataExportUi() {
                   }
                 >
                   {isExporting ? (
-                    <LoadingSpinner size="sm" />
+                    <TileLoader />
                   ) : (
                     <Box as={Download} h={4} w={4} />
                   )}

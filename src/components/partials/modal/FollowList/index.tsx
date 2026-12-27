@@ -6,7 +6,8 @@ import UserFollowCard from "./ui";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ShieldCheck } from "lucide-react";
-import { LoadingSpinner, SectionLoader } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
+import { SectionLoader } from "@/components/ui/loaders";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
@@ -123,7 +124,7 @@ const FollowListBody = ({
                   onClick={loadMore}
                   disabled={isLoading}
                 >
-                  {isLoading ? <LoadingSpinner size="sm" /> : null}
+                  {isLoading ? <TileLoader /> : null}
                   {t("profile.follow.loadMore")}
                 </Button>
               </Box>

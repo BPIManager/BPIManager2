@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import Notice from "@/components/ui/complex/feedback/notice/notice";
 import CardFigure from "@/components/ui/complex/data/card-figure/card-figure";
 import CardHeader from "@/components/ui/complex/layout/card-header/card-header";
@@ -162,7 +162,7 @@ const ImportForm = ({
         >
           {isProcessing ? (
             <>
-              <InlineSpinner />
+              <TileLoader />
               {processStatus}
             </>
           ) : (

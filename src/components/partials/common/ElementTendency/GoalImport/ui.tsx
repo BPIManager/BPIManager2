@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import {
   Select,
   SelectContent,
@@ -205,7 +205,7 @@ function GoalImportView({
           <Box asChild w="full" textStyle="strong">
             <Button disabled={selected.size === 0 || isSaving} onClick={onSave}>
               {isSaving ? (
-                <LoadingSpinner size="sm" />
+                <TileLoader />
               ) : (
                 tFormat("tendency.import.addN", { n: selected.size })
               )}

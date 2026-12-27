@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- その場で作った blob: の画像なので next/image を通さない */
 import { cn } from "@/lib/utils";
-import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 
 export interface ShareCardPreviewProps {
   /** 画像の URL。作り終わるまでは null */
@@ -43,7 +43,7 @@ export default function ShareCardPreview({
           )}
         />
       )}
-      {busy && !src && <InlineSpinner className="self-center" />}
+      {busy && !src && <TileLoader className="self-center" />}
     </div>
   );
 }

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -40,7 +40,7 @@ export default function OAuthConnections() {
         {t("settings.oauthConnections.title")}
       </Text>
       {isLoading ? (
-        <LoadingSpinner size="sm" />
+        <TileLoader />
       ) : error || !connections ? (
         <Text as="p" textStyle="body" tone="danger">
           {t("common.error.fetchFailed")}

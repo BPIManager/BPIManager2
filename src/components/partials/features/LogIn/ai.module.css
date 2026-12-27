@@ -1,0 +1,215 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 36px clamp(28px, 5vw, 72px);
+}
+.copy h2 {
+  margin-bottom: 14px;
+}
+.copy p + p {
+  margin-top: 12px;
+}
+.chat {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0b1322;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.tabs button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tabs button[aria-pressed="true"] {
+  background: #1d2b4a;
+  color: var(--ink);
+}
+/* 会話を同じ場所に重ね、切り替えても高さが変わらないようにする */
+.talks {
+  display: grid;
+  padding: 16px 20px;
+}
+.talk {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: start;
+  gap: 10px;
+  visibility: hidden;
+}
+.talk[data-on="true"] {
+  visibility: visible;
+}
+.item {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.item[data-in="true"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.35s,
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.question {
+  justify-self: end;
+  max-width: 86%;
+  padding: 10px 16px;
+  border-radius: 14px 14px 4px;
+  background: #2a5fc4;
+  color: #fff;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--mute);
+  font-size: 13px;
+}
+.tool svg {
+  width: 13px;
+  height: 13px;
+  color: #6aa3ff;
+  animation: turn 0.8s linear infinite;
+}
+.tool[data-done="true"] svg {
+  color: #6fdc9d;
+  animation: none;
+}
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.talk strong {
+  font-weight: 800;
+}
+.rows {
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #080e1a;
+  font-size: 14px;
+}
+.rows h4 {
+  color: var(--mute);
+  font-size: 13px;
+  font-weight: 700;
+}
+.row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.5;
+}
+.row em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  text-align: right;
+}
+.bar {
+  position: relative;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #1c2a47;
+}
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 var(--x, 0);
+  width: var(--w);
+  border-radius: 5px;
+  background: var(--c);
+}
+.mine span {
+  font-weight: 800;
+}
+.spark {
+  display: block;
+  width: 100%;
+  height: 64px;
+}
+.ask {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  margin: 0 20px 20px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #080e1a;
+  color: var(--mute);
+}
+.ask[data-typing="true"] {
+  color: var(--ink);
+}
+.ask[data-typing="true"]::after {
+  content: "";
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  background: #6aa3ff;
+}
+
+@media (max-width: 760px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .chat {
+    border: 0;
+    border-radius: 16px;
+    font-size: 14px;
+  }
+  .talks {
+    padding: 14px;
+  }
+  .question {
+    max-width: 92%;
+  }
+  .tool {
+    padding: 3px 9px;
+    font-size: 12px;
+  }
+  .rows {
+    border: 0;
+  }
+  .row {
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .ask {
+    margin: 0 14px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item[data-in="true"] {
+    transition: none;
+  }
+}

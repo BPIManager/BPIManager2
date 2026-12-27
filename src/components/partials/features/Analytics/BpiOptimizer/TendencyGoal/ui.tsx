@@ -11,7 +11,7 @@ import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import type { ElementTendency } from "@/types/stats/elementTendency";
 import { GOAL_LEVELS, type GoalLevel } from "@/utils/goals/tendencyGoal";
 import { formatBpiGap } from "@/utils/stats/elementTendency";
@@ -172,7 +172,7 @@ function TendencyGoalSetup({
       {error ? (
         <FetchErrorState error={error} />
       ) : !elements ? (
-        <LoadingSpinner size="sm" />
+        <TileLoader />
       ) : (
         <Flex direction="col">
           <Surface
@@ -254,7 +254,7 @@ function TendencyGoalSetup({
           disabled={selected.length === 0 || isLoadingSongs}
           onClick={onNext}
         >
-          {isLoadingSongs ? <LoadingSpinner size="sm" /> : t("tendency.goal.chooseSongs")}
+          {isLoadingSongs ? <TileLoader /> : t("tendency.goal.chooseSongs")}
         </Button>
       </Box>
     </Flex>

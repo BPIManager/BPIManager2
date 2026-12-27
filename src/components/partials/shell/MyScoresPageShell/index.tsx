@@ -4,7 +4,7 @@ import { Meta } from "@/components/partials/common/PageChrome/Head";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { useUser } from "@/contexts/users/UserContext";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
-import { PageLoader } from "@/components/ui/loading-spinner";
+import { PageLoader } from "@/components/ui/loaders";
 
 interface MyScoresPageShellProps {
   /** 翻訳済みのタイトル文言。シェル側で「— Version X」を付与する */

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { User as FirebaseUser } from "firebase/auth";
-import { CircleDashed } from "lucide-react";
 import { toast } from "sonner";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Input } from "@/components/ui/input";
@@ -11,7 +10,7 @@ import {
 } from "@/services/swr/analytics";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
-import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 
 /** 他ユーザーが共有したreportIdを入力させ、曲目をカスタム目標作成画面に取り込む。 */
 const ImportGoalModal = ({
@@ -78,7 +77,7 @@ const ImportGoalModal = ({
             onClick={handleImport}
             disabled={!reportId.trim() || isLoading}
           >
-            {isLoading && <InlineSpinner icon={CircleDashed} />}
+            {isLoading && <TileLoader />}
             {t("optimizer.import.submit")}
           </Button>
         </>

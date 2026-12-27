@@ -5,7 +5,7 @@ import { useFollowInvite } from "@/hooks/users/useFollowInvite";
 import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { toast } from "sonner";
 import { RefreshCw } from "lucide-react";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
@@ -74,7 +74,7 @@ export default function FollowInviteSection() {
         onAction={handleGenerateClick}
         action={
           isLoading ? (
-            <LoadingSpinner size="sm" />
+            <TileLoader />
           ) : token ? (
             <>
               <RefreshCw aria-hidden />

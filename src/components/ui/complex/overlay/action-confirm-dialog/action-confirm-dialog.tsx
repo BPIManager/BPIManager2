@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle } from "lucide-react";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
@@ -85,11 +85,7 @@ const ActionConfirmDialog = ({
                 : "bg-bpim-primary hover:bg-bpim-primary text-bpim-text",
             )}
           >
-            {isLoading ? (
-              <LoadingSpinner size="sm" />
-            ) : (
-              (confirmLabel ?? t("common.execute"))
-            )}
+            {isLoading ? <TileLoader /> : (confirmLabel ?? t("common.execute"))}
           </Button>
         </DialogFooter>
       </DialogContent>

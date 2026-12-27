@@ -1,5 +1,4 @@
 import LogsSummaryPageShell from "@/components/partials/shell/LogsSummaryPageShell";
-import { Meta } from "@/components/partials/common/PageChrome/Head";
 import LogsDetailContent from "@/components/partials/common/Logs/LogsDetail/content";
 import LogsDetailView from "@/components/partials/common/Logs/LogsDetail";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
@@ -16,10 +15,6 @@ export default function BatchLogsPage() {
         const batchId = query.batchId as string;
         return (
           <DashboardLayout>
-            <Meta
-              title={`${t("page.batchLog.titlePrefix")}${batchId}`}
-              noIndex
-            />
             <LogsDetailView
               type="batch"
               userId={userId}

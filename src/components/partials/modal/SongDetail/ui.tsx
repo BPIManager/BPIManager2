@@ -5,7 +5,7 @@ import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/re
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 
 import type { SongCompareTarget } from "@/types/songs/compareTarget";
 import type { SongDetailSubject } from "@/utils/songs/songDetailMode";
@@ -134,7 +134,7 @@ const SongDetailModalView = ({
               onClick={edit.onSave}
               disabled={!edit.canSave || edit.isSaving}
             >
-              {edit.isSaving ? <LoadingSpinner size="sm" /> : t("common.save")}
+              {edit.isSaving ? <TileLoader /> : t("common.save")}
             </Button>
           </>
         )

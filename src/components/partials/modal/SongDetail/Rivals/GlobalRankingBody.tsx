@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import type { ListImperativeAPI } from "react-window";
 import { useSongRanking } from "@/hooks/stats/useSongRanking";
 import { useAllSongRanking } from "@/hooks/allScores/useAllSongRanking";
-import { SectionLoader } from "@/components/ui/loading-spinner";
+import { SectionLoader } from "@/components/ui/loaders";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import { withCompareTargets } from "@/utils/songs/rankingRows";
 import { GlobalRankingView } from "./ui";
@@ -60,7 +60,7 @@ export default function GlobalRankingBody({
   if (isLoading) {
     return (
       <Box asChild padY="2xl">
-        <SectionLoader color="text-bpim-info" />
+        <SectionLoader />
       </Box>
     );
   }

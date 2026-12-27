@@ -9,11 +9,16 @@ import { PagesProgressBar as ProgressBar } from "next-nprogress-bar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import Splash from "@/components/partials/shell/Splash";
-import LocaleDetectionModal from "@/components/partials/common/LocaleDetectionModal";
+import LocaleBar from "@/components/partials/common/LocaleBar";
 import AccountSettings from "@/components/partials/modal/AccountSettings";
 import { updateFavicon } from "@/components/ui/bpim-logo";
 import V34Background from "@/components/partials/shell/V34Background";
 import V20Background from "@/components/partials/shell/V20Background";
+
+/** ページ移動中の上の棒と、右上のタイル（見た目は globals.css の .progress-tiles） */
+const PROGRESS_TEMPLATE =
+  '<div class="bar" role="bar"><div class="peg"></div></div>' +
+  '<div class="spinner" role="spinner"><div class="progress-tiles"><i></i><i></i><i></i><i></i></div></div>';
 
 export default function App({ Component, pageProps }: AppProps) {
   useEffect(() => {
@@ -31,7 +36,7 @@ export default function App({ Component, pageProps }: AppProps) {
       <ProgressBar
         height="3px"
         color="#3182ce"
-        options={{ showSpinner: true }}
+        options={{ template: PROGRESS_TEMPLATE }}
         shallowRouting
       />
       <V34Background />
@@ -42,7 +47,7 @@ export default function App({ Component, pageProps }: AppProps) {
             <FeedbackProvider>
               <Splash />
               <Toaster />
-              <LocaleDetectionModal />
+              <LocaleBar />
               <AccountSettings />
               <Component {...pageProps} />
             </FeedbackProvider>

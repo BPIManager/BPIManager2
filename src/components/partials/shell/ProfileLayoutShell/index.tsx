@@ -10,7 +10,7 @@ import ProfileHeaderSection from "@/components/partials/common/Profile/Header";
 import ProfileStatsSection from "@/components/partials/common/Profile/Stats";
 import { ProfileProvider } from "@/contexts/profile/ProfileContext";
 import { FilterProvider } from "@/contexts/stats/FilterContext";
-import { PageLoader } from "@/components/ui/loading-spinner";
+import { PageLoader } from "@/components/ui/loaders";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Flex from "@/components/ui/complex/layout/box/flex";
 

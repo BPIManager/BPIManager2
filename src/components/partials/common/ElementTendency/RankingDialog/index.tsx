@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { ElementId } from "@bpim/chart-detect";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import RivalComparisonModal from "@/components/partials/modal/RivalComparison";
-import { SectionLoader } from "@/components/ui/loading-spinner";
+import { SectionLoader } from "@/components/ui/loaders";
 import { useUser } from "@/contexts/users/UserContext";
 import { useElementRanking } from "@/hooks/stats/useElementRanking";
 import { useRadar } from "@/hooks/stats/useRadar";
@@ -44,7 +44,7 @@ function RankingDialog({
           </Box>
         ) : isLoading || !data ? (
           <Box asChild padY="2xl">
-            <SectionLoader color="text-bpim-info" />
+            <SectionLoader />
           </Box>
         ) : (
           <RankingPanel rankings={data[scope] ?? []} onOpen={setRivalId} />
