@@ -1,7 +1,8 @@
 # デプロイ手順（本番 VPS）
 
-`master` への push で GitHub Actions が `verify`（tsc / lint / unit test / build）を
-通した後、`deploy` ジョブが VPS へリリースを配って `pm2 restart` する。
+PR で GitHub Actions の `verify`（lint / unit test / Storybook / 型チェックを含む build）を通し、
+`master` への push で `deploy` ジョブがビルドして VPS へ配り、`pm2 restart` する。
+`master` への push では `verify` を繰り返さない。
 DB マイグレーションは自動化しない（後述）。
 
 - CI/CD 定義: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
@@ -56,9 +57,10 @@ DB マイグレーションは自動化しない（後述）。
   - `VPS_PORT` … （任意）SSH ポート。標準（22）以外なら設定する
 - **Variables**（同 → Variables）
   - `DEPLOY_ENABLED` = `true` … これが `true` になるまで `deploy` ジョブは skip される
-    （`verify` は常に動く）
+    （`verify` は PR で動く）
   - `DEPLOY_PATH` … （任意）`<base>` をホームからの相対パスで指定。未設定なら `bpim2`
 - ブランチ保護（Settings → Rules）で `verify` を `master` の必須チェックにしておく。
+  `deploy` は `verify` を待たないので、テストの失敗を本番に出さないための必須の設定
 
 ### 2. deploy user と SSH 鍵
 
