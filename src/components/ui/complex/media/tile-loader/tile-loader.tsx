@@ -20,11 +20,13 @@ export type TileLoaderProps = Omit<
   label?: string;
 };
 
+/** 1 枚が 1 回めくれるミリ秒。4 枚は 1/4 ずつずらし、どれかが必ず動いているようにする */
+const FLIP = 550;
 /** めくれはじめの順（左上から時計回り） */
 const ORDER = [0, 1, 3, 2];
 
 /**
- * 4 枚のタイルが順にめくれる、読み込み中の印。色は文字色に従う。
+ * 4 枚のタイルが順に、休まずめくれ続ける読み込み中の印。色は文字色に従う。
  * 起動直後の重い処理の間も止まらないよう、CSS の transform だけで動かす
  */
 export default function TileLoader({
@@ -51,10 +53,10 @@ export default function TileLoader({
           key={i}
           data-tile
           className={cn(
-            "animate-[bpimTile_1.1s_ease-in-out_infinite] bg-current motion-reduce:animate-pulse",
+            "animate-[bpimTile_0.55s_linear_infinite] bg-current motion-reduce:animate-pulse",
             SIZE[size].tile,
           )}
-          style={{ animationDelay: `${-order * 0.18}s` }}
+          style={{ animationDelay: `${(-order * FLIP) / 4}ms` }}
         />
       ))}
     </Box>

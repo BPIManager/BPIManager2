@@ -17,7 +17,7 @@ describe("PageLoader", () => {
       screen.getByRole("status", { name: /\S/ }).children,
     ) as HTMLElement[];
     expect(tiles.map((el) => parseFloat(el.style.animationDelay))).toEqual([
-      0, -0.18, -0.54, -0.36,
+      0, -137.5, -412.5, -275,
     ]);
   });
 });
