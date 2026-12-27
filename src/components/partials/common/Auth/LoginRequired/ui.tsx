@@ -89,7 +89,7 @@ export const LoginRequiredCard = (props: LoginRequiredCardProps) =>
   props.isModal ? (
     <LoginCard {...props} />
   ) : (
-    <Box mx="auto" w="full" maxW="md">
+    <Box mx="auto" w="full" maxW="md" pad="sm">
       <LoginCard {...props} />
     </Box>
   );
