@@ -17,7 +17,7 @@ import {
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useTranslation } from "@/hooks/common/useTranslation";
@@ -214,9 +214,7 @@ export default function EmailLinkComplete() {
         <DashCard padding="lg">
           {phase === "processing" && (
             <Flex direction="col" align="center" gap={3}>
-              <Box asChild tone="default">
-                <LoadingSpinner size="lg" />
-              </Box>
+              <TileLoader size="xl" tone="primary" />
               <Text as="p" textStyle="lead" tone="muted">
                 {t("email.complete.processing")}
               </Text>

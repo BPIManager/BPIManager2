@@ -46,7 +46,7 @@ export function collectBoxClasses(root: string): CollectResult {
     ),
     "data/swatch/swatch.tsx",
     "layout/surface/surface.tsx",
-    "feedback/inline-spinner/inline-spinner.tsx",
+    "media/tile-loader/tile-loader.tsx",
     "form/drop-zone/drop-zone.tsx",
     "navigation/text-link/text-link.tsx",
   ].map((f) => path.join(root, "src/components/ui/complex", f));

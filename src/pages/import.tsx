@@ -2,7 +2,7 @@ import { useRouter } from "next/router";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import ImportResults from "@/components/partials/common/Import/ImportResults";
 import ImportView from "@/components/partials/features/Import/View";
-import { PageLoader } from "@/components/ui/loading-spinner";
+import { PageLoader } from "@/components/ui/loaders";
 import { useUser } from "@/contexts/users/UserContext";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useImportForm } from "@/hooks/import/useImportForm";

@@ -8,7 +8,7 @@ import SegmentedControl from "@/components/ui/complex/navigation/segmented-contr
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { THEMES } from "@/hooks/common/useTheme";
@@ -76,7 +76,7 @@ const ShareSheetUI = ({
           </Box>
           <Box asChild flex={{ sm: 1 }} textStyle="strong">
             <Button disabled={!isReady || isSharing} onClick={onShare}>
-              {isSharing ? <LoadingSpinner size="sm" /> : null}
+              {isSharing ? <TileLoader /> : null}
               {isSharing ? t("share.processing") : t("share.share")}
             </Button>
           </Box>

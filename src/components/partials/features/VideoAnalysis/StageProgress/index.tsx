@@ -6,7 +6,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import Text from "@/components/ui/complex/layout/box/text";
-import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 
 const STEPS = [
@@ -79,11 +79,7 @@ export default function StageProgress({
         {children ?? (
           <Flex direction="col" gap={4}>
             <Flex as="p" align="center" gap={2} textStyle="heading">
-              <InlineSpinner
-                tone="primary"
-                _motionReduce={{ animate: "none" }}
-                aria-hidden
-              />
+              <TileLoader tone="primary" />
               {current >= 0 && t(`videoAnalysis.stage.${STEPS[current]!}`)}
             </Flex>
             {stage === "scan" && (

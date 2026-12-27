@@ -13,7 +13,7 @@ import AccountDeletionUi from "@/components/partials/features/Settings/AccountDe
 import ApiKeyUi from "@/components/partials/features/Settings/APIKey";
 import OAuthClientUi from "@/components/partials/features/Settings/OAuthClient";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
-import { PageLoader } from "@/components/ui/loading-spinner";
+import { PageLoader } from "@/components/ui/loaders";
 import ThemeSettingsUi from "@/components/partials/features/Settings/ThemeSettings";
 import DataExportUi from "@/components/partials/features/Settings/DataExport";
 import LayoutSettingsUi from "@/components/partials/features/Settings/LayoutSettings";

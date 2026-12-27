@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
-import { PageLoader } from "@/components/ui/loading-spinner";
+import { PageLoader } from "@/components/ui/loaders";
 
 interface RequireAuthProps {
   /** trueの間はローディング表示をする。呼び出し側が「何を待つか」(router.isReady等)を判断し渡す */

@@ -11,7 +11,7 @@ import TendencyGoal from "./TendencyGoal";
 import BpiOptimizerSkeleton from "./skeleton";
 import { Button } from "@/components/ui/button";
 
-import { ArrowLeft, CircleDashed, Save } from "lucide-react";
+import { ArrowLeft, Save } from "lucide-react";
 
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 
@@ -19,7 +19,7 @@ import type { BpiOptimizerSectionVM } from "./useBpiOptimizerSection";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
-import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
 export interface OptimizerCreateDrawerProps {
@@ -157,11 +157,7 @@ export const OptimizerCreateDrawer = ({
                   savedResult === result
                 }
               >
-                {isSaving ? (
-                  <InlineSpinner icon={CircleDashed} />
-                ) : (
-                  <Box as={Save} h={4} w={4} />
-                )}
+                {isSaving ? <TileLoader /> : <Box as={Save} h={4} w={4} />}
                 {t("optimizer.customGoal.save")}
               </Button>
             </Box>
@@ -178,9 +174,7 @@ export const OptimizerCreateDrawer = ({
                   !customFooterState.canSave || customFooterState.isSaving
                 }
               >
-                {customFooterState.isSaving && (
-                  <InlineSpinner icon={CircleDashed} />
-                )}
+                {customFooterState.isSaving && <TileLoader />}
                 {editingMemo
                   ? t("optimizer.customGoal.updateAndClose")
                   : t("optimizer.customGoal.save")}

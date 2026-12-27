@@ -5,7 +5,7 @@ import {
   PageContainer,
   PageHeader,
 } from "@/components/ui/complex/layout/page-header/page-header";
-import { SectionLoader } from "@/components/ui/loading-spinner";
+import { SectionLoader } from "@/components/ui/loaders";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import UserSearchBar from "./UserSearchBar";
 import PlayersTab from "./PlayersTab";

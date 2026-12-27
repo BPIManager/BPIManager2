@@ -2,7 +2,7 @@
 
 import { useId, useState, ReactNode } from "react";
 import { Search, Pin, PinOff } from "lucide-react";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
@@ -58,9 +58,7 @@ export const FilterSearchInput = ({
       </Box>
       {isTyping && (
         <Box position="absolute" right={3} top="1/2" translateY="-1/2">
-          <Box asChild tone="default">
-            <LoadingSpinner size="sm" />
-          </Box>
+          <TileLoader size="md" tone="primary" />
         </Box>
       )}
     </Box>

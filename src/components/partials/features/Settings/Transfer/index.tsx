@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { Database, RefreshCw } from "lucide-react";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -67,7 +67,7 @@ export default function TransferUi() {
           onClick={handleOpenConfirm}
           disabled={isSyncing}
         >
-          {isSyncing ? <LoadingSpinner size="sm" /> : <RefreshCw />}
+          {isSyncing ? <TileLoader /> : <RefreshCw />}
           {isSyncing
             ? t("settings.transfer.syncing")
             : t("settings.transfer.sync")}
@@ -93,7 +93,7 @@ export default function TransferUi() {
               </Text>
               {isChecking ? (
                 <Flex align="center" gap={2} textStyle="body" tone="default">
-                  <LoadingSpinner size="xs" />
+                  <TileLoader size="xs" />
                   <span>{t("common.scanning")}</span>
                 </Flex>
               ) : foundVersions.length > 0 ? (

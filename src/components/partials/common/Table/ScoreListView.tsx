@@ -11,7 +11,7 @@ import CustomPagination from "@/components/partials/common/ListControls/Paginati
 import SongDetailView from "@/components/partials/modal/SongDetail";
 import { NoDataAlert } from "@/components/partials/common/DashBoard/NoData";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -133,7 +133,7 @@ const ScoreListView = ({
           textStyle="body"
           tone="muted"
         >
-          <LoadingSpinner size="xs" />
+          <TileLoader size="xs" />
           {t("table.loadingPrevVersion")}
         </Surface>
       )}

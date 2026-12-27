@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { SectionLoader } from "@/components/ui/loading-spinner";
+import { SectionLoader } from "@/components/ui/loaders";
 import { useAAATable } from "@/hooks/metrics/useAAATable";
 import {
   GroupingMode,
@@ -186,7 +186,7 @@ const AAATableContent = ({
 
       {isLoading ? (
         <Box asChild h={64}>
-          <SectionLoader size="xl" />
+          <SectionLoader />
         </Box>
       ) : (
         <Flex direction="col" gap={6}>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 import { User2, LogOut } from "lucide-react";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import SegmentedControl from "@/components/ui/complex/navigation/segmented-control/segmented-control";
 import { Button } from "@/components/ui/button";
@@ -69,7 +69,7 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
               >
                 {isSubmitting ? (
                   <>
-                    <LoadingSpinner size="sm" />
+                    <TileLoader />
                     {t("common.saving")}
                   </>
                 ) : (

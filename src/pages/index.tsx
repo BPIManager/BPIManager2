@@ -4,7 +4,7 @@ import { FilterProvider } from "@/contexts/stats/FilterContext";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import Dashboard from "@/components/partials/features/Dashboard";
 import LoginPage from "@/components/partials/features/LogIn/ui";
-import { PageLoader } from "@/components/ui/loading-spinner";
+import { PageLoader } from "@/components/ui/loaders";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { SITE_URL } from "@/constants/site/url";

@@ -15,7 +15,7 @@ import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { storage } from "@/lib/firebase";
 import { toast } from "sonner";
 import { Upload } from "lucide-react";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -157,7 +157,7 @@ const ImageUploadModal = ({
           {imgSrc && (
             <Box asChild h={9} minW={20}>
               <Button onClick={handleUpload} disabled={isUploading}>
-                {isUploading ? <LoadingSpinner size="sm" /> : t("common.save")}
+                {isUploading ? <TileLoader /> : t("common.save")}
               </Button>
             </Box>
           )}

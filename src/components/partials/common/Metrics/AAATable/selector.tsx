@@ -4,7 +4,7 @@ import { useState } from "react";
 import { GroupingMode } from "@/types/metrics/aaa";
 import { versionsNonDisabledCollection } from "@/constants/iidx/versionTitles";
 import { Input } from "@/components/ui/input";
-import { Loader, Pencil } from "lucide-react";
+import { Pencil } from "lucide-react";
 import CustomGoalModal from "./CustomGoalModal";
 import { CustomGoalConfig, GoalType, CardDisplay } from "@/types/metrics/aaa";
 import { useDistToGoalDraft } from "@/hooks/metrics/useDistToGoalDraft";
@@ -12,7 +12,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { ALL_RADAR_CATEGORIES } from "@/constants/iidx/radars";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
-import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import Grid from "@/components/ui/complex/layout/box/grid";
 import ScrollStrip from "@/components/ui/complex/layout/scroll-strip/scroll-strip";
 import { Button } from "@/components/ui/button";
@@ -179,8 +179,7 @@ const AAATableFilter = ({
             />
           </Box>
           {isPending && (
-            <InlineSpinner
-              icon={Loader}
+            <TileLoader
               size="xs"
               position="absolute"
               right={3}

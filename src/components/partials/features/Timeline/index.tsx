@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { SectionLoader } from "@/components/ui/loading-spinner";
+import { SectionLoader } from "@/components/ui/loaders";
 import TimelineList from "./TimelineList";
 import {
   FilterCheckboxGroup,

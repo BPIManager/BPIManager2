@@ -5,7 +5,7 @@ import { useApiKey } from "@/hooks/users/useAPIKey";
 import ActionConfirmDialog from "@/components/ui/complex/overlay/action-confirm-dialog/action-confirm-dialog";
 import { toast } from "sonner";
 import { Key, RefreshCw } from "lucide-react";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import SettingRow from "@/components/ui/complex/form/setting-row/setting-row";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -64,7 +64,7 @@ export default function ApiKeyUi() {
             onAction={handleGenerateClick}
             action={
               isLoading ? (
-                <LoadingSpinner size="sm" />
+                <TileLoader />
               ) : keyInfo?.exists ? (
                 <>
                   <RefreshCw aria-hidden />

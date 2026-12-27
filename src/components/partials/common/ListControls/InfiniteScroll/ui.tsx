@@ -1,6 +1,6 @@
 import { useCallback, ReactNode } from "react";
 import { useInfiniteScroll } from "@/hooks/common/useInfiniteScroll";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import FetchErrorState, {
   type FetchError,
@@ -81,11 +81,7 @@ function InfiniteScrollContainer<T>({
         justify="center"
         padY="lg"
       >
-        {isLoadingMore && (
-          <Box asChild tone="default">
-            <LoadingSpinner size="md" />
-          </Box>
-        )}
+        {isLoadingMore && <TileLoader size="lg" tone="primary" />}
         {!isLoadingMore && isReachingEnd && items.length > 0 && (
           <Text textStyle="label" tone="subtle">
             {t("common.allDataLoaded")}

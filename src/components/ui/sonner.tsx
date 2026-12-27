@@ -7,8 +7,8 @@ import {
   InfoIcon,
   TriangleAlertIcon,
   OctagonXIcon,
-  LoaderIcon,
 } from "lucide-react";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { getStoredTheme } from "@/hooks/common/useTheme";
 
 const Toaster = ({ ...props }: ToasterProps) => {
@@ -40,7 +40,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
         info: <InfoIcon className="size-4" />,
         warning: <TriangleAlertIcon className="size-4" />,
         error: <OctagonXIcon className="size-4" />,
-        loading: <LoaderIcon className="size-4 animate-spin" />,
+        loading: <TileLoader />,
       }}
       style={
         {

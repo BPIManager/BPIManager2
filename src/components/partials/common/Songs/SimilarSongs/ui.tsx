@@ -1,8 +1,7 @@
 import type { RefObject } from "react";
 import SimilarSongRow from "@/components/partials/common/Songs/SimilarSongRow";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import type { SimilarSongItem } from "@/types/songs/songInfo";
-import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Swatch from "@/components/ui/complex/data/swatch/swatch";
 import Text from "@/components/ui/complex/layout/box/text";
@@ -64,9 +63,7 @@ function SimilarSongsView({
       )}
       {!isReachingEnd && (
         <Flex ref={endRef} minH={10} align="center" justify="center">
-          <Box asChild tone="default">
-            <LoadingSpinner size="md" />
-          </Box>
+          <TileLoader size="lg" tone="primary" />
         </Flex>
       )}
     </Flex>

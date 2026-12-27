@@ -16,7 +16,7 @@ import {
 import { getVersionNameFromNumber } from "@/constants/iidx/versionTitles";
 import { useTopRankersSummary } from "@/hooks/topRankers/useTopRankers";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import { SectionLoader } from "@/components/ui/loaders";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import SummaryTable from "./SummaryTable";
 import TopRankersList from "./List";
@@ -70,9 +70,9 @@ const TopRankersContent = ({
 
   if (isLoading) {
     return (
-      <Flex justify="center" padY="3xl">
-        <LoadingSpinner />
-      </Flex>
+      <Box asChild padY="3xl">
+        <SectionLoader />
+      </Box>
     );
   }
   if (error || !summary) return <FetchErrorState error={error} />;

@@ -1,4 +1,4 @@
-import { ArrowLeft, CircleDashed, Pencil, Plus, Trash2 } from "lucide-react";
+import { ArrowLeft, Pencil, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type {
   OptimizationResult,
@@ -14,7 +14,7 @@ import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
-import InlineSpinner from "@/components/ui/complex/feedback/inline-spinner/inline-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 
@@ -182,7 +182,7 @@ const CustomGoalCreatorUi = ({
               </Text>
             ) : isPreviewLoading || !preview ? (
               <Flex align="center" gap={2} tone="muted">
-                <InlineSpinner icon={CircleDashed} />
+                <TileLoader />
                 <Text textStyle="body">
                   {t("optimizer.customGoal.calculating")}
                 </Text>

@@ -9,7 +9,7 @@ import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
 import { KeyRound, RefreshCw, Trash2 } from "lucide-react";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { SITE_URL } from "@/constants/site/url";
 import Box from "@/components/ui/complex/layout/box/box";
@@ -200,7 +200,7 @@ function OAuthClientContent() {
         <Box asChild h={9} textStyle="strong">
           <Button disabled={isLoading} onClick={handleIssueClick}>
             {isLoading ? (
-              <LoadingSpinner size="sm" />
+              <TileLoader />
             ) : clientInfo?.exists ? (
               <Box as={RefreshCw} h={3} w={3} />
             ) : null}

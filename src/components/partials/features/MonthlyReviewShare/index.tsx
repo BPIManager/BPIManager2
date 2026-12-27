@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/router";
 import { useUser } from "@/contexts/users/UserContext";
 import { LoginRequiredCard } from "@/components/partials/common/Auth/LoginRequired/ui";
-import { PageLoader } from "@/components/ui/loading-spinner";
+import { PageLoader } from "@/components/ui/loaders";
 import { IIDX_VERSIONS, latestVersion } from "@/constants/iidx/iidxVersions";
 import dayjs from "@/lib/dayjs";
 

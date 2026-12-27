@@ -7,7 +7,7 @@ import { saveUseOption } from "@/services/swr/scores/useOption";
 import type { SongHistoryResponse } from "@/types/songs/score";
 import { useScoreHistory } from "@/hooks/scores/useScoreLogs";
 import { useAllScoreHistory } from "@/hooks/allScores/useAllScoresHistory";
-import { SectionLoader } from "@/components/ui/loading-spinner";
+import { SectionLoader } from "@/components/ui/loaders";
 import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/fetch-error-state";
 import SongHistoryView from "./ui";
 import Box from "@/components/ui/complex/layout/box/box";

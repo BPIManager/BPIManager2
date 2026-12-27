@@ -4,7 +4,7 @@ import { useState } from "react";
 import Turnstile from "@/components/partials/common/Turnstile";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import TileLoader from "@/components/ui/complex/media/tile-loader/tile-loader";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import GalleryDraftList from "@/components/ui/complex/media/gallery-draft-list/gallery-draft-list";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -63,7 +63,7 @@ const GalleryUploadSheet = ({
       title={t("gallery.add")}
       footer={
         <Button onClick={start} disabled={isUploading || !token}>
-          {isUploading ? <LoadingSpinner size="sm" /> : t("gallery.upload")}
+          {isUploading ? <TileLoader /> : t("gallery.upload")}
         </Button>
       }
     >
