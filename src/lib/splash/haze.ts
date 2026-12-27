@@ -19,6 +19,8 @@ void main(){
 
 /** 細かさと速さをそのまま見せる画面の短辺（px） */
 const PHONE_WIDTH = 430;
+/** これより短辺が長い画面は、グラデーションだけにする（px） */
+const PLAIN_WIDTH = 600;
 
 /** HSL（色相は度、他は 0〜1）を 0〜1 の RGB にする */
 const hslToRgb = (h: number, s: number, l: number) => {
@@ -77,12 +79,11 @@ export function startHaze(canvas: HTMLCanvasElement): () => void {
   gl.viewport(0, 0, canvas.width, canvas.height);
   gl.uniform2f(uniform("r"), canvas.width, canvas.height);
 
-  // 模様は短辺に合わせて広がる。広い画面では細かい筋と速さが目立つので、その分だけ抑える（スマホは 1）
-  const calm = Math.min(
-    1,
-    PHONE_WIDTH / Math.min(window.innerWidth, window.innerHeight),
-  );
-  gl.uniform1f(uniform("k"), calm);
+  // 模様は短辺に合わせて広がり、広い画面では細かい筋と速さが目立つ。筋は消してグラデーションだけにし、速さは広がった分だけ抑える
+  const short = Math.min(window.innerWidth, window.innerHeight);
+  const calm = Math.min(1, PHONE_WIDTH / short);
+  const detail = (PLAIN_WIDTH - short) / (PLAIN_WIDTH - PHONE_WIDTH);
+  gl.uniform1f(uniform("k"), Math.min(1, Math.max(0, detail)));
 
   const time = uniform("t");
   const start = performance.now();
