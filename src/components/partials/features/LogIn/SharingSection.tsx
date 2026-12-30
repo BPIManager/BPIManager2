@@ -44,7 +44,7 @@ const Str = ({ children }: { children: string }) => (
 );
 
 const SharingSection = () => {
-  const { t, locale } = useTranslation();
+  const { t } = useTranslation();
   const viewersRef = useRef<HTMLDivElement>(null);
   const timeRef = useRef(0);
   const [phase, setPhase] = useState<Phase>("public");
@@ -78,11 +78,6 @@ const SharingSection = () => {
         <Title>{t("login.sharing.title")}</Title>
         <p className={base.text}>
           <Rich>{t("login.sharing.desc")}</Rich>
-        </p>
-        <p className={base.text}>
-          <strong>{t("login.sharing.privateNote")}</strong>
-          {(locale === "en" || locale === "ko") && " "}
-          {t("login.sharing.rankingNote")}
         </p>
       </div>
       <div>

@@ -1,0 +1,51 @@
+/* 縦スクロールでカードを横へ送る節の共通の枠。動きは lib/landing/rail.ts */
+.section {
+  --edge: max(5vw, 20px, calc((100vw - 1240px) / 2 + 62px));
+  padding: clamp(72px, 11vw, 150px) 0;
+}
+.title {
+  padding: 0 var(--edge);
+}
+.row {
+  position: relative;
+  display: flex;
+  gap: clamp(14px, 3vw, 44px);
+  margin-top: clamp(20px, 3.4vw, 40px);
+  padding: 0 var(--edge) 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding: 60px 0;
+  }
+  .title.title {
+    font-size: min(7.6vw, 32px);
+  }
+}
+
+/* 画面に留めて横へ送る。条件は lib/landing/rail.ts の PIN_QUERY と揃える */
+@media (prefers-reduced-motion: no-preference) and (min-height: 521px) {
+  .section {
+    padding: 0;
+  }
+  .rail {
+    height: calc(var(--base, 100svh) + var(--run, 0px));
+  }
+  .pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 60px;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .row {
+    overflow: visible;
+    will-change: transform;
+  }
+}

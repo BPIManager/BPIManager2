@@ -1,111 +1,107 @@
 import { useEffect, useRef, useState } from "react";
+import { RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { startBpiDemo } from "@/lib/landing/bpiDemo";
+import { startBpiDemo, type BpiDemo } from "@/lib/landing/bpiDemo";
 import { LANDING_IDS } from "@/lib/landing/navigation";
+import { startRail } from "@/lib/landing/rail";
 import { Title } from "./parts";
 import base from "./base.module.css";
+import frame from "./rail.module.css";
 import styles from "./bpi.module.css";
 
 const STEPS = [1, 2, 3, 4] as const;
 
-const BpiSection = () => {
+const StepCard = ({
+  step,
+  isMain,
+}: {
+  step: (typeof STEPS)[number];
+  isMain: boolean;
+}) => {
   const { t, tFormat } = useTranslation();
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const numbersRef = useRef<HTMLDivElement>(null);
-  const sectionRef = useRef<HTMLElement>(null);
-  const goRef = useRef<(step: number) => void>(() => {});
-  const [step, setStep] = useState(0);
+  const demoRef = useRef<BpiDemo>(null);
+  const [isEnded, setIsEnded] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const section = sectionRef.current;
-    if (!canvas || !section) return;
-    const cells = numbersRef.current?.querySelectorAll("span, b") ?? [];
-    const bars = section.querySelectorAll<HTMLElement>("[data-bar]");
-    const withUnit = (key: "points" | "songs" | "place") => (n: number) =>
-      tFormat(`login.bpi.label.${key}`, { n });
+    if (!canvas) return;
     const demo = startBpiDemo({
       canvas,
+      step: step - 1,
+      onEnd: setIsEnded,
       labels: {
-        aaScore: t("login.bpi.label.aaScore"),
-        rank: t("login.bpi.label.rank"),
-        played: t("login.bpi.label.played"),
-        totalBpi: t("login.bpi.label.totalBpi"),
         average: t("login.bpi.label.average"),
-        around50: t("login.bpi.label.around50"),
         best: t("login.bpi.label.best"),
-        mine: t("login.bpi.label.mine"),
-        onePoint: t("login.bpi.label.onePoint"),
         perPoint: t("login.bpi.label.perPoint"),
-        points: withUnit("points"),
-        songs: withUnit("songs"),
-        place: withUnit("place"),
-      },
-      // 毎フレーム変わる数字とバーは、React を通さずに書き換える
-      onFrame: (current, progress, numbers) => {
-        setStep(current);
-        numbers.forEach((value, i) => {
-          if (cells[i].textContent !== value) cells[i].textContent = value;
-        });
-        bars.forEach((bar) => {
-          const i = Number(bar.dataset.bar);
-          const v = i === current ? progress : Number(i < current);
-          bar.style.setProperty("--v", String(v));
-        });
+        songBpi: t("login.bpi.label.songBpi"),
+        totalBpi: t("login.bpi.label.totalBpi"),
+        unplayed: t("login.bpi.label.unplayed"),
+        points: (n) => tFormat("login.bpi.label.points", { n }),
+        rank: (n) => tFormat("login.bpi.label.rank", { n }),
       },
     });
-    goRef.current = demo.go;
+    demoRef.current = demo;
     return demo.stop;
-  }, [t, tFormat]);
+  }, [step, t, tFormat]);
+
+  // 言語を切り替えて図を作り直したときも、主役なら動かす
+  useEffect(() => {
+    demoRef.current?.setMain(isMain);
+  }, [isMain, t]);
 
   return (
-    <section
-      ref={sectionRef}
-      id={LANDING_IDS.bpi}
-      className={cn(base.section, styles.section)}
-    >
-      <div className={styles.lead}>
-        <Title>{t("login.nav.bpi")}</Title>
-        <p className={base.text}>{t("login.bpi.lead")}</p>
+    <li className={styles.card} data-main={isMain}>
+      <div className={styles.copy}>
+        <h3 className={base.sub}>{t(`login.bpi.step${step}.title`)}</h3>
+        <p className={base.text}>{t(`login.bpi.step${step}.desc`)}</p>
       </div>
-      <div className={styles.progress} aria-hidden="true">
-        {STEPS.map((n) => (
-          <i key={n} data-bar={n - 1} />
-        ))}
-      </div>
-      <ol className={styles.steps}>
-        {STEPS.map((n) => (
-          <li key={n}>
-            <button
-              type="button"
-              aria-current={step === n - 1 ? "step" : undefined}
-              onClick={() => goRef.current(n - 1)}
-            >
-              <i data-bar={n - 1} />
-              <b>{t(`login.bpi.step${n}.title`)}</b>
-              <span>{t(`login.bpi.step${n}.desc`)}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
       <div className={styles.demo}>
-        <div ref={numbersRef} className={styles.numbers} aria-hidden="true">
-          <div>
-            <span />
-            <b />
-          </div>
-          <div>
-            <span />
-            <b />
-          </div>
+        <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
+        {/* 押した直後もフォーカスを失わないよう、動いている間も要素は残す */}
+        <button
+          type="button"
+          className={styles.replay}
+          data-shown={isMain && isEnded}
+          aria-disabled={!isEnded}
+          tabIndex={isMain && isEnded ? undefined : -1}
+          aria-label={t("login.bpi.replay")}
+          title={t("login.bpi.replay")}
+          onClick={() => isMain && isEnded && demoRef.current?.replay()}
+        >
+          <RotateCcw aria-hidden />
+        </button>
+      </div>
+    </li>
+  );
+};
+
+const BpiSection = () => {
+  const { t } = useTranslation();
+  const railRef = useRef<HTMLDivElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLOListElement>(null);
+  const [main, setMain] = useState(0);
+
+  useEffect(() => {
+    const [rail, pin, row] = [railRef.current, pinRef.current, rowRef.current];
+    if (rail && pin && row)
+      return startRail({ rail, pin, row, onMain: setMain });
+  }, []);
+
+  return (
+    <section id={LANDING_IDS.bpi} className={cn(frame.section, styles.section)}>
+      <div ref={railRef} className={frame.rail}>
+        <div ref={pinRef} className={frame.pin}>
+          <Title className={frame.title}>{t("login.nav.bpi")}</Title>
+          <p className={cn(base.text, styles.lead)}>{t("login.bpi.lead")}</p>
+          <ol ref={rowRef} className={frame.row}>
+            {STEPS.map((step, i) => (
+              <StepCard key={step} step={step} isMain={i === main} />
+            ))}
+          </ol>
         </div>
-        <canvas
-          ref={canvasRef}
-          className={styles.canvas}
-          role="img"
-          aria-label={t("login.bpi.canvas")}
-        />
       </div>
     </section>
   );

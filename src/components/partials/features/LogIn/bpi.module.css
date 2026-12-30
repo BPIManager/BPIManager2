@@ -1,155 +1,102 @@
 .section {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: center;
-  gap: 36px clamp(28px, 5vw, 72px);
+  --graph: clamp(260px, calc(100svh - 400px), 400px);
 }
 .lead {
-  display: grid;
-  grid-column: 1 / -1;
-  gap: 12px;
-}
-.section .lead p {
+  margin-top: 12px;
+  padding: 0 var(--edge);
   font-size: 17px;
 }
-.progress {
-  display: none;
-}
-.steps {
+.card {
   display: grid;
-  gap: 4px;
+  flex: 0 0 min(82vw, 920px);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  align-items: center;
+  gap: clamp(20px, 3.4vw, 48px);
+  opacity: 0.4;
+  transition: opacity 0.4s;
 }
-.steps button {
-  position: relative;
+.card[data-main="true"] {
+  opacity: 1;
+}
+.copy {
   display: grid;
-  width: 100%;
-  gap: 4px;
-  padding: 14px 0 14px 22px;
-  color: var(--mute);
-  text-align: left;
-  cursor: pointer;
-}
-.steps button::before,
-.steps i {
-  content: "";
-  position: absolute;
-  top: 14px;
-  bottom: 14px;
-  left: 0;
-  width: 3px;
-  border-radius: 2px;
-  background: var(--line);
-}
-.steps i {
-  background: var(--blue);
-  transform: scaleY(var(--v, 0));
-  transform-origin: 0 0;
-}
-.steps button:not([aria-current]) i {
-  transform: scaleY(0);
-}
-.steps b {
-  font-size: 19px;
-  line-height: 1.45;
-}
-.steps span {
-  color: #8f9bb3;
-  font-size: 15px;
-  line-height: 1.7;
-  text-wrap: pretty;
-}
-.steps [aria-current] b {
-  color: var(--ink);
-}
-.steps [aria-current] span {
-  color: inherit;
+  gap: 10px;
 }
 .demo {
-  padding: clamp(20px, 2.6vw, 34px);
-  border-radius: 16px;
-  background: var(--panel);
+  position: relative;
 }
-.numbers {
+.replay {
+  position: absolute;
+  top: -10px;
+  right: -8px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-.numbers div {
-  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
   color: var(--mute);
-  font-size: 14px;
-  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
 }
-.numbers div + div {
-  padding-left: clamp(18px, 2.4vw, 32px);
-  border-left: 1px solid var(--line);
+.replay[data-shown="true"] {
+  opacity: 1;
+  pointer-events: auto;
 }
-.numbers b {
+.replay:hover {
   color: var(--ink);
-  font-size: clamp(38px, 5.6vw, 68px);
-  font-variant-numeric: tabular-nums;
-  font-weight: 900;
-  line-height: 1.1;
+}
+.replay svg {
+  width: 20px;
+  height: 20px;
 }
 .canvas {
   display: block;
   width: 100%;
-  height: 320px;
-  margin-top: 22px;
+  height: var(--graph);
 }
 
 @media (max-width: 760px) {
   .section {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-    padding-top: 84px;
+    --graph: clamp(230px, calc(100svh - 440px), 340px);
   }
-  .section .lead p {
+  .lead {
     font-size: 15px;
+    line-height: 1.6;
   }
-  .progress {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+  .card {
+    flex-basis: 86vw;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 14px;
+  }
+  .copy {
+    order: 1;
     gap: 6px;
   }
-  .progress i {
-    height: 3px;
-    border-radius: 2px;
-    background:
-      linear-gradient(var(--ink), var(--ink)) 0 0 / calc(var(--v, 0) * 100%)
-        100% no-repeat,
-      rgba(150, 175, 225, 0.25);
+  .copy h3 {
+    font-size: 18px;
   }
-  /* 4 段階を同じ場所に重ね、いちばん長い文の高さで揃える */
-  .steps {
-    gap: 0;
+  .copy p {
+    font-size: 14px;
+    line-height: 1.65;
+    word-break: normal;
   }
-  .steps li {
-    grid-area: 1 / 1;
-    visibility: hidden;
+}
+/* 背の低いスマホでは、図と説明を優先してリード文を省く */
+@media (max-width: 760px) and (max-height: 700px) {
+  .section {
+    --graph: clamp(215px, calc(100svh - 380px), 340px);
   }
-  .steps li:has([aria-current]) {
-    visibility: visible;
-  }
-  .steps button {
-    align-content: start;
-    padding: 0;
-  }
-  .steps button::before,
-  .steps i {
+  .lead {
     display: none;
   }
-  .steps b {
-    font-size: 21px;
-  }
-  .demo {
-    padding: 22px 18px 16px;
-  }
-  .canvas {
-    height: 270px;
-    margin-top: 18px;
-  }
-  .numbers b {
-    font-size: min(9.4vw, 40px);
-    white-space: nowrap;
+}
+/* 図を動かさないときは、どのカードも同じ濃さで見せる */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    opacity: 1;
+    transition: none;
   }
 }

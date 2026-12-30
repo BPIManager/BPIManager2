@@ -4,13 +4,6 @@
   gap: 22px;
   text-align: center;
 }
-.note {
-  color: var(--mute);
-  font-size: 13px;
-  line-height: 1.6;
-  text-wrap: pretty;
-  word-break: auto-phrase;
-}
 .footer {
   display: grid;
   grid-template-columns: 1fr 1fr;
