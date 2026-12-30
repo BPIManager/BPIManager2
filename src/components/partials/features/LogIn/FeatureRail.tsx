@@ -6,6 +6,7 @@ import { LANDING_IDS } from "@/lib/landing/navigation";
 import { startRail } from "@/lib/landing/rail";
 import { Title } from "./parts";
 import base from "./base.module.css";
+import frame from "./rail.module.css";
 import styles from "./features.module.css";
 
 const OTHERS = ["lamp", "allScores", "similar", "monthly", "tower"] as const;
@@ -62,11 +63,14 @@ const FeatureRail = () => {
   }, []);
 
   return (
-    <section id={LANDING_IDS.features} className={styles.section}>
-      <div ref={railRef} className={styles.rail}>
-        <div ref={pinRef} className={styles.pin}>
-          <Title className={styles.title}>{t("login.more.title")}</Title>
-          <div ref={rowRef} className={styles.row}>
+    <section
+      id={LANDING_IDS.features}
+      className={cn(frame.section, styles.section)}
+    >
+      <div ref={railRef} className={frame.rail}>
+        <div ref={pinRef} className={frame.pin}>
+          <Title className={frame.title}>{t("login.more.title")}</Title>
+          <div ref={rowRef} className={frame.row}>
             <FeatureCard name="ticket">
               <Shot name="tick" alt={t("login.more.ticket.alt")} />
             </FeatureCard>

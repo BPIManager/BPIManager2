@@ -20,6 +20,14 @@ export const keyframes = (p: number, frames: readonly Keyframe[]): number => {
   return frames[frames.length - 1][1];
 };
 
+/**
+ * 止まった状態から動き出し、行き過ぎずに 1 で止まる（臨界減衰）
+ * @param t 放してからの秒数
+ * @param speed 大きいほど軽く、速く着く
+ */
+export const glide = (t: number, speed: number): number =>
+  t <= 0 ? 0 : 1 - (1 + speed * t) * Math.exp(-speed * t);
+
 export const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

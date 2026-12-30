@@ -224,17 +224,11 @@ export const loginPageTranslations = {
     "zh-TW": "表示該 EX SCORE 在全體玩家中屬於何種實力的數值。",
     ko: "그 EX 스코어가 전체 플레이어 중 어느 정도의 실력인지를 나타내는 수치입니다.",
   },
-  "login.bpi.canvas": {
-    ja: "スコアとBPIの関係を4段階で見せるアニメーション",
-    en: "Animation showing how scores relate to BPI in four steps",
-    "zh-TW": "以四個階段說明分數與 BPI 關係的動畫",
-    ko: "점수와 BPI의 관계를 4단계로 보여주는 애니메이션",
-  },
   "login.bpi.step1.title": {
-    ja: "基準はふたつ",
-    en: "Two reference points",
-    "zh-TW": "兩個基準",
-    ko: "기준은 두 가지",
+    ja: "BPIの見かた",
+    en: "How to read BPI",
+    "zh-TW": "如何解讀 BPI",
+    ko: "BPI 보는 법",
   },
   "login.bpi.step1.desc": {
     ja: "皆伝平均を0、歴代全一を100として、自分のスコアがどこにいるかを表します。",
@@ -249,66 +243,37 @@ export const loginPageTranslations = {
     ko: "곡이 달라도 비교 가능",
   },
   "login.bpi.step2.desc": {
-    ja: "BPIは実順位に基づいているので、違う曲どうしでも「お上手ライン」がわかります。冥の3698点、AAの3610点、灼熱の3020点は、どれも推定52位でBPI 50。点数だけでは気づけない得意曲が見つかります。",
-    en: "BPI is based on actual rankings, so it shows what counts as a good score on any song. 3698 on 冥, 3610 on AA and 3020 on 灼熱 all come to about 52nd place and BPI 50. Find strong songs you would miss by score alone.",
+    ja: "同じMAX-達成でも、mosaic[A]と惑星鉄道[A]では難易度が全く異なります。BPIは楽曲ごとの譜面の難しさも吸収して実力を可視化します。",
+    en: "Reaching MAX- on mosaic [A] and on 惑星鉄道 [A] are completely different challenges. BPI takes the difficulty of each chart into account to show your real skill.",
     "zh-TW":
-      "BPI 以實際排名為基礎，因此不同樂曲之間也能看出「高手線」。冥的 3698 分、AA 的 3610 分、灼熱的 3020 分，都是推定第 52 名、BPI 50。能找出光看分數不會發現的擅長曲。",
-    ko: "BPI는 실제 순위를 바탕으로 하므로 서로 다른 곡에서도 ‘잘하는 기준선’을 알 수 있습니다. 冥 3698점, AA 3610점, 灼熱 3020점은 모두 추정 52위로 BPI 50입니다. 점수만으로는 몰랐던 특기곡을 찾을 수 있습니다.",
+      "同樣是達成 MAX-，mosaic[A] 與惑星鉄道[A] 的難度截然不同。BPI 會將各樂曲譜面的難度也納入考量，讓實力一目瞭然。",
+    ko: "같은 MAX- 달성이라도 mosaic[A]와 惑星鉄道[A]는 난이도가 전혀 다릅니다. BPI는 곡마다 다른 채보의 난이도까지 반영해 실력을 보여줍니다.",
   },
   "login.bpi.step3.title": {
-    ja: "1点の重さが変わっていく",
-    en: "Each point weighs more",
-    "zh-TW": "每一分的重量會改變",
-    ko: "1점의 무게가 달라진다",
+    ja: "BPIの仕組み",
+    en: "How BPI works",
+    "zh-TW": "BPI 的原理",
+    ko: "BPI의 원리",
   },
   "login.bpi.step3.desc": {
-    ja: "BPIを10上げるのに、下のほうでは188点、いちばん上では3点。歴代全一に近いほど、1点が重くなります。",
-    en: "Raising BPI by 10 takes 188 points near the bottom, but only 3 at the very top. The closer to the top score, the more each point counts.",
+    ja: "理論値に近づけば近づくほどEXスコア1点を伸ばすことは難しくなるため、1点に対するBPIの感応度も高くなります。",
+    en: "The closer you get to the maximum score, the harder it is to gain one more EX SCORE point, so BPI becomes more sensitive to each point.",
     "zh-TW":
-      "同樣提升 10 BPI，下方需要 188 分，最上方只要 3 分。越接近歷代全一，每一分就越重。",
-    ko: "BPI를 10 올리는 데 아래쪽에서는 188점, 맨 위에서는 3점. 역대 1위에 가까울수록 1점이 무거워집니다.",
+      "越接近理論值，EX SCORE 要再提升 1 分就越困難，因此 BPI 對每 1 分的敏感度也越高。",
+    ko: "이론치에 가까워질수록 EX 스코어 1점을 올리기 어려워지므로, 1점에 대한 BPI의 민감도도 높아집니다.",
   },
   "login.bpi.step4.title": {
-    ja: "集めると総合BPI",
-    en: "Together, your total BPI",
-    "zh-TW": "彙整成總合 BPI",
-    ko: "모으면 종합 BPI",
+    ja: "総合BPI",
+    en: "Total BPI",
+    "zh-TW": "總合 BPI",
+    ko: "종합 BPI",
   },
   "login.bpi.step4.desc": {
-    ja: "☆12の曲ごとのBPIを集めて、いまの実力をひとつの値にします。",
-    en: "Your BPI on every ☆12 chart is combined into one number for your current skill.",
-    "zh-TW": "彙整 ☆12 各曲的 BPI，將現在的實力化為一個數值。",
-    ko: "☆12 곡별 BPI를 모아 지금의 실력을 하나의 값으로 만듭니다.",
-  },
-  "login.bpi.label.aaScore": {
-    ja: "AAのEXスコア",
-    en: "EX SCORE on AA",
-    "zh-TW": "AA 的 EX SCORE",
-    ko: "AA의 EX 스코어",
-  },
-  "login.bpi.label.rank": {
-    ja: "推定順位",
-    en: "Estimated rank",
-    "zh-TW": "推定排名",
-    ko: "추정 순위",
-  },
-  "login.bpi.label.place": {
-    ja: "{n}位",
-    en: "#{n}",
-    "zh-TW": "{n}名",
-    ko: "{n}위",
-  },
-  "login.bpi.label.played": {
-    ja: "プレー済みの☆12",
-    en: "☆12 played",
-    "zh-TW": "已遊玩的 ☆12",
-    ko: "플레이한 ☆12",
-  },
-  "login.bpi.label.songs": {
-    ja: "{n}曲",
-    en: "{n}",
-    "zh-TW": "{n}首",
-    ko: "{n}곡",
+    ja: "☆11、12それぞれの楽曲から、腕前を総合BPIとして数値化します。楽曲単位の得意不得意や既プレイ/未プレイも考慮して算出するため、プレイ状況に関わらず総合力を他のプレイヤーと比べられます。",
+    en: "Your skill is expressed as a total BPI for ☆11 and for ☆12. It accounts for your strengths and weaknesses on each song and for charts you have or have not played, so you can compare overall skill with other players no matter how much you have played.",
+    "zh-TW":
+      "分別從 ☆11、☆12 的樂曲，將你的實力量化為總合 BPI。計算時會考量各樂曲的擅長與不擅長，以及已遊玩/未遊玩，因此無論遊玩狀況如何，都能與其他玩家比較綜合實力。",
+    ko: "☆11, ☆12 각각의 곡에서 실력을 종합 BPI로 수치화합니다. 곡별 강점과 약점, 플레이/미플레이 여부도 고려해 계산하므로, 플레이 상황과 관계없이 종합적인 실력을 다른 플레이어와 비교할 수 있습니다.",
   },
   "login.bpi.label.totalBpi": {
     ja: "総合BPI",
@@ -322,41 +287,47 @@ export const loginPageTranslations = {
     "zh-TW": "皆傳平均",
     ko: "개전 평균",
   },
-  "login.bpi.label.around50": {
-    ja: "約50位",
-    en: "About #50",
-    "zh-TW": "約第 50 名",
-    ko: "약 50위",
-  },
   "login.bpi.label.best": {
     ja: "歴代全一",
     en: "All-time top",
     "zh-TW": "歷代全一",
     ko: "역대 1위",
   },
-  "login.bpi.label.mine": {
-    ja: "あなたのスコア",
-    en: "Your score",
-    "zh-TW": "你的分數",
-    ko: "당신의 점수",
+  "login.bpi.replay": {
+    ja: "もう一度見る",
+    en: "Replay",
+    "zh-TW": "再看一次",
+    ko: "다시 보기",
+  },
+  "login.bpi.label.rank": {
+    ja: "推定{n}位",
+    en: "Est. rank #{n}",
+    "zh-TW": "推估第 {n} 名",
+    ko: "추정 {n}위",
+  },
+  "login.bpi.label.songBpi": {
+    ja: "1曲ごとのBPI",
+    en: "BPI of each song",
+    "zh-TW": "每首曲子的 BPI",
+    ko: "곡별 BPI",
+  },
+  "login.bpi.label.unplayed": {
+    ja: "未プレイの曲は推定",
+    en: "Unplayed songs are estimated",
+    "zh-TW": "未遊玩的曲子以推估補上",
+    ko: "미플레이 곡은 추정",
+  },
+  "login.bpi.label.perPoint": {
+    ja: "AAで1点伸ばしたときのBPI",
+    en: "BPI from one more point on AA",
+    "zh-TW": "AA 多拿 1 分時的 BPI",
+    ko: "AA에서 1점 올렸을 때의 BPI",
   },
   "login.bpi.label.points": {
     ja: "{n}点",
     en: "{n}",
     "zh-TW": "{n}分",
     ko: "{n}점",
-  },
-  "login.bpi.label.onePoint": {
-    ja: "1点",
-    en: "1 pt",
-    "zh-TW": "1分",
-    ko: "1점",
-  },
-  "login.bpi.label.perPoint": {
-    ja: "この1点で",
-    en: "This point adds",
-    "zh-TW": "這 1 分可得",
-    ko: "이 1점으로",
   },
 
   // そのほかの機能
@@ -480,10 +451,10 @@ export const loginPageTranslations = {
 
   // 公開範囲と API
   "login.sharing.title": {
-    ja: "公開範囲は自分で決める",
-    en: "You decide who can see it",
-    "zh-TW": "公開範圍由你決定",
-    ko: "공개 범위는 스스로 결정",
+    ja: "プライバシー保護",
+    en: "Privacy protection",
+    "zh-TW": "隱私保護",
+    ko: "개인정보 보호",
   },
   "login.sharing.desc": {
     ja: "公開と非公開は、いつでも切り替えられます。|非公開のまま、|チームメンバーなど決めた相手にだけ見せることもできます。",
@@ -491,19 +462,6 @@ export const loginPageTranslations = {
     "zh-TW":
       "公開與不公開可以隨時切換。也可以維持不公開，只讓隊友等指定的對象看到。",
     ko: "공개와 비공개는 언제든 바꿀 수 있습니다. 비공개로 둔 채 팀원 등 정한 상대에게만 보여줄 수도 있습니다.",
-  },
-  "login.sharing.privateNote": {
-    ja: "非公開なら、サイト、API、MCPのどこからも、承認していない相手にデータを覗かれることはありません。",
-    en: "While private, nobody you have not approved can see your data, whether through the site, the API or MCP.",
-    "zh-TW":
-      "設為不公開時，無論從網站、API 或 MCP，未經你核准的人都無法窺看你的資料。",
-    ko: "비공개라면 사이트, API, MCP 어디에서도 승인하지 않은 상대가 데이터를 볼 수 없습니다.",
-  },
-  "login.sharing.rankingNote": {
-    ja: "ランキングでも名前は伏せられます。",
-    en: "Your name is hidden in rankings too.",
-    "zh-TW": "在排行榜上也會隱藏名稱。",
-    ko: "랭킹에서도 이름이 가려집니다.",
   },
   "login.sharing.public": {
     ja: "公開",
@@ -566,10 +524,10 @@ export const loginPageTranslations = {
     ko: "볼 수 없음",
   },
   "login.api.title": {
-    ja: "APIで自由に使う",
-    en: "Use it freely through the API",
-    "zh-TW": "透過 API 自由運用",
-    ko: "API로 자유롭게 활용",
+    ja: "API",
+    en: "API",
+    "zh-TW": "API",
+    ko: "API",
   },
   "login.api.desc": {
     ja: "スコアや統計を、Google Apps Scriptや自作ツールから取得できます。公開設定のユーザーデータなら、特別な認証はいりません。",
@@ -587,10 +545,10 @@ export const loginPageTranslations = {
 
   // AI との連携
   "login.ai.title": {
-    ja: "聞くだけで、|AIが分析",
-    en: "Just ask, and AI analyzes",
-    "zh-TW": "只要發問，|AI 就幫你分析",
-    ko: "물어보기만 하면\nAI가 분석",
+    ja: "AIチャットに|接続",
+    en: "Connect to AI chat",
+    "zh-TW": "連接 AI 聊天",
+    ko: "AI 채팅에 연결",
   },
   "login.ai.desc": {
     ja: "ClaudeなどのMCP対応AIにBPIM2をつなぐと、チャットで聞くだけで、自分のデータをもとにした答えが返ってきます。",
@@ -598,12 +556,6 @@ export const loginPageTranslations = {
     "zh-TW":
       "將 BPIM2 連接到 Claude 等支援 MCP 的 AI，只要在聊天中發問，就能得到根據自己資料的回答。",
     ko: "Claude 등 MCP를 지원하는 AI에 BPIM2를 연결하면 채팅으로 묻기만 해도 내 데이터를 바탕으로 한 답이 돌아옵니다.",
-  },
-  "login.ai.screenshot": {
-    ja: "リザルト画面のスクリーンショットを渡して、スコアを登録してもらうこともできます。",
-    en: "You can also hand over a screenshot of your results and have the score registered.",
-    "zh-TW": "也可以提供結果畫面的截圖，請 AI 登錄成績。",
-    ko: "결과 화면 스크린샷을 건네 점수를 등록하게 할 수도 있습니다.",
   },
   "login.ai.btn": {
     ja: "MCP連携のはじめ方",
@@ -778,13 +730,6 @@ export const loginPageTranslations = {
     en: "See your own BPI",
     "zh-TW": "看看自己的 BPI",
     ko: "내 BPI 확인하기",
-  },
-  "login.closing.sampleNote": {
-    ja: "画面のプレイヤー名とスコアは見本です。曲名、難易度、ノーツ数、アリーナ平均、譜面傾向は実際のデータを使っています。",
-    en: "Player names and scores on this page are samples. Song titles, difficulties, note counts, Arena averages and chart patterns are real data.",
-    "zh-TW":
-      "畫面中的玩家名稱與分數為範例。曲名、難易度、音符數、競技場平均與譜面傾向使用實際資料。",
-    ko: "화면의 플레이어 이름과 점수는 예시입니다. 곡명, 난이도, 노트 수, 아레나 평균, 채보 경향은 실제 데이터입니다.",
   },
   "login.footer.nav": {
     ja: "ログインせずに見られるページ",

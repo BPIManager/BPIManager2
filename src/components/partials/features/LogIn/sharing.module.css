@@ -7,9 +7,6 @@
 .copy h2 {
   margin-bottom: 14px;
 }
-.copy strong {
-  color: var(--ink);
-}
 .choices {
   display: grid;
   grid-template-columns: 1fr 1fr;

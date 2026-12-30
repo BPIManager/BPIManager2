@@ -110,7 +110,6 @@ const AiSection = () => {
       <div className={styles.copy}>
         <Title>{t("login.ai.title")}</Title>
         <p className={base.text}>{t("login.ai.desc")}</p>
-        <p className={base.text}>{t("login.ai.screenshot")}</p>
         <ExternalLink href={`${SITE_URL}/api/mcp`}>
           {t("login.ai.btn")}
         </ExternalLink>

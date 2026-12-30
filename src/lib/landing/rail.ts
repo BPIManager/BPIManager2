@@ -14,13 +14,20 @@ export interface RailElements {
   pin: HTMLElement;
   /** 横に送るカードの列 */
   row: HTMLElement;
+  /** 主役のカードが変わるたびに、その番号を渡す */
+  onMain?: (index: number) => void;
 }
 
 /**
  * 縦スクロールの分だけカードの列を横へ送り、右端まで行くと縦へ戻す
  * @returns 止める関数
  */
-export const startRail = ({ rail, pin, row }: RailElements): (() => void) => {
+export const startRail = ({
+  rail,
+  pin,
+  row,
+  onMain,
+}: RailElements): (() => void) => {
   const query = window.matchMedia(PIN_QUERY);
   const section = rail.parentElement;
   const images = [...row.querySelectorAll<HTMLElement>("[data-rise]")];
@@ -28,12 +35,25 @@ export const startRail = ({ rail, pin, row }: RailElements): (() => void) => {
   let hold = 0;
   let base = { width: 0, height: 0 };
   let touchX: number | null = null;
+  let main = -1;
+
+  // 送った割合をカードの番号に直す。留めない画面では、列そのものの横スクロールから求める
+  const updateMain = (passed: number) => {
+    const progress = distance
+      ? passed / distance
+      : row.scrollLeft / Math.max(1, row.scrollWidth - row.clientWidth);
+    const next = Math.round(clamp01(progress) * (row.children.length - 1));
+    if (next === main) return;
+    main = next;
+    onMain?.(next);
+  };
 
   const move = () => {
     const passed = -rail.getBoundingClientRect().top - hold;
     row.style.transform = distance
       ? `translate3d(${-Math.max(0, Math.min(distance, passed))}px,0,0)`
       : "";
+    updateMain(passed);
     if (prefersReducedMotion()) return;
     const height = window.innerHeight;
     for (const image of images) {
@@ -80,12 +100,14 @@ export const startRail = ({ rail, pin, row }: RailElements): (() => void) => {
   observer.observe(pin);
   query.addEventListener("change", fit);
   window.addEventListener("scroll", move, { passive: true });
+  row.addEventListener("scroll", move, { passive: true });
   pin.addEventListener("touchstart", onTouchStart, { passive: true });
   pin.addEventListener("touchmove", onTouchMove, { passive: true });
   return () => {
     observer.disconnect();
     query.removeEventListener("change", fit);
     window.removeEventListener("scroll", move);
+    row.removeEventListener("scroll", move);
     pin.removeEventListener("touchstart", onTouchStart);
     pin.removeEventListener("touchmove", onTouchMove);
   };

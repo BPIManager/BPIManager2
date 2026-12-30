@@ -37,7 +37,6 @@ const Closing = () => {
       >
         <Title>{t("login.closing.title")}</Title>
         <LoginOptions />
-        <p className={styles.note}>{t("login.closing.sampleNote")}</p>
       </section>
       <footer className={styles.footer}>
         <nav aria-label={t("login.footer.nav")}>
