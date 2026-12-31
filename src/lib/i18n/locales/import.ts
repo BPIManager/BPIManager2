@@ -581,6 +581,68 @@ export const importTranslations = {
   },
   "import.bookmarklet.button": { ja: "スコア取得", en: "Get Scores", "zh-TW": "取得成績", ko: "점수 가져오기" },
 
+  // BPIM2-Flutter での裏側の取り込み
+  "import.app.connecting": {
+    ja: "eAMUSEMENT に接続しています",
+    en: "Connecting to eAMUSEMENT",
+    "zh-TW": "正在連接 eAMUSEMENT",
+    ko: "eAMUSEMENT에 연결하는 중",
+  },
+  "import.app.fetching": {
+    ja: "スコアを取得しています",
+    en: "Fetching scores",
+    "zh-TW": "正在取得成績",
+    ko: "점수를 가져오는 중",
+  },
+  "import.app.progress": {
+    ja: "{level}（{page}ページ目）・{songs}曲",
+    en: "{level} (page {page}) · {songs} songs",
+    "zh-TW": "{level}（第 {page} 頁）・{songs} 首",
+    ko: "{level} ({page}페이지) · {songs}곡",
+  },
+  "import.app.importing": {
+    ja: "スコアを取り込んでいます",
+    en: "Importing scores",
+    "zh-TW": "正在匯入成績",
+    ko: "점수를 임포트하는 중",
+  },
+  "import.app.failed": {
+    ja: "スコアを取得できませんでした",
+    en: "Could not fetch your scores",
+    "zh-TW": "無法取得成績",
+    ko: "점수를 가져오지 못했습니다",
+  },
+  "import.app.error.network": {
+    ja: "通信環境を確認して、もう一度お試しください",
+    en: "Check your connection and try again.",
+    "zh-TW": "請確認網路連線後再試一次。",
+    ko: "네트워크 연결을 확인한 후 다시 시도해 주세요.",
+  },
+  "import.app.error.timeout": {
+    ja: "時間内に応答がありませんでした。しばらくしてからお試しください",
+    en: "eAMUSEMENT took too long to respond. Try again later.",
+    "zh-TW": "eAMUSEMENT 回應逾時，請稍後再試。",
+    ko: "응답 시간이 초과되었습니다. 잠시 후 다시 시도해 주세요.",
+  },
+  "import.app.error.empty": {
+    ja: "スコアが見つかりませんでした。右下の更新ボタンからお試しください",
+    en: "No scores were found. Try the sync button at the bottom right.",
+    "zh-TW": "找不到成績，請改用右下角的更新按鈕。",
+    ko: "점수를 찾지 못했습니다. 오른쪽 아래의 갱신 버튼을 이용해 주세요.",
+  },
+  "import.app.error.scraper": {
+    ja: "取得中にエラーが発生しました。しばらくしてからお試しください",
+    en: "Something went wrong while fetching. Try again later.",
+    "zh-TW": "取得時發生錯誤，請稍後再試。",
+    ko: "가져오는 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
+  },
+  "import.app.error.login": {
+    ja: "eAMUSEMENT にログインできていません。もう一度お試しください",
+    en: "You are not signed in to eAMUSEMENT. Try again.",
+    "zh-TW": "尚未登入 eAMUSEMENT，請再試一次。",
+    ko: "eAMUSEMENT에 로그인되어 있지 않습니다. 다시 시도해 주세요.",
+  },
+
   // Legacy version confirm dialog
   "import.legacyConfirm.title": { ja: "確認", en: "Confirmation", "zh-TW": "確認", ko: "확인" },
   "import.legacyConfirm.description": {

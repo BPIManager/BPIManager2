@@ -1,6 +1,7 @@
 import "@/styles/globals.css";
 
 import { useEffect } from "react";
+import dynamic from "next/dynamic";
 import { UserProvider } from "@/contexts/users/UserContext";
 import { LocaleProvider } from "@/contexts/locale/LocaleContext";
 import { FeedbackProvider } from "@/contexts/feedback/FeedbackContext";
@@ -11,9 +12,15 @@ import { Toaster } from "@/components/ui/sonner";
 import Splash from "@/components/partials/shell/Splash";
 import LocaleBar from "@/components/partials/common/LocaleBar";
 import AccountSettings from "@/components/partials/modal/AccountSettings";
+import { useIsNativeApp } from "@/hooks/common/useIsNativeApp";
 import { updateFavicon } from "@/components/ui/bpim-logo";
 import V34Background from "@/components/partials/shell/V34Background";
 import V20Background from "@/components/partials/shell/V20Background";
+
+const AppImport = dynamic(
+  () => import("@/components/partials/shell/AppImport"),
+  { ssr: false },
+);
 
 /** ページ移動中の上の棒と、右上のタイル（見た目は globals.css の .progress-tiles） */
 const PROGRESS_TEMPLATE =
@@ -21,6 +28,8 @@ const PROGRESS_TEMPLATE =
   '<div class="spinner" role="spinner"><div class="progress-tiles"><i></i><i></i><i></i><i></i></div></div>';
 
 export default function App({ Component, pageProps }: AppProps) {
+  const isNativeApp = useIsNativeApp();
+
   useEffect(() => {
     updateFavicon();
     const observer = new MutationObserver(updateFavicon);
@@ -49,6 +58,7 @@ export default function App({ Component, pageProps }: AppProps) {
               <Toaster />
               <LocaleBar />
               <AccountSettings />
+              {isNativeApp && <AppImport />}
               <Component {...pageProps} />
             </FeedbackProvider>
           </TooltipProvider>

@@ -38,7 +38,11 @@ export const useBatchImport = (
     version: string;
   } | null>(null);
 
-  const performImport = async (rows: ParsedCsvRow[], version: string) => {
+  const performImport = async (
+    rows: ParsedCsvRow[],
+    version: string,
+    keepClipboard = false,
+  ) => {
     if (!fbUser) return false;
     try {
       setProcessStatus(`${rows.length}件をアップロード中...`);
@@ -54,7 +58,7 @@ export const useBatchImport = (
       } else {
         toast.info("すでに最新の状態です");
       }
-      await safeClipboardClear();
+      if (!keepClipboard) await safeClipboardClear();
       await mutate(
         (key) =>
           Array.isArray(key) &&
@@ -72,7 +76,11 @@ export const useBatchImport = (
     }
   };
 
-  const runImport = async (csvData: string, version: string) => {
+  const runImport = async (
+    csvData: string,
+    version: string,
+    { keepClipboard = false } = {},
+  ) => {
     if (!fbUser) return;
     setIsProcessing(true);
     let targetData = csvData.trim();
@@ -112,7 +120,7 @@ export const useBatchImport = (
         return false;
       }
 
-      return await performImport(formattedRows, version);
+      return await performImport(formattedRows, version, keepClipboard);
     } catch (e: unknown) {
       toast.error(e instanceof Error ? e.message : "エラーが発生しました");
       setIsProcessing(false);
