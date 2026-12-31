@@ -10,13 +10,13 @@ import {
   XIcon,
 } from "@/components/partials/common/Auth/ProviderIcons";
 import {
-  GoogleAuthProvider,
   linkWithPopup,
   OAuthProvider,
   TwitterAuthProvider,
-  type AuthProvider,
+  type User,
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import { authActions } from "@/lib/firebase/auth";
 import { Button } from "@/components/ui/button";
 import ResponsiveSheet from "@/components/ui/complex/overlay/responsive-sheet/responsive-sheet";
 import EmailLoginModal, {
@@ -41,7 +41,7 @@ interface SocialProvider {
   providerId: string;
   labelKey: TranslationKey;
   Icon: (props: { className?: string }) => React.JSX.Element;
-  create: () => AuthProvider;
+  link: (user: User) => Promise<unknown>;
 }
 
 const SOCIAL_PROVIDERS: SocialProvider[] = [
@@ -49,19 +49,19 @@ const SOCIAL_PROVIDERS: SocialProvider[] = [
     providerId: "google.com",
     labelKey: "settings.linked.provider.google",
     Icon: GoogleIcon,
-    create: () => new GoogleAuthProvider(),
+    link: authActions.linkGoogle,
   },
   {
     providerId: "twitter.com",
     labelKey: "settings.linked.provider.twitter",
     Icon: XIcon,
-    create: () => new TwitterAuthProvider(),
+    link: (user) => linkWithPopup(user, new TwitterAuthProvider()),
   },
   {
     providerId: "oidc.line",
     labelKey: "settings.linked.provider.line",
     Icon: LineIcon,
-    create: () => new OAuthProvider("oidc.line"),
+    link: (user) => linkWithPopup(user, new OAuthProvider("oidc.line")),
   },
 ];
 
@@ -119,7 +119,7 @@ function LinkedAccountsList() {
     setBusyProviderId(provider.providerId);
     setErrorMessage(null);
     try {
-      await linkWithPopup(currentUser, provider.create());
+      await provider.link(currentUser);
       await refresh();
       toast.success(t("settings.linked.linked"));
     } catch (error: unknown) {
