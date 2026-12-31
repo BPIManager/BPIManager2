@@ -25,21 +25,23 @@ export type AppImportEvent =
 export const isNativeApp = () =>
   !!(window.bpimApp ?? window.flutter_inappwebview);
 
+/** 画面を開いたままの取得ができるアプリの中か */
+export const canImportInApp = () =>
+  !!window.bpimApp?.backgroundImport && !!window.flutter_inappwebview;
+
 /**
  * 画面を開いたままの取得を、アプリに頼む。状況は APP_IMPORT_EVENT で届く。
  *
  * @returns アプリがこの機能を持たなければ false
  */
 export const startAppImport = (): boolean => {
-  if (!window.bpimApp?.backgroundImport || !window.flutter_inappwebview)
-    return false;
-  void window.flutter_inappwebview.callHandler("startImport");
+  if (!canImportInApp()) return false;
+  void window.flutter_inappwebview?.callHandler("startImport");
   return true;
 };
 
 type AppGoogleResult =
-  | { status: "ok"; idToken: string }
-  | { status: "canceled" | "unavailable" };
+  { status: "ok"; idToken: string } | { status: "canceled" | "unavailable" };
 
 /**
  * 端末の Google アカウントを選んでもらう。選ばずに閉じたら、小窓を閉じたときと同じ code で reject する。

@@ -1,0 +1,202 @@
+/* 1 周の中で「引く → 離す → 取り込む」を見せる。どの要素も同じ長さで回し、ずれないようにする */
+.demo {
+  --t: 5.6s;
+}
+.page,
+.ring,
+.disc,
+.arrow,
+.download,
+.finger,
+.toast,
+.step {
+  animation: var(--t) infinite both;
+}
+.page {
+  animation-name: page;
+}
+.ring {
+  stroke-dasharray: 1;
+  animation-name: ring;
+}
+.disc {
+  animation-name: disc;
+}
+.arrow {
+  animation-name: arrow;
+}
+.download {
+  animation-name: download;
+}
+.finger {
+  animation-name: finger;
+}
+.toast {
+  animation-name: toast;
+}
+.step {
+  --from: hsl(var(--bpim-text-muted));
+  --to: hsl(var(--bpim-text));
+  animation-name: step1;
+}
+.step:nth-child(2) {
+  animation-name: step2;
+}
+.step:nth-child(3) {
+  animation-name: step3;
+}
+
+@keyframes page {
+  0%,
+  12% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  36%,
+  46% {
+    transform: translateY(88px);
+    animation-timing-function: var(--ease-spring);
+  }
+  58%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes ring {
+  0%,
+  12% {
+    stroke-dashoffset: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  36%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes disc {
+  0%,
+  34% {
+    background-color: transparent;
+    color: hsl(var(--bpim-text));
+    transform: none;
+  }
+  38%,
+  100% {
+    background-color: hsl(var(--bpim-text));
+    color: var(--bpi-hero);
+    transform: scale(1.1);
+  }
+}
+@keyframes arrow {
+  0%,
+  34% {
+    opacity: 1;
+    transform: none;
+  }
+  38%,
+  100% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes download {
+  0%,
+  34% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  38%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes finger {
+  0%,
+  4% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+  10%,
+  12% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  36%,
+  46% {
+    opacity: 1;
+    transform: translateY(88px);
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translateY(88px) scale(1.5);
+  }
+}
+@keyframes toast {
+  0%,
+  54% {
+    opacity: 0;
+    transform: translateY(24px);
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  60%,
+  93% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes step1 {
+  0%,
+  34% {
+    color: var(--to);
+  }
+  38%,
+  96% {
+    color: var(--from);
+  }
+}
+@keyframes step2 {
+  0%,
+  34% {
+    color: var(--from);
+  }
+  38%,
+  52% {
+    color: var(--to);
+  }
+  56%,
+  100% {
+    color: var(--from);
+  }
+}
+@keyframes step3 {
+  0%,
+  52% {
+    color: var(--from);
+  }
+  56%,
+  95% {
+    color: var(--to);
+  }
+  100% {
+    color: var(--from);
+  }
+}
+
+/* 動きを減らす設定では、離す直前の形で止める */
+@media (prefers-reduced-motion: reduce) {
+  .demo * {
+    animation-play-state: paused;
+    animation-delay: calc(var(--t) * -0.42);
+  }
+  .step {
+    animation: none;
+  }
+}

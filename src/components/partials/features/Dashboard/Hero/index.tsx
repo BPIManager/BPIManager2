@@ -22,16 +22,25 @@ interface HeroProps {
   hero: TotalBpiHero;
   /** 背景の推移を描くか（本文に隠れている間は消す） */
   isTrailOn: boolean;
+  /** 上に別の面が出ている間は、横に払う案内を待たせる */
+  isTipHeld: boolean;
   onShare: () => void;
 }
 
 /** 総合BPIの面。横に払うとレベルが替わる */
-const Hero = ({ ref, userId, hero, isTrailOn, onShare }: HeroProps) => {
+const Hero = ({
+  ref,
+  userId,
+  hero,
+  isTrailOn,
+  isTipHeld,
+  onShare,
+}: HeroProps) => {
   const { t, tFormat } = useTranslation();
   const body = useRef<HTMLDivElement>(null);
   const { stats, scope, version, level, growth, compare } = hero;
 
-  const tip = useSwipeTip(body, !!stats);
+  const tip = useSwipeTip(body, !!stats && !isTipHeld);
   const goToLevel = useSwipePages({
     area: ref,
     body,

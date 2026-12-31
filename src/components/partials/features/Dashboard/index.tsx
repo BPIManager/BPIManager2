@@ -19,6 +19,7 @@ import { usePullDown } from "@/hooks/common/usePullDown";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useHeroScroll } from "@/hooks/dashboard/useHeroScroll";
 import { useLayoutConfig } from "@/hooks/dashboard/useLayoutConfig";
+import { usePullGuide } from "@/hooks/dashboard/usePullGuide";
 import { useTotalBpiHero } from "@/hooks/dashboard/useTotalBpiHero";
 import { startAppImport } from "@/utils/common/nativeApp";
 import { fillRows } from "@/utils/dashboard/fillRows";
@@ -27,6 +28,7 @@ import FilterBar from "./FilterBar";
 import Hero from "./Hero";
 import ImportSheet from "./ImportSheet";
 import LevelPrefetch from "./LevelPrefetch";
+import PullGuideSheet from "./PullGuideSheet";
 import ShareSheet from "./ShareSheet";
 
 /** HERO_LEVELS の順の、面の色 */
@@ -39,9 +41,11 @@ const Dashboard = ({ userId }: { userId: string }) => {
   const [isLayoutOpen, setIsLayoutOpen] = useState(false);
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [isShareOpen, setIsShareOpen] = useState(false);
+  const { isOpen: isGuideOpen, close: closeGuide } = usePullGuide();
   const openImport = useCallback(() => {
+    closeGuide();
     if (!startAppImport()) setIsImportOpen(true);
-  }, []);
+  }, [closeGuide]);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
@@ -67,6 +71,7 @@ const Dashboard = ({ userId }: { userId: string }) => {
             userId={userId}
             hero={hero}
             isTrailOn={isTrailOn}
+            isTipHeld={isGuideOpen}
             onShare={() => setIsShareOpen(true)}
           />
           <BpiHeroSheet>
@@ -121,6 +126,7 @@ const Dashboard = ({ userId }: { userId: string }) => {
         userId={userId}
         version={hero.version}
       />
+      <PullGuideSheet open={isGuideOpen} onClose={closeGuide} />
       <ImportSheet open={isImportOpen} onOpenChange={setIsImportOpen} />
       {hydrated && (
         <DashboardLayoutSettingsModal
