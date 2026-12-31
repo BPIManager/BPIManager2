@@ -1568,6 +1568,42 @@ export const dashboardTranslations = {
     "zh-TW": "滑動切換☆11・☆12",
     ko: "스와이프로 ☆11・☆12 전환",
   },
+  "dashboard.pullGuide.title": {
+    ja: "引っ張ってスコアを更新",
+    en: "Pull down to update your scores",
+    "zh-TW": "下拉更新成績",
+    ko: "당겨서 점수 갱신",
+  },
+  "dashboard.pullGuide.description": {
+    ja: "引っ張るだけで最新のスコアを取り込めます",
+    en: "Just pull down to import your latest scores.",
+    "zh-TW": "只要下拉即可匯入最新成績。",
+    ko: "당기기만 하면 최신 점수를 임포트할 수 있습니다.",
+  },
+  "dashboard.pullGuide.pull": {
+    ja: "いちばん上で、画面を下へ引っ張る",
+    en: "At the top of the page, pull down",
+    "zh-TW": "在頁面最上方往下拉",
+    ko: "화면 맨 위에서 아래로 당깁니다",
+  },
+  "dashboard.pullGuide.release": {
+    ja: "マークが変わったら、指を離す",
+    en: "Let go when the icon changes",
+    "zh-TW": "圖示改變後放開手指",
+    ko: "아이콘이 바뀌면 손가락을 뗍니다",
+  },
+  "dashboard.pullGuide.wait": {
+    ja: "あとは自動。ほかのページを見ていてもOK",
+    en: "That's it. You can browse other pages meanwhile",
+    "zh-TW": "接著會自動進行，期間可以瀏覽其他頁面",
+    ko: "나머지는 자동입니다. 다른 페이지를 봐도 됩니다",
+  },
+  "dashboard.pullGuide.try": {
+    ja: "試してみる",
+    en: "Try it",
+    "zh-TW": "試試看",
+    ko: "해 보기",
+  },
   "dashboard.hero.sinceMonth": {
     ja: "月初来",
     en: "This month",
