@@ -14,16 +14,19 @@ import { NoActivityNotice } from "@/components/partials/common/DashBoard/Activit
 import DashboardLayoutSettingsModal from "@/components/partials/common/DashBoard/LayoutSettings";
 import MonthlyReviewNotice from "@/components/partials/common/DashBoard/MonthlyReviewNotice";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
+import { useUser } from "@/contexts/users/UserContext";
 import { usePullDown } from "@/hooks/common/usePullDown";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import { useHeroScroll } from "@/hooks/dashboard/useHeroScroll";
 import { useLayoutConfig } from "@/hooks/dashboard/useLayoutConfig";
 import { usePullGuide } from "@/hooks/dashboard/usePullGuide";
 import { useTotalBpiHero } from "@/hooks/dashboard/useTotalBpiHero";
+import { useScoredVersions } from "@/hooks/scores/useScoredVersions";
 import { startAppImport } from "@/utils/common/nativeApp";
 import { fillRows } from "@/utils/dashboard/fillRows";
 import DashboardWidget from "./Widget";
 import FilterBar from "./FilterBar";
+import FirstScore from "./FirstScore";
 import Hero from "./Hero";
 import ImportSheet from "./ImportSheet";
 import LevelPrefetch from "./LevelPrefetch";
@@ -40,7 +43,13 @@ const Dashboard = ({ userId }: { userId: string }) => {
   const [isLayoutOpen, setIsLayoutOpen] = useState(false);
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [isShareOpen, setIsShareOpen] = useState(false);
-  const { isOpen: isGuideOpen, close: closeGuide } = usePullGuide();
+  const { user, error } = useUser();
+  const { versions } = useScoredVersions(user ? userId : undefined);
+  // プロフィールの登録前も含む。取得に失敗したときは、空と決めずにいつもの画面のままにする
+  const isEmpty = user ? versions?.length === 0 : !error;
+  const pullGuide = usePullGuide();
+  const closeGuide = pullGuide.close;
+  const isGuideOpen = pullGuide.isOpen && !!versions?.length;
   const openImport = useCallback(() => {
     closeGuide();
     if (!startAppImport()) setIsImportOpen(true);
@@ -71,53 +80,67 @@ const Dashboard = ({ userId }: { userId: string }) => {
             hero={hero}
             isTrailOn={isTrailOn}
             isTipHeld={isGuideOpen}
+            isEmpty={isEmpty}
             onShare={() => setIsShareOpen(true)}
           />
           <BpiHeroSheet>
             <FilterBar
               ref={barRef}
               isStuck={isStuck}
-              bpi={hero.stats?.totalBpi}
+              bpi={isEmpty ? undefined : hero.stats?.totalBpi}
               onEditLayout={() => setIsLayoutOpen(true)}
             />
             <PageContainer>
-              <Flex direction="col" gap={{ base: 3, lg: 6 }}>
-                <MonthlyReviewNotice />
-                {visible.some((w) => w.id === "activity") && (
-                  <NoActivityNotice userId={userId} />
-                )}
-                <WidgetColumns
-                  aside={
-                    sidebarWidgets.length > 0 &&
-                    sidebarWidgets.map((w, i) => (
-                      <DashboardWidget
-                        key={w.id}
-                        id={w.id}
-                        userId={userId}
-                        index={i}
-                      />
-                    ))
-                  }
-                >
-                  <WidgetGrid cols={config.mainCols === 2 ? 2 : 1}>
-                    {mainWidgets.map((w, i) => (
-                      <Box
-                        asChild
-                        key={w.id}
-                        colSpan={w.width === "full" ? "full" : undefined}
-                      >
-                        <DashboardWidget id={w.id} userId={userId} index={i} />
-                      </Box>
-                    ))}
-                  </WidgetGrid>
-                </WidgetColumns>
-              </Flex>
+              <FirstScore
+                isShown={isEmpty}
+                onPaste={() => setIsImportOpen(true)}
+              />
+              {!isEmpty && (
+                <Flex direction="col" gap={{ base: 3, lg: 6 }}>
+                  <MonthlyReviewNotice />
+                  {visible.some((w) => w.id === "activity") && (
+                    <NoActivityNotice userId={userId} />
+                  )}
+                  <WidgetColumns
+                    aside={
+                      sidebarWidgets.length > 0 &&
+                      sidebarWidgets.map((w, i) => (
+                        <DashboardWidget
+                          key={w.id}
+                          id={w.id}
+                          userId={userId}
+                          index={i}
+                        />
+                      ))
+                    }
+                  >
+                    <WidgetGrid cols={config.mainCols === 2 ? 2 : 1}>
+                      {mainWidgets.map((w, i) => (
+                        <Box
+                          asChild
+                          key={w.id}
+                          colSpan={w.width === "full" ? "full" : undefined}
+                        >
+                          <DashboardWidget
+                            id={w.id}
+                            userId={userId}
+                            index={i}
+                          />
+                        </Box>
+                      ))}
+                    </WidgetGrid>
+                  </WidgetColumns>
+                </Flex>
+              )}
             </PageContainer>
           </BpiHeroSheet>
         </BpiHeroStage>
       </DashboardLayout>
 
-      <LevelPrefetch userId={userId} ready={!!hero.stats && !!hero.trail} />
+      <LevelPrefetch
+        userId={userId}
+        ready={!isEmpty && !!hero.stats && !!hero.trail}
+      />
       <ShareSheet
         open={isShareOpen}
         onOpenChange={setIsShareOpen}
