@@ -24,6 +24,7 @@ import { videoAnalysisTranslations } from "./locales/videoAnalysis";
 import { feedbackTranslations } from "./locales/feedback";
 import { tendencyTranslations } from "./locales/tendency";
 import { songDetailTranslations } from "./locales/songDetail";
+import { onboardingTranslations } from "./locales/onboarding";
 
 export type Locale = "ja" | "en" | "zh-TW" | "ko";
 
@@ -54,6 +55,7 @@ export const translations = {
   ...feedbackTranslations,
   ...tendencyTranslations,
   ...songDetailTranslations,
+  ...onboardingTranslations,
 } as const;
 
 export type TranslationKey = keyof typeof translations;

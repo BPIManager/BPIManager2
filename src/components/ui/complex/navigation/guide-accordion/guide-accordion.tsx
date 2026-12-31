@@ -1,10 +1,16 @@
-import type { ComponentType, ReactNode } from "react";
+import {
+  useRef,
+  type ComponentType,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { prefersReducedMotion } from "@/lib/landing/motion";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
 
 export interface GuideAccordionProps {
@@ -68,5 +74,42 @@ export function GuideGroup({
         {children}
       </DashCard>
     </section>
+  );
+}
+
+/** 親の残りの高さに収めて、中だけを送る一覧。開いた行の見出しを一番上へ送る */
+export function GuideScroller({ children }: { children: ReactNode }) {
+  const list = useRef<HTMLDivElement>(null);
+
+  const showOpened = (e: MouseEvent) => {
+    const button = (e.target as HTMLElement).closest("button[aria-expanded]");
+    if (!button) return;
+    // 開閉の動きが終わって高さが決まってから送る
+    setTimeout(() => {
+      const el = list.current;
+      if (!el || button.getAttribute("aria-expanded") !== "true") return;
+      el.scrollTo({
+        top:
+          el.scrollTop +
+          button.getBoundingClientRect().top -
+          el.getBoundingClientRect().top,
+        behavior: prefersReducedMotion() ? "instant" : "smooth",
+      });
+    }, 250);
+  };
+
+  return (
+    <div className="relative flex-1 overflow-hidden rounded-xl bg-bpim-bg">
+      <div
+        ref={list}
+        className="absolute inset-0 overflow-y-auto overscroll-y-contain"
+        onClick={showOpened}
+      >
+        {/* リンクのボタンにも、本文のリンクの下線が付くのを消す */}
+        <div className="flex flex-col divide-y divide-bpim-border **:data-[slot=button]:no-underline!">
+          {children}
+        </div>
+      </div>
+    </div>
   );
 }

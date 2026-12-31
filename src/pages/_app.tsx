@@ -12,7 +12,7 @@ import { Toaster } from "@/components/ui/sonner";
 import Splash from "@/components/partials/shell/Splash";
 import LocaleBar from "@/components/partials/common/LocaleBar";
 import GoogleOneTap from "@/components/partials/common/Auth/GoogleOneTap";
-import AccountSettings from "@/components/partials/modal/AccountSettings";
+import Onboarding from "@/components/partials/shell/Onboarding";
 import { useIsNativeApp } from "@/hooks/common/useIsNativeApp";
 import { updateFavicon } from "@/components/ui/bpim-logo";
 import V34Background from "@/components/partials/shell/V34Background";
@@ -59,7 +59,7 @@ export default function App({ Component, pageProps }: AppProps) {
               <Toaster />
               <LocaleBar />
               <GoogleOneTap />
-              <AccountSettings />
+              <Onboarding />
               {isNativeApp && <AppImport />}
               <Component {...pageProps} />
             </FeedbackProvider>

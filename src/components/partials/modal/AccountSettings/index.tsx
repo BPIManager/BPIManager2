@@ -83,39 +83,14 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
         <Box flex={1} overflowY="auto">
           <Flex direction="col" gap={6} pad="xl">
             {isAutoPrompt && (
-              <Surface
-                display="flex"
-                variant="danger"
-                padding="lg"
-                align="start"
-                gap={3}
-                tone="danger"
-              >
-                <Box as={LogOut} mt={0.5} h={4} w={4} shrink={0} />
-                <Flex
-                  flex={1}
-                  wrap="wrap"
-                  align="center"
-                  justify="between"
-                  gapX={4}
-                  gapY={1}
-                >
-                  <Text as="p" textStyle="heading">
-                    {t("settings.profile.wrongAccountAlert")}
-                  </Text>
-                  <TextLink
-                    variant="inline"
-                    as="button"
-                    type="button"
-                    onClick={() => authActions.logout()}
-                    shrink={0}
-                    textStyle="bodyStrong"
-                    tone="default"
-                  >
-                    {t("nav.signOut")}
-                  </TextLink>
-                </Flex>
-              </Surface>
+              <Flex direction="col" gap={1}>
+                <Text as="h3" textStyle="title">
+                  {t("settings.profile.welcome.title")}
+                </Text>
+                <Text as="p" textStyle="body" tone="muted">
+                  {t("settings.profile.welcome.desc")}
+                </Text>
+              </Flex>
             )}
 
             <SegmentedControl
@@ -155,6 +130,41 @@ export default function AccountSettings({ isOpen, onClose }: Props) {
                 arenaPrivacy={arenaPrivacy}
                 setArenaPrivacy={setArenaPrivacy}
               />
+            )}
+            {isAutoPrompt && (
+              <Surface
+                display="flex"
+                variant="danger"
+                padding="lg"
+                align="start"
+                gap={3}
+                tone="danger"
+              >
+                <Box as={LogOut} mt={0.5} h={4} w={4} shrink={0} />
+                <Flex
+                  flex={1}
+                  wrap="wrap"
+                  align="center"
+                  justify="between"
+                  gapX={4}
+                  gapY={1}
+                >
+                  <Text as="p" textStyle="heading">
+                    {t("settings.profile.wrongAccountAlert")}
+                  </Text>
+                  <TextLink
+                    variant="inline"
+                    as="button"
+                    type="button"
+                    onClick={() => authActions.logout()}
+                    shrink={0}
+                    textStyle="bodyStrong"
+                    tone="default"
+                  >
+                    {t("nav.signOut")}
+                  </TextLink>
+                </Flex>
+              </Surface>
             )}
           </Flex>
         </Box>
