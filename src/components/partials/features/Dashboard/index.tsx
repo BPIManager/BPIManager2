@@ -20,6 +20,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { useHeroScroll } from "@/hooks/dashboard/useHeroScroll";
 import { useLayoutConfig } from "@/hooks/dashboard/useLayoutConfig";
 import { useTotalBpiHero } from "@/hooks/dashboard/useTotalBpiHero";
+import { startAppImport } from "@/utils/common/nativeApp";
 import { fillRows } from "@/utils/dashboard/fillRows";
 import DashboardWidget from "./Widget";
 import FilterBar from "./FilterBar";
@@ -38,7 +39,9 @@ const Dashboard = ({ userId }: { userId: string }) => {
   const [isLayoutOpen, setIsLayoutOpen] = useState(false);
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [isShareOpen, setIsShareOpen] = useState(false);
-  const openImport = useCallback(() => setIsImportOpen(true), []);
+  const openImport = useCallback(() => {
+    if (!startAppImport()) setIsImportOpen(true);
+  }, []);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);

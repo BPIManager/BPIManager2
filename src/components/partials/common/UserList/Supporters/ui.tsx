@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
-import RoleBadge from "@/components/ui/complex/user/role-badge/role-badge";
+import RoleBadge from "@/components/partials/common/RoleBadge";
 import { ROLE_THEME, type RoleKey } from "@/constants/theme/roles";
 import type { SupporterUser } from "@/hooks/users/useSupporters";
 import Box from "@/components/ui/complex/layout/box/box";

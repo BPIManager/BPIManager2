@@ -31,6 +31,8 @@ export type RoleBadgeProps = UserRoleInfo & {
   /** full はロールの名前も出す */
   variant?: "compact" | "full";
   size?: "normal" | "small";
+  /** 支援のページを開くボタンを出さない */
+  hideSupportLink?: boolean;
 };
 
 /** ロールの札。押すと、支援の段階と期間を出す */
@@ -40,6 +42,7 @@ const RoleBadge = ({
   grantedAt,
   variant = "compact",
   size = "normal",
+  hideSupportLink = false,
 }: RoleBadgeProps) => {
   const [open, setOpen] = useState(false);
   const { t } = useTranslation();
@@ -100,14 +103,16 @@ const RoleBadge = ({
               <br />
               {date}より
             </Text>
-            <Box asChild mt={1}>
-              <Button
-                size="xs"
-                onClick={() => window.open(`${SITE_URL}/support`)}
-              >
-                {t("role.whatIsSupporter")}
-              </Button>
-            </Box>
+            {!hideSupportLink && (
+              <Box asChild mt={1}>
+                <Button
+                  size="xs"
+                  onClick={() => window.open(`${SITE_URL}/support`)}
+                >
+                  {t("role.whatIsSupporter")}
+                </Button>
+              </Box>
+            )}
           </TooltipContent>
         </Flex>
       </Tooltip>

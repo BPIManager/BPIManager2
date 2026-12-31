@@ -23,6 +23,7 @@ interface Props {
   result: {
     batchId: string;
     updatedCount: number;
+    hasLog: boolean;
     newTotalBpi?: number;
     previousTotalBpi?: number;
   } | null;
@@ -82,18 +83,20 @@ const ImportSuccessModal = ({ result, version, onClose }: Props) => {
       subtitle={`${result.updatedCount} ${t("import.success.updatedCount")}`}
       actions={
         <>
-          <Box asChild w="full" textStyle="strong" tone="default">
-            <Button
-              size="lg"
-              onClick={() =>
-                router.push(
-                  `/users/${fbUser?.uid}/logs/${version}/${result.batchId}`,
-                )
-              }
-            >
-              {t("import.success.viewLog")}
-            </Button>
-          </Box>
+          {result.hasLog && (
+            <Box asChild w="full" textStyle="strong" tone="default">
+              <Button
+                size="lg"
+                onClick={() =>
+                  router.push(
+                    `/users/${fbUser?.uid}/logs/${version}/${result.batchId}`,
+                  )
+                }
+              >
+                {t("import.success.viewLog")}
+              </Button>
+            </Box>
+          )}
 
           <Box asChild w="full" textStyle="strong" tone="muted">
             <Button

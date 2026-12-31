@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import RadarSectionChart from "@/components/partials/common/DashBoard/Radar";
 import UserAvatar from "@/components/ui/complex/user/user-avatar/user-avatar";
-import RoleBadge from "@/components/ui/complex/user/role-badge/role-badge";
+import RoleBadge from "@/components/partials/common/RoleBadge";
 import ArenaClassBadge from "@/components/ui/complex/iidx/arena-class-badge/arena-class-badge";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";

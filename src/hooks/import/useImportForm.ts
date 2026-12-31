@@ -33,6 +33,11 @@ export function useImportForm(onImported?: () => void) {
   };
 
   return {
+    /** 入力欄を通さず、最新バージョンの CSV を取り込む */
+    importCsv: async (csv: string) =>
+      finishScore(
+        await batch.runImport(csv, latestVersion, { keepClipboard: true }),
+      ),
     score: {
       csvData,
       setCsvData,

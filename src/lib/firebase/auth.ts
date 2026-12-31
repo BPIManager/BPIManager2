@@ -5,9 +5,13 @@ import {
   GoogleAuthProvider,
   TwitterAuthProvider,
   User,
+  linkWithCredential,
+  linkWithPopup,
+  signInWithCredential,
   signInWithPopup,
   UserCredential,
 } from "firebase/auth";
+import { requestAppGoogleIdToken } from "@/utils/common/nativeApp";
 import { auth } from ".";
 
 /**
@@ -30,15 +34,31 @@ const lineProvider = new OAuthProvider("oidc.line");
  */
 export const authActions = {
   /**
-   * Google のポップアップ方式でサインインする。
+   * Google でサインインする。アプリの中では端末のアカウントから選び、使えなければポップアップを開く。
    *
    * @returns サインイン完了時に解決する Promise
    */
-  signInWithGoogle: (loginHint?: string): Promise<UserCredential> => {
+  signInWithGoogle: async (loginHint?: string): Promise<UserCredential> => {
+    const idToken = await requestAppGoogleIdToken();
+    if (idToken)
+      return signInWithCredential(
+        auth,
+        GoogleAuthProvider.credential(idToken),
+      );
     googleProvider.setCustomParameters(
       loginHint ? { login_hint: loginHint } : {},
     );
     return signInWithPopup(auth, googleProvider);
+  },
+
+  /**
+   * ログイン中のユーザーに Google を連携する。アカウントの選び方は signInWithGoogle と同じ。
+   */
+  linkGoogle: async (user: User): Promise<UserCredential> => {
+    const idToken = await requestAppGoogleIdToken();
+    return idToken
+      ? linkWithCredential(user, GoogleAuthProvider.credential(idToken))
+      : linkWithPopup(user, new GoogleAuthProvider());
   },
 
   /**

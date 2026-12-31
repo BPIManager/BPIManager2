@@ -30,6 +30,8 @@ export const useBatchImport = (
   const [importResult, setImportResult] = useState<{
     batchId: string;
     updatedCount: number;
+    /** 更新ログがあるか。BPI の付く譜面の更新があるときだけ作られる */
+    hasLog: boolean;
     newTotalBpi?: number;
     previousTotalBpi?: number;
   } | null>(null);
@@ -38,23 +40,30 @@ export const useBatchImport = (
     version: string;
   } | null>(null);
 
-  const performImport = async (rows: ParsedCsvRow[], version: string) => {
+  const performImport = async (
+    rows: ParsedCsvRow[],
+    version: string,
+    keepClipboard = false,
+  ) => {
     if (!fbUser) return false;
     try {
       setProcessStatus(`${rows.length}件をアップロード中...`);
 
       const result = await submitBatchImport(fbUser.uid, fbUser, version, rows);
-      if (result.updatedBpiCount > 0) {
+      // BPI の付かない譜面（☆11・12 以外）だけの更新も、更新として見せる
+      const updatedCount = result.updatedBpiCount || result.updatedAllCount;
+      if (updatedCount > 0) {
         setImportResult({
           batchId: result.batchId,
-          updatedCount: result.updatedBpiCount,
+          updatedCount,
+          hasLog: result.updatedBpiCount > 0,
           previousTotalBpi: result.previousTotalBpi,
           newTotalBpi: result.newTotalBpi,
         });
       } else {
         toast.info("すでに最新の状態です");
       }
-      await safeClipboardClear();
+      if (!keepClipboard) await safeClipboardClear();
       await mutate(
         (key) =>
           Array.isArray(key) &&
@@ -72,7 +81,11 @@ export const useBatchImport = (
     }
   };
 
-  const runImport = async (csvData: string, version: string) => {
+  const runImport = async (
+    csvData: string,
+    version: string,
+    { keepClipboard = false } = {},
+  ) => {
     if (!fbUser) return;
     setIsProcessing(true);
     let targetData = csvData.trim();
@@ -112,7 +125,7 @@ export const useBatchImport = (
         return false;
       }
 
-      return await performImport(formattedRows, version);
+      return await performImport(formattedRows, version, keepClipboard);
     } catch (e: unknown) {
       toast.error(e instanceof Error ? e.message : "エラーが発生しました");
       setIsProcessing(false);

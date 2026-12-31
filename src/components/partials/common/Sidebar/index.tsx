@@ -18,6 +18,7 @@ import {
 
 import { useUser } from "@/contexts/users/UserContext";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
+import { useIsNativeApp } from "@/hooks/common/useIsNativeApp";
 import { useTranslation } from "@/hooks/common/useTranslation";
 
 import { Button } from "@/components/ui/button";
@@ -57,6 +58,7 @@ const SidebarContent = ({
 }) => {
   const { user } = useUser();
   const { t } = useTranslation();
+  const isNativeApp = useIsNativeApp();
   const [isRivalOpen, setIsRivalOpen] = useState<boolean>(true);
   const [isInfoOpen, setIsInfoOpen] = useState<boolean>(true);
   const [isBetaOpen, setIsBetaOpen] = useState<boolean>(true);
@@ -70,19 +72,21 @@ const SidebarContent = ({
 
   return (
     <Flex h="full" direction="col" gap={1} overflowY="auto" pad="sm">
-      {/* Support */}
-      <Box asChild mb={1} w="full" justify="start" textStyle="strong">
-        <Button asChild variant="cheer" size="sm" onClick={onClose}>
-          <Link href="/support">
-            <Flex w="full" align="center" gap={3}>
-              <Box as={HeartHandshake} h={5} w={5} shrink={0} />
-              <SidebarLabel expanded={expanded}>
-                {t("nav.support")}
-              </SidebarLabel>
-            </Flex>
-          </Link>
-        </Button>
-      </Box>
+      {/* ストアの規約に合わせ、アプリの中では支援の導線を出さない */}
+      {!isNativeApp && (
+        <Box asChild mb={1} w="full" justify="start" textStyle="strong">
+          <Button asChild variant="cheer" size="sm" onClick={onClose}>
+            <Link href="/support">
+              <Flex w="full" align="center" gap={3}>
+                <Box as={HeartHandshake} h={5} w={5} shrink={0} />
+                <SidebarLabel expanded={expanded}>
+                  {t("nav.support")}
+                </SidebarLabel>
+              </Flex>
+            </Link>
+          </Button>
+        </Box>
+      )}
 
       {/* Nav items */}
       <Flex as="nav" flex={1} direction="col" gap={1}>
