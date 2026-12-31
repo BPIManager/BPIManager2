@@ -11,7 +11,6 @@ import WidgetGrid, {
   WidgetColumns,
 } from "@/components/ui/complex/layout/widget-grid/widget-grid";
 import { NoActivityNotice } from "@/components/partials/common/DashBoard/ActivityCalendar";
-import BpiChangeNotice from "@/components/partials/common/DashBoard/BpiChangeNotice";
 import DashboardLayoutSettingsModal from "@/components/partials/common/DashBoard/LayoutSettings";
 import MonthlyReviewNotice from "@/components/partials/common/DashBoard/MonthlyReviewNotice";
 import DashboardLayout from "@/components/partials/shell/DashboardLayout";
@@ -84,7 +83,6 @@ const Dashboard = ({ userId }: { userId: string }) => {
             <PageContainer>
               <Flex direction="col" gap={{ base: 3, lg: 6 }}>
                 <MonthlyReviewNotice />
-                <BpiChangeNotice />
                 {visible.some((w) => w.id === "activity") && (
                   <NoActivityNotice userId={userId} />
                 )}
