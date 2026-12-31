@@ -295,10 +295,10 @@ export const importTranslations = {
     ko: "앱을 실행하고 BPIM2 계정으로 로그인합니다.",
   },
   "import.android.step3": {
-    ja: "右下の更新ボタンをタップすると、アプリがIIDX公式サイトからCSVを自動的に読み込みインポートします。",
-    en: "Tap the refresh button (bottom-right) to automatically sync scores from the IIDX official site.",
-    "zh-TW": "點擊右下角的更新按鈕，應用程式將自動從 IIDX 官方網站讀取並匯入 CSV。",
-    ko: "오른쪽 하단의 업데이트 버튼을 탭하면 앱이 IIDX 공식 사이트에서 CSV를 자동으로 읽어 임포트합니다.",
+    ja: "ダッシュボードを下へ引っ張ると、アプリがIIDX公式サイトからスコアを自動的に読み込みインポートします。",
+    en: "Pull down on the dashboard to automatically sync scores from the IIDX official site.",
+    "zh-TW": "在儀表板往下拉，應用程式將自動從 IIDX 官方網站讀取並匯入成績。",
+    ko: "대시보드를 아래로 당기면 앱이 IIDX 공식 사이트에서 점수를 자동으로 읽어 임포트합니다.",
   },
   "import.android.downloadButton": {
     ja: "アプリをダウンロード",
@@ -625,10 +625,10 @@ export const importTranslations = {
     ko: "응답 시간이 초과되었습니다. 잠시 후 다시 시도해 주세요.",
   },
   "import.app.error.empty": {
-    ja: "スコアが見つかりませんでした。右下の更新ボタンからお試しください",
-    en: "No scores were found. Try the sync button at the bottom right.",
-    "zh-TW": "找不到成績，請改用右下角的更新按鈕。",
-    ko: "점수를 찾지 못했습니다. 오른쪽 아래의 갱신 버튼을 이용해 주세요.",
+    ja: "スコアが見つかりませんでした。しばらくしてからお試しください",
+    en: "No scores were found. Try again later.",
+    "zh-TW": "找不到成績，請稍後再試。",
+    ko: "점수를 찾지 못했습니다. 잠시 후 다시 시도해 주세요.",
   },
   "import.app.error.scraper": {
     ja: "取得中にエラーが発生しました。しばらくしてからお試しください",
