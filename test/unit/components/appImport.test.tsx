@@ -5,6 +5,7 @@ import {
   cleanup,
   render,
   renderHook,
+  screen,
   waitFor,
 } from "@testing-library/react";
 import AppImport from "@/components/partials/shell/AppImport";
@@ -24,6 +25,9 @@ const m = vi.hoisted(() => ({
   },
   submit: vi.fn(),
   user: { fbUser: null as { uid: string } | null },
+}));
+vi.mock("react-canvas-confetti/dist/presets/fireworks", () => ({
+  default: () => null,
 }));
 vi.mock("sonner", () => ({ toast: m.toast }));
 vi.mock("next/router", () => {
@@ -72,7 +76,7 @@ describe("アプリの裏側での取り込み", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     m.user.fbUser = { uid: "u" };
-    m.submit.mockResolvedValue({ updatedBpiCount: 0 });
+    m.submit.mockResolvedValue({ updatedBpiCount: 0, updatedAllCount: 0 });
   });
   afterEach(() => {
     cleanup();
@@ -107,6 +111,32 @@ describe("アプリの裏側での取り込み", () => {
     expect(m.submit).toHaveBeenCalledOnce();
     expect(m.submit.mock.calls[0][3].length).toBeGreaterThan(0);
     expect(m.toast.error).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["☆12 の更新", { updatedBpiCount: 3, updatedAllCount: 5 }, 3],
+    ["☆10 以下だけの更新", { updatedBpiCount: 0, updatedAllCount: 2 }, 2],
+  ])("%s があれば、更新したことをモーダルで出す", async (_, counts, shown) => {
+    m.submit.mockResolvedValue({
+      ...counts,
+      batchId: "b",
+      previousTotalBpi: 10,
+      newTotalBpi: 10,
+    });
+    render(<AppImport />);
+    notify({ type: "done", csv: CSV });
+    await screen.findByText(`${shown} 件のスコアを更新しました`);
+    expect(m.toast.info).not.toHaveBeenCalled();
+    expect(screen.queryAllByText("今回の更新ログを確認")).toHaveLength(
+      counts.updatedBpiCount > 0 ? 1 : 0,
+    );
+  });
+
+  it("更新が無ければ、モーダルを出さずトーストで知らせる", async () => {
+    render(<AppImport />);
+    notify({ type: "done", csv: CSV });
+    await waitFor(() => expect(m.toast.info).toHaveBeenCalledOnce());
+    expect(screen.queryByText(/件のスコアを更新しました/)).toBeNull();
   });
 
   it("ログイン前は受け取らず、アプリに任せる", () => {
