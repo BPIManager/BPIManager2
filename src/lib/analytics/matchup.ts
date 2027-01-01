@@ -37,16 +37,35 @@ export async function analyzeMatchup(mySongs: SongWithScore[], songs: SongWithSc
 
   const elementsOf = (song: SongWithScore) => topElements(toSongElements(profiles?.get(chartKey(song))));
   const candidates = possible.flatMap(({ rows }, i) => {
-    const verdicts = new Map(tendencies[i]!.elements.map((e) => [e.element, e.mine.verdict]));
+    const byElement = new Map(tendencies[i]!.elements.map((e) => [e.element, e]));
     return pickCandidates(rows, (song) => ({ luck: luck?.get(song.songId) ?? null, mainElement: elementsOf(song)[0]?.element ?? null })).map(
       ({ song, vs, role, traits }) => ({
         song,
         vs,
         role,
         luck: traits.luck,
-        elements: elementsOf(song).map(({ element }) => ({ name: ELEMENT_LABELS[element], mine: verdicts.get(element) ?? null })),
+        elements: elementsOf(song).map(({ element }) => ({
+          name: ELEMENT_LABELS[element],
+          mine: byElement.get(element)?.mine.verdict ?? null,
+          vs: targets.map((_, j) => byElement.get(element)?.vs[j]?.verdict ?? null),
+        })),
       }),
     );
   });
   return { candidates, tendencies: tendencies.map((t) => ({ level: t.level, elements: t.elements.map(({ element: _id, ...e }) => e) })) };
+}
+
+type Matchup = Awaited<ReturnType<typeof analyzeMatchup>>;
+
+/** 相手ごとの得意・苦手を 1 行ずつの文にする。AI が自分の得意だけで選ばないよう、結果の先頭に出す */
+export function describeOpponents(targets: Target[], tendencies: Matchup["tendencies"]): string[] {
+  return targets.flatMap((target, i) => {
+    if (target.pageTarget.kind !== "rival") return [];
+    const lines = tendencies.flatMap(({ level, elements }) => {
+      const named = (verdict: "strong" | "weak") => elements.filter((e) => e.vs[i]?.verdict === verdict).map((e) => e.name);
+      const parts = [["得意", named("strong")], ["苦手", named("weak")]].flatMap(([label, names]) => (names!.length > 0 ? [`${label}=${(names as string[]).join("・")}`] : []));
+      return parts.length > 0 ? [`☆${level} ${parts.join("、")}`] : [];
+    });
+    return [`- ${target.label}: ${lines.join(" / ") || "はっきりした得意・苦手なし（または判定できるスコアがない）"}`];
+  });
 }

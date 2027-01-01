@@ -173,7 +173,7 @@ describe("compare_scores の候補", () => {
     );
     const { body } = await run({ targets });
     expect(roles(body).map(([id]) => id)).toEqual([1, 2, 5, 6]);
-    expect(body.candidates[0].elements).toEqual([{ name: "皿", mine: null }]);
+    expect(body.candidates[0].elements).toEqual([{ name: "皿", mine: null, vs: [null, null] }]);
   });
 
   it("配置や要素のデータを読めなくても、比較の結果を返す", async () => {
@@ -202,13 +202,15 @@ describe("compare_scores の候補", () => {
     scores.u1 = all.map((i) => row(i, 1700, scratch(i) ? 10 : 30));
     const main = (element: string) => ({ [element]: { strength: 99, average: 90, share: 0.5, scale: 1.2, isMain: true } });
     m.getElementProfiles.mockResolvedValue(new Map(all.map((i) => [`s${i}___ANOTHER`, main(scratch(i) ? "scratch" : "jack")])));
-    const { body } = await run({ targets: [targets[0], { kind: "arena", value: "A2" }] });
+    const { notice, body } = await run({ targets: [targets[0], { kind: "arena", value: "A2" }] });
     const { elements } = body.tendencies.find((t: { level: number }) => t.level === 12);
     expect(elements).toEqual([
       { name: "皿", mine: { verdict: "strong", bpiGap: 10 }, vs: [{ verdict: "weak", bpiGap: -10 }, null], edge: 20 },
       { name: "縦連", mine: { verdict: "weak", bpiGap: -10 }, vs: [{ verdict: "strong", bpiGap: 10 }, null], edge: -20 },
     ]);
-    expect(body.candidates[0].elements).toEqual([{ name: "皿", mine: "strong" }]);
+    expect(body.candidates[0].elements).toEqual([{ name: "皿", mine: "strong", vs: ["weak", null] }]);
+    expect(notice).toContain("- friend: ☆12 得意=縦連、苦手=皿");
+    expect(notice).not.toContain("アリーナA2の平均:");
   });
 
   it("winning 以外の並びでは候補を出さない", async () => {

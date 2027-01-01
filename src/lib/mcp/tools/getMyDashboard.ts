@@ -111,7 +111,8 @@ export function registerGetMyDashboard(server: McpServer, userId: string) {
         `totalBpiHistory/dailyBpi/strongSongs/weakSongs/closeRivalSongsはlevels/difficultiesパラメータで` +
         `対象レベル（11/12、複合可）・難易度種別（HYPER/ANOTHER/LEGGENDARIA、複合可）を絞り込めるが、` +
         `totalBpi/estimatedRank自体は皆伝ランキングの公式ルール通り常にレベル12全曲で計算される。` +
-        `「今日はどの曲を伸ばせばいい？」「ライバルに追いつかれそうな曲は？」のような質問にはこのツールを優先的に使うこと。`,
+        `「今日はどの曲を伸ばせばいい？」「ライバルに追いつかれそうな曲は？」のような質問にはこのツールを優先的に使うこと。` +
+        `strongSongsは自分の中でBPIが高い曲で、相手に勝てる曲ではない。対戦相手に投げる曲はcompare_scoresで選ぶこと。`,
       inputSchema: dashboardSchema.shape,
     },
     async ({ version, levels, difficulties, historyDays, topSongsLimit }) => {

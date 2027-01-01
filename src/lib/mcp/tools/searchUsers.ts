@@ -10,6 +10,7 @@ export function registerSearchUsers(server: McpServer, userId: string) {
       title: "ユーザーを検索",
       description:
         `ユーザー名・IIDX ID・DJ NAME・アリーナクラスでユーザーを検索する（対象は公開プロフィールのユーザーと、自分のフォローを承認した非公開ユーザー）。` +
+        `DJ NAMEのわかる相手とスコアを比べるだけなら検索は不要で、compare_scoresにkind=djNameでそのまま渡せる。` +
         `絞り込み可能な項目: query(ユーザー名またはIIDX IDの部分一致。IIDX IDは半角数字8桁), ` +
         `djName(ゲーム内のDJ NAMEの完全一致。公式アリーナのランキングからIIDX IDを引いて探す), ` +
         `arenaClass(アリーナクラスの完全一致), version(バージョン、デフォルト最新)。` +

@@ -8,7 +8,7 @@ export function registerGetMyScores(server: McpServer, userId: string) {
     {
       title: "自分のスコア一覧を取得",
       description:
-        `認証済みユーザー自身のbeatmania IIDXスコア一覧を取得する。` +
+        `認証済みユーザー自身のbeatmania IIDXスコア一覧を取得する。ほかの人に勝てる曲を探すときは、これではなくcompare_scoresを使うこと。` +
         `絞り込みなしだとプレイ済み全曲（数百〜数千件）を返しレスポンスが非常に大きくなるため、` +
         `目的に応じて必ず絞り込みパラメータを使うこと。` +
         `絞り込み可能な項目: version(バージョン), clearState(クリア状況), ` +
