@@ -2,7 +2,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { z } from "zod";
 import { SITE_URL } from "@/constants/site/url";
 import { encodeTarget } from "@/hooks/analytics/targetCodec";
-import { analyzeMatchup } from "@/lib/analytics/matchup";
+import { analyzeMatchup, describeOpponents } from "@/lib/analytics/matchup";
 import { compareSongs, rankSongs } from "@/lib/analytics/rankSongs";
 import { resolveTarget, type ResolvedTarget } from "@/lib/analytics/resolveTarget";
 import { scoreDetailRepo } from "@/lib/db/domains/scores/detail";
@@ -33,10 +33,14 @@ const songRow = (song: SongWithScore) => ({
   bpi: song.bpi,
 });
 
-const CANDIDATES_NOTE =
-  "曲を薦めるときは1曲に絞らず、candidatesからroleとelementsの違う5曲前後を、☆11と☆12の両方から、相手ごとの差・当たり外れ・注意点を付けて並べること。" +
-  "あわせてtendenciesから、自分の得意・苦手と、相手より有利な傾向・不利な傾向を短く伝えること。" +
-  "swingyは配置の当たり外れが大きく、自己ベストどおりに出るとは限らない曲（差がexSdより十分大きければ有利なことは多い）、unknownは相手の記録がないだけで勝てるとは限らない曲、partialは負けている相手がいる曲だと必ず伝えること。";
+const CANDIDATES_NOTE = [
+  "【選び方】自分の得意・不得意だけで選ばず、相手ごとの差（candidatesのvs）を第一に見て、相手の苦手も理由に使うこと。自分が得意でも、相手も得意な要素は有利とはいえない。",
+  "1曲に絞らず、candidatesからroleとelementsの違う5曲前後を、☆11と☆12の両方から挙げ、全員との差・当たり外れ・注意点を付けて並べること。あわせて、相手ごとの得意・苦手と、自分が有利・不利な傾向を短く伝えること。",
+  "role: win=全員に勝っている、swingy=全員に勝っているが配置の当たり外れが大きく、自己ベストどおりに出るとは限らない（差がexSdより十分大きければ有利なことは多い）、unknown=スコアがある相手には勝っているが、記録のない相手（vsがnull）がいるので勝てるとは限らない、partial=負けか同点の相手がいる。swingy・unknown・partialはそのことを必ず伝えること。",
+  "luck: 配置の当たり外れ。levelはsteady（配置を選ばないか、正規・MIRRORのどちらかで平均以上）・normal・swingy、exSdはRANDOMの並びによるEXスコアの標準偏差、fixedExGainは正規とMIRRORの良いほうの、平均的なRANDOMとの差の見込み。nullはデータなし。おすすめのオプションはget_play_optionsで調べる。",
+  "elements: 譜面の主な要素。mineは自分、vsは相手ごとの得意（strong）・苦手（weak）。useOptionは自己ベストを出したときのオプション。",
+  "tendencies: ☆ごとの要素の得意・苦手。bpiGapはその要素の曲のBPIと本人の平均との差、edgeは自分のbpiGapが、その要素をいちばん得意とする相手をどれだけ上回るか（プラスなら相手全員より相対的に得意）。相手の傾向は自分もプレイ済みの曲だけで測っている。",
+].join("\n");
 
 const failureText = (t: ResolvedTarget) => (t.ok ? [] : [`- ${t.label}: ${t.reason}`]);
 
@@ -74,6 +78,7 @@ export async function compareScores(userId: string, input: z.output<typeof compa
     ...(targets.some((t) => t.estimated)
       ? ["estimated=true の相手は本人のスコアを使えないため、アリーナランクの平均で代用しています。本人の得意・不得意は反映されていないことを必ず伝えること。"]
       : []),
+    ...(matchup ? [`相手の得意・苦手:\n${describeOpponents(targets, matchup.tendencies).join("\n") || "- 本人のスコアを使えないためわからない"}`] : []),
     ...(matchup?.candidates.length ? [CANDIDATES_NOTE] : []),
   ].join("\n");
 
@@ -110,16 +115,12 @@ export function registerCompareScores(server: McpServer, userId: string) {
     {
       title: "スコアを複数の相手と比較",
       description:
-        `自分のスコアを、DJ NAMEで指定した相手・BPIM2のユーザー・アリーナランクの平均・過去の自分などと5件まで同時に比べ、勝っている曲・負けている曲・接戦の曲を返す（BPIM2の比較ページと同じ比較）。` +
-        `「アリーナで当たった3人に刺さる曲を教えて」には、3人それぞれを kind=djName で指定し、order=winning で使う。スコア一覧を1人ずつ取って自分で見比べるより、必ずこのツールを使うこと。` +
-        `djNameの相手は、本人のスコアを見られれば（公開、またはフォローを承認されている）それと比べ、なければ公式ランキングのアリーナランクの平均で代用する。` +
-        `order=winningではcandidatesに、性格の違う候補も☆ごとに入る（songsは差の大きい順の上位だけなので、☆11が少なくなりやすい）。役割（role）は、win=全員に勝っている、swingy=全員に勝っているが配置の当たり外れが大きい、unknown=スコアがある相手には勝っているが、ほかの相手のスコアがない（vsがnull）、partial=一部の相手にだけ勝っている。` +
-        `luckは配置の当たり外れで、levelはsteady（配置を選ばないか、正規・MIRRORで平均以上）・normal・swingy、exSdはRANDOMの並びによるEXスコアの振れ幅（標準偏差）、fixedExGainは正規とMIRRORの良いほうの、平均的なRANDOMとのEXスコアの差の見込み。nullはデータがなく当たり外れがわからない曲。elementsは譜面の主な要素で、mineは自分がその要素を得意（strong）か苦手（weak）か、useOptionは自己ベストを出したときのオプション。` +
-        `tendenciesは☆ごとの、譜面の要素の得意・苦手。mineが自分、vsが相手（本人のスコアがない相手はnull）で、bpiGapはその要素の曲のBPIと本人の平均との差（曲ごとの出やすさは引いてある）、verdictはstrong・weak・even。edgeは自分のbpiGapが、その要素をいちばん得意とする相手をどれだけ上回るかで、大きい順に並ぶ（プラスなら相手全員より相対的に得意）。相手の傾向は自分もプレイ済みの曲だけで測っている。` +
-        `exDiffがexSdと同じくらいしかない曲は、配置しだいで負けうる。「何を投げればいい?」のような質問には、有名な曲や1曲だけで答えず、candidatesから性格の違う5曲前後を挙げること。おすすめのオプションはget_play_optionsで調べる。` +
-        `結果のvsはtargetsと同じ順で、exDiff・bpiDiffは「自分 − 相手」（プラスなら自分が勝っている）。winningで並べても上位が勝っている曲とは限らないので、差の符号を確かめること。` +
-        `comparableは自分とその相手の両方がプレイ済みの譜面数。少ない相手がいると全員で比べられる譜面が減るので、その相手を除くか kind=arena に替えて比べ直すとよい。` +
-        `差は今の自己ベスト同士の差で、対戦での勝率ではない。urlは同じ相手を選んだ比較ページのリンクで、回答に添えること。`,
+        `対戦相手に投げる曲・勝てる曲を選ぶときに、最初に使うツール（「アリーナで○○、○○、○○と当たった。何を投げればいい?」「○○に刺さる曲は?」）。相手の名前をそれぞれ kind=djName で指定し、order=winning で呼ぶ。` +
+        `自分と相手の全曲のスコアを比べ、相手に勝てる候補（candidates）・相手ごとの得意と苦手・自分が有利な傾向（tendencies）をまとめて返す。自分の得意曲や有名な曲から選んだり、スコア一覧を1人ずつ取って見比べたりせず、必ずこのツールの結果から答えること。` +
+        `ほかに、BPIM2のユーザー・アリーナランクの平均・過去の自分などとも比べられる。5件まで同時に指定でき、order=losing・closeで負けている曲・接戦の曲も出せる。` +
+        `djNameの相手は、本人のスコアを見られればそれと、見られなければ公式ランキングのアリーナランクの平均と比べる。` +
+        `結果のvsはtargetsと同じ順で、exDiff・bpiDiffは「自分 − 相手」（プラスなら自分が勝っている）。差は自己ベスト同士の差で、対戦での勝率ではない。` +
+        `comparableは両方がプレイ済みの譜面数で、少ない相手がいるときは、その相手を除くか kind=arena に替えて比べ直すとよい。urlは同じ相手を選んだ比較ページのリンクで、回答に添えること。`,
       inputSchema: compareScoresSchema.shape,
     },
     async (input) => compareScores(userId, input),

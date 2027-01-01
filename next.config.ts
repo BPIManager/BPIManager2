@@ -20,7 +20,8 @@ const cspHeader = [
   "object-src 'none'",
   "base-uri 'self'",
   "frame-ancestors 'none'",
-  "form-action 'self'",
+  // プロフィールの IIDX ID から、公式サイトのライバル検索へフォームを送る
+  "form-action 'self' https://p.eagate.573.jp",
 ].join("; ");
 
 const nextConfig: NextConfig = {

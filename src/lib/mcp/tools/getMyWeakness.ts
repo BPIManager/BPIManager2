@@ -36,7 +36,8 @@ export function registerGetMyWeakness(server: McpServer, userId: string) {
         `verdictはweak（苦手）/strong（得意）/even（どちらでもない）/null（その要素の曲のスコアが少なく判定できない）。` +
         `bpiGapはその要素が強い曲の単曲BPIの平均と、☆12全体の平均との差（負なら苦手寄り）。曲ごとのBPIの出やすさ（全プレーヤーの平均）を引いてから比べている。ばらつきより大きいときだけweak/strongになる。` +
         `elementTotalBpiはその要素の曲だけで計算した総合BPI（eBPI）、rank/rankTotalは全ユーザーの中でのeBPIの順位（集計がなければnull）。` +
-        `並びは苦手→判定なし→得意の順。苦手な要素の練習曲はrecommend_practiceにidを渡して探すこと。`,
+        `並びは苦手→判定なし→得意の順。苦手な要素の練習曲はrecommend_practiceにidを渡して探すこと。` +
+        `相手の傾向は含まないので、対戦相手に投げる曲はcompare_scoresで選ぶこと。`,
       inputSchema: myWeaknessSchema.shape,
     },
     async ({ version }) => {
