@@ -177,7 +177,8 @@ class LogScoreRepository {
                 .where("lastPlayed", "<=", onlyLastPlayedInRange.end),
           }),
         );
-    } else if (targetTime || untilLogId !== undefined) {
+    } else {
+      // 範囲の指定がなくても必ず userId で絞る。絞らないと全ユーザーのスコアを読んでしまう
       query = query
         .innerJoin(
           latestLogIdPerSongSubquery(db, {
