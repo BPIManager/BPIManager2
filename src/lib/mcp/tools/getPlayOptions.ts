@@ -21,7 +21,7 @@ export function registerGetPlayOptions(server: McpServer) {
         `sRandomTierはS-RANDOM向きの譜面だけに付く難しさ（S・A・B・C・Dの順に難しい。向かない譜面はnull）。upvotesはユーザーの高評価の数（0件のオプションは含まない）。` +
         `${FIGURES_NOTE}figuresがnullなら譜面データを読めていないので、譜面の形を推測で説明しないこと。` +
         `${GAIN_NOTE}理由を説明するときは、返ってきた数字だけを根拠にすること。` +
-        `「この曲は何のオプションがいい?」のような質問に使うこと。当たり配置そのものはget_hit_patternsで取得する。`,
+        `「この曲は何のオプションがいい?」のような質問に使うこと。当たり配置と見分け方はget_hit_patternsで取得する（R-RANDOMがおすすめなら、そのrRandomから案内すること）。`,
       inputSchema: playOptionsSchema.shape,
     },
     async ({ songId, side }) => {

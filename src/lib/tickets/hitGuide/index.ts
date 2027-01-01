@@ -3,12 +3,13 @@ import { extractPresses, type RuleId, scoreTable } from "@bpim/lane-ticket";
 import { percent, round1 } from "@/lib/tickets/rounding";
 import type { PlaySideKey } from "@/types/songs/playOptions";
 import { buildLadder, type ConditionResult, describeCondition, lanesIn, rankSingleConditions } from "./conditions";
-import { chartFigures, rangesText } from "./figures";
+import { CANDIDATES, chartFigures, findFigures, rangesText } from "./figures";
 import { guideMarks } from "./guideMarks";
 import { findLandmarks } from "./landmarks";
 import { badOuterPairs, decisiveMeasures, gainByRule, measureTables } from "./measures";
 import { chordsByMeasure, measureText } from "./notation";
 import { findOneHandChords } from "./oneHandChords";
+import { keyFigure, rRandomGuide } from "./rRandom";
 import { describeShape, gainsFromPatterns, gainsOf, hitFlags, patternOf1P, SHAPES } from "./shapes";
 
 const RULE_LABELS: Record<RuleId, string> = {
@@ -56,6 +57,7 @@ export function buildHitGuide(chart: Chart, options: HitGuideOptions) {
     reasons: gainByRule(presses, hits, focus)
       .filter((r) => r.gain >= 0.5)
       .map((r) => ({ reason: RULE_LABELS[r.rule], exGain: round1(r.gain) })),
+    rRandom: rRandomGuide(measures, gains, keyFigure(findFigures(chart, CANDIDATES), decisive, gains), options.side),
     oneHandChords: oneHandChords.map(({ lanes: _lanes, ...c }) => c),
     landmarks,
     decisiveMeasures: decisive.map((m) => ({
