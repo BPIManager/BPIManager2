@@ -357,9 +357,9 @@
 - `lib/db/aggregates/rivalScores/aggregate.ts`
   - `rivalAggregateRepo`
     - `.getFollowedScoresForSong` ← `lib/mcp/tools/getSongRivals.ts`, `lib/subhandlers/rivals/followingScoreForSong.ts`
-    - `.getRivalAvgScores` ← `lib/subhandlers/rivals/followingAvgScores.ts`
+    - `.getRivalAvgScores` ← `lib/analytics/resolveTarget.ts`, `lib/subhandlers/rivals/followingAvgScores.ts`
     - `.getRivalLatestScoresBySong` ← `lib/subhandlers/batches/_dailyScores.ts`, `lib/subhandlers/batches/detail.ts`
-    - `.getRivalTopScores` ← `lib/subhandlers/rivals/followingTopScores.ts`
+    - `.getRivalTopScores` ← `lib/analytics/resolveTarget.ts`, `lib/subhandlers/rivals/followingTopScores.ts`
 - `lib/db/aggregates/rivalScores/feed.ts`
   - `socialTimelineRepo`
     - `.getFollowedTimeline` ← `lib/subhandlers/timeline/timeline.ts`
@@ -457,7 +457,7 @@
 - `lib/db/aggregates/userProfiles/discovery.ts`
   - `userDiscoveryRepo`
     - `.getRecommendedUsers` ← `lib/subhandlers/rivals/suggestions.ts`
-    - `.searchUsers` ← `lib/mcp/tools/searchUsers.ts`
+    - `.searchUsers` ← `lib/analytics/resolveTarget.ts`, `lib/mcp/tools/searchUsers.ts`
 - `lib/db/aggregates/userProfiles/profile.ts`
   - `userProfileRepo`
     - `.getMe` ← `lib/subhandlers/profile/me.ts`
@@ -714,7 +714,7 @@
   - `scoreDetailRepo`
     - `.getBestScoresAsOfPlayed` ← `lib/subhandlers/batches/_radarGrowth.ts`
     - `.getScoresByLastPlayedRange` ← `lib/subhandlers/batches/_dailyScores.ts`
-    - `.getScoresWithDetails` ← `lib/mcp/tools/_scoresResponse.ts`, `lib/subhandlers/batches/_dailyScores.ts`, `lib/subhandlers/batches/_radarGrowth.ts`, `lib/subhandlers/batches/detail.ts`, `lib/subhandlers/scores/scores.ts`, `lib/subhandlers/stats/totalBpi.ts`
+    - `.getScoresWithDetails` ← `lib/analytics/resolveTarget.ts`, `lib/mcp/tools/_scoresResponse.ts`, `lib/mcp/tools/compareScores.ts`, `lib/subhandlers/batches/_dailyScores.ts`, `lib/subhandlers/batches/_radarGrowth.ts`, `lib/subhandlers/batches/detail.ts` 他2件
 - `lib/db/domains/scores/history.ts`
   - `scoreHistoryRepo`
     - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
@@ -732,7 +732,7 @@
     - `.getVersionsWithScores` ← `lib/subhandlers/scores/versions.ts`
 - `lib/db/domains/scores/timeline.ts`
   - `timelineRepo`
-    - `.getBestEverScores` ← `lib/subhandlers/scores/bestEver.ts`
+    - `.getBestEverScores` ← `lib/analytics/resolveTarget.ts`, `lib/subhandlers/scores/bestEver.ts`
     - `.getSelfVersionScores` ← `lib/subhandlers/batches/versionSummary.ts`, `lib/subhandlers/scores/selfVersion.ts`
     - `.getVersionComparisons` ← `lib/subhandlers/batches/_shared.ts`
     - `.listScoreLogs` ← `lib/subhandlers/stats/versionCountDistribution.ts`
@@ -845,7 +845,7 @@
     - `.getHeadInfo` ← `pages/users/[userId].tsx`
     - `.getIidxId` ← `lib/subhandlers/stats/areaRank.ts`, `lib/subhandlers/stats/totalBpi.ts`, `lib/subhandlers/topRankers/list.ts`, `lib/subhandlers/topRankers/summary.ts`
     - `.getPublicUserIds` ← `lib/cron/sitemaps/index.ts`
-    - `.getUserName` ← `lib/subhandlers/profile/account.ts`
+    - `.getUserName` ← `lib/analytics/resolveTarget.ts`, `lib/subhandlers/profile/account.ts`
     - `.getUsersWithIidxId` ← `lib/cron/arena/distribution.ts`
     - `.upsertUserProfile` ← `lib/db/orchestrators/userProfileUpsert.ts`
 
@@ -928,4 +928,4 @@
 - `lib/db/shared/visibility.ts`
   - `canViewUserData` ← `lib/db/aggregates/followList/index.ts`, `lib/db/shared/privacyMask.ts`, `lib/mcp/auth.ts`, `lib/subhandlers/ranking/global.ts`, `lib/subhandlers/ranking/tower.ts`, `lib/subhandlers/savedComparisons/_shared.ts` 他2件
   - `wherePublicOnly` ← `lib/db/aggregates/followList/index.ts`, `lib/db/aggregates/monthly-review/l1112.ts`, `lib/db/aggregates/userProfiles/discovery.ts`, `lib/db/aggregates/userProfiles/supporters.ts`
-  - `whereViewableBy` ← `lib/db/aggregates/allScores/selfAndRivals.ts`, `lib/db/aggregates/elementRanking/index.ts`, `lib/db/aggregates/rivalScores/aggregate.ts`
+  - `whereViewableBy` ← `lib/db/aggregates/allScores/selfAndRivals.ts`, `lib/db/aggregates/elementRanking/index.ts`, `lib/db/aggregates/rivalScores/aggregate.ts`, `lib/db/aggregates/userProfiles/discovery.ts`

@@ -14,7 +14,7 @@
 | `text-base` | 16px | 強調したい数値・ダイアログの見出し |
 | `text-lg` | 18px | ダイアログ・ドロワーの見出し、ページ内の大見出し |
 | `text-xl` / `text-2xl` | 20px / 24px | 統計タイルの値・ページ見出し |
-| `text-3xl`〜`text-6xl` | 30px〜60px | 総合BPI・結果画面・カードの結論の数字に限る。PC では総合BPIが `text-6xl`（ダッシュボードの `BpiHero` だけは 5.25rem）、カードの結論が `text-4xl` まで。見出しには使わない |
+| `text-3xl`〜`text-6xl` | 30px〜60px | 総合BPI・結果画面・カードの結論の数字に限る。PC では総合BPIが `text-6xl`（ダッシュボードの `BpiHero` だけは 5.25rem）、カードの結論が `text-4xl` まで。見出しには使わない（ページの主役になる `ConnectPanel` の見出しと手順の番号だけは `text-4xl` まで） |
 
 - `text-2xs` は `globals.css` の `@theme` で定義した段。`text-[10px]`・`text-[11px]` のような px の任意値は使わず、この表の段だけを使う（10px 未満は `text-2xs`、11〜12px は `text-xs`、13px は `text-sm` に寄せる）
 - 例外: スマホの入力欄でズームを防ぐ `text-base md:text-xs`、アイコンを文字として大きく置く装飾

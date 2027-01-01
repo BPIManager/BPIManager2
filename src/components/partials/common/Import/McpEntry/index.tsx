@@ -2,13 +2,12 @@ import { Sparkles, ExternalLink } from "lucide-react";
 import GuideAccordion from "@/components/ui/complex/navigation/guide-accordion/guide-accordion";
 import StepList from "@/components/ui/complex/data/step-list/step-list";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { SITE_URL } from "@/constants/site/url";
+import { MCP_GUIDE_PATH } from "@/constants/mcp/guide";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 
-const MCP_INFO_URL = `${SITE_URL}/api/mcp`;
 const MCP_SETTINGS_URL = "/settings";
 
 const McpEntryAccordion = () => {
@@ -36,7 +35,7 @@ const McpEntryAccordion = () => {
       <Flex wrap="wrap" gapX={4} gapY={2}>
         <TextLink
           variant="inline"
-          href={MCP_INFO_URL}
+          href={MCP_GUIDE_PATH}
           target="_blank"
           rel="noopener noreferrer"
           w="fit"

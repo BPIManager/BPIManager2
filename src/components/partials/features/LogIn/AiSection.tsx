@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { MCP_GUIDE_PATH } from "@/constants/mcp/guide";
 import { SITE_URL } from "@/constants/site/url";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import {
@@ -110,7 +111,7 @@ const AiSection = () => {
       <div className={styles.copy}>
         <Title>{t("login.ai.title")}</Title>
         <p className={base.text}>{t("login.ai.desc")}</p>
-        <ExternalLink href={`${SITE_URL}/api/mcp`}>
+        <ExternalLink href={`${SITE_URL}${MCP_GUIDE_PATH}`}>
           {t("login.ai.btn")}
         </ExternalLink>
       </div>
