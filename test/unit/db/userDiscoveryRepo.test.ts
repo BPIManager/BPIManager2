@@ -63,3 +63,23 @@ describe("userDiscoveryRepo.getRecommendedUsers", () => {
     expect(callsFor(spy.calls, "offset")[0].args).toEqual([5]);
   });
 });
+
+describe("userDiscoveryRepo.searchUsers", () => {
+  const search = async (iidxIds?: string[]) => {
+    const spy = createDbSpy([{ userId: "someone" }]);
+    dbHolder.current = spy;
+    const users = await userDiscoveryRepo.searchUsers({ viewerId: "me", iidxIds, version: "33", limit: 10 });
+    return { users, calls: spy.calls, where: callsFor(spy.calls, "where").map((c) => c.args) };
+  };
+
+  it("IIDX ID を、ハイフンありとなしの両方で探すこと", async () => {
+    expect((await search(["12345678"])).where).toContainEqual(["u.iidxId", "in", ["12345678", "1234-5678"]]);
+  });
+
+  it("IIDX ID の候補が空なら、絞り込みなしで全員を返さず、問い合わせもしないこと", async () => {
+    const { users, calls } = await search([]);
+    expect(users).toEqual([]);
+    expect(calls).toEqual([]);
+    expect((await search()).where.some((a) => a[0] === "u.iidxId")).toBe(false);
+  });
+});

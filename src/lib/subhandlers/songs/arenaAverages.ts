@@ -1,6 +1,5 @@
 import type { NextApiRequest } from "next";
-import fs from "fs/promises";
-import path from "path";
+import { readArenaAverages } from "@/lib/arena/averages";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
 import { arenaDataVersion } from "@/constants/iidx/iidxVersions";
 import { err, ok } from "@/middlewares/api/apiResult";
@@ -22,24 +21,7 @@ export async function handleSongArenaAverages(
       return { result: ok(null), ...base };
     }
 
-    const filePath = path.join(
-      process.cwd(),
-      "public",
-      "data",
-      "metrics",
-      "arena",
-      `${arenaDataVersion}_${difficultyLevel}.json`,
-    );
-    const raw = await fs.readFile(filePath, "utf-8");
-    const entries: Array<{
-      title: string;
-      difficulty: string;
-      averages: Record<
-        string,
-        { avgExScore: number; rate: number; count: number; avgBpi?: number }
-      >;
-    }> = JSON.parse(raw);
-
+    const entries = await readArenaAverages(arenaDataVersion, difficultyLevel);
     const entry = entries.find(
       (e) => e.title === song.title && e.difficulty === song.difficulty,
     );

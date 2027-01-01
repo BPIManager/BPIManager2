@@ -5,6 +5,8 @@ import type { PlaySide } from "@/utils/songs/laneLayout";
 const STORAGE_KEY = "bpim2-play-side";
 const listeners = new Set<() => void>();
 let cache: PlaySide | null = null;
+/** 保存できない環境でも、この画面で選んだサイドをリンクの指定で上書きしないための印 */
+let chosen = false;
 
 const getSnapshot = (): PlaySide => {
   cache ??= safeGetItem(STORAGE_KEY) === "2P" ? "2P" : "1P";
@@ -20,7 +22,15 @@ const subscribe = (onChange: () => void) => {
 
 export const setPlaySide = (side: PlaySide) => {
   cache = side;
+  chosen = true;
   safeSetItem(STORAGE_KEY, side);
+  listeners.forEach((l) => l());
+};
+
+/** サイドを選んだことがない人にだけ、このサイドで見せる。選んだことにはしないので保存しない */
+export const suggestPlaySide = (side: PlaySide) => {
+  if (chosen || safeGetItem(STORAGE_KEY) !== null) return;
+  cache = side;
   listeners.forEach((l) => l());
 };
 

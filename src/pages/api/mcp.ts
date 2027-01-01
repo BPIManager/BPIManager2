@@ -3,15 +3,19 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { withRateLimit } from "@/middlewares/api/withRateLimit";
 import { createMcpServer } from "@/lib/mcp/server";
 import { getBaseUrl, resolveUserIdFromBearerToken } from "@/lib/mcp/auth";
-import { sendMcpInfoPage } from "@/lib/mcp/infoPage";
+import { MCP_GUIDE_PATH } from "@/constants/mcp/guide";
 
 async function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (req.method === "GET") {
-    return sendMcpInfoPage(res);
+  // ブラウザで開いた人は使い方のページへ送る。GET の SSE は使わないので、クライアントには仕様どおり 405 を返す
+  if (
+    req.method === "GET" &&
+    !req.headers.accept?.includes("text/event-stream")
+  ) {
+    return res.redirect(302, MCP_GUIDE_PATH);
   }
 
   if (req.method !== "POST") {
-    res.setHeader("Allow", ["POST", "GET"]);
+    res.setHeader("Allow", ["POST"]);
     return res.status(405).json({ message: "Method Not Allowed" });
   }
 

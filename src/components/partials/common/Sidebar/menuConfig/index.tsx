@@ -22,7 +22,7 @@ import { latestVersion, arenaDataVersion } from "@/constants/iidx/iidxVersions";
 import { TOP_RANKER_VERSIONS } from "@/constants/iidx/topRankerAreas";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { XIcon } from "@/components/partials/common/Auth/Buttons";
-import { SITE_URL } from "@/constants/site/url";
+import { MCP_GUIDE_PATH } from "@/constants/mcp/guide";
 
 type T = (key: TranslationKey) => string;
 
@@ -95,8 +95,7 @@ export const getInfoMenuItems = (t: T) => [
   {
     label: "MCP Server",
     icon: Plug,
-    href: `${SITE_URL}/api/mcp`,
-    isExternal: true,
+    href: MCP_GUIDE_PATH,
   },
   {
     label: "GitHub",

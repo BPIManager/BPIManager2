@@ -10,13 +10,16 @@ import ChartView, {
 import { revealInChart } from "@/components/partials/common/Charts/ChartView/reveal";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { ELEMENT_SLOTS } from "@/constants/theme/elementColors";
+import { ELEMENT_SLOTS, MARK_COLORS } from "@/constants/theme/elementColors";
 import type { SongNote } from "@/hooks/songs/useSongNotes";
 import type { ChartElements, SongChart } from "@/services/swr/songs/chart";
 import type { SongNoteSpot } from "@/types/songs/songNotes";
+import { markedNotes, type ChartGuide } from "@/utils/songs/chartMarks";
+import { pressedNotes } from "@/utils/songs/pressedNotes";
 import { rankElements } from "@/utils/songs/chartElements";
 import { tempoChanges } from "@/utils/songs/tempoChanges";
 import ElementGraph from "./ElementGraph";
+import GuidePanel, { type GuideLayout } from "./GuidePanel";
 import SpotComments, { type ChartComments } from "./SpotComments";
 import { MainElements, SelectedSections } from "./ui";
 import DashCard from "@/components/ui/complex/layout/dash-card/dash-card";
@@ -39,6 +42,8 @@ interface ChartBrowserProps {
   pattern?: string;
   /** サイドによらずこの配置番号で見せる */
   ticket?: string;
+  /** 当たり配置と、譜面の上で目立たせる所 */
+  guide?: ChartGuide | null;
 }
 
 /** 選んだ要素の枠の順番。外した枠は null にして、ほかの要素の色を変えない */
@@ -82,10 +87,15 @@ function ChartBrowser({
   comments,
   pattern,
   ticket,
+  guide,
 }: ChartBrowserProps) {
   const [slots, setSlots] = useState<Slots>(() =>
-    initialSlots(elements, element),
+    // 案内で開いたときは、要素の枠と混ざらないように、要素を選ばずに始める
+    guide && !element
+      ? ELEMENT_SLOTS.map(() => null)
+      : initialSlots(elements, element),
   );
+  const [layout, setLayout] = useState<GuideLayout>("hit");
   const [marked, setMarked] = useState(true);
   const [focus, setFocus] = useState<ChartFocus | null>(
     measure ? { kind: "measure", id: measure, at: 0 } : null,
@@ -127,33 +137,50 @@ function ChartBrowser({
 
   const tempos = useMemo(() => tempoChanges(chart), [chart]);
   const frames = useMemo(() => {
-    if (!elements) return [];
+    const guided = (guide?.marks ?? []).map(
+      ({ kind, from, to }): MeasureFrame => ({
+        from,
+        to,
+        slot: 0,
+        className: MARK_COLORS[kind].stroke,
+        dash: MARK_COLORS[kind].dash,
+      }),
+    );
+    if (!elements) return guided;
     const { analysis, ranks } = elements;
-    return slots.flatMap((e, slot): MeasureFrame[] =>
+    const strong = slots.flatMap((e, slot): MeasureFrame[] =>
       e
         ? strongRuns(ranks[e]).map(({ from, to }) => ({
             from: analysis.measures[from]!,
             to: analysis.measures[to]!,
-            slot,
+            slot: slot + (guided.length > 0 ? 1 : 0),
             className: ELEMENT_SLOTS[slot]!.stroke,
             dash: ELEMENT_SLOTS[slot]!.dash,
           }))
         : [],
     );
-  }, [elements, slots]);
+    return [...guided, ...strong];
+  }, [elements, slots, guide]);
 
+  const guideNotes = useMemo(
+    () => markedNotes(pressedNotes(chart), guide?.marks ?? []),
+    [chart, guide],
+  );
   const counted = useMemo(
     () => slots.map((e) => new Set(e ? elements?.analysis.notes[e] : [])),
     [elements, slots],
   );
   const markOf = useCallback(
     (note: Note) => {
-      const slot = marked ? counted.findIndex((s) => s.has(note.index)) : -1;
+      if (!marked) return null;
+      const kind = guideNotes.get(note.index);
+      if (kind) return { className: MARK_COLORS[kind].fill };
+      const slot = counted.findIndex((s) => s.has(note.index));
       return slot >= 0
         ? { className: ELEMENT_SLOTS[slot]!.fill, fillOpacity: 0.75 }
         : null;
     },
-    [marked, counted],
+    [marked, counted, guideNotes],
   );
 
   return (
@@ -186,6 +213,14 @@ function ChartBrowser({
         <Text as="h3" textStyle="heading" tone="default">
           譜面
         </Text>
+        {guide && (
+          <GuidePanel
+            guide={guide}
+            layout={layout}
+            onLayout={setLayout}
+            onMeasure={show}
+          />
+        )}
         {comments && (
           <Text as="p" textStyle="body" tone="muted">
             譜面を押すと、その場所にコメントを付けられます
@@ -194,8 +229,10 @@ function ChartBrowser({
         <ChartView
           chart={chart}
           markOf={markOf}
-          pattern={pattern}
-          ticket={ticket}
+          pattern={
+            guide ? (layout === "hit" ? guide.pattern : undefined) : pattern
+          }
+          ticket={guide ? undefined : ticket}
           frames={frames}
           tempos={tempos}
           focus={shown}

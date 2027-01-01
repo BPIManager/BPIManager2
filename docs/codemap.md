@@ -357,9 +357,9 @@
 - `lib/db/aggregates/rivalScores/aggregate.ts`
   - `rivalAggregateRepo`
     - `.getFollowedScoresForSong` ← `lib/mcp/tools/getSongRivals.ts`, `lib/subhandlers/rivals/followingScoreForSong.ts`
-    - `.getRivalAvgScores` ← `lib/subhandlers/rivals/followingAvgScores.ts`
+    - `.getRivalAvgScores` ← `lib/analytics/resolveTarget.ts`, `lib/subhandlers/rivals/followingAvgScores.ts`
     - `.getRivalLatestScoresBySong` ← `lib/subhandlers/batches/_dailyScores.ts`, `lib/subhandlers/batches/detail.ts`
-    - `.getRivalTopScores` ← `lib/subhandlers/rivals/followingTopScores.ts`
+    - `.getRivalTopScores` ← `lib/analytics/resolveTarget.ts`, `lib/subhandlers/rivals/followingTopScores.ts`
 - `lib/db/aggregates/rivalScores/feed.ts`
   - `socialTimelineRepo`
     - `.getFollowedTimeline` ← `lib/subhandlers/timeline/timeline.ts`
@@ -457,7 +457,7 @@
 - `lib/db/aggregates/userProfiles/discovery.ts`
   - `userDiscoveryRepo`
     - `.getRecommendedUsers` ← `lib/subhandlers/rivals/suggestions.ts`
-    - `.searchUsers` ← `lib/mcp/tools/searchUsers.ts`
+    - `.searchUsers` ← `lib/analytics/resolveTarget.ts`, `lib/mcp/tools/searchUsers.ts`
 - `lib/db/aggregates/userProfiles/profile.ts`
   - `userProfileRepo`
     - `.getMe` ← `lib/subhandlers/profile/me.ts`
@@ -714,7 +714,7 @@
   - `scoreDetailRepo`
     - `.getBestScoresAsOfPlayed` ← `lib/subhandlers/batches/_radarGrowth.ts`
     - `.getScoresByLastPlayedRange` ← `lib/subhandlers/batches/_dailyScores.ts`
-    - `.getScoresWithDetails` ← `lib/mcp/tools/_scoresResponse.ts`, `lib/subhandlers/batches/_dailyScores.ts`, `lib/subhandlers/batches/_radarGrowth.ts`, `lib/subhandlers/batches/detail.ts`, `lib/subhandlers/scores/scores.ts`, `lib/subhandlers/stats/totalBpi.ts`
+    - `.getScoresWithDetails` ← `lib/analytics/resolveTarget.ts`, `lib/mcp/tools/_scoresResponse.ts`, `lib/mcp/tools/compareScores.ts`, `lib/subhandlers/batches/_dailyScores.ts`, `lib/subhandlers/batches/_radarGrowth.ts`, `lib/subhandlers/batches/detail.ts` 他2件
 - `lib/db/domains/scores/history.ts`
   - `scoreHistoryRepo`
     - `.getAllForUser` ← `lib/db/orchestrators/userDeletion.ts`
@@ -732,7 +732,7 @@
     - `.getVersionsWithScores` ← `lib/subhandlers/scores/versions.ts`
 - `lib/db/domains/scores/timeline.ts`
   - `timelineRepo`
-    - `.getBestEverScores` ← `lib/subhandlers/scores/bestEver.ts`
+    - `.getBestEverScores` ← `lib/analytics/resolveTarget.ts`, `lib/subhandlers/scores/bestEver.ts`
     - `.getSelfVersionScores` ← `lib/subhandlers/batches/versionSummary.ts`, `lib/subhandlers/scores/selfVersion.ts`
     - `.getVersionComparisons` ← `lib/subhandlers/batches/_shared.ts`
     - `.listScoreLogs` ← `lib/subhandlers/stats/versionCountDistribution.ts`
@@ -758,16 +758,18 @@
 - `lib/db/domains/songOptionVotes/index.ts`
   - `songOptionVotesRepo`
     - `.deleteVote` ← `lib/subhandlers/songs/patternOptionVote.ts`
-    - `.getCounts` ← `lib/subhandlers/songs/patternOptions.ts`
+    - `.getCounts` ← `lib/mcp/tools/getPlayOptions.ts`, `lib/subhandlers/songs/patternOptions.ts`
     - `.vote` ← `lib/subhandlers/songs/patternOptionVote.ts`
 - `lib/db/domains/songPatterns/index.ts`
   - `songPatternsRepo`
     - `.deleteVote` ← `lib/subhandlers/songs/patternVote.ts`
-    - `.getAllTopRatios` ← `lib/tickets/recommendedOptions.ts`
+    - `.getAllPatternScores` ← `lib/tickets/optionReasons.ts`
+    - `.getAllTopRatios` ← `lib/tickets/optionReasons.ts`, `lib/tickets/recommendedOptions.ts`
     - `.getFocusOptions` ← `lib/subhandlers/songs/patternSearch.ts`, `lib/subhandlers/songs/patterns.ts`
     - `.getPatterns` ← `lib/subhandlers/songs/patterns.ts`
     - `.getPatternsByRanking` ← `lib/subhandlers/songs/patterns.ts`
-    - `.getTopRatios` ← `lib/subhandlers/songs/patternOptions.ts`
+    - `.getPatternScores` ← `lib/mcp/tools/getHitPatterns.ts`, `lib/tickets/optionReasons.ts`
+    - `.getTopRatios` ← `lib/subhandlers/songs/patternOptions.ts`, `lib/tickets/optionReasons.ts`
     - `.searchPattern` ← `lib/subhandlers/songs/patternSearch.ts`
     - `.vote` ← `lib/subhandlers/songs/patternVote.ts`
 - `lib/db/domains/songPatterns/rebuild.ts`
@@ -787,10 +789,10 @@
     - `.getCount` ← `lib/db/aggregates/stats/songTables.ts`
     - `.getCurrentDefsWithSongInfo` ← `lib/db/aggregates/metrics/index.ts`
     - `.getFilteredTitleDifficultyPairs` ← `lib/cron/radar/backfill.ts`, `lib/db/aggregates/stats/songTables.ts`, `lib/db/orchestrators/logRadarSnapshot.ts`, `lib/subhandlers/stats/monthlyReviewV2/radarGrowth.ts`
-    - `.getSongById` ← `lib/mcp/tools/analyzeChart.ts`, `lib/mcp/tools/getSongRivals.ts`, `lib/subhandlers/songs/_shared.ts`, `lib/subhandlers/songs/songById.ts`, `pages/songs/[songId]/[tab].tsx`
+    - `.getSongById` ← `lib/mcp/tools/analyzeChart.ts`, `lib/mcp/tools/getChartNotes.ts`, `lib/mcp/tools/getHitPatterns.ts`, `lib/mcp/tools/getPlayOptions.ts`, `lib/mcp/tools/getSongRivals.ts`, `lib/mcp/tools/showChartImage.ts` 他3件
     - `.getSongMasterWithDef` ← `lib/cron/radar/backfill.ts`, `lib/cron/radar/index.ts`, `lib/cron/songBpiOffsets/index.ts`, `lib/cron/totalBpi/backfill.ts`, `lib/db/aggregates/newBpiPlayers/index.ts`, `lib/db/orchestrators/logRadarSnapshot.ts` 他15件
     - `.getTitleDifficultyLevel` ← `lib/elementTendency/index.ts`, `lib/subhandlers/songs/arenaAverages.ts`, `lib/subhandlers/songs/elements.ts`, `lib/subhandlers/songs/patternOptions.ts`
-    - `.listTextageCharts` ← `lib/cron/songPatterns/rebuild.ts`, `lib/tickets/recommendedOptions.ts`
+    - `.listTextageCharts` ← `lib/cron/songPatterns/rebuild.ts`, `lib/tickets/optionReasons.ts`, `lib/tickets/recommendedOptions.ts`
 - `lib/db/domains/songs/search.ts`
   - `songSearchRepo`
     - `.getMetaByLevelAndDifficulties` ← `lib/db/aggregates/monthly-review/bpiState.ts`
@@ -843,7 +845,7 @@
     - `.getHeadInfo` ← `pages/users/[userId].tsx`
     - `.getIidxId` ← `lib/subhandlers/stats/areaRank.ts`, `lib/subhandlers/stats/totalBpi.ts`, `lib/subhandlers/topRankers/list.ts`, `lib/subhandlers/topRankers/summary.ts`
     - `.getPublicUserIds` ← `lib/cron/sitemaps/index.ts`
-    - `.getUserName` ← `lib/subhandlers/profile/account.ts`
+    - `.getUserName` ← `lib/analytics/resolveTarget.ts`, `lib/subhandlers/profile/account.ts`
     - `.getUsersWithIidxId` ← `lib/cron/arena/distribution.ts`
     - `.upsertUserProfile` ← `lib/db/orchestrators/userProfileUpsert.ts`
 
@@ -926,4 +928,4 @@
 - `lib/db/shared/visibility.ts`
   - `canViewUserData` ← `lib/db/aggregates/followList/index.ts`, `lib/db/shared/privacyMask.ts`, `lib/mcp/auth.ts`, `lib/subhandlers/ranking/global.ts`, `lib/subhandlers/ranking/tower.ts`, `lib/subhandlers/savedComparisons/_shared.ts` 他2件
   - `wherePublicOnly` ← `lib/db/aggregates/followList/index.ts`, `lib/db/aggregates/monthly-review/l1112.ts`, `lib/db/aggregates/userProfiles/discovery.ts`, `lib/db/aggregates/userProfiles/supporters.ts`
-  - `whereViewableBy` ← `lib/db/aggregates/allScores/selfAndRivals.ts`, `lib/db/aggregates/elementRanking/index.ts`, `lib/db/aggregates/rivalScores/aggregate.ts`
+  - `whereViewableBy` ← `lib/db/aggregates/allScores/selfAndRivals.ts`, `lib/db/aggregates/elementRanking/index.ts`, `lib/db/aggregates/rivalScores/aggregate.ts`, `lib/db/aggregates/userProfiles/discovery.ts`

@@ -1,15 +1,7 @@
-import {
-  readFileSync,
-  writeFileSync,
-  mkdirSync,
-  readdirSync,
-  existsSync,
-  rmSync,
-  statSync,
-} from "fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "fs";
 import { join } from "path";
-import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { MemoryCache } from "@/lib/cache/memoryCache";
+import { ARENA_DATA_DIR, getLatestDateJson } from "./latestRanking";
 
 export interface AreaRankInfo {
   area: string;
@@ -45,67 +37,10 @@ interface ArenaJson {
   grades: ArenaGrade[];
 }
 
-const DATA_DIR = join(
-  process.cwd(),
-  "public",
-  "data",
-  "metrics",
-  "arena_official",
-);
-const CACHE_DIR = join(DATA_DIR, "cache");
+const CACHE_DIR = join(ARENA_DATA_DIR, "cache");
 const CACHE_FILE = join(CACHE_DIR, "prefecture_rankings.json");
 
 const memoryCache = new MemoryCache<"singleton", CacheFile>();
-const latestDateJsonCache = new MemoryCache<
-  "singleton",
-  {
-    result: {
-      absolutePath: string;
-      sourceFile: string;
-      mtimeMs: number;
-    } | null;
-    checkedAt: number;
-  }
->();
-const LATEST_JSON_TTL_MS = 60_000;
-
-function getLatestDateJson(): {
-  absolutePath: string;
-  sourceFile: string;
-  mtimeMs: number;
-} | null {
-  const now = Date.now();
-  const cached = latestDateJsonCache.get("singleton");
-  if (cached && now - cached.checkedAt < LATEST_JSON_TTL_MS) {
-    return cached.result;
-  }
-
-  const versionDir = join(DATA_DIR, latestVersion);
-  if (!existsSync(versionDir)) {
-    latestDateJsonCache.set("singleton", { result: null, checkedAt: now });
-    return null;
-  }
-
-  const files = readdirSync(versionDir)
-    .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
-    .sort();
-
-  if (files.length === 0) {
-    latestDateJsonCache.set("singleton", { result: null, checkedAt: now });
-    return null;
-  }
-
-  const latest = files[files.length - 1];
-  const absolutePath = join(versionDir, latest);
-  const result = {
-    absolutePath,
-    sourceFile: `${latestVersion}/${latest}`,
-    mtimeMs: statSync(absolutePath).mtimeMs,
-  };
-  latestDateJsonCache.set("singleton", { result, checkedAt: now });
-  return result;
-}
-
 export function buildRankings(data: ArenaJson): Record<string, AreaRankInfo> {
   const areaPlayers: Record<
     string,

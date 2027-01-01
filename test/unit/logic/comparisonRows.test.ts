@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { mergeFixedTarget, toBpiParams } from "@/hooks/analytics/comparisonRows";
+import { mergeFixedTarget } from "@/hooks/analytics/comparisonRows";
+import { toBpiParams } from "@/utils/analytics/targetScores";
 import type { SongWithScore } from "@/types/songs/score";
 
 function buildSong(overrides: Partial<SongWithScore> = {}): SongWithScore {
