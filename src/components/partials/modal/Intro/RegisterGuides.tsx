@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Bookmark, Camera, Check, Copy, Smartphone } from "lucide-react";
+import { Bookmark, Camera, Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import StepList from "@/components/ui/complex/data/step-list/step-list";
 import Flex from "@/components/ui/complex/layout/box/flex";
@@ -9,10 +9,6 @@ import GuideAccordion, {
 } from "@/components/ui/complex/navigation/guide-accordion/guide-accordion";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
 import { iidxUrl } from "@/constants/iidx/eamusementUrls";
-import {
-  ANDROID_APP_SOURCE_URL,
-  ANDROID_APP_URL,
-} from "@/constants/site/androidApp";
 import {
   BOOKMARKLET_CODE,
   BOOKMARKLET_SOURCE_URL,
@@ -25,7 +21,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 
 const EXTERNAL = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-/** インポート画面以外の登録方法 3 つの手順 */
+/** インポート画面以外の登録方法の手順 */
 const RegisterGuides = () => {
   const { t } = useTranslation();
   // この面はログイン後にブラウザでだけ描く
@@ -70,29 +66,6 @@ const RegisterGuides = () => {
         <StepList steps={bookmarkletSteps} />
         <Caution source={BOOKMARKLET_SOURCE_URL}>
           {t("import.bookmarklet.warning.main")}
-        </Caution>
-      </GuideAccordion>
-      <GuideAccordion
-        value="android-app"
-        icon={Smartphone}
-        title={t("import.android.accordionTitle")}
-        description={t("import.android.summary")}
-      >
-        <Button variant="soft" size="cta" asChild>
-          <a href={ANDROID_APP_URL} {...EXTERNAL}>
-            <Smartphone aria-hidden />
-            {t("import.android.downloadButton")}
-          </a>
-        </Button>
-        <StepList
-          steps={[
-            t("intro.guides.appStep"),
-            t("import.android.step2"),
-            t("import.android.step3"),
-          ]}
-        />
-        <Caution source={ANDROID_APP_SOURCE_URL}>
-          {t("import.android.warning.main")}
         </Caution>
       </GuideAccordion>
       <GuideAccordion

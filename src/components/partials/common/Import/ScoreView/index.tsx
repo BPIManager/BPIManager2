@@ -3,7 +3,6 @@ import { iidxUrl } from "@/constants/iidx/eamusementUrls";
 import BookmarkletAccordion from "@/components/partials/common/Bookmarklet";
 import ImportForm from "@/components/partials/common/Import/ImportForm";
 import { GuideGroup } from "@/components/ui/complex/navigation/guide-accordion/guide-accordion";
-import AndroidAppAccordion from "../AndroidApp";
 import CameraAppAccordion from "../CameraApp";
 import ManualEntryAccordion from "../ManualEntry";
 import McpEntryAccordion from "../McpEntry";
@@ -75,7 +74,6 @@ const ScoreImportView = ({
         <GuideGroup title={t("import.registrationMethods.title")}>
           <BookmarkletAccordion />
           <CameraAppAccordion />
-          <AndroidAppAccordion />
           <McpEntryAccordion />
           <ManualEntryAccordion />
         </GuideGroup>
