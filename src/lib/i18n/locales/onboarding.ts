@@ -294,12 +294,6 @@ export const onboardingTranslations = {
     "zh-TW": "開啟 BPIM2 的「匯入」，按下「從剪貼簿匯入」。",
     ko: "BPIM2의 “임포트”를 열고 “클립보드에서 임포트”를 누릅니다.",
   },
-  "intro.guides.appStep": {
-    ja: "上のボタンからアプリをダウンロードして、インストールします。",
-    en: "Download the app with the button above and install it.",
-    "zh-TW": "用上方按鈕下載並安裝應用程式。",
-    ko: "위 버튼으로 앱을 다운로드해 설치합니다.",
-  },
   "intro.guides.cameraStep": {
     ja: "スマホで上のボタンから開きます。インストールはいりません。",
     en: "Open it on your phone with the button above. No installation needed.",

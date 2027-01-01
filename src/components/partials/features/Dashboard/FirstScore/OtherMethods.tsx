@@ -1,4 +1,4 @@
-import { ArrowLeftRight, Bookmark, Camera, Smartphone } from "lucide-react";
+import { ArrowLeftRight, Bookmark, Camera } from "lucide-react";
 import LinkRow, {
   LinkRowGroup,
 } from "@/components/ui/complex/navigation/link-row/link-row";
@@ -9,12 +9,6 @@ const OtherMethods = () => {
   const { t } = useTranslation();
   return (
     <LinkRowGroup title={t("firstScore.others.title")}>
-      <LinkRow
-        href="/import"
-        icon={Smartphone}
-        title={t("import.android.accordionTitle")}
-        description={t("import.android.summary")}
-      />
       <LinkRow
         href="/import"
         icon={Camera}
