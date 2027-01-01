@@ -8,6 +8,7 @@ import { useTranslation } from "@/hooks/common/useTranslation";
 import { useImportForm } from "@/hooks/import/useImportForm";
 import {
   APP_IMPORT_EVENT,
+  notifyAppScoresUpdated,
   type AppImportEvent,
 } from "@/utils/common/nativeApp";
 
@@ -78,7 +79,15 @@ const AppImport = () => {
     return () => router.events.off("routeChangeComplete", close);
   }, [router.events]);
 
-  return <ImportResults {...results} />;
+  return (
+    <ImportResults
+      {...results}
+      onCloseScore={() => {
+        results.onCloseScore();
+        notifyAppScoresUpdated();
+      }}
+    />
+  );
 };
 
 export default AppImport;

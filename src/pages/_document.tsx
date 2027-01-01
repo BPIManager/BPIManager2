@@ -56,6 +56,17 @@ const themeScript = `
 })();
 `;
 
+// ユーザープロパティ client で、アプリ（BPIM2-Flutter）とブラウザの利用を分ける。判定は isNativeApp と同じ
+const gaScript = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('set', 'user_properties', {
+  client: window.bpimApp || window.flutter_inappwebview ? 'app' : 'web'
+});
+gtag('config', 'G-98L27Y6ZDH');
+`;
+
 export default function Document() {
   return (
     <Html lang="ja" suppressHydrationWarning>
@@ -73,9 +84,7 @@ export default function Document() {
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-98L27Y6ZDH"
         />
-        <Script id="ga-init">
-          {`window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-98L27Y6ZDH');`}
-        </Script>
+        <Script id="ga-init">{gaScript}</Script>
       </Head>
       <body>
         <Main />
