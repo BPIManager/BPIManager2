@@ -113,10 +113,10 @@ export const importTranslations = {
     ko: "공식 사이트의 점수를 한 번에 읽기",
   },
   "import.camera.summary": {
-    ja: "リザルト画面を撮影して1曲ずつ登録",
-    en: "Scan the result screen, one song at a time",
-    "zh-TW": "拍攝結果畫面，逐曲登錄",
-    ko: "결과 화면을 촬영해 한 곡씩 등록",
+    ja: "リザルト画面を撮影してその場でBPI確認＆画像を保存",
+    en: "Scan the result screen, check your BPI on the spot and save the image",
+    "zh-TW": "拍攝結果畫面，當場確認 BPI 並儲存圖片",
+    ko: "결과 화면을 촬영해 그 자리에서 BPI 확인 & 이미지 저장",
   },
   "import.android.summary": {
     ja: "コピー＆ペーストなしで同期",

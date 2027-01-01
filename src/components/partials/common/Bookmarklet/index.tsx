@@ -7,15 +7,16 @@ import { Bookmark, Copy, ExternalLink, MousePointer2 } from "lucide-react";
 import { iidxUrl } from "@/constants/iidx/eamusementUrls";
 import { toast } from "sonner";
 import { useTranslation } from "@/hooks/common/useTranslation";
-import { SITE_URL } from "@/constants/site/url";
+import {
+  BOOKMARKLET_CODE,
+  BOOKMARKLET_SOURCE_URL,
+} from "@/constants/site/bookmarklet";
 import Notice from "@/components/ui/complex/feedback/notice/notice";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Surface from "@/components/ui/complex/layout/surface/surface";
 import Text from "@/components/ui/complex/layout/box/text";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
-
-const BOOKMARKLET_CODE = `javascript:(function(){var s=document.createElement('script');s.src='${SITE_URL}/bookmarklet.js?t='+Date.now();document.body.appendChild(s);})();`;
 
 interface BookmarkletAccordionProps {
   lastStep?: React.ReactNode;
@@ -85,7 +86,7 @@ const BookmarkletAccordion = ({ lastStep }: BookmarkletAccordionProps = {}) => {
             {t("import.bookmarklet.warning.detailPrefix")}{" "}
             <TextLink
               variant="inline"
-              href="https://github.com/BPIManager/IIDX-Scraping-Bookmarklet"
+              href={BOOKMARKLET_SOURCE_URL}
               target="_blank"
               rel="noopener noreferrer"
               align="center"

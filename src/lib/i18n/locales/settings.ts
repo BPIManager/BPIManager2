@@ -55,6 +55,18 @@ export const settingsTranslations = {
   },
 
   // AccountSettings modal
+  "settings.profile.welcome.title": {
+    ja: "まずはプロフィールを設定しよう",
+    en: "Set up your profile first",
+    "zh-TW": "先設定個人檔案吧",
+    ko: "먼저 프로필을 설정해 보세요",
+  },
+  "settings.profile.welcome.desc": {
+    ja: "段位やアリーナランクは、IIDX公式サイトから自動で取得します。",
+    en: "Your class and arena rank are fetched automatically from the official IIDX site.",
+    "zh-TW": "段位與競技場階級會自動從 IIDX 官方網站取得。",
+    ko: "단위와 아레나 랭크는 IIDX 공식 사이트에서 자동으로 가져옵니다.",
+  },
   "settings.profile.wrongAccountAlert": {
     ja: "アカウントを間違えた場合はこちらからログアウトできます。",
     en: "Signed in with the wrong account? You can sign out here.",

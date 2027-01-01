@@ -1,4 +1,5 @@
 import { useRouter } from "next/router";
+import { mutate } from "swr";
 import { Meta } from "@/components/partials/common/PageChrome/Head";
 import ImportResults from "@/components/partials/common/Import/ImportResults";
 import ImportView from "@/components/partials/features/Import/View";
@@ -11,7 +12,10 @@ export default function ImportPage() {
   const router = useRouter();
   const { user, isLoading } = useUser();
   const { t } = useTranslation();
-  const { score, tower, results } = useImportForm();
+  const { score, tower, results } = useImportForm(
+    // ダッシュボードへ戻ったときに、取り込む前の値が残らないようにする
+    () => void mutate(() => true),
+  );
 
   if (isLoading) return <PageLoader />;
 

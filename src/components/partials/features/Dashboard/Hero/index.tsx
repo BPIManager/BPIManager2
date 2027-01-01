@@ -24,6 +24,8 @@ interface HeroProps {
   isTrailOn: boolean;
   /** 上に別の面が出ている間は、横に払う案内を待たせる */
   isTipHeld: boolean;
+  /** スコアが 1 件も無いか。値の代わりに、登録すると出ることを伝える */
+  isEmpty: boolean;
   onShare: () => void;
 }
 
@@ -34,11 +36,13 @@ const Hero = ({
   hero,
   isTrailOn,
   isTipHeld,
+  isEmpty,
   onShare,
 }: HeroProps) => {
   const { t, tFormat } = useTranslation();
   const body = useRef<HTMLDivElement>(null);
-  const { stats, scope, version, level, growth, compare } = hero;
+  const { scope, version, level, growth, compare } = hero;
+  const stats = isEmpty ? undefined : hero.stats;
 
   const tip = useSwipeTip(body, !!stats && !isTipHeld);
   const goToLevel = useSwipePages({
@@ -73,7 +77,7 @@ const Hero = ({
         label={tFormat("dashboard.currentBpi.label", { scope: scopeLabel })}
         bpi={stats?.totalBpi}
         stale={hero.isStale}
-        trail={isTrailOn ? hero.trail : undefined}
+        trail={isTrailOn && !isEmpty ? hero.trail : undefined}
         levels={{
           label: t("filter.label.level"),
           items: HERO_LEVELS.map((l) => l.map((v) => `☆${v}`).join("+")),
@@ -86,7 +90,7 @@ const Hero = ({
             <BpiHeroDelta
               key="month"
               label={t("dashboard.hero.sinceMonth")}
-              value={growth.month.value}
+              value={isEmpty ? undefined : growth.month.value}
             />
           ),
           growth.version && (
@@ -109,43 +113,47 @@ const Hero = ({
           />,
         ].filter(Boolean)}
         facts={
-          stats
-            ? [
-                {
-                  label: t("dashboard.currentBpi.estimatedRank"),
-                  value: String(stats.estimatedRank),
-                  unit: rankUnit,
-                },
-                ...(stats.area && stats.areaRank && stats.totalInArea
-                  ? [
-                      {
-                        label: stats.area,
-                        value: String(stats.areaRank),
-                        unit: `${rankUnit}/${stats.totalInArea}`,
-                      },
-                    ]
-                  : []),
-              ]
-            : []
+          isEmpty
+            ? [{ label: t("firstScore.heroNote"), value: "", unit: "" }]
+            : stats
+              ? [
+                  {
+                    label: t("dashboard.currentBpi.estimatedRank"),
+                    value: String(stats.estimatedRank),
+                    unit: rankUnit,
+                  },
+                  ...(stats.area && stats.areaRank && stats.totalInArea
+                    ? [
+                        {
+                          label: stats.area,
+                          value: String(stats.areaRank),
+                          unit: `${rankUnit}/${stats.totalInArea}`,
+                        },
+                      ]
+                    : []),
+                ]
+              : []
         }
         actions={
-          <>
-            <BpiHeroAction
-              icon={<ChartSplineIcon aria-hidden />}
-              label={
-                hero.hasGap
-                  ? `${historyLabel}: ${t("dashboard.currentBpi.ratchetHistory.gapAlert")}`
-                  : historyLabel
-              }
-              alert={hero.hasGap}
-              onClick={() => setIsHistoryOpen(true)}
-            />
-            <BpiHeroAction
-              icon={<Share2 aria-hidden />}
-              label={t("share.totalBpi.title")}
-              onClick={onShare}
-            />
-          </>
+          !isEmpty && (
+            <>
+              <BpiHeroAction
+                icon={<ChartSplineIcon aria-hidden />}
+                label={
+                  hero.hasGap
+                    ? `${historyLabel}: ${t("dashboard.currentBpi.ratchetHistory.gapAlert")}`
+                    : historyLabel
+                }
+                alert={hero.hasGap}
+                onClick={() => setIsHistoryOpen(true)}
+              />
+              <BpiHeroAction
+                icon={<Share2 aria-hidden />}
+                label={t("share.totalBpi.title")}
+                onClick={onShare}
+              />
+            </>
+          )
         }
         shortcuts={
           <Shortcuts userId={userId} version={version} scope={scope} />

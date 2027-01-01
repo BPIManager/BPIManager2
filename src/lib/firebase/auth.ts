@@ -40,16 +40,16 @@ export const authActions = {
    */
   signInWithGoogle: async (loginHint?: string): Promise<UserCredential> => {
     const idToken = await requestAppGoogleIdToken();
-    if (idToken)
-      return signInWithCredential(
-        auth,
-        GoogleAuthProvider.credential(idToken),
-      );
+    if (idToken) return authActions.signInWithGoogleIdToken(idToken);
     googleProvider.setCustomParameters(
       loginHint ? { login_hint: loginHint } : {},
     );
     return signInWithPopup(auth, googleProvider);
   },
+
+  /** Google が発行した ID トークンでサインインする */
+  signInWithGoogleIdToken: (idToken: string): Promise<UserCredential> =>
+    signInWithCredential(auth, GoogleAuthProvider.credential(idToken)),
 
   /**
    * ログイン中のユーザーに Google を連携する。アカウントの選び方は signInWithGoogle と同じ。

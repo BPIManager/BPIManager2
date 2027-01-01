@@ -11,7 +11,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import Splash from "@/components/partials/shell/Splash";
 import LocaleBar from "@/components/partials/common/LocaleBar";
-import AccountSettings from "@/components/partials/modal/AccountSettings";
+import GoogleOneTap from "@/components/partials/common/Auth/GoogleOneTap";
+import Onboarding from "@/components/partials/shell/Onboarding";
 import { useIsNativeApp } from "@/hooks/common/useIsNativeApp";
 import { updateFavicon } from "@/components/ui/bpim-logo";
 import V34Background from "@/components/partials/shell/V34Background";
@@ -57,7 +58,8 @@ export default function App({ Component, pageProps }: AppProps) {
               <Splash />
               <Toaster />
               <LocaleBar />
-              <AccountSettings />
+              <GoogleOneTap />
+              <Onboarding />
               {isNativeApp && <AppImport />}
               <Component {...pageProps} />
             </FeedbackProvider>

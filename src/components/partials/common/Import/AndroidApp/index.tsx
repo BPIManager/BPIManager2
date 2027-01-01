@@ -2,14 +2,16 @@ import { Smartphone, ExternalLink } from "lucide-react";
 import GuideAccordion from "@/components/ui/complex/navigation/guide-accordion/guide-accordion";
 import { Button } from "@/components/ui/button";
 import StepList from "@/components/ui/complex/data/step-list/step-list";
+import {
+  ANDROID_APP_SOURCE_URL,
+  ANDROID_APP_URL,
+} from "@/constants/site/androidApp";
 import { useTranslation } from "@/hooks/common/useTranslation";
 import Notice from "@/components/ui/complex/feedback/notice/notice";
 import Box from "@/components/ui/complex/layout/box/box";
 import Flex from "@/components/ui/complex/layout/box/flex";
 import Text from "@/components/ui/complex/layout/box/text";
 import TextLink from "@/components/ui/complex/navigation/text-link/text-link";
-
-const ANDROID_APP_URL = "https://github.com/BPIManager/BPIM2-Flutter/releases";
 
 const AndroidAppAccordion = () => {
   const { t } = useTranslation();
@@ -45,7 +47,7 @@ const AndroidAppAccordion = () => {
             {t("import.android.warning.sourcePrefix")}{" "}
             <TextLink
               variant="inline"
-              href="https://github.com/BPIManager/BPIM2-Flutter"
+              href={ANDROID_APP_SOURCE_URL}
               target="_blank"
               rel="noopener noreferrer"
               align="center"

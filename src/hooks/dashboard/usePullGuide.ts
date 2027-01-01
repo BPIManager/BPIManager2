@@ -1,25 +1,18 @@
-import { useCallback, useState, useSyncExternalStore } from "react";
+import { useCallback, useState } from "react";
 import { useUser } from "@/contexts/users/UserContext";
-import { SPLASH_OPEN_EVENT } from "@/lib/motion";
+import { useSplashGone } from "@/hooks/common/useSplashGone";
 import { canImportInApp } from "@/utils/common/nativeApp";
 import { safeGetItem, safeSetItem } from "@/utils/common/safeStorage";
 
 const STORAGE_KEY = "bpim2_dashboard_pull_guide";
 
 const isNeeded = () => canImportInApp() && safeGetItem(STORAGE_KEY) === null;
-/** 読み込み画面に覆われている間は出さない */
-const isReady = () =>
-  document.documentElement.dataset.splash === undefined && isNeeded();
-const subscribe = (onChange: () => void) => {
-  window.addEventListener(SPLASH_OPEN_EVENT, onChange);
-  return () => window.removeEventListener(SPLASH_OPEN_EVENT, onChange);
-};
-
 /** 引っ張って更新する手順を出すか。裏側で取得できるアプリで、一度閉じるまで出す */
 export function usePullGuide() {
   // プロフィールを登録するまでは、その入力の面が先に出る
   const { user } = useUser();
-  const isReadyNow = useSyncExternalStore(subscribe, isReady, () => false);
+  // 読み込み画面に覆われている間は出さない
+  const isSplashGone = useSplashGone();
   const [isClosed, setIsClosed] = useState(false);
 
   const close = useCallback(() => {
@@ -27,5 +20,5 @@ export function usePullGuide() {
     setIsClosed(true);
   }, []);
 
-  return { isOpen: isReadyNow && !!user && !isClosed, close };
+  return { isOpen: isSplashGone && !!user && !isClosed && isNeeded(), close };
 }
