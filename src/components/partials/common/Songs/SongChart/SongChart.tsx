@@ -4,6 +4,7 @@ import FetchErrorState from "@/components/ui/complex/feedback/fetch-error-state/
 import { useUser } from "@/contexts/users/UserContext";
 import { useSongChart } from "@/hooks/songs/useSongChart";
 import { useSongNotes } from "@/hooks/songs/useSongNotes";
+import { type ChartGuide, chartGuidePath } from "@/utils/songs/chartMarks";
 import ChartBrowser from "./ChartBrowser";
 import SongChartSkeleton from "./skeleton";
 import EmptyState from "@/components/ui/complex/feedback/empty-state/empty-state";
@@ -24,6 +25,8 @@ interface SongChartProps {
   pattern?: string;
   /** サイドによらずこの配置番号で見せる */
   ticket?: string;
+  /** 当たり配置と、譜面の上で目立たせる所。pattern・ticket より優先する */
+  guide?: ChartGuide | null;
 }
 
 function SongChart({
@@ -35,6 +38,7 @@ function SongChart({
   jump,
   pattern,
   ticket,
+  guide,
 }: SongChartProps) {
   const { fbUser } = useUser();
   const { data, isLoading, isError, noPage } = useSongChart(
@@ -63,13 +67,14 @@ function SongChart({
 
   return (
     <ChartBrowser
-      key={`${songId}-${textage}-${element}-${measure}`}
+      key={`${songId}-${textage}-${element}-${measure}-${guide ? chartGuidePath(0, guide) : ""}`}
       data={data}
       element={element}
       measure={measure}
       jump={jump}
       pattern={pattern}
       ticket={ticket}
+      guide={guide}
       comments={
         songId === null
           ? undefined
