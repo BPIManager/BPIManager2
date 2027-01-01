@@ -1,7 +1,20 @@
-﻿import { db } from "@/lib/db";
+﻿import { sql, type RawBuilder } from "kysely";
+import { db } from "@/lib/db";
 import { IIDXVersion } from "@/types/iidx/version";
 
 import { currentSongDefSubquery } from "@/lib/db/shared/songDef";
+import { looseTitle, TITLE_SEPARATORS } from "@/utils/songs/looseTitle";
+
+interface SearchSongsParams {
+  version: IIDXVersion;
+  title?: string;
+  difficulty?: string;
+  difficultyLevel?: number;
+  limit: number;
+}
+
+/** looseTitle と同じ記号を曲名の列から除く式。大文字小文字と全角半角は、列の照合順序が同一視する */
+const looseTitleColumn = TITLE_SEPARATORS.reduce<RawBuilder<string>>((expr, c) => sql<string>`replace(${expr}, ${c}, '')`, sql<string>`s.title`);
 
 /**
  * 楽曲の一覧・検索・レベル別メタ情報の取得を担当するリポジトリクラス。
@@ -60,6 +73,7 @@ class SongSearchRepository {
   /**
    * 楽曲マスタをタイトル・難易度・難易度レベルで絞り込み検索する。
    * `getSongList` より軽量なフィールドのみ返す。
+   * 入力どおりの曲名で見つからなければ、空白や記号の違いを無視して探す（「VOXUP」→「VOX UP」）。
    *
    * @param params.version - バージョン番号文字列（例: "33"）
    * @param params.title - 楽曲タイトルの部分一致検索文字列
@@ -67,14 +81,12 @@ class SongSearchRepository {
    * @param params.difficultyLevel - 難易度レベルの完全一致
    * @param params.limit - 取得件数上限
    */
-  async searchSongs(params: {
-    version: IIDXVersion;
-    title?: string;
-    difficulty?: string;
-    difficultyLevel?: number;
-    limit: number;
-  }) {
-    const { version, title, difficulty, difficultyLevel, limit } = params;
+  async searchSongs(params: SearchSongsParams) {
+    const songs = await this.findSongs(params, false);
+    return songs.length === 0 && params.title && looseTitle(params.title) ? this.findSongs(params, true) : songs;
+  }
+
+  private async findSongs({ version, title, difficulty, difficultyLevel, limit }: SearchSongsParams, loose: boolean) {
     const isInf = version === "INF";
     const versionNum = isInf ? null : parseInt(version, 10);
 
@@ -113,7 +125,7 @@ class SongSearchRepository {
       );
 
     if (title) {
-      query = query.where("s.title", "like", `%${title}%`);
+      query = loose ? query.where(looseTitleColumn, "like", `%${looseTitle(title)}%`) : query.where("s.title", "like", `%${title}%`);
     }
     if (difficulty) {
       query = query.where("s.difficulty", "=", difficulty);

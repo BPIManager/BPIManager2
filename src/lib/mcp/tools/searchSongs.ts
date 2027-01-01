@@ -9,7 +9,7 @@ export function registerSearchSongs(server: McpServer) {
       title: "楽曲マスタを検索",
       description:
         `楽曲マスタをタイトル・難易度・難易度レベルで検索し、songIdを取得する。` +
-        `絞り込み可能な項目: title(タイトル部分一致), difficulty(難易度の完全一致), ` +
+        `絞り込み可能な項目: title(タイトル部分一致。見つからなければ空白や記号の違いを無視して探す), difficulty(難易度の完全一致), ` +
         `difficultyLevel(難易度レベルの完全一致), version(バージョン、デフォルト最新)。` +
         `返却件数は既定で${MCP_LIST_DEFAULT_LIMIT}件。limitパラメータで変更可能。` +
         `ここで得たsongIdはupdate_my_scoreでそのまま使えるが、` +
