@@ -118,12 +118,6 @@ export const importTranslations = {
     "zh-TW": "拍攝結果畫面，當場確認 BPI 並儲存圖片",
     ko: "결과 화면을 촬영해 그 자리에서 BPI 확인 & 이미지 저장",
   },
-  "import.android.summary": {
-    ja: "コピー＆ペーストなしで同期",
-    en: "Sync without copy and paste",
-    "zh-TW": "無需複製貼上即可同步",
-    ko: "복사·붙여넣기 없이 동기화",
-  },
   "import.mcp.summary": {
     ja: "MCP対応のAIに話しかけて更新",
     en: "Update by asking an MCP-capable AI",
@@ -238,74 +232,6 @@ export const importTranslations = {
     ko: "Reflux 데이터는 곡명 표기 불일치로 일부 임포트 오류가 발생할 수 있으므로, 타건 카운터 또는 리저트 수첩 사용을 권장합니다.",
   },
 
-  // Android accordion
-  "import.android.accordionTitle": {
-    ja: "Androidアプリ",
-    en: "Android app",
-    "zh-TW": "Android 應用程式",
-    ko: "Android 앱",
-  },
-  "import.android.warning.main": {
-    ja: "本アプリはGoogle Playに登録しておらず、APKを直接インストールする必要がある「提供元不明のアプリ」扱いです。",
-    en: 'This app is not on Google Play. You must install the APK directly as an "unknown source" app.',
-    "zh-TW": '本應用程式未在 Google Play 上架，須直接安裝 APK，屬於「未知來源應用程式」。',
-    ko: '이 앱은 Google Play에 등록되어 있지 않으며, APK를 직접 설치해야 하는 "출처를 알 수 없는 앱"입니다.',
-  },
-  "import.android.warning.sourcePrefix": {
-    ja: "ソースコードは",
-    en: "The source code is available on ",
-    "zh-TW": "原始碼公開於",
-    ko: "소스 코드는",
-  },
-  "import.android.warning.sourceSuffix": {
-    ja: "で公開されています。内容を確認の上、自己責任でご使用ください。",
-    en: ". Review it before installing. Use at your own risk.",
-    "zh-TW": "。請確認內容後自行承擔風險使用。",
-    ko: "에 공개되어 있습니다. 내용을 확인한 후 자기 책임 하에 사용하세요.",
-  },
-  "import.android.desc": {
-    ja: "Androidアプリを使用すると、",
-    en: "The Android app lets you sync scores from the IIDX official site ",
-    "zh-TW": "使用 Android 應用程式，可",
-    ko: "Android 앱을 사용하면",
-  },
-  "import.android.descHighlight": {
-    ja: "コピー＆ペースト不要",
-    en: "without copy-pasting",
-    "zh-TW": "無需複製貼上",
-    ko: "복사·붙여넣기 없이",
-  },
-  "import.android.descSuffix": {
-    ja: "でIIDX公式サイトから自動的にデータを同期できます。",
-    en: ".",
-    "zh-TW": "自動從 IIDX 官方網站同步資料。",
-    ko: " IIDX 공식 사이트에서 자동으로 데이터를 동기화할 수 있습니다.",
-  },
-  "import.android.step1.linkText": { ja: "こちら", en: "here", "zh-TW": "此處", ko: "여기" },
-  "import.android.step1.suffix": {
-    ja: "からAndroidアプリをダウンロード・インストールします。",
-    en: " to download and install the Android app.",
-    "zh-TW": "下載並安裝 Android 應用程式。",
-    ko: "에서 Android 앱을 다운로드·설치합니다.",
-  },
-  "import.android.step2": {
-    ja: "アプリを起動し、BPIM2アカウントでログインします。",
-    en: "Launch the app and log in with your BPIM2 account.",
-    "zh-TW": "啟動應用程式，並以 BPIM2 帳號登入。",
-    ko: "앱을 실행하고 BPIM2 계정으로 로그인합니다.",
-  },
-  "import.android.step3": {
-    ja: "ダッシュボードを下へ引っ張ると、アプリがIIDX公式サイトからスコアを自動的に読み込みインポートします。",
-    en: "Pull down on the dashboard to automatically sync scores from the IIDX official site.",
-    "zh-TW": "在儀表板往下拉，應用程式將自動從 IIDX 官方網站讀取並匯入成績。",
-    ko: "대시보드를 아래로 당기면 앱이 IIDX 공식 사이트에서 점수를 자동으로 읽어 임포트합니다.",
-  },
-  "import.android.downloadButton": {
-    ja: "アプリをダウンロード",
-    en: "Download App",
-    "zh-TW": "下載應用程式",
-    ko: "앱 다운로드",
-  },
 
   // BPIM2 Camera accordion
   "import.camera.accordionTitle": {
@@ -352,7 +278,7 @@ export const importTranslations = {
     ko: "BPIM2 Camera 열기",
   },
 
-  // Registration methods section header (Bookmarklet / Android app / Manual entry / MCP)
+  // Registration methods section header (Bookmarklet / Manual entry / MCP)
   "import.registrationMethods.title": {
     ja: "ほかの登録方法",
     en: "Other ways to register",
