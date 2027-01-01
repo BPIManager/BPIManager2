@@ -2,6 +2,7 @@ import type { NextApiRequest } from "next";
 import { statsLatestScoresRepo } from "@/lib/db/aggregates/stats/latestScores";
 import type { IIDXVersion } from "@/types/iidx/version";
 import { statsSongTablesRepo } from "@/lib/db/aggregates/stats/songTables";
+import { findIidxIdsByDjName } from "@/lib/arena/djNames";
 import { userDiscoveryRepo } from "@/lib/db/aggregates/userProfiles/discovery";
 import { logTotalBpiRepo } from "@/lib/db/domains/logs/totalBpi";
 import { songMasterRepo } from "@/lib/db/domains/songs/master";
@@ -50,10 +51,11 @@ export async function handleRivalSuggestions(
   try {
     const version = resolveVersion(v);
     const filters = parseFilters(req.query);
-    const [viewerScores, fullMaster, validSongKeys] = await Promise.all([
+    const [viewerScores, fullMaster, validSongKeys, searchIidxIds] = await Promise.all([
       statsLatestScoresRepo.getLatestScoresWithMusicData(viewerId, version),
       songMasterRepo.getSongMasterWithDef(),
       statsSongTablesRepo.getFilteredSongKeys(version as IIDXVersion),
+      typeof q === "string" ? findIidxIdsByDjName(q) : [],
     ]);
     const viewerRadar = calculateRadar(
       viewerScores,
@@ -77,6 +79,7 @@ export async function handleRivalSuggestions(
       limit,
       offset,
       searchQuery: q as string,
+      searchIidxIds,
       sort: sortKey,
       order: orderMode,
       filters,

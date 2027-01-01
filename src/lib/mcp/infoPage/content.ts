@@ -12,7 +12,7 @@ export const TOOLS: ToolDoc[] = [
   },
   {
     name: "search_users",
-    desc: "ユーザー名・IIDX ID・アリーナクラスでユーザーを検索(公開プロフィールのみ)",
+    desc: "ユーザー名・IIDX ID・DJ NAME・アリーナクラスでユーザーを検索(公開プロフィールのみ)",
   },
   { name: "get_my_follows", desc: "自分のフォロー中ユーザー一覧を取得" },
   {

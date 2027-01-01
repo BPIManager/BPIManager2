@@ -7,6 +7,8 @@ export const GRADE_IDS = [0];
 
 export interface EagatePlayer {
   id: string;
+  /** DJ NAME */
+  name: string;
   arena_class: string;
   area: string;
   grade_sp: string;

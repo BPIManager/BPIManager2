@@ -41,6 +41,15 @@ export const searchUsersSchema = z.object({
       "ユーザー名またはIIDX IDの部分一致検索。IIDX IDは常に半角数字8桁のみで構成されるため、" +
         "IIDX IDで検索する場合は数字8桁をそのまま指定すること（ハイフンや空白を含めない）。",
     ),
+  djName: z
+    .string()
+    .trim()
+    .min(1)
+    .max(16)
+    .optional()
+    .describe(
+      "ゲーム内のDJ NAMEの完全一致（大文字・小文字と全角・半角は区別しない）。公式アリーナのランキングに載っている人だけが対象",
+    ),
   arenaClass: z
     .string()
     .optional()

@@ -6237,7 +6237,7 @@
           {
             "name": "q",
             "in": "query",
-            "description": "ユーザー名または IIDX ID の部分一致検索",
+            "description": "ユーザー名または IIDX ID の部分一致、DJ NAME の完全一致で検索（DJ NAME は公式アリーナのランキングに載っている人だけが対象）",
             "required": false,
             "schema": {
               "type": "string"

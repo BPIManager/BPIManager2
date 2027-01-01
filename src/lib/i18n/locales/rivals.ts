@@ -41,10 +41,10 @@ export const rivalsTranslations = {
     ko: "조건 초기화",
   },
   "rivals.search.placeholder": {
-    ja: "ユーザー名またはIIDX IDで検索",
-    en: "Search by username or IIDX ID",
-    "zh-TW": "依使用者名稱或IIDX ID搜尋",
-    ko: "사용자 이름 또는 IIDX ID로 검색",
+    ja: "ユーザー名・IIDX ID・DJ NAMEで検索",
+    en: "Search by username, IIDX ID or DJ NAME",
+    "zh-TW": "依使用者名稱、IIDX ID或DJ NAME搜尋",
+    ko: "사용자 이름, IIDX ID 또는 DJ NAME으로 검색",
   },
 
   // Sort groups

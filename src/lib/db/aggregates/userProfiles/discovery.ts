@@ -9,6 +9,10 @@ import { userStatusLogsReadRepo } from "@/lib/db/domains/userStatusLogs/read";
 import { wherePublicOnly } from "@/lib/db/shared/visibility";
 import type { RadarFilterKey, RadarFilterRange } from "@/types/users/list";
 
+/** users.iidxId はハイフンありとなしが混ざりうるので、両方の形で探す */
+const iidxIdForms = (ids: readonly string[]) =>
+  ids.flatMap((id) => [id, `${id.slice(0, 4)}-${id.slice(4)}`]);
+
 /**
  * おすすめユーザーの発見・検索。users・userStatusLogs・officialArenaStats・userRadarCache・userRoles を横断する複合ビューを組み立てる。
  */
@@ -22,6 +26,7 @@ class UserDiscoveryRepository {
    * @param params.limit - 取得件数
    * @param params.offset - オフセット
    * @param params.searchQuery - ユーザー名または IIDX ID の部分一致検索文字列
+   * @param params.searchIidxIds - searchQuery に一致しなくても含める IIDX ID（DJ NAME から引いたもの。ハイフンなし）
    * @param params.sort - ソート列名（totalBpi またはレーダーカテゴリ）
    * @param params.order - ソート方向
    * @param params.filters - レーダーカテゴリ・総合BPIの min/max 範囲絞り込み（全条件AND）
@@ -33,6 +38,7 @@ class UserDiscoveryRepository {
     limit: number;
     offset: number;
     searchQuery?: string;
+    searchIidxIds?: readonly string[];
     sort?: string;
     order?: "distance" | "desc" | "newest" | "supporters";
     seed?: number;
@@ -45,6 +51,7 @@ class UserDiscoveryRepository {
       limit,
       offset,
       searchQuery,
+      searchIidxIds = [],
       sort,
       order,
       seed,
@@ -107,6 +114,9 @@ class UserDiscoveryRepository {
         eb.or([
           eb("u.userName", "like", searchPattern),
           eb("u.iidxId", "like", searchPattern),
+          ...(searchIidxIds.length > 0
+            ? [eb("u.iidxId", "in", iidxIdForms(searchIidxIds))]
+            : []),
         ]),
       );
     }
@@ -160,17 +170,20 @@ class UserDiscoveryRepository {
    * 非公開ユーザー(`isPublic !== 1`)は検索対象外。
    *
    * @param params.query - ユーザー名または IIDX ID の部分一致検索文字列
+   * @param params.iidxIds - この IIDX ID のユーザーだけに絞る（ハイフンなし）。空配列なら誰も返さない
    * @param params.arenaClass - アリーナクラス（皆伝/中伝など）の完全一致フィルタ
    * @param params.version - アリーナクラス・総合BPIを取得する対象バージョン
    * @param params.limit - 取得件数上限
    */
   async searchUsers(params: {
     query?: string;
+    iidxIds?: readonly string[];
     arenaClass?: string;
     version: string;
     limit: number;
   }) {
-    const { query, arenaClass, version, limit } = params;
+    const { query, iidxIds, arenaClass, version, limit } = params;
+    if (iidxIds?.length === 0) return [];
 
     const latestStatusSubquery =
       userStatusLogsReadRepo.latestPerUserSubquery(version);
@@ -202,6 +215,10 @@ class UserDiscoveryRepository {
           eb("u.iidxId", "like", searchPattern),
         ]),
       );
+    }
+
+    if (iidxIds) {
+      dbQuery = dbQuery.where("u.iidxId", "in", iidxIdForms(iidxIds));
     }
 
     if (arenaClass) {
