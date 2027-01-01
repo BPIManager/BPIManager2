@@ -68,7 +68,7 @@ describe("userDiscoveryRepo.searchUsers", () => {
   const search = async (iidxIds?: string[]) => {
     const spy = createDbSpy([{ userId: "someone" }]);
     dbHolder.current = spy;
-    const users = await userDiscoveryRepo.searchUsers({ iidxIds, version: "33", limit: 10 });
+    const users = await userDiscoveryRepo.searchUsers({ viewerId: "me", iidxIds, version: "33", limit: 10 });
     return { users, calls: spy.calls, where: callsFor(spy.calls, "where").map((c) => c.args) };
   };
 

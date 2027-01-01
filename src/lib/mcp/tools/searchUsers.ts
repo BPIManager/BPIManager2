@@ -3,13 +3,13 @@ import { findIidxIdsByDjName } from "@/lib/arena/djNames";
 import { userDiscoveryRepo } from "@/lib/db/aggregates/userProfiles/discovery";
 import { searchUsersSchema, MCP_LIST_DEFAULT_LIMIT } from "@/lib/mcp/schemas";
 
-export function registerSearchUsers(server: McpServer) {
+export function registerSearchUsers(server: McpServer, userId: string) {
   server.registerTool(
     "search_users",
     {
       title: "ユーザーを検索",
       description:
-        `ユーザー名・IIDX ID・DJ NAME・アリーナクラスでユーザーを検索する（公開プロフィールのユーザーのみ対象）。` +
+        `ユーザー名・IIDX ID・DJ NAME・アリーナクラスでユーザーを検索する（対象は公開プロフィールのユーザーと、自分のフォローを承認した非公開ユーザー）。` +
         `絞り込み可能な項目: query(ユーザー名またはIIDX IDの部分一致。IIDX IDは半角数字8桁), ` +
         `djName(ゲーム内のDJ NAMEの完全一致。公式アリーナのランキングからIIDX IDを引いて探す), ` +
         `arenaClass(アリーナクラスの完全一致), version(バージョン、デフォルト最新)。` +
@@ -20,6 +20,7 @@ export function registerSearchUsers(server: McpServer) {
     },
     async ({ query, djName, arenaClass, version, limit }) => {
       const rows = await userDiscoveryRepo.searchUsers({
+        viewerId: userId,
         query,
         iidxIds: djName === undefined ? undefined : await findIidxIdsByDjName(djName),
         arenaClass,
@@ -37,7 +38,7 @@ export function registerSearchUsers(server: McpServer) {
               type: "text",
               text:
                 `DJ NAME「${djName}」に当てはまるユーザーは見つかりませんでした。公式アリーナのランキングに載っていないか、` +
-                `BPIM2に登録していない・IIDX IDを設定していない・プロフィールが非公開のいずれかです（どれかは判別できません）。` +
+                `BPIM2に登録していない・IIDX IDを設定していない・プロフィールが非公開でフォローを承認されていない、のいずれかです（どれかは判別できません）。` +
                 (filtered ? "queryやarenaClassの条件に合わなかった可能性もあるので、djNameだけで検索し直してください。" : ""),
             },
           ],

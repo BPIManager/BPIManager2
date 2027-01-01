@@ -16,9 +16,11 @@ const ranking = (...players: object[]) => ({ grades: [{ grade_id: 0, players }] 
 describe("buildDjNameIndex", () => {
   it("同じ DJ NAME の人をまとめ、同じ人の重複と、ID か名前のない行を捨てる", () => {
     const index = buildDjNameIndex(
-      ranking({ id: "1234-5678", name: "ABC" }, { id: "8765-4321", name: "abc " }, { id: "12345678", name: "ABC" }, { id: "", name: "ABC" }, { id: "1111-1111" }),
+      ranking({ id: "1234-5678", name: "ABC", arena_class: "a1" }, { id: "8765-4321", name: "abc " }, { id: "12345678", name: "ABC", arena_class: "a1" }, { id: "", name: "ABC" }, { id: "1111-1111" }),
     );
-    expect([...index]).toEqual([["ABC", ["12345678", "87654321"]]]);
+    expect([...index]).toEqual([
+      ["ABC", [{ iidxId: "12345678", arenaClass: "A1" }, { iidxId: "87654321", arenaClass: null }]],
+    ]);
   });
 });
 

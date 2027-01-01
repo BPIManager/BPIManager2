@@ -4,7 +4,7 @@ import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { latestVersion } from "@/constants/iidx/iidxVersions";
 import { IIDX_DIFFICULTIES, IIDX_LEVELS } from "@/constants/iidx/bpiDifficulties";
 import { SongWithRival, SongWithScore } from "@/types/songs/score";
-import { BpiCalculator } from "@/lib/bpi";
+import { arenaTargetScores, fixedTargetScore } from "@/utils/analytics/targetScores";
 import { AnalyticsTarget } from "@/types/analytics";
 import { decodeTopRankerParam } from "./topRankerParam";
 import type { TopRankerAreaScoreRow } from "@/lib/subhandlers/topRankers";
@@ -12,10 +12,8 @@ import {
   BestEverRow,
   RivalAvgRow,
   RivalTopRow,
-  SCORE_RATE,
   bestEverRowToUnplayedSong,
   mergeFixedTarget,
-  toBpiParams,
 } from "./comparisonRows";
 import {
   useArenaJson,
@@ -259,38 +257,10 @@ export const useAnalyticsComparison = (
   }
 
   if (target.kind === "arena") {
-    const arenaMap = new Map<
-      string,
-      { avgExScore: number; avgBpi: number | null }
-    >();
-    for (const row of arenaRows) {
-      const avg = row.averages[arenaRank];
-      if (avg) {
-        arenaMap.set(`${row.title}__${row.difficulty}`, {
-          avgExScore: Math.round(avg.avgExScore),
-          avgBpi: avg.avgBpi ?? null,
-        });
-      }
-    }
-
-    // アリーナ集計は songId を持たず title でしか突合できないため、同名リメイク曲が混在すると誤った平均とマージされる。
-     // そのようなキーは安全側に倒して突合をスキップする。
-    const songIdsByTitleKey = new Map<string, Set<number>>();
-    for (const s of myScores) {
-      const key = `${s.title}__${s.difficulty}`;
-      if (!songIdsByTitleKey.has(key)) songIdsByTitleKey.set(key, new Set());
-      songIdsByTitleKey.get(key)!.add(s.songId);
-    }
-
+    const averages = arenaTargetScores(myScores, arenaRows, arenaRank);
     const songs = myScores.map((s) => {
-      const key = `${s.title}__${s.difficulty}`;
-      const isAmbiguous = (songIdsByTitleKey.get(key)?.size ?? 0) > 1;
-      const arena = isAmbiguous ? null : (arenaMap.get(key) ?? null);
-      return mergeFixedTarget(
-        s,
-        arena?.avgExScore ?? null,
-        arena?.avgBpi ?? null,
-      );
+      const arena = averages.get(s.songId);
+      return mergeFixedTarget(s, arena?.exScore ?? null, arena?.bpi ?? null);
     });
 
     return {
@@ -397,23 +367,10 @@ export const useAnalyticsComparison = (
   }
 
   if (target.kind === "aaa" || target.kind === "max-" || target.kind === "wr") {
+    const { kind } = target;
     const songs = myScores.map((s) => {
-      const params = toBpiParams(s);
-      const maxScore = s.notes * 2;
-
-      const targetEx: number | null =
-        target.kind === "wr"
-          ? (s.wrScore ?? null)
-          : maxScore > 0
-            ? Math.ceil(maxScore * SCORE_RATE[target.kind as "aaa" | "max-"])
-            : null;
-
-      const targetBpi =
-        targetEx !== null && params.kaidenAvg && params.wrScore
-          ? (BpiCalculator.calc(targetEx, params) ?? null)
-          : null;
-
-      return mergeFixedTarget(s, targetEx, targetBpi);
+      const fixed = fixedTargetScore(kind, s);
+      return mergeFixedTarget(s, fixed?.exScore ?? null, fixed?.bpi ?? null);
     });
 
     return {

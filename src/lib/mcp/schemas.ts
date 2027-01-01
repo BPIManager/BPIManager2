@@ -4,6 +4,9 @@ import { scoresQuerySchema } from "@/schemas/scores/query";
 import type { ElementId } from "@bpim/chart-detect";
 import { SONG_ELEMENTS } from "@/constants/iidx/songElements";
 import { CHART_MARK_KINDS } from "@/utils/songs/chartMarks";
+import { COMPARE_ORDERS } from "@/lib/analytics/rankSongs";
+import { COMPARE_TARGET_KINDS, MAX_ANALYTICS_TARGETS } from "@/constants/logic/analyticsComparison";
+import { IIDX_VERSIONS } from "@/constants/iidx/iidxVersions";
 import { PLAY_OPTIONS } from "@/types/songs/playOptions";
 import { IIDX_LEVELS, IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 
@@ -243,4 +246,50 @@ export const chartImageSchema = z.object({
     .optional()
     .default([{ label: "正規", pattern: "1234567" }])
     .describe("横に並べて見比べる配置（3つまで。デフォルトは正規だけ）"),
+});
+
+export const compareScoresSchema = z.object({
+  targets: z
+    .array(
+      z.object({
+        kind: z
+          .enum(COMPARE_TARGET_KINDS)
+          .describe(
+            "比較相手の種類。djName=ゲーム内のDJ NAME（アリーナで当たった相手など）、user=BPIM2のユーザー、arena=アリーナランクの平均、" +
+              "rival-avg=フォロー中ライバルの平均、rival-top=フォロー中ライバルのトップ、self-version=過去のバージョンの自分、self-best=自分の歴代ベスト、" +
+              "self-best-excl=今のバージョンを除く自分の歴代ベスト、top-ranker=都道府県別の1位、wr=全国トップ、aaa=AAA、max-=MAX-",
+          ),
+        value: z
+          .string()
+          .trim()
+          .min(1)
+          .max(100)
+          .optional()
+          .describe(
+            "djName: DJ NAME / user: userId（search_usersやget_my_followsで取得） / arena: A1〜A5 / self-version: バージョン番号（例: 33） / top-ranker: 都道府県名（例: 東京都。全国は「全国」）。ほかの種類では不要",
+          ),
+        version: z
+          .enum(IIDX_VERSIONS)
+          .optional()
+          .describe("相手側のバージョン。省略すると自分と同じバージョン（arena・top-rankerは集計がある最新）"),
+      }),
+    )
+    .min(1)
+    .max(MAX_ANALYTICS_TARGETS)
+    .describe(`比較相手。${MAX_ANALYTICS_TARGETS}件まで同時に比べられる`),
+  version: mcpVersionSchema.describe("自分のスコアのバージョン。省略すると最新"),
+  order: z
+    .enum(COMPARE_ORDERS)
+    .default("winning")
+    .describe(
+      "winning=全員に勝っている度合いが大きい順（相手に刺さる曲）、losing=全員に負けている度合いが大きい順（避けたい曲・伸ばしたい曲）、close=一番手強い相手との差が小さい順（接戦の曲）",
+    ),
+  metric: z
+    .enum(["bpi", "ex"])
+    .default("bpi")
+    .describe("差の測り方。bpi=BPIの差（曲ごとの差のつきやすさを揃えて比べられる）、ex=EXスコアの差"),
+  levels: z.array(z.enum(IIDX_LEVELS)).optional().describe("☆で絞り込む。省略すると☆11と☆12"),
+  difficulties: z.array(z.enum(IIDX_DIFFICULTIES)).optional().describe("難易度で絞り込む"),
+  search: z.string().max(100).optional().describe("タイトルの部分一致で絞り込む"),
+  limit: z.coerce.number().int().positive().max(200).default(20).describe("返す曲数（既定20）"),
 });

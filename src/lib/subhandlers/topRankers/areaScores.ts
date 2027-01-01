@@ -18,6 +18,33 @@ export interface TopRankerAreaScoreRow {
   topBpi: number | null;
 }
 
+/** 1エリアの、譜面ごとの1位のスコア */
+export async function getTopRankerAreaScores(
+  version: string,
+  areaId: number,
+): Promise<TopRankerAreaScoreRow[]> {
+  const rows = await topRankersAreaScoresRepo.getAreaScores(version, areaId);
+  return rows.map((r) => ({
+    songId: r.songId,
+    title: r.title,
+    difficulty: r.difficulty,
+    difficultyLevel: r.difficultyLevel,
+    topExScore: r.exScore,
+    topBpi:
+      r.wrScore != null && r.kaidenAvg != null
+        ? BpiCalculator.calc(r.exScore, {
+            notes: Number(r.notes),
+            kaidenAvg: r.kaidenAvg,
+            wrScore: r.wrScore,
+            coef: r.coef,
+            mu: r.mu,
+            sigma: r.sigma,
+            residualVar: r.residualVar,
+          })
+        : null,
+  }));
+}
+
 /** GET /users/[userId]/top-rankers/area-scores?version=33&areaId=27 */
 export async function handleTopRankersAreaScores(
   req: NextApiRequest,
@@ -43,26 +70,7 @@ export async function handleTopRankersAreaScores(
   }
 
   try {
-    const rows = await topRankersAreaScoresRepo.getAreaScores(version, areaId);
-    const body = rows.map((r) => ({
-      songId: r.songId,
-      title: r.title,
-      difficulty: r.difficulty,
-      difficultyLevel: r.difficultyLevel,
-      topExScore: r.exScore,
-      topBpi:
-        r.wrScore != null && r.kaidenAvg != null
-          ? BpiCalculator.calc(r.exScore, {
-              notes: Number(r.notes),
-              kaidenAvg: r.kaidenAvg,
-              wrScore: r.wrScore,
-              coef: r.coef,
-              mu: r.mu,
-              sigma: r.sigma,
-              residualVar: r.residualVar,
-            })
-          : null,
-    }));
+    const body = await getTopRankerAreaScores(version, areaId);
     return { result: ok(body), targetUserId, viewerId };
   } catch (error: unknown) {
     return { result: err(500, toErrorMessage(error)), targetUserId, viewerId };

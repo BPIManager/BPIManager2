@@ -4,7 +4,8 @@ import { fetcher } from "@/utils/common/fetch";
 import { API_V2_PREFIX } from "@/constants/logic/apiEndpoints";
 import { arenaDataVersion } from "@/constants/iidx/iidxVersions";
 import type { TopRankerAreaScoreRow } from "@/lib/subhandlers/topRankers";
-import type { ArenaAverageRow, RivalAvgRow, RivalTopRow } from "./comparisonRows";
+import type { ArenaAverageRow } from "@/utils/analytics/targetScores";
+import type { RivalAvgRow, RivalTopRow } from "./comparisonRows";
 
 /**
  * `useAnalyticsComparison`が比較ターゲット種別ごとに使い分けるデータソース取得フック群。

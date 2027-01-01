@@ -7,7 +7,7 @@ const { registerSearchUsers } = await import("@/lib/mcp/tools/searchUsers");
 
 type Handler = (args: Record<string, unknown>) => Promise<{ content: { text: string }[] }>;
 let run: Handler;
-registerSearchUsers({ registerTool: (_n: string, _c: unknown, h: Handler) => (run = h) } as never);
+registerSearchUsers({ registerTool: (_n: string, _c: unknown, h: Handler) => (run = h) } as never, "me");
 
 describe("search_users", () => {
   beforeEach(() => Object.values(m).forEach((f) => f.mockReset()));
@@ -16,7 +16,7 @@ describe("search_users", () => {
     m.findIidxIdsByDjName.mockResolvedValue(["12345678"]);
     m.searchUsers.mockResolvedValue([{ userId: "u1" }]);
     const res = await run({ djName: "ABC", version: "33", limit: 5 });
-    expect(m.searchUsers).toHaveBeenCalledWith(expect.objectContaining({ iidxIds: ["12345678"], limit: 6 }));
+    expect(m.searchUsers).toHaveBeenCalledWith(expect.objectContaining({ viewerId: "me", iidxIds: ["12345678"], limit: 6 }));
     expect(JSON.parse(res.content[1]!.text)).toEqual([{ userId: "u1" }]);
   });
 

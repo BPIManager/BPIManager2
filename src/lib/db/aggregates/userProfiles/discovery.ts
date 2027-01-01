@@ -6,7 +6,7 @@ import {
   maskedArenaClass,
 } from "@/lib/db/shared/arenaClassVisibility";
 import { userStatusLogsReadRepo } from "@/lib/db/domains/userStatusLogs/read";
-import { wherePublicOnly } from "@/lib/db/shared/visibility";
+import { wherePublicOnly, whereViewableBy } from "@/lib/db/shared/visibility";
 import type { RadarFilterKey, RadarFilterRange } from "@/types/users/list";
 
 /** users.iidxId はハイフンありとなしが混ざりうるので、両方の形で探す */
@@ -167,8 +167,9 @@ class UserDiscoveryRepository {
   /**
    * ユーザー名・IIDX ID・アリーナクラスでユーザーを検索する。
    *
-   * 非公開ユーザー(`isPublic !== 1`)は検索対象外。
+   * 対象は、公開ユーザー・本人・閲覧者のフォローを承認した非公開ユーザー。
    *
+   * @param params.viewerId - 検索する人のユーザー ID
    * @param params.query - ユーザー名または IIDX ID の部分一致検索文字列
    * @param params.iidxIds - この IIDX ID のユーザーだけに絞る（ハイフンなし）。空配列なら誰も返さない
    * @param params.arenaClass - アリーナクラス（皆伝/中伝など）の完全一致フィルタ
@@ -176,13 +177,14 @@ class UserDiscoveryRepository {
    * @param params.limit - 取得件数上限
    */
   async searchUsers(params: {
+    viewerId: string;
     query?: string;
     iidxIds?: readonly string[];
     arenaClass?: string;
     version: string;
     limit: number;
   }) {
-    const { query, iidxIds, arenaClass, version, limit } = params;
+    const { viewerId, query, iidxIds, arenaClass, version, limit } = params;
     if (iidxIds?.length === 0) return [];
 
     const latestStatusSubquery =
@@ -205,7 +207,9 @@ class UserDiscoveryRepository {
         maskedArenaClass.as("arenaClass"),
         "usl.totalBpi",
       ])
-      .$call((qb) => wherePublicOnly(qb, "u.isPublic"));
+      .$call((qb) =>
+        whereViewableBy(qb, { userId: "u.userId", isPublic: "u.isPublic" }, viewerId),
+      );
 
     if (query) {
       const searchPattern = `%${query}%`;
