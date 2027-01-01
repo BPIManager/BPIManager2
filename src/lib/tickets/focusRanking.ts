@@ -1,9 +1,7 @@
-import path from "node:path";
 import { analyzeChart, type ElementId } from "@bpim/chart-detect";
 import { extractPresses, rankPatterns } from "@bpim/lane-ticket";
-import { createCachedTextageLoader } from "@/lib/cron/songPatterns/textagePages";
+import { loadSongChart } from "./chartSource";
 import { focusNotes } from "./patternFocus";
-import { parseSongChart } from "./songPatterns";
 
 /** 1 つの要素を重視した 5040 通りの順位 */
 export interface FocusRanking {
@@ -22,7 +20,6 @@ interface RankableSong {
 /** 覚えておく順位の数。1 つあたり 5040 行の小さな Map */
 const CACHE_SIZE = 64;
 const cache = new Map<string, Promise<FocusRanking | null>>();
-const loadPage = createCachedTextageLoader(process.env.TEXTAGE_CACHE_DIR ?? path.join(process.cwd(), ".cache", "textage"), 1500);
 
 /**
  * songPatterns に保存していない要素を重視した順位を、譜面ページから計算する。計算した順位は新しく使った順に覚えておく。
@@ -45,9 +42,8 @@ export function rankWithElement(song: RankableSong, element: ElementId): Promise
 }
 
 async function compute(song: RankableSong, element: ElementId): Promise<FocusRanking | null> {
-  const parsed = parseSongChart(await loadPage(song.textage.split("?")[0]!), song);
-  if (!parsed.ok) return null;
-  const { chart } = parsed;
+  const chart = await loadSongChart(song);
+  if (!chart) return null;
   const ranking = rankPatterns(extractPresses(chart), { focus: { notes: focusNotes(chart, analyzeChart(chart), element) } });
   const sorted = [...ranking.patterns].sort((a, b) => a.rank - b.rank || a.pattern.localeCompare(b.pattern));
   return {

@@ -213,6 +213,32 @@ class SongPatternsRepository {
     return bySong;
   }
 
+  /** 指定した並び（1P）それぞれの点を、全譜面分（songId → 並び → 点）。idx_pattern_score だけで読める */
+  async getAllPatternScores(patterns: readonly string[]): Promise<Map<number, Map<string, number>>> {
+    const rows = await db
+      .selectFrom("songPatterns")
+      .select(["songId", "pattern", "score"])
+      .where("pattern", "in", [...patterns])
+      .execute();
+    const bySong = new Map<number, Map<string, number>>();
+    for (const r of rows) {
+      const scores = bySong.get(r.songId) ?? new Map<string, number>();
+      bySong.set(r.songId, scores.set(r.pattern, Number(r.score)));
+    }
+    return bySong;
+  }
+
+  /** 1 譜面の、並び（1P）→ 点。patterns を省くと 5040 通りすべて */
+  async getPatternScores(songId: number, patterns?: readonly string[]): Promise<Map<string, number>> {
+    const rows = await db
+      .selectFrom("songPatterns")
+      .select(["pattern", "score"])
+      .where("songId", "=", songId)
+      .$if(patterns !== undefined, (qb) => qb.where("pattern", "in", [...patterns!]))
+      .execute();
+    return new Map(rows.map((r) => [r.pattern, Number(r.score)]));
+  }
+
   /** 1 つの並びの点と、5040 通り中の順位・topRatio（作り直しのときに保存した値） */
   async searchPattern(
     songId: number,
