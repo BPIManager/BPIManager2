@@ -40,6 +40,13 @@ export const startAppImport = (): boolean => {
   return true;
 };
 
+/** スコアが更新されたのを見届けたと、アプリに伝える。アプリは評価をお願いする時期を決めるのに使う */
+export const notifyAppScoresUpdated = () => {
+  void window.flutter_inappwebview
+    ?.callHandler("scoresUpdated")
+    .catch(() => {});
+};
+
 type AppGoogleResult =
   { status: "ok"; idToken: string } | { status: "canceled" | "unavailable" };
 

@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   act,
   cleanup,
+  fireEvent,
   render,
   renderHook,
   screen,
@@ -130,6 +131,19 @@ describe("アプリの裏側での取り込み", () => {
     expect(screen.queryAllByText("今回の更新ログを確認")).toHaveLength(
       counts.updatedBpiCount > 0 ? 1 : 0,
     );
+  });
+
+  it("更新のモーダルを閉じたときに、アプリへ伝える", async () => {
+    const callHandler = vi.fn().mockResolvedValue(null);
+    window.flutter_inappwebview = { callHandler };
+    m.submit.mockResolvedValue({ updatedBpiCount: 1, updatedAllCount: 1 });
+    render(<AppImport />);
+    notify({ type: "done", csv: CSV });
+    const close = await screen.findByText("閉じる");
+    expect(callHandler).not.toHaveBeenCalled();
+    fireEvent.click(close);
+    expect(callHandler).toHaveBeenCalledExactlyOnceWith("scoresUpdated");
+    expect(screen.queryByText(/件のスコアを更新しました/)).toBeNull();
   });
 
   it("更新が無ければ、モーダルを出さずトーストで知らせる", async () => {
