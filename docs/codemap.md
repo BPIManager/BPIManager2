@@ -746,7 +746,7 @@
 - `lib/db/domains/songBpiOffsets/index.ts`
   - `songBpiOffsetsRepo`
     - `.bulkUpsert` ← `lib/cron/songBpiOffsets/index.ts`
-    - `.getAll` ← `lib/elementTendency/index.ts`
+    - `.getAll` ← `lib/analytics/matchup.ts`, `lib/elementTendency/index.ts`
 - `lib/db/domains/songNotes/index.ts`
   - `songNotesRepo`
     - `.addUpvote` ← `lib/subhandlers/songs/noteUpvote.ts`
@@ -769,6 +769,7 @@
     - `.getPatterns` ← `lib/subhandlers/songs/patterns.ts`
     - `.getPatternsByRanking` ← `lib/subhandlers/songs/patterns.ts`
     - `.getPatternScores` ← `lib/mcp/tools/getHitPatterns.ts`, `lib/tickets/optionReasons.ts`
+    - `.getScoreSpreads` ← `lib/tickets/patternLuck.ts`
     - `.getTopRatios` ← `lib/subhandlers/songs/patternOptions.ts`, `lib/tickets/optionReasons.ts`
     - `.searchPattern` ← `lib/subhandlers/songs/patternSearch.ts`
     - `.vote` ← `lib/subhandlers/songs/patternVote.ts`

@@ -7,6 +7,9 @@ const m = vi.hoisted(() => ({
   findPlayersByDjName: vi.fn(),
   readArenaAverages: vi.fn(),
   access: vi.fn(),
+  getScoreSpreads: vi.fn(),
+  getElementProfiles: vi.fn(),
+  getOffsets: vi.fn(),
 }));
 vi.mock("@/lib/db/domains/scores/detail", () => ({ scoreDetailRepo: { getScoresWithDetails: m.getScoresWithDetails } }));
 vi.mock("@/lib/db/domains/scores/timeline", () => ({ timelineRepo: {} }));
@@ -16,6 +19,11 @@ vi.mock("@/lib/db/aggregates/userProfiles/discovery", () => ({ userDiscoveryRepo
 vi.mock("@/lib/subhandlers/topRankers/areaScores", () => ({
   getTopRankerAreaScores: async () => [{ songId: 1, topExScore: 1900, topBpi: 90 }],
 }));
+vi.mock("@/lib/db/domains/songPatterns", () => ({ songPatternsRepo: { getScoreSpreads: m.getScoreSpreads } }));
+vi.mock("@/lib/songElements/profiles", async (original) => ({ ...(await original<object>()), getElementProfiles: m.getElementProfiles }));
+vi.mock("@/lib/db/domains/songBpiOffsets", () => ({ songBpiOffsetsRepo: { getAll: m.getOffsets } }));
+vi.mock("@/lib/db/domains/allSongs", () => ({ allSongsRepo: {} }));
+vi.mock("@/lib/db/domains/chartElements", () => ({ chartElementsRepo: {} }));
 vi.mock("@/lib/arena/djNames", () => ({ findPlayersByDjName: m.findPlayersByDjName }));
 vi.mock("@/lib/arena/averages", () => ({ readArenaAverages: m.readArenaAverages }));
 vi.mock("@/lib/mcp/auth", () => ({ checkSelfOrPublicAccess: m.access }));
@@ -50,6 +58,9 @@ beforeEach(() => {
   m.getScoresWithDetails.mockImplementation(async (id: string) => scores[id] ?? []);
   m.searchUsers.mockResolvedValue([]);
   m.access.mockResolvedValue({ allowed: true });
+  m.getScoreSpreads.mockResolvedValue([]);
+  m.getElementProfiles.mockResolvedValue(new Map());
+  m.getOffsets.mockResolvedValue(new Map());
   m.readArenaAverages.mockImplementation(async (_v: string, level: number) =>
     level === 12 ? [average(1, "A2", 1750.4, 20), average(2, "A2", 1600, 25), average(3, "A2", 1650, 15), average(4, "A2", 1400, -5)] : [],
   );
@@ -133,6 +144,77 @@ describe("compare_scores", () => {
     scores.me = [row(1, 1800, 50)];
     const { body } = await run({ targets: [{ kind: "aaa" }, { kind: "self-version", value: "33" }], metric: "ex" });
     expect(body.songs[0].vs.map((v: { exDiff: number }) => v.exDiff)).toEqual([1800 - 1778, 0]);
+  });
+});
+
+describe("compare_scores の候補", () => {
+  const targets = [{ kind: "user", value: "u1" }, { kind: "user", value: "u2" }];
+  const roles = (body: { candidates: { songId: number; role: string }[] }) => body.candidates.map((c) => [c.songId, c.role]);
+
+  it("当たり外れの大きい曲・記録のない相手がいる曲・一部にだけ勝てる曲を、分けて出す", async () => {
+    scores.u1 = [row(1, 1500, 10), row(2, 1500, 10), row(3, 1500, 0), row(4, 1600, 5)];
+    scores.u2 = [row(1, 1500, 10), row(2, 1500, 10), row(4, 1400, -5), row(5, 1500, 9)];
+    m.getScoreSpreads.mockResolvedValue([{ songId: 1, sd: 9.84, bestFixedScore: -8.7 }, { songId: 2, sd: 9, bestFixedScore: 3 }]);
+    const { notice, body } = await run({ targets });
+    expect(roles(body)).toEqual([[2, "win"], [1, "swingy"], [3, "unknown"], [4, "partial"]]);
+    expect(body.candidates[1].luck).toEqual({ level: "swingy", exSd: 9.8, fixedExGain: -8.7 });
+    expect(body.candidates[2]).toMatchObject({ luck: null, vs: [{ exDiff: 100 }, null] });
+    expect(ids(body)).toEqual([1, 2, 4]);
+    expect(notice).toContain("1曲に絞らず");
+    expect(m.getScoreSpreads).toHaveBeenCalledWith([1, 2, 3, 4]);
+  });
+
+  it("同じ要素の曲に偏らせない", async () => {
+    scores.me = [1, 2, 3, 4, 5, 6].map((i) => row(i, 1900 - i, 60 - i));
+    scores.u1 = scores.u2 = [1, 2, 3, 4, 5, 6].map((i) => row(i, 1000, 0));
+    const main = (element: string) => ({ [element]: { strength: 99, average: 1, share: 0.5, scale: 1, isMain: true } });
+    m.getElementProfiles.mockResolvedValue(
+      new Map([1, 2, 3, 4, 5, 6].map((i) => [`s${i}___ANOTHER`, main(i <= 4 ? "scratch" : i === 5 ? "jack" : "charge")])),
+    );
+    const { body } = await run({ targets });
+    expect(roles(body).map(([id]) => id)).toEqual([1, 2, 5, 6]);
+    expect(body.candidates[0].elements).toEqual([{ name: "皿", mine: null }]);
+  });
+
+  it("配置や要素のデータを読めなくても、比較の結果を返す", async () => {
+    scores.u1 = scores.u2 = [row(1, 1500, 10)];
+    m.getScoreSpreads.mockRejectedValue(new Error("db"));
+    m.getElementProfiles.mockRejectedValue(new Error("db"));
+    expect((await run({ targets })).body.candidates).toMatchObject([{ songId: 1, role: "win", luck: null, elements: [] }]);
+  });
+
+  it("☆12 だけで埋まらないよう、☆11 からも候補を出す", async () => {
+    const level = (i: number) => ({ difficultyLevel: i <= 10 ? 12 : 11 });
+    const all = Array.from({ length: 13 }, (_, i) => i + 1);
+    scores.me = all.map((i) => row(i, 1900 - i, 60 - i, level(i)));
+    scores.u1 = scores.u2 = all.map((i) => row(i, 1000, 0, level(i)));
+    const { notice, body } = await run({ targets, limit: 5 });
+    expect(ids(body)).toEqual([1, 2, 3, 4, 5]);
+    expect(body.candidates.filter((c: { level: number }) => c.level === 11).map((c: { songId: number }) => c.songId)).toEqual([11, 12, 13]);
+    expect(notice).toContain("☆11は3譜面中3件、☆12は10譜面中10件");
+  });
+
+  it("自分と相手の得意な傾向を比べ、有利な順に並べる", async () => {
+    // 1〜15 は皿、16〜30 は縦連。自分は皿、相手は縦連が得意
+    const all = Array.from({ length: 30 }, (_, i) => i + 1);
+    const scratch = (i: number) => i <= 15;
+    scores.me = all.map((i) => row(i, 1800, scratch(i) ? 40 : 20));
+    scores.u1 = all.map((i) => row(i, 1700, scratch(i) ? 10 : 30));
+    const main = (element: string) => ({ [element]: { strength: 99, average: 90, share: 0.5, scale: 1.2, isMain: true } });
+    m.getElementProfiles.mockResolvedValue(new Map(all.map((i) => [`s${i}___ANOTHER`, main(scratch(i) ? "scratch" : "jack")])));
+    const { body } = await run({ targets: [targets[0], { kind: "arena", value: "A2" }] });
+    const { elements } = body.tendencies.find((t: { level: number }) => t.level === 12);
+    expect(elements).toEqual([
+      { name: "皿", mine: { verdict: "strong", bpiGap: 10 }, vs: [{ verdict: "weak", bpiGap: -10 }, null], edge: 20 },
+      { name: "縦連", mine: { verdict: "weak", bpiGap: -10 }, vs: [{ verdict: "strong", bpiGap: 10 }, null], edge: -20 },
+    ]);
+    expect(body.candidates[0].elements).toEqual([{ name: "皿", mine: "strong" }]);
+  });
+
+  it("winning 以外の並びでは候補を出さない", async () => {
+    scores.u1 = scores.u2 = [row(1, 1500, 10)];
+    expect((await run({ targets, order: "losing" })).body.candidates).toBeUndefined();
+    expect(m.getScoreSpreads).not.toHaveBeenCalled();
   });
 });
 

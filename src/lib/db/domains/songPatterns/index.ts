@@ -239,6 +239,22 @@ class SongPatternsRepository {
     return new Map(rows.map((r) => [r.pattern, Number(r.score)]));
   }
 
+  /** 譜面ごとの、点の標準偏差と、正規・MIRROR の良いほうの点。1 譜面で 5040 行を読む */
+  async getScoreSpreads(songIds: readonly number[]): Promise<{ songId: number; sd: number; bestFixedScore: number }[]> {
+    if (songIds.length === 0) return [];
+    const rows = await db
+      .selectFrom("songPatterns")
+      .select([
+        "songId",
+        sql<number>`STDDEV_POP(score)`.as("sd"),
+        sql<number | null>`MAX(CASE WHEN pattern IN ('1234567', '7654321') THEN score END)`.as("bestFixedScore"),
+      ])
+      .where("songId", "in", [...songIds])
+      .groupBy("songId")
+      .execute();
+    return rows.flatMap((r) => (r.bestFixedScore === null ? [] : [{ songId: r.songId, sd: Number(r.sd), bestFixedScore: Number(r.bestFixedScore) }]));
+  }
+
   /** 1 つの並びの点と、5040 通り中の順位・topRatio（作り直しのときに保存した値） */
   async searchPattern(
     songId: number,
