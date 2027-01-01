@@ -3,6 +3,8 @@ import { CLEAR_STATES } from "@/constants/iidx/clearLamps";
 import { scoresQuerySchema } from "@/schemas/scores/query";
 import type { ElementId } from "@bpim/chart-detect";
 import { SONG_ELEMENTS } from "@/constants/iidx/songElements";
+import { CHART_MARK_KINDS } from "@/utils/songs/chartMarks";
+import { PLAY_OPTIONS } from "@/types/songs/playOptions";
 import { IIDX_LEVELS, IIDX_DIFFICULTIES } from "@/constants/iidx/bpiDifficulties";
 
 // MCP の応答は LLM の会話コンテキストを消費するため、MCP 側のみ既定の件数上限を設ける（limit を明示された場合はそれを尊重する）。
@@ -162,4 +164,74 @@ export const recommendPracticeSchema = z.object({
 
 export const myWeaknessSchema = z.object({
   version: mcpVersionSchema,
+});
+
+const playSideSchema = z.enum(["1P", "2P"]).describe("プレイサイド（必須）。皿の位置が逆になり、当たり配置も左右の手の説明も変わる。会話からわからなければ、1Pと決めつけず、先にユーザーに確認すること。答えには、どちらのサイドでの結果かを書くこと");
+
+const chartSongIdSchema = analyzeChartSchema.shape.songId;
+
+export const findSongsByOptionSchema = z.object({
+  option: z.enum(PLAY_OPTIONS).describe("配置オプション。R乱 = R-RANDOM、乱 = RANDOM、スパ乱・S乱 = S-RANDOM、鏡 = MIRROR"),
+  side: playSideSchema,
+  levels: z
+    .array(z.enum(IIDX_LEVELS))
+    .min(1)
+    .optional()
+    .default([...IIDX_LEVELS])
+    .describe("対象の難易度レベル（11・12、複合指定可。デフォルトは両方）"),
+  limit: z.coerce.number().int().positive().max(100).default(20).describe("返却する最大件数（デフォルト20件）"),
+});
+
+export const playOptionsSchema = z.object({ songId: chartSongIdSchema, side: playSideSchema });
+
+const measureSchema = z.coerce.number().int().min(0);
+
+export const hitPatternsSchema = z.object({
+  songId: chartSongIdSchema,
+  side: playSideSchema,
+  limit: z.coerce.number().int().positive().max(30).default(5).describe("返却する当たり配置の型の数（デフォルト5件）"),
+  focusFrom: measureSchema.optional().describe("重視する小節範囲の始まり。難所だけを楽にしたいときに、focusToと一緒に指定する"),
+  focusTo: measureSchema.optional().describe("重視する小節範囲の終わり（この小節を含む）"),
+});
+
+/** get_chart_notes が 1 回で返す小節数の上限 */
+export const CHART_NOTES_MAX_MEASURES = 16;
+
+export const chartNotesSchema = z.object({
+  songId: chartSongIdSchema,
+  fromMeasure: measureSchema.describe("取得する最初の小節"),
+  toMeasure: measureSchema.describe(`取得する最後の小節（この小節を含む）。1回に${CHART_NOTES_MAX_MEASURES}小節まで`),
+  pattern: z
+    .string()
+    .regex(/^(?!.*(.).*\1)[1-7]{7}$/, "1〜7を1回ずつ使った7桁で指定してください")
+    .optional()
+    .describe("配置（例: 2641753 = 左から順に譜面の2・6・4…の鍵盤が来る）。指定すると、その配置で降ってくる画面上の鍵盤番号にして返す。省略時は正規"),
+});
+
+/** show_chart_image が 1 つの範囲に描く小節数の上限 */
+export const CHART_IMAGE_MAX_MEASURES = 4;
+
+export const chartImageSchema = z.object({
+  songId: chartSongIdSchema,
+  side: playSideSchema,
+  ranges: z
+    .array(
+      z.object({
+        kind: z.enum(CHART_MARK_KINDS).optional().default("hard").describe("check = 当たりを見分ける所、hard = 難所（譜面ページのリンクでの色分けに使う）"),
+        label: z.string().max(12).describe("範囲の見出し（例: 判別箇所、難所）"),
+        from: measureSchema,
+        to: measureSchema.describe(`最後の小節（この小節を含む）。1つの範囲に${CHART_IMAGE_MAX_MEASURES}小節まで`),
+        highlightKeys: z.array(z.coerce.number().int().min(1).max(7)).max(7).optional().default([]).describe("黄色で目立たせる鍵盤（正規での番号）。例: 1+4+7の同時押しなら[1,4,7]"),
+      }),
+    )
+    .min(1)
+    .max(3)
+    .describe("描く小節範囲（3つまで、左から並ぶ）。判別箇所は、手前の2〜3小節から含めて流れがわかるようにする"),
+  patterns: z
+    .array(z.object({ label: z.string().max(10).describe("見出し（例: 正規、当たり、外れ）"), pattern: chartNotesSchema.shape.pattern.unwrap() }))
+    .min(1)
+    .max(3)
+    .optional()
+    .default([{ label: "正規", pattern: "1234567" }])
+    .describe("横に並べて見比べる配置（3つまで。デフォルトは正規だけ）"),
 });

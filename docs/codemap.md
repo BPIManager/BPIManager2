@@ -758,16 +758,18 @@
 - `lib/db/domains/songOptionVotes/index.ts`
   - `songOptionVotesRepo`
     - `.deleteVote` ← `lib/subhandlers/songs/patternOptionVote.ts`
-    - `.getCounts` ← `lib/subhandlers/songs/patternOptions.ts`
+    - `.getCounts` ← `lib/mcp/tools/getPlayOptions.ts`, `lib/subhandlers/songs/patternOptions.ts`
     - `.vote` ← `lib/subhandlers/songs/patternOptionVote.ts`
 - `lib/db/domains/songPatterns/index.ts`
   - `songPatternsRepo`
     - `.deleteVote` ← `lib/subhandlers/songs/patternVote.ts`
-    - `.getAllTopRatios` ← `lib/tickets/recommendedOptions.ts`
+    - `.getAllPatternScores` ← `lib/tickets/optionReasons.ts`
+    - `.getAllTopRatios` ← `lib/tickets/optionReasons.ts`, `lib/tickets/recommendedOptions.ts`
     - `.getFocusOptions` ← `lib/subhandlers/songs/patternSearch.ts`, `lib/subhandlers/songs/patterns.ts`
     - `.getPatterns` ← `lib/subhandlers/songs/patterns.ts`
     - `.getPatternsByRanking` ← `lib/subhandlers/songs/patterns.ts`
-    - `.getTopRatios` ← `lib/subhandlers/songs/patternOptions.ts`
+    - `.getPatternScores` ← `lib/mcp/tools/getHitPatterns.ts`, `lib/tickets/optionReasons.ts`
+    - `.getTopRatios` ← `lib/subhandlers/songs/patternOptions.ts`, `lib/tickets/optionReasons.ts`
     - `.searchPattern` ← `lib/subhandlers/songs/patternSearch.ts`
     - `.vote` ← `lib/subhandlers/songs/patternVote.ts`
 - `lib/db/domains/songPatterns/rebuild.ts`
@@ -787,10 +789,10 @@
     - `.getCount` ← `lib/db/aggregates/stats/songTables.ts`
     - `.getCurrentDefsWithSongInfo` ← `lib/db/aggregates/metrics/index.ts`
     - `.getFilteredTitleDifficultyPairs` ← `lib/cron/radar/backfill.ts`, `lib/db/aggregates/stats/songTables.ts`, `lib/db/orchestrators/logRadarSnapshot.ts`, `lib/subhandlers/stats/monthlyReviewV2/radarGrowth.ts`
-    - `.getSongById` ← `lib/mcp/tools/analyzeChart.ts`, `lib/mcp/tools/getSongRivals.ts`, `lib/subhandlers/songs/_shared.ts`, `lib/subhandlers/songs/songById.ts`, `pages/songs/[songId]/[tab].tsx`
+    - `.getSongById` ← `lib/mcp/tools/analyzeChart.ts`, `lib/mcp/tools/getChartNotes.ts`, `lib/mcp/tools/getHitPatterns.ts`, `lib/mcp/tools/getPlayOptions.ts`, `lib/mcp/tools/getSongRivals.ts`, `lib/mcp/tools/showChartImage.ts` 他3件
     - `.getSongMasterWithDef` ← `lib/cron/radar/backfill.ts`, `lib/cron/radar/index.ts`, `lib/cron/songBpiOffsets/index.ts`, `lib/cron/totalBpi/backfill.ts`, `lib/db/aggregates/newBpiPlayers/index.ts`, `lib/db/orchestrators/logRadarSnapshot.ts` 他15件
     - `.getTitleDifficultyLevel` ← `lib/elementTendency/index.ts`, `lib/subhandlers/songs/arenaAverages.ts`, `lib/subhandlers/songs/elements.ts`, `lib/subhandlers/songs/patternOptions.ts`
-    - `.listTextageCharts` ← `lib/cron/songPatterns/rebuild.ts`, `lib/tickets/recommendedOptions.ts`
+    - `.listTextageCharts` ← `lib/cron/songPatterns/rebuild.ts`, `lib/tickets/optionReasons.ts`, `lib/tickets/recommendedOptions.ts`
 - `lib/db/domains/songs/search.ts`
   - `songSearchRepo`
     - `.getMetaByLevelAndDifficulties` ← `lib/db/aggregates/monthly-review/bpiState.ts`

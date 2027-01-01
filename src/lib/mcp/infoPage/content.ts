@@ -47,11 +47,39 @@ export const TOOLS: ToolDoc[] = [
     name: "get_my_weakness",
     desc: "自分の☆12のスコアから、要素(縦連・皿など)ごとの得意・苦手と、要素ごとの総合BPI・順位を取得",
   },
+  {
+    name: "find_songs_by_option",
+    desc: "R乱・ランダム・スパ乱などの配置オプションを指定して、そのオプションがおすすめの☆11・12と、根拠になる数字を取得",
+  },
+  {
+    name: "get_play_options",
+    desc: "特定の1譜面について、おすすめの配置オプションと、各オプションの当たりやすさ、理由になる譜面の形(二重トリルなど)を取得",
+  },
+  {
+    name: "get_hit_patterns",
+    desc: "特定の1譜面について、ランダムの当たり配置の上位と、当たりの見分け方・判別できる小節を取得",
+  },
+  {
+    name: "get_chart_notes",
+    desc: "特定の1譜面について、指定した小節のノーツ(正規、または指定した配置での並び)を取得",
+  },
+  {
+    name: "show_chart_image",
+    desc: "特定の1譜面について、指定した小節の譜面画像を取得(正規と当たり配置を並べて比較可能)",
+  },
 ];
 
 export type Example = { q: string; a: string };
 
 export const EXAMPLES: Example[] = [
+  {
+    q: "『冥』[A]のランダムの当たり配置と、序盤での見分け方を教えて",
+    a: "search_songs で songId を検索し、get_hit_patterns で当たりの条件と判別できる小節を取得",
+  },
+  {
+    q: "R乱がおすすめの☆12を理由付きで教えて",
+    a: "find_songs_by_option に R-RANDOM を指定して、おすすめの譜面と根拠を取得",
+  },
   {
     q: "縦連が苦手なので、練習になる☆11を教えて",
     a: "recommend_practice で縦連が強い☆11の譜面を取得",
