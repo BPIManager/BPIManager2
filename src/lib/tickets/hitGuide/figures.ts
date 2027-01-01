@@ -85,7 +85,7 @@ export function findFigures(chart: Pick<Chart, "notes" | "holds">, limit: number
 }
 
 /** 組が左右の手にちょうど分かれるか */
-const separates = (scratchHand: readonly number[], [a, b]: Figure["groups"]) => {
+export const separates = (scratchHand: readonly number[], [a, b]: Figure["groups"]) => {
   const on = (g: number[]) => g.filter((l) => scratchHand.includes(l)).length;
   return (on(a) === a.length && on(b) === 0) || (on(a) === 0 && on(b) === b.length);
 };
@@ -102,7 +102,7 @@ export function rangesText(measures: readonly number[]): string {
 }
 
 /** 得かどうかを調べる形の数（押す回数の多い順） */
-const CANDIDATES = 8;
+export const CANDIDATES = 8;
 
 /**
  * 譜面の主な形を、交互押しになったときに得な順に返す
