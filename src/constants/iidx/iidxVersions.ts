@@ -25,7 +25,7 @@ export const latestVersion: IIDXVersion = "34";
 export const latestVersionReleaseDate = "2026-09-16";
 
 /**
- * アリーナ関連データの参照先バージョン。公式サイトのデータが latestVersion にまだ追いついていないため、直近で実データが揃うバージョンを指定する。
- * latestVersion が追いついたら値を更新する。
+ * アリーナ関連データの参照先バージョン。公式サイトのデータが latestVersion に追いつくまでは、直近で実データが揃うバージョンを指定する。
+ * 新バージョンの稼働直後は 1 つ前に留め、揃ったら値を更新する。
  */
-export const arenaDataVersion: IIDXVersion = "33";
+export const arenaDataVersion: IIDXVersion = "34";
